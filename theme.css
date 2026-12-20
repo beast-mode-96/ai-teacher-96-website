@@ -1,40 +1,232 @@
-*{box-sizing:border-box}body{margin:0;font-family:system-ui,sans-serif;background:#eef6ff;color:#111827}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:1rem;background:linear-gradient(90deg,#0b4f9c,#0284c7);color:#fff}
-main{max-width:760px;margin:auto;padding:1rem;display:grid;gap:1rem}
-.card{background:#fff;border:2px solid #bae6fd;border-radius:20px;padding:1rem;box-shadow:0 3px 12px #0b4f9c22}
-h1,h2{color:#0b4f9c;margin:.2rem 0 .6rem}label{display:block;margin:.7rem 0;font-weight:600}
-input,select,textarea{width:100%;padding:.75rem;margin-top:.3rem;border:2px solid #93c5fd;border-radius:12px;font-size:1rem;background:#fff}
-fieldset{border:2px solid #bae6fd;border-radius:14px}.subjects{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
-.subjects label{display:flex;align-items:center;gap:.5rem;background:#f0f9ff;border-radius:12px;padding:.6rem;margin:0}
-.subjects input{width:auto;margin:0}button{background:#f97316;color:#fff;border:0;border-radius:14px;padding:.85rem 1rem;font-weight:800;font-size:1rem;cursor:pointer;min-height:52px}
-button:active{transform:scale(.98)}.wide{width:100%}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
-.row button{width:100%}canvas{width:100%;height:auto;background:#fff;border:3px solid #0b4f9c;border-radius:14px;touch-action:none}
-#webpPreview img{width:min(100%,360px);height:auto;border:1px solid #d1d5db;cursor:zoom-in}#webpPreview img.zoom{width:100%;cursor:zoom-out}
-footer{text-align:center;padding:1rem;color:#4b5563}[dir=rtl] body{text-align:right}
-@media(max-width:520px){.topbar{flex-direction:column;align-items:stretch;text-align:center}.subjects{grid-template-columns:1fr 1fr}}
-.values{margin:.4rem 0;padding-inline-start:1.2rem;display:grid;gap:.45rem;font-weight:600}
-.guideWrap{position:relative;background:#111827;border-radius:14px;overflow:hidden}
-.guideWrap video{width:100%;display:block;max-height:60vh;object-fit:cover}
-.guideFrame{position:absolute;inset:6% 8%;border:4px solid #f97316;border-radius:12px;box-shadow:0 0 0 999px #0008;pointer-events:none}
+/* AI Teacher 96 — one theme for every screen.
+   Phone first, children friendly, professional. Logical properties keep
+   Urdu / Punjabi Shahmukhi (RTL) correct without a second stylesheet. */
+:root{
+  --navy:#0b2f57; --blue:#0b4f9c; --sky:#e8f3fe; --sky-line:#bcd9f7;
+  --teal:#0f766e; --teal-soft:#e6f6f3; --orange:#f97316; --orange-dark:#c2410c;
+  --gold:#f59e0b; --cream:#fff8ec; --paper:#fffdf8; --ink:#16283f;
+  --muted:#52657c; --line:#dbe7f3; --radius:22px;
+  --shadow:0 10px 28px rgba(11,47,87,.10);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; color:var(--ink); background:var(--cream);
+  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Nastaliq Urdu",sans-serif;
+  line-height:1.55; -webkit-text-size-adjust:100%;
+}
+[dir="rtl"] body{font-family:system-ui,"Noto Nastaliq Urdu","Noto Naskh Arabic",sans-serif;line-height:1.9}
 
-.lessonStage{display:grid;grid-template-columns:190px 1fr;gap:1rem;align-items:start}
-.teacherFace{margin:0;text-align:center;background:#f0f9ff;border:2px solid #bae6fd;border-radius:20px;padding:.6rem}
-.teacherFace svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 8px 22px #0b4f9c2b}
-.teacherFace figcaption{display:grid;gap:.2rem;margin-top:.45rem;color:#0b4f9c}
-.teacherFace figcaption span{font-size:.9rem;font-weight:700;color:#475569}
-.teacherFace .femaleHair,.teacherFace .femaleDress,.teacherFace .maleHair,.teacherFace .maleDress{display:none}
-.teacherFace[data-gender="female"] .femaleHair,.teacherFace[data-gender="female"] .femaleDress{display:block}
-.teacherFace[data-gender="male"] .maleHair,.teacherFace[data-gender="male"] .maleDress{display:block}
-.teacherFace[data-gender="male"] .chooseFace,.teacherFace[data-gender="female"] .chooseFace{display:none}
-.teacherFace .mouth{transform-origin:120px 151px;transform:scaleY(.35);opacity:0}
-.teacherFace.talking .mouth{opacity:1;animation:mouthTalk .18s ease-in-out infinite alternate}
-.teacherFace.talking .smile{opacity:0}.teacherFace .tongue{opacity:0}.teacherFace.talking .tongue{opacity:.9}
-.teacherFace.talking .teacherHead{animation:headTalk .5s ease-in-out infinite alternate;transform-origin:120px 150px}
-.teacherFace .eyes{transform-origin:120px 111px;animation:blink 4.5s infinite}
+/* ---------- top bar ---------- */
+.topbar{
+  position:sticky; top:0; z-index:20;
+  display:flex; align-items:center; justify-content:space-between; gap:.8rem;
+  padding:.65rem 1rem; background:var(--navy); color:#fff;
+  border-bottom:4px solid var(--orange);
+}
+.brand{display:flex; align-items:center; gap:.7rem; min-width:0}
+.brandMark{
+  flex:none; width:46px; height:46px; border-radius:14px;
+  display:grid; place-items:center;
+  background:var(--orange); color:#fff; font-weight:900; font-size:1.15rem;
+  box-shadow:inset 0 -4px 0 rgba(0,0,0,.18);
+}
+.brandText{display:grid; line-height:1.2}
+.brandText strong{font-size:1.12rem; letter-spacing:.2px}
+.brandText small{color:#bcd9f7; font-weight:600}
+.freeBadge{
+  flex:none; background:#fff; color:var(--navy); font-weight:800;
+  padding:.35rem .8rem; border-radius:999px; font-size:.85rem;
+}
+@media(max-width:480px){.freeBadge{display:none}}
+
+/* ---------- layout ---------- */
+main{max-width:1060px; margin:0 auto; padding:1rem .9rem 2rem; display:grid; gap:1.1rem}
+.quickNav{
+  display:flex; gap:.5rem; overflow-x:auto; padding:.15rem .1rem .35rem;
+  scrollbar-width:none;
+}
+.quickNav::-webkit-scrollbar{display:none}
+.quickNav a{
+  flex:none; text-decoration:none; font-weight:800; font-size:.92rem;
+  color:var(--blue); background:#fff; border:2px solid var(--sky-line);
+  padding:.5rem .95rem; border-radius:999px;
+}
+.quickNav a:hover,.quickNav a:focus-visible{background:var(--sky); border-color:var(--blue)}
+.card{
+  background:var(--paper); border:1.5px solid var(--line); border-radius:var(--radius);
+  padding:1.15rem; box-shadow:var(--shadow); scroll-margin-top:92px;
+}
+.card>h1,.card>h2{
+  margin:.1rem 0 .7rem; color:var(--navy); font-size:1.45rem; line-height:1.3;
+  display:flex; align-items:center; gap:.6rem;
+}
+.card>h1::before,.card>h2::before{
+  content:""; flex:none; width:12px; height:30px; border-radius:6px; background:var(--orange);
+}
+.card h3{color:var(--blue); margin:1.1rem 0 .4rem; font-size:1.08rem}
+.card p{margin:.45rem 0; color:var(--muted)}
+.setup{border-top:8px solid var(--blue)}
+.scan{border-top:8px solid var(--teal)}
+.tests{border-top:8px solid var(--gold)}
+.library{border-top:8px solid #7c3aed}
+.valuesCard{border-top:8px solid #db2777}
+.installCard{border-top:8px solid var(--orange); text-align:center}
+
+/* ---------- hero: teacher + whiteboard ---------- */
+.hero{background:var(--navy); border:0; color:#fff; padding:1.2rem}
+.heroHead{display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem}
+.heroHead h1{margin:0; font-size:1.9rem; line-height:1.2; color:#fff}
+.eyebrow{margin:0 0 .15rem !important; color:var(--gold) !important; font-weight:900; letter-spacing:.06em; text-transform:uppercase; font-size:.82rem}
+.heroBadge{
+  flex:none; background:var(--orange); color:#fff; font-weight:900;
+  padding:.4rem .9rem; border-radius:999px; margin-top:.35rem;
+}
+.lessonStage{display:grid; grid-template-columns:290px 1fr; gap:1.1rem; align-items:stretch}
+.teacherFace{
+  margin:0; text-align:center; background:#fff; border-radius:20px;
+  padding:.8rem .8rem .65rem; box-shadow:0 14px 30px rgba(0,0,0,.28);
+}
+.teacherFace svg{width:100%; height:auto; display:block; border-radius:16px}
+.teacherFace figcaption{display:grid; gap:.1rem; margin-top:.55rem; color:var(--navy)}
+.teacherFace figcaption strong{font-size:1.08rem}
+.teacherFace figcaption span{font-size:.9rem; font-weight:700; color:var(--teal)}
+.boardWrap{
+  background:#fdfefe; border-radius:20px; padding:.85rem;
+  display:grid; gap:.7rem; align-content:start;
+  box-shadow:0 14px 30px rgba(0,0,0,.28);
+  border-bottom:10px solid #cbd5e1;
+}
+.boardWrap canvas{
+  width:100%; height:auto; min-height:220px; display:block;
+  background:#fff; border:3px solid var(--teal); border-radius:14px; touch-action:none;
+}
+.askPanel{
+  margin-top:1.1rem; background:#fff; color:var(--ink);
+  border-radius:20px; padding:1rem;
+}
+.askPanel label{margin:.35rem 0}
+#answer:not(:empty){
+  background:var(--teal-soft); border:2px solid #99ddd2; color:#07332e;
+  border-radius:14px; padding:.8rem 1rem; font-weight:700; font-size:1.05rem;
+}
+@media(max-width:720px){
+  .hero{padding:1rem .85rem}
+  .heroHead h1{font-size:1.55rem}
+  .lessonStage{grid-template-columns:1fr; gap:.9rem}
+  .teacherFace{width:min(240px,72vw); margin:0 auto}
+  .boardWrap canvas{min-height:190px}
+}
+
+/* ---------- forms ---------- */
+label{display:block; margin:.65rem 0; font-weight:700; color:var(--navy)}
+label>span{display:block; margin-bottom:.3rem}
+input,select,textarea{
+  width:100%; padding:.8rem .9rem; font-size:1rem; color:var(--ink);
+  border:2px solid var(--sky-line); border-radius:14px; background:#fff;
+  font-family:inherit;
+}
+input:focus,select:focus,textarea:focus{
+  outline:3px solid #ffd9ae; border-color:var(--orange);
+}
+input[type="checkbox"]{width:22px; height:22px; accent-color:var(--orange); flex:none}
+label:has(>input[type="checkbox"]){
+  display:flex; align-items:center; gap:.6rem; font-weight:600;
+  background:var(--sky); border-radius:14px; padding:.65rem .8rem;
+}
+fieldset{border:2px solid var(--sky-line); border-radius:16px; padding:.8rem; margin:.8rem 0}
+legend{font-weight:900; color:var(--navy); padding:0 .4rem}
+.subjects{display:grid; grid-template-columns:repeat(auto-fit,minmax(140px,1fr)); gap:.55rem}
+.subjects label{
+  display:flex; align-items:center; gap:.55rem; margin:0; cursor:pointer;
+  background:var(--sky); border:2px solid transparent; border-radius:999px; padding:.6rem .9rem;
+}
+.subjects label:has(input:checked){background:#ffedd5; border-color:var(--orange); color:var(--orange-dark)}
+.subjects input{margin:0}
+@media(min-width:760px){
+  .setup,.scan{display:grid; grid-template-columns:1fr 1fr; column-gap:1.1rem; align-content:start}
+  .setup>h1,.setup>h2,.setup>p,.setup>fieldset,.setup>button,.setup>.row,
+  .scan>h2,.scan>h3,.scan>p,.scan>.row,.scan>#guideBox,.scan>#storageMeterBox,
+  .scan>#bookList,.scan>#webpPreview{grid-column:1/-1}
+}
+
+/* ---------- buttons: equal, justified ---------- */
+button{
+  appearance:none; border:0; cursor:pointer; font-family:inherit;
+  background:var(--orange); color:#fff; font-weight:900; font-size:1rem;
+  border-radius:16px; padding:.85rem 1rem; min-height:54px; width:100%;
+  box-shadow:0 5px 0 var(--orange-dark);
+}
+button:hover{filter:brightness(1.06)}
+button:active{transform:translateY(3px); box-shadow:0 2px 0 var(--orange-dark)}
+button:focus-visible,a:focus-visible{outline:3px solid var(--gold); outline-offset:2px}
+.btnSecondary{background:var(--blue); box-shadow:0 5px 0 var(--navy)}
+.btnSecondary:active{box-shadow:0 2px 0 var(--navy)}
+.btnAccent{background:var(--teal); box-shadow:0 5px 0 #07332e}
+.btnAccent:active{box-shadow:0 2px 0 #07332e}
+.wide{width:100%}
+.row{display:grid; grid-template-columns:repeat(auto-fit,minmax(150px,1fr)); gap:.65rem; margin:.65rem 0}
+.row button{width:100%; height:100%}
+#installApp{font-size:1.12rem; min-height:60px}
+
+/* ---------- status + generated boxes ---------- */
+p[role="status"]:not(:empty){
+  background:var(--sky); border-inline-start:6px solid var(--blue);
+  border-radius:12px; padding:.65rem .9rem; color:var(--navy); font-weight:600;
+}
+#recapBox,#quizBox,#moreBox,#storageMeterBox,#bookList{margin:.6rem 0}
+#recapBox p,#quizBox p,#moreBox p,#storageMeterBox p,#bookList p{
+  background:#fff; border:1.5px solid var(--line); border-radius:14px;
+  padding:.65rem .9rem; color:var(--ink);
+}
+progress{width:100%; height:18px; accent-color:var(--teal)}
+#webpPreview img{width:min(100%,360px); height:auto; border-radius:14px; border:2px solid var(--line); cursor:zoom-in}
+#webpPreview img.zoom{width:100%; cursor:zoom-out}
+.guideWrap{position:relative; background:#111827; border-radius:16px; overflow:hidden}
+.guideWrap video{width:100%; display:block; max-height:60vh; object-fit:cover}
+.guideFrame{position:absolute; inset:6% 8%; border:4px solid var(--orange); border-radius:14px; box-shadow:0 0 0 999px rgba(0,0,0,.5); pointer-events:none}
+
+/* ---------- core values tiles ---------- */
+.values{
+  list-style:none; margin:.6rem 0; padding:0;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.65rem;
+}
+.values li{
+  font-weight:700; color:var(--navy); border-radius:16px; padding:.85rem 1rem;
+  border:1.5px solid var(--line); background:#fff;
+}
+.values li:nth-child(5n+1){background:#e8f3fe}
+.values li:nth-child(5n+2){background:#e6f6f3}
+.values li:nth-child(5n+3){background:#fff3d6}
+.values li:nth-child(5n+4){background:#ffe9f3}
+.values li:nth-child(5n+5){background:#f0eaff}
+
+footer{
+  text-align:center; padding:1.2rem 1rem 2rem; color:var(--muted); font-weight:600;
+  max-width:1060px; margin:0 auto;
+}
+
+/* ---------- talking teacher face ---------- */
+.teacherFace .femaleHair,.teacherFace .femaleDress,
+.teacherFace .maleHair,.teacherFace .maleDress{display:none}
+.teacherFace[data-gender="female"] .femaleHair,
+.teacherFace[data-gender="female"] .femaleDress{display:block}
+.teacherFace[data-gender="male"] .maleHair,
+.teacherFace[data-gender="male"] .maleDress{display:block}
+.teacherFace[data-gender="male"] .chooseFace,
+.teacherFace[data-gender="female"] .chooseFace{display:none}
+.teacherFace .mouth{transform-origin:120px 151px; transform:scaleY(.35); opacity:0}
+.teacherFace.talking .mouth{opacity:1; animation:mouthTalk .18s ease-in-out infinite alternate}
+.teacherFace.talking .smile{opacity:0}
+.teacherFace .tongue{opacity:0}
+.teacherFace.talking .tongue{opacity:.9}
+.teacherFace.talking .teacherHead{animation:headTalk .5s ease-in-out infinite alternate; transform-origin:120px 150px}
+.teacherFace .eyes{transform-origin:120px 111px; animation:blink 4.5s infinite}
 @keyframes mouthTalk{from{transform:scaleY(.3)}to{transform:scaleY(1.45)}}
 @keyframes headTalk{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(2px) rotate(.6deg)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
-@media(max-width:560px){.lessonStage{grid-template-columns:118px 1fr;gap:.6rem}.teacherFace{padding:.35rem}.teacherFace figcaption{font-size:.85rem}}
-@media(prefers-reduced-motion:reduce){.teacherFace.talking .mouth,.teacherFace.talking .teacherHead,.teacherFace .eyes{animation:none}.teacherFace.talking .mouth{transform:scaleY(1)}}
-
-input[type=checkbox]{width:auto}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .teacherFace.talking .mouth,.teacherFace.talking .teacherHead,.teacherFace .eyes{animation:none}
+  .teacherFace.talking .mouth{transform:scaleY(1)}
+}
