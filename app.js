@@ -35,7 +35,7 @@ const I18N = {
     testScore: "Score", parentPassPending: "Test passed. 96 verification is pending: real MSR 4096 verification is not connected yet, so no final pass is recorded.",
     testFailed: "Not passed yet. Please revise and try again.", no96Account: "Add a parent 96 account to the child profile first.",
     verifyPending: "Parent voice verification by 96 (like child voice recognition, local on the parent phone, no face/photo) is not connected yet. No pass is recorded.",
-    evalSaved: "Evaluation saved on this device.", pickStudentFirst: "Select a student first.",
+    evalSaved: "Evaluation saved on this device.", pickStudentFirst: "Select a student first.", phraseCheck: "Account phrase (test / parent-teacher meeting)", checkPhrase: "Check phrase + parent voice 96", accountPhrase: "Account phrase", phraseOriginal: "Phrase matched: original account. Parent voice verification by 96 is still pending, not connected yet.", phraseWrong: "Phrase did not match: not the original account.", speakPhrase: "Parent: speak the phrase", phraseHeard: "Heard",
     footer: "Local lesson prototype. Real AI engine and verified curriculum are not connected yet.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
     assignedFor: "assigned for", teacherRule: "Default: male student, male teacher; female student, female teacher. Parents can change anytime.",
@@ -80,7 +80,7 @@ const I18N = {
     testScore: "نمبر", parentPassPending: "ٹیسٹ پاس ہو گیا۔ 96 تصدیق باقی ہے: اصل MSR 4096 تصدیق ابھی منسلک نہیں ہے، اس لیے حتمی پاس درج نہیں ہوا۔",
     testFailed: "ابھی پاس نہیں ہوا۔ دہرا کر دوبارہ کوشش کریں۔", no96Account: "پہلے بچے کے پروفائل میں والدین کا 96 اکاؤنٹ شامل کریں۔",
     verifyPending: "96 سے والدین کی آواز کی تصدیق (بچوں کی آواز کی پہچان کی طرح، والدین کے فون میں مقامی، چہرہ/تصویر نہیں) ابھی منسلک نہیں ہے۔ کوئی پاس درج نہیں ہوا۔",
-    evalSaved: "تشخیص اسی آلے پر محفوظ ہو گئی۔", pickStudentFirst: "پہلے طالب علم منتخب کریں۔",
+    evalSaved: "تشخیص اسی آلے پر محفوظ ہو گئی۔", pickStudentFirst: "پہلے طالب علم منتخب کریں۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / والدین استاد ملاقات)", checkPhrase: "فقرہ + والدین آواز 96 جانچیں", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ ہے۔ 96 سے والدین آواز تصدیق ابھی باقی ہے، منسلک نہیں ہے۔", phraseWrong: "فقرہ نہیں ملا: اصل اکاؤنٹ نہیں ہے۔", speakPhrase: "والدین: فقرہ بول کر دہرائیں", phraseHeard: "سنا گیا",
     footer: "مقامی سبق کا نمونہ۔ اصل AI انجن اور تصدیق شدہ نصاب ابھی منسلک نہیں ہے۔",
     noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "کے لیے مقرر ہے", teacherRule: "پہلے سے: لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔ والدین کبھی بھی بدل سکتے ہیں۔",
@@ -125,7 +125,7 @@ const I18N = {
     testScore: "نمبر", parentPassPending: "ٹیسٹ پاس ہو گیا۔ 96 تصدیق باقی اے: اصل MSR 4096 تصدیق ہالے منسلک نئیں اے، اس لئی حتمی پاس درج نئیں ہویا۔",
     testFailed: "ہالے پاس نئیں ہویا۔ دہرا کے دوبارہ کوشش کرو۔", no96Account: "پہلاں بچے دے پروفائل وچ ماں پیو دا 96 اکاؤنٹ شامل کرو۔",
     verifyPending: "96 نال ماں پیو دی آواز دی تصدیق (بچیاں دی آواز دی پہچان وانگ، ماں پیو دے فون وچ مقامی، چہرہ/تصویر نئیں) ہالے منسلک نئیں اے۔ کوئی پاس درج نئیں ہویا۔",
-    evalSaved: "تشخیص ایسے آلے تے محفوظ ہو گئی۔", pickStudentFirst: "پہلاں طالب علم چنو۔",
+    evalSaved: "تشخیص ایسے آلے تے محفوظ ہو گئی۔", pickStudentFirst: "پہلاں طالب علم چنو۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / ماں پیو استاد ملاقات)", checkPhrase: "فقرہ + ماں پیو آواز 96 جانچو", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ اے۔ 96 نال ماں پیو آواز تصدیق ہالے باقی اے، منسلک نئیں اے۔", phraseWrong: "فقرہ نئیں ملیا: اصل اکاؤنٹ نئیں اے۔", speakPhrase: "ماں پیو: فقرہ بول کے دہراؤ", phraseHeard: "سنیا گیا",
     footer: "مقامی سبق دا نمونہ۔ اصل AI انجن تے تصدیق شدہ نصاب ہالے منسلک نئیں اے۔",
     noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "لئی مقرر اے", teacherRule: "پہلاں توں: منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔ ماں پیو کدے وی بدل سکدے نیں۔",
@@ -213,7 +213,7 @@ $("addChild").addEventListener("click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
   const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
     className: $("className").value.trim(), gender: $("childGender").value,
-    teacherGender: $("teacherGender").value, parent96Account: $("parent96Account").value.trim(), subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString() };
+    teacherGender: $("teacherGender").value, parent96Account: $("parent96Account").value.trim(), subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString(), accountPhrase: makePhrase($("parentName").value.trim() + "|" + $("childName").value.trim() + "|" + $("className").value.trim()) };
   if (!child.parent || !child.name || !child.className || !subjects.length) {
     $("setupMsg").textContent = t().required; return;
   }
@@ -362,6 +362,22 @@ const QUIZ = [
   { q: "Plants make food using?", options: ["Sunlight and water", "Only night", "Plastic"], answer: 0 }
 ];
 let quizMode = null;
+const PHRASE_WORDS = ["sun","moon","book","star","river","garden","light","friend","school","hope","peace","brave"];
+function makePhrase(seed) {
+  let n = 0; const str = String(seed || "ai-teacher-96");
+  for (let i = 0; i < str.length; i++) n = (n * 31 + str.charCodeAt(i)) >>> 0;
+  const words = [];
+  for (let j = 0; j < 4; j++) { n = (n * 1103515245 + 12345) >>> 0; words.push(PHRASE_WORDS[n % PHRASE_WORDS.length]); }
+  return words.join("-") + "-" + (100 + (n % 900));
+}
+function ensurePhrase(c) {
+  if (c && !c.accountPhrase) { c.accountPhrase = makePhrase(c.parent + "|" + c.name + "|" + c.className); save(); }
+  return c ? c.accountPhrase : "";
+}
+function showPhrase() {
+  const c = selectedChild();
+  $("accountPhraseBox").textContent = c ? t().accountPhrase + ": " + ensurePhrase(c) : "";
+}
 function recapFor(c) {
   const now = Date.now();
   const week = (Array.isArray(c.history) ? c.history : []).filter(h => {
@@ -378,7 +394,7 @@ function nextEvalDue(c) {
   if (!base) { const t = new Date(c.createdAt).getTime(); base = isNaN(t) ? Date.now() : t; }
   return new Date(base + 14 * 86400000).toISOString().slice(0, 10);
 }
-function showRecap() {
+function showRecap() { showPhrase();
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
   const r = recapFor(c);
@@ -436,7 +452,29 @@ $("verify96Btn").addEventListener("click", () => {
   const c = selectedChild();
   $("testMsg").textContent = (!c || !c.parent96Account) ? t().no96Account : t().verifyPending;
 });
-$("studentSelect").addEventListener("change", showRecap);
+$("studentSelect").addEventListener("change", () => { showRecap(); showPhrase(); });
+$("phraseBtn").addEventListener("click", () => {
+  const c = selectedChild();
+  if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
+  const got = $("phraseInput").value.trim().toLowerCase().replace(/[\s_]+/g, "-");
+  $("testMsg").textContent = got === ensurePhrase(c).toLowerCase() ? t().phraseOriginal : t().phraseWrong;
+});
+$("phraseSpeakBtn").addEventListener("click", () => {
+  const c = selectedChild();
+  if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { $("testMsg").textContent = t().listenMissing; return; }
+  const r = new R(); r.lang = "en-US";
+  r.onresult = e => {
+    const heard = e.results[0][0].transcript;
+    $("phraseInput").value = heard;
+    const got = heard.trim().toLowerCase().replace(/[\s_]+/g, "-");
+    $("testMsg").textContent = t().phraseHeard + ": " + heard + ". " +
+      (got === ensurePhrase(c).toLowerCase() ? t().phraseOriginal : t().phraseWrong);
+  };
+  r.onerror = () => { $("testMsg").textContent = t().listenMissing; };
+  r.start();
+});
 $("language").addEventListener("change", applyLanguage);
 // Restore saved language before first render: refresh must not reset to
 // English until the user changes it.
