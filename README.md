@@ -14,3 +14,10 @@ stays on the parent phone/browser; no server memory.
 Prototype only: local labelled lesson chunks are included, but the real
 AI teaching engine, verified curriculum/RAG, student voice recognition
 and parent-phone pairing are not built yet.
+
+## Pages
+- `index.html` Home / Teacher, `parent.html` Parent setup,
+  `lessons.html` Student lessons, `scan.html` Scan books,
+  `tests.html` Tests & recap, `library.html` Library,
+  `values.html` Core values. Same theme, navbar, footer, quick-nav
+  and phone bottom navigation on every page.

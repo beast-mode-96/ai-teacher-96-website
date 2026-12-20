@@ -230,3 +230,26 @@ footer{
   .teacherFace.talking .mouth,.teacherFace.talking .teacherHead,.teacherFace .eyes{animation:none}
   .teacherFace.talking .mouth{transform:scaleY(1)}
 }
+
+/* ---------- multi-page layout (same template/theme every page) ---------- */
+.brandLink{text-decoration:none;color:#fff}
+.quickNav a.active{background:var(--navy);color:#fff;border-color:var(--navy)}
+.toolbarCard{display:grid;grid-template-columns:1fr 1fr;gap:1rem;padding:.85rem 1.15rem;border-top:8px solid var(--orange)}
+.toolbarCard label{margin:0}
+@media(max-width:560px){.toolbarCard{grid-template-columns:1fr}}
+.pageCards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.8rem;margin-top:.8rem}
+.pageCard{display:grid;gap:.35rem;text-decoration:none;color:var(--ink);background:#fff;border:2px solid var(--line);border-top:8px solid var(--blue);border-radius:18px;padding:1rem;box-shadow:var(--shadow)}
+.pageCard strong{color:var(--navy);font-size:1.12rem}
+.pageCard span{color:var(--muted);font-weight:600}
+.pageCard:hover,.pageCard:focus-visible{border-color:var(--orange)}
+.pcParent{border-top-color:var(--blue)} .pcLessons{border-top-color:var(--orange)}
+.pcScan{border-top-color:var(--teal)} .pcTests{border-top-color:var(--gold)}
+.pcLibrary{border-top-color:#7c3aed} .pcValues{border-top-color:#db2777}
+.bottomNav{display:none}
+@media(max-width:760px){
+  body{padding-bottom:76px}
+  .bottomNav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--navy);border-top:4px solid var(--orange);overflow-x:auto;scrollbar-width:none;padding:.45rem .4rem calc(.45rem + env(safe-area-inset-bottom))}
+  .bottomNav::-webkit-scrollbar{display:none}
+  .bottomNav a{flex:1 0 auto;text-align:center;text-decoration:none;color:#bcd9f7;font-weight:800;font-size:.8rem;padding:.55rem .6rem;border-radius:12px;white-space:nowrap}
+  .bottomNav a.active{background:var(--orange);color:#fff}
+}

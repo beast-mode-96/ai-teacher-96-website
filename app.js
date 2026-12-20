@@ -1,10 +1,11 @@
 "use strict";
 const $ = id => document.getElementById(id);
+const on = (id, ev, fn) => { const el = $(id); if (el) el.addEventListener(ev, fn); };
 const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
 const blocked = ["adult","porn","sexual","gambling","betting","nude","naked","erotic","xxx","فحش","عریاں","جوا"];
 const I18N = {
-  "en-US": { dir: "ltr", free: "Free for every child", parentSetup: "Parent setup",
+  "en-US": { dir: "ltr", free: "Free for every child", homeTeacher:"Home / Teacher", lessons:"Student lessons", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", homeNote:"One easy page for each job. Pick where you want to go.", parentSetup: "Parent setup",
     parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.",
     parentName: "Parent name", childName: "Child name", className: "Class", childGender: "Child gender",
     male: "Male", female: "Female", subjects: "Subjects", maths: "Maths", science: "Science",
@@ -52,7 +53,7 @@ const I18N = {
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
-  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", parentSetup: "والدین کی ترتیب",
+  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", homeTeacher:"گھر / استاد", lessons:"طالب علم کے اسباق", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", homeNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
     parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
     male: "لڑکا", female: "لڑکی", subjects: "مضامین", maths: "ریاضی", science: "سائنس",
@@ -100,7 +101,7 @@ const I18N = {
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:" },
-  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", parentSetup: "ماں پیو دی ترتیب",
+  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", homeTeacher:"گھر / استاد", lessons:"طالب علم دے سبق", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", homeNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", parentSetup: "ماں پیو دی ترتیب",
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔",
     parentName: "ماں پیو دا ناں", childName: "بچے دا ناں", className: "جماعت", childGender: "بچے دی جنس",
     male: "منڈا", female: "کڑی", subjects: "مضمون", maths: "حساب", science: "سائنس",
@@ -2133,7 +2134,7 @@ const LESSONS = [
 ];
 let children = [];
 try { children = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { children = []; }
-function lang() { return $("language").value; }
+function lang() { const el=$("language"); if (el && el.value) return el.value; try { return localStorage.getItem(LANG_KEY) || "en-US"; } catch(e){ return "en-US"; } }
 function t() { return I18N[lang()] || I18N["en-US"]; }
 function applyLanguage() {
   const dict = t();
@@ -2143,9 +2144,9 @@ function applyLanguage() {
     const k = el.getAttribute("data-i18n");
     if (dict[k]) el.textContent = dict[k];
   });
-  $("question").placeholder = dict.askPlaceholder;
+  if ($("question")) $("question").placeholder = dict.askPlaceholder;
   try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
-  renderStudents(); showTeacher(); if (typeof renderStorage === "function") { renderStorage(); showEstimate(); }
+  renderStudents(); showTeacher(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(children)); renderStudents(); }
 function teacherFor(child) {
@@ -2158,7 +2159,7 @@ function teacherFor(child) {
   return null;
 }
 function renderStudents() {
-  const s = $("studentSelect"); const keep = s.value; s.innerHTML = "";
+  const s = $("studentSelect"); if (!s) return; const keep = s.value; s.innerHTML = "";
   children.forEach((c, i) => {
     const o = document.createElement("option"); o.value = i;
     o.textContent = c.name + " — " + c.className + " — " + (teacherFor(c) ? teacherFor(c).label : t().chooseTeacher);
@@ -2168,14 +2169,14 @@ function renderStudents() {
     const o = document.createElement("option"); o.textContent = t().noStudent; s.appendChild(o);
   } else if (keep !== "") s.value = keep;
 }
-function selectedChild() { return children[Number($("studentSelect").value)] || null; }
+function selectedChild() { const s=$("studentSelect"); if (!s) return children[0] || null; return children[Number(s.value)] || null; }
 function showTeacher() {
   const c = selectedChild(); const teach = teacherFor(c);
-  $("teacherInfo").textContent = c && teach
+  if ($("teacherInfo")) $("teacherInfo").textContent = c && teach
     ? teach.avatar + " " + teach.label + " " + t().assignedFor + " " + c.name
     : c ? t().chooseTeacherRequired : t().teacherRule;
-  $("teacherGenderChange").value = teach ? teach.gender : "";
-  $("teacherGenderChange").disabled = !c;
+  if ($("teacherGenderChange")) { $("teacherGenderChange").value = teach ? teach.gender : "";
+    $("teacherGenderChange").disabled = !c; }
   const face = $("teacherFace");
   if (face) {
     face.dataset.gender = teach ? teach.gender : "";
@@ -2196,7 +2197,7 @@ function talkForEstimatedTime(text) {
   const ms = Math.min(30000, Math.max(1200, String(text || "").length * 75));
   talkTimer = setTimeout(() => setTalking(false), ms);
 }
-$("addChild").addEventListener("click", () => {
+on("addChild","click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
   const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
     className: $("className").value.trim(), gender: $("childGender").value,
@@ -2267,9 +2268,9 @@ function mediaAllowed(media) {
     media.educational === true && media.ageAppropriate === true &&
     safe([media.title,media.description,media.visual,media.source,media.url].join(" "));
 }
-$("speakBtn").addEventListener("click", () =>
+on("speakBtn","click", () =>
   speak($("question").value.trim() || t().whatLearn));
-$("answerBtn").addEventListener("click", () => {
+on("answerBtn","click", () => {
   const q = $("question").value.trim();
   if (!safe(q)) { $("answer").textContent = t().blockedMsg; return; }
   const lesson = lessonFor(q);
@@ -2288,17 +2289,18 @@ $("answerBtn").addEventListener("click", () => {
   drawBoard(lesson ? lesson.label : "AI Teacher 96");
   speak(msg);
 });
-$("listenBtn").addEventListener("click", () => {
+on("listenBtn","click", () => {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R) { $("answer").textContent = t().listenMissing; return; }
   const r = new R(); r.lang = lang();
   r.onresult = e => { $("question").value = e.results[0][0].transcript; };
   r.start();
 });
-const board = $("board"), ctx = board.getContext("2d");
-ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.strokeStyle = "#0b4f9c";
+const board = $("board"), ctx = board ? board.getContext("2d") : null;
+if (ctx) { ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.strokeStyle = "#0b4f9c"; }
 let drawing = false;
 function drawBoard(text) {
+  if (!board || !ctx) return;
   ctx.clearRect(0, 0, board.width, board.height);
   ctx.fillStyle = "#0b4f9c"; ctx.font = "bold 34px system-ui";
   ctx.fillText(text, 24, 60);
@@ -2308,14 +2310,14 @@ function pos(e) {
   return { x: (e.clientX - r.left) * board.width / r.width,
            y: (e.clientY - r.top) * board.height / r.height };
 }
-board.addEventListener("pointerdown", e => {
+if (board) board.addEventListener("pointerdown", e => {
   drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
 });
-board.addEventListener("pointermove", e => {
+if (board) board.addEventListener("pointermove", e => {
   if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
 });
-board.addEventListener("pointerup", () => drawing = false);
-$("clearBoard").addEventListener("click", () =>
+if (board) board.addEventListener("pointerup", () => drawing = false);
+on("clearBoard","click", () =>
   ctx.clearRect(0, 0, board.width, board.height));
 // Book storage guard (Sultan, 2026-12-20): parents scan books one by
 // one, data stays on this phone, size is guarded so five children in
@@ -2442,6 +2444,7 @@ function idbDeleteBook(bookKey) {
   }));
 }
 function renderStorage() {
+  if (!$("storageMeterBox")) return;
   const u = storageUsage(bookPages), dict = t(), c = selectedChild();
   const pct = Math.min(100, Math.round(u.totalBytes / STORAGE_LIMITS.totalMaxBytes * 100));
   const childBytes = c && u.children[childIdOf(c)] ? u.children[childIdOf(c)].bytes : 0;
@@ -2480,6 +2483,7 @@ function renderStorage() {
   });
 }
 function showEstimate() {
+  if (!$("batchPages") || !$("estimateMsg")) return null;
   const count = Math.max(0, Math.floor(Number($("batchPages").value) || 0));
   const e = estimateBatch(count, bookPages), dict = t();
   $("estimateMsg").textContent = dict.estimateText + ": " + e.pages + " " + dict.pagesWord + " × " +
@@ -2493,9 +2497,9 @@ function showEstimate() {
     (plan.warning ? " " + dict.storageWarn : "");
   return e;
 }
-$("estimateBtn").addEventListener("click", showEstimate);
-$("batchPages").addEventListener("input", showEstimate);
-["planClasses","planBooks","planPages","scanMode"].forEach(id => $(id).addEventListener("input", showEstimate));
+on("estimateBtn","click", showEstimate);
+on("batchPages","input", showEstimate);
+["planClasses","planBooks","planPages","scanMode"].forEach(id => on(id, "input", showEstimate));
 async function loadBooks() {
   try { bookPages = await idbAll("meta"); } catch (e) { bookPages = []; }
   renderStorage(); showEstimate();
@@ -2640,7 +2644,7 @@ async function saveScanFile(file, pageValue) {
     return { ok: false, message: t().scanFail };
   } finally { URL.revokeObjectURL(url); }
 }
-$("scanInput").addEventListener("change", async e => {
+on("scanInput","change", async e => {
   const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name));
   if (!files.length) return;
   $("batchPages").value = files.length; showEstimate();
@@ -2703,7 +2707,7 @@ function watchSteadyPage() {
     lastFrame = new Uint8ClampedArray(data);
   }, 300);
 }
-$("guideCameraBtn").addEventListener("click", async () => {
+on("guideCameraBtn","click", async () => {
   if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
     $("scanHelpMsg").textContent = t().cameraFail; $("cameraFallback").click(); return;
   }
@@ -2721,22 +2725,22 @@ $("guideCameraBtn").addEventListener("click", async () => {
     $("cameraFallback").click();
   }
 });
-$("captureBtn").addEventListener("click", captureGuidePage);
-$("stopCameraBtn").addEventListener("click", stopGuideCamera);
-$("cameraFallback").addEventListener("change", async e => {
+on("captureBtn","click", captureGuidePage);
+on("stopCameraBtn","click", stopGuideCamera);
+on("cameraFallback","change", async e => {
   const f = e.target.files[0]; if (!f) return;
   const result = await saveScanFile(f, $("scanPage").value);
   $("scanMsg").textContent = result.message || ""; e.target.value = "";
 });
-$("hearGuideBtn").addEventListener("click", () => {
+on("hearGuideBtn","click", () => {
   $("scanHelpMsg").textContent = t().guideSpoken; speak(t().guideSpoken);
 });
-$("galleryBtn").addEventListener("click", () => $("scanInput").click());
-$("typeTextBtn").addEventListener("click", () => $("scanText").focus());
-$("schoolLibraryBtn").addEventListener("click", () => {
+on("galleryBtn","click", () => $("scanInput").click());
+on("typeTextBtn","click", () => $("scanText").focus());
+on("schoolLibraryBtn","click", () => {
   $("scanHelpMsg").textContent = t().schoolLibraryPending;
 });
-$("readAloudBtn").addEventListener("click", () => {
+on("readAloudBtn","click", () => {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R) { $("scanHelpMsg").textContent = t().listenMissing; $("scanText").focus(); return; }
   const r = new R(); r.lang = lang(); r.interimResults = false;
@@ -2749,10 +2753,10 @@ $("readAloudBtn").addEventListener("click", () => {
   r.start();
 });
 loadBooks();
-$("studentSelect").addEventListener("change", showTeacher);
+on("studentSelect","change", showTeacher);
 // Child gender never sets the teacher: no default (Sultan, 2026-12-20).
 // The parent explicitly chooses male or female teacher per child.
-$("teacherGender").addEventListener("change", () => {
+on("teacherGender","change", () => {
   const g = $("teacherGender").value;
   $("teacherInfo").textContent = g === "female" ? "👩‍🏫 " + t().willAssignFemale
     : g === "male" ? "👨‍🏫 " + t().willAssignMale : t().chooseTeacherRequired;
@@ -2763,12 +2767,12 @@ $("teacherGender").addEventListener("change", () => {
       : g === "male" ? t().maleTeacher : t().chooseTeacher;
   }
 });
-$("teacherGenderChange").addEventListener("change", () => {
+on("teacherGenderChange","change", () => {
   const c = selectedChild(); if (!c) return;
   if ($("teacherGenderChange").value !== "male" && $("teacherGenderChange").value !== "female") return;
   c.teacherGender = $("teacherGenderChange").value;
   save(); showTeacher();
-  $("setupMsg").textContent = t().teacherChanged;
+  if ($("setupMsg")) $("setupMsg").textContent = t().teacherChanged; else if ($("voiceNote")) $("voiceNote").textContent = t().teacherChanged;
 });
 
 // Weekly recap per child, parent weekly test gate, 2-week evaluation.
@@ -2807,8 +2811,8 @@ function ensurePhrase(c) {
 }
 function showPhrase() {
   const c = selectedChild();
-  $("accountPhraseBox").textContent = c ? t().accountPhrase + ": " + ensurePhrase(c) : "";
-  $("phraseAllBox").textContent = c
+  if ($("accountPhraseBox")) $("accountPhraseBox").textContent = c ? t().accountPhrase + ": " + ensurePhrase(c) : "";
+  if ($("phraseAllBox")) $("phraseAllBox").textContent = c
     ? "English: " + phraseInLang(c, "en") + " | اردو: " + phraseInLang(c, "ur") + " | پنجابی: " + phraseInLang(c, "pa") : "";
 }
 function recapFor(c) {
@@ -2878,21 +2882,21 @@ function submitQuiz() {
   }
   quizMode = null; $("quizBox").innerHTML = "";
 }
-$("recapBtn").addEventListener("click", showRecap);
-$("parentTestBtn").addEventListener("click", () => startQuiz("parent"));
-$("evalBtn").addEventListener("click", () => startQuiz("eval"));
-$("verify96Btn").addEventListener("click", () => {
+on("recapBtn","click", showRecap);
+on("parentTestBtn","click", () => startQuiz("parent"));
+on("evalBtn","click", () => startQuiz("eval"));
+on("verify96Btn","click", () => {
   const c = selectedChild();
   $("testMsg").textContent = (!c || !c.parent96Account) ? t().no96Account : t().verifyPending;
 });
-$("studentSelect").addEventListener("change", () => { showRecap(); showPhrase(); renderStorage(); showEstimate(); });
-$("phraseBtn").addEventListener("click", () => {
+on("studentSelect","change", () => { showRecap(); showPhrase(); renderStorage(); showEstimate(); });
+on("phraseBtn","click", () => {
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
   const got = $("phraseInput").value.trim().toLowerCase().replace(/[\s_]+/g, "-");
   $("testMsg").textContent = got === ensurePhrase(c).toLowerCase() ? t().phraseOriginal : t().phraseWrong;
 });
-$("phraseSpeakBtn").addEventListener("click", () => {
+on("phraseSpeakBtn","click", () => {
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2908,7 +2912,7 @@ $("phraseSpeakBtn").addEventListener("click", () => {
   r.onerror = () => { $("testMsg").textContent = t().listenMissing; };
   r.start();
 });
-$("enrolVoiceBtn").addEventListener("click", () => {
+on("enrolVoiceBtn","click", () => {
   const c = selectedChild();
   if (!c) { $("setupMsg").textContent = t().pickStudentFirst; return; }
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2929,12 +2933,12 @@ $("enrolVoiceBtn").addEventListener("click", () => {
 
 // Library / report / exam / pairing / voice / school prototype.
 function moreLine(text){ const p=document.createElement("p"); p.textContent=text; $("moreBox").appendChild(p); }
-$("libraryBtn").addEventListener("click", () => {
+on("libraryBtn","click", () => {
   $("moreBox").innerHTML="";
   LESSONS.filter(l => mediaAllowed(l.media)).forEach(l =>
     moreLine(l.media.visual + " " + l.className + " / " + l.subject + " / " + l.topic + " — " + l.media.title));
 });
-$("reportBtn").addEventListener("click", () => {
+on("reportBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   const r=recapFor(c); const evals=Array.isArray(c.evaluations)?c.evaluations:[];
   const tot=evals.reduce((a,e)=>a+(e.total||0),0), got=evals.reduce((a,e)=>a+(e.score||0),0);
@@ -2944,18 +2948,18 @@ $("reportBtn").addEventListener("click", () => {
   moreLine(t().weakAreas+": "+(r.weak.join(", ")||"-")+" | "+t().nextStep+": "+r.next);
   moreLine(t().testScore+": "+(tot?Math.round(100*got/tot)+"%":"-")+" | "+t().evalDue+": "+nextEvalDue(c));
 });
-$("examBtn").addEventListener("click", () => {
+on("examBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   if(!c.parent96Account){$("moreMsg").textContent=t().no96Account;return;}
   $("moreBox").innerHTML=""; moreLine(t().examNote);
   LESSONS.slice(0,5).forEach((l,i)=>moreLine((i+1)+". "+l.topic+": "+l.check.en));
 });
-$("pairBtn").addEventListener("click", () => {
+on("pairBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   const code=makePhrase(c.name+"|"+Date.now()).split("-").pop();
   $("moreBox").innerHTML=""; moreLine(t().pairingNote); moreLine(code);
 });
-$("voiceVerifyBtn").addEventListener("click", () => {
+on("voiceVerifyBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   if(!c.voiceEnrolled){$("moreMsg").textContent=t().voiceNotEnrolled;return;}
   const R=window.SpeechRecognition||window.webkitSpeechRecognition;
@@ -2968,7 +2972,7 @@ $("voiceVerifyBtn").addEventListener("click", () => {
       (got===phraseInLang(c,code).toLowerCase()?t().voicePhraseOnly:t().phraseWrong); };
   r.onerror=()=>{$("moreMsg").textContent=t().listenMissing;}; r.start();
 });
-$("schoolSubmitBtn").addEventListener("click", () => {
+on("schoolSubmitBtn","click", () => {
   const school=$("schoolName").value.trim(), book=$("schoolBook").value.trim();
   if(!school||!book||!safe(school+" "+book)){$("moreMsg").textContent=t().blockedMsg;return;}
   let list=[]; try{list=JSON.parse(localStorage.getItem("aiTeacher96.schoolBooks.v1")||"[]");}catch(e){}
@@ -2977,12 +2981,12 @@ $("schoolSubmitBtn").addEventListener("click", () => {
   $("moreMsg").textContent=t().libraryPending;
 });
 
-$("language").addEventListener("change", applyLanguage);
+on("language","change", applyLanguage);
 // Restore saved language before first render: refresh must not reset to
 // English until the user changes it.
 try {
   const savedLang = localStorage.getItem(LANG_KEY);
-  if (savedLang && I18N[savedLang]) $("language").value = savedLang;
+  if (savedLang && I18N[savedLang] && $("language")) $("language").value = savedLang;
 } catch (e) {}
 applyLanguage();
 let installPrompt = null;
@@ -2990,13 +2994,13 @@ window.addEventListener("beforeinstallprompt", e => {
   e.preventDefault(); installPrompt = e;
 });
 window.addEventListener("appinstalled", () => {
-  installPrompt = null; $("installMsg").textContent = t().installed;
-  $("installApp").hidden = true;
+  installPrompt = null; if ($("installMsg")) $("installMsg").textContent = t().installed;
+  if ($("installApp")) $("installApp").hidden = true;
 });
 if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
-  $("installApp").hidden = true;
+  if ($("installApp")) $("installApp").hidden = true;
 }
-$("installApp").addEventListener("click", async () => {
+on("installApp","click", async () => {
   if (installPrompt) {
     installPrompt.prompt();
     const choice = await installPrompt.userChoice.catch(() => null);

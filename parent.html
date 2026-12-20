@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Teacher 96 — Parent setup</title>
+<meta name="description" content="Free AI teacher for every child. Urdu, English and Punjabi Shahmukhi. No fees, no ads, data stays on the parent phone.">
+<meta name="theme-color" content="#0b2f57">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Teacher 96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="theme.css?v=17">
+<link rel="manifest" href="manifest.webmanifest"></head>
+<body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free for every child</small></span></a><span class="freeBadge" data-i18n="free">Free for every child</span></header>
+<main>
+<nav class="quickNav" aria-label="Pages"><a href="index.html" data-i18n="homeTeacher">Home / Teacher</a><a href="parent.html" aria-current="page" class="active" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><a href="values.html" data-i18n="coreValues">Core values</a></nav>
+<section class="card toolbarCard" aria-label="Student and language"><label><span data-i18n="selectStudent">Select student</span><select id="studentSelect"></select></label><label><span data-i18n="language">Language</span><select id="language"><option value="en-US">English</option><option value="ur-PK">اردو</option><option value="pa-PK">پنجابی شاہ مکھی</option></select></label></section>
+<section class="card setup" id="setup"><h2 data-i18n="parentSetup">Parent setup</h2>
+<p data-i18n="parentNote">Only parents add children. Data stays in this phone/browser. No server memory.</p>
+<label><span data-i18n="parentName">Parent name</span><input id="parentName" autocomplete="name"></label>
+<label><span data-i18n="parent96Account">Parent 96 account (added to account)</span><input id="parent96Account" autocomplete="username"></label>
+<label><span data-i18n="childName">Child name</span><input id="childName"></label>
+<label><span data-i18n="className">Class</span><input id="className" placeholder="Class 5"></label>
+<label><span data-i18n="childGender">Child gender</span><select id="childGender"><option value="male" data-i18n="male">Male</option><option value="female" data-i18n="female">Female</option></select></label>
+<label><span data-i18n="teacherGender">Teacher</span><select id="teacherGender"><option value="" data-i18n="chooseTeacher">Choose teacher</option><option value="male" data-i18n="maleTeacher">Male teacher</option><option value="female" data-i18n="femaleTeacher">Female teacher</option></select></label>
+<p data-i18n="teacherChangeNote">No default. Parents choose the teacher and can change anytime.</p>
+<p id="teacherInfo" role="status"></p>
+<fieldset><legend data-i18n="subjects">Subjects</legend><div class="subjects">
+<label><input type="checkbox" class="subject" value="Maths"><span data-i18n="maths">Maths</span></label>
+<label><input type="checkbox" class="subject" value="Science"><span data-i18n="science">Science</span></label>
+<label><input type="checkbox" class="subject" value="English"><span data-i18n="english">English</span></label>
+<label><input type="checkbox" class="subject" value="Urdu"><span data-i18n="urdu">Urdu</span></label>
+<label><input type="checkbox" class="subject" value="Computer"><span data-i18n="computer">Computer</span></label>
+<label><input type="checkbox" class="subject" value="Social Studies"><span data-i18n="social">Social Studies</span></label>
+<label><input type="checkbox" class="subject" value="Islamiat"><span data-i18n="islamiat">Islamiat</span></label></div></fieldset>
+<button id="addChild" class="wide" type="button" data-i18n="addChild">Add child</button><p id="setupMsg" role="status"></p>
+<p data-i18n="voiceEnrolNote">Child voice is added only here in parent profile settings, verified by repeating the phrase. No face/photo, no audio stored.</p>
+<p id="phraseAllBox" role="status"></p>
+<div class="row"><button id="enrolVoiceBtn" class="btnSecondary" type="button" data-i18n="enrolVoice">Child: repeat phrase to enrol voice</button></div></section>
+</main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
+<nav class="bottomNav" aria-label="Pages"><a href="index.html" data-i18n="homeTeacher">Home / Teacher</a><a href="parent.html" aria-current="page" class="active" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><a href="values.html" data-i18n="coreValues">Core values</a></nav>
+<script src="app.js?v=17"></script></body></html>

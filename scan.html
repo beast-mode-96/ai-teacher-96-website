@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Teacher 96 — Scan to learn</title>
+<meta name="description" content="Free AI teacher for every child. Urdu, English and Punjabi Shahmukhi. No fees, no ads, data stays on the parent phone.">
+<meta name="theme-color" content="#0b2f57">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Teacher 96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="theme.css?v=17">
+<link rel="manifest" href="manifest.webmanifest"></head>
+<body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free for every child</small></span></a><span class="freeBadge" data-i18n="free">Free for every child</span></header>
+<main>
+<nav class="quickNav" aria-label="Pages"><a href="index.html" data-i18n="homeTeacher">Home / Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" aria-current="page" class="active" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><a href="values.html" data-i18n="coreValues">Core values</a></nav>
+<section class="card toolbarCard" aria-label="Student and language"><label><span data-i18n="selectStudent">Select student</span><select id="studentSelect"></select></label><label><span data-i18n="language">Language</span><select id="language"><option value="en-US">English</option><option value="ur-PK">اردو</option><option value="pa-PK">پنجابی شاہ مکھی</option></select></label></section>
+<section class="card scan" id="scan"><h2 data-i18n="scan">Scan to learn</h2>
+<p data-i18n="scanNote">Scan becomes a lightweight compressed WebP. The original photo is not stored.</p>
+<p data-i18n="sharedNote">Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.</p>
+<h3 data-i18n="scanHelp">Scan help: poor camera or cannot scan?</h3>
+<p data-i18n="scanHelpNote">Use the guide box camera, gallery photo, or read the page aloud / type it. Poor photos are cleaned before WebP.</p>
+<div class="row"><button id="guideCameraBtn" type="button" data-i18n="guideCamera">Guide camera</button>
+<button id="hearGuideBtn" class="btnSecondary" type="button" data-i18n="hearGuide">Hear scan help</button>
+<button id="galleryBtn" class="btnSecondary" type="button" data-i18n="galleryPhoto">Gallery photo</button></div>
+<div class="row"><button id="readAloudBtn" type="button" data-i18n="readAloud">Read page aloud</button>
+<button id="typeTextBtn" class="btnSecondary" type="button" data-i18n="typeText">Type page text</button>
+<button id="schoolLibraryBtn" class="btnSecondary" type="button" data-i18n="schoolLibrary">School library</button></div>
+<p data-i18n="schoolLibraryNote">School library: school gives books once, no home scanning. Needs Master Admin approved school books; not connected yet.</p>
+<div id="guideBox" hidden><div class="guideWrap"><video id="guideVideo" playsinline muted></video><div class="guideFrame" aria-hidden="true"></div></div>
+<label><input id="autoCapture" type="checkbox" checked> <span data-i18n="autoCapture">Auto capture when page is steady</span></label>
+<div class="row"><button id="captureBtn" type="button" data-i18n="capturePage">Capture page</button>
+<button id="stopCameraBtn" class="btnSecondary" type="button" data-i18n="stopCamera">Stop camera</button></div></div>
+<label><input id="enhanceScan" type="checkbox" checked> <span data-i18n="enhanceNote">Clean poor photo automatically (brightness, contrast, sharpen)</span></label>
+<p id="scanHelpMsg" role="status"></p>
+<label><span data-i18n="pageImage">Page image</span><input id="scanInput" type="file" accept="image/*" multiple></label>
+<input id="cameraFallback" type="file" accept="image/*" capture="environment" hidden>
+<label><span data-i18n="scanClass">Class</span><input id="scanClass"></label>
+<label><span data-i18n="scanSubject">Subject</span><input id="scanSubject"></label>
+<label><span data-i18n="scanBookTitle">Book title</span><input id="scanBookTitle"></label>
+<label><span data-i18n="scanChapter">Chapter</span><input id="scanChapter"></label>
+<label><span data-i18n="scanPage">Page</span><input id="scanPage"></label>
+<label><span data-i18n="scanText">Extracted text</span><textarea id="scanText" rows="3"></textarea></label>
+<label><span data-i18n="scanMode">Storage mode</span><select id="scanMode">
+<option value="text-first" data-i18n="modeTextFirst">Text first (WebP only for diagrams)</option>
+<option value="text-only" data-i18n="modeTextOnly">Text only (smallest)</option>
+<option value="webp-every-page" data-i18n="modeWebpAll">WebP every page (largest)</option></select></label>
+<label><input id="scanDiagram" type="checkbox"> <span data-i18n="scanDiagram">This page has a diagram/picture (keep WebP)</span></label>
+<label><span data-i18n="neededChapters">Scan only needed chapters (e.g. 1,3,5)</span><input id="neededChapters" placeholder="1,3,5"></label>
+<label><span data-i18n="batchPages">Pages to scan (estimate first)</span><input id="batchPages" type="number" min="1" value="200"></label>
+<label><span data-i18n="planClasses">Children / different classes</span><input id="planClasses" type="number" min="1" value="5"></label>
+<label><span data-i18n="planBooks">Books per class</span><input id="planBooks" type="number" min="1" value="6"></label>
+<label><span data-i18n="planPages">Pages per book</span><input id="planPages" type="number" min="1" value="200"></label>
+<p id="planMsg" role="status"></p>
+<div class="row"><button id="estimateBtn" class="btnSecondary" type="button" data-i18n="estimateBtn">Estimate size before scanning</button></div>
+<p id="estimateMsg" role="status"></p>
+<h3 data-i18n="storageMeter">Book storage on this phone</h3>
+<div id="storageMeterBox" aria-live="polite"></div>
+<div id="bookList" aria-live="polite"></div>
+<div id="webpPreview" aria-live="polite"></div><p id="scanMsg" role="status"></p></section>
+</main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
+<nav class="bottomNav" aria-label="Pages"><a href="index.html" data-i18n="homeTeacher">Home / Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" aria-current="page" class="active" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><a href="values.html" data-i18n="coreValues">Core values</a></nav>
+<script src="app.js?v=17"></script></body></html>
