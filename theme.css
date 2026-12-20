@@ -36,3 +36,5 @@ footer{text-align:center;padding:1rem;color:#4b5563}[dir=rtl] body{text-align:ri
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
 @media(max-width:560px){.lessonStage{grid-template-columns:118px 1fr;gap:.6rem}.teacherFace{padding:.35rem}.teacherFace figcaption{font-size:.85rem}}
 @media(prefers-reduced-motion:reduce){.teacherFace.talking .mouth,.teacherFace.talking .teacherHead,.teacherFace .eyes{animation:none}.teacherFace.talking .mouth{transform:scaleY(1)}}
+
+input[type=checkbox]{width:auto}

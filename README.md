@@ -5,7 +5,8 @@ stays on the parent phone/browser; no server memory.
 
 - Urdu, English and Punjabi Shahmukhi UI; selected language is saved
   and restored on refresh until the user changes it
-- Male student: male teacher. Female student: female teacher
+- Parents choose male or female teacher per child (no default), change anytime
+- 44 labelled chunks, classes 1-12, 7 subjects; free for life, no fees/ads
 - Voice with honest fallback, whiteboard, scan-to-WebP
 - iPhone PWA: Safari > Share > Add to Home Screen; offline after
   first load

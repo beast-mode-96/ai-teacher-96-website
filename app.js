@@ -2,13 +2,13 @@
 const $ = id => document.getElementById(id);
 const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
-const blocked = ["adult", "porn", "sexual", "gambling", "betting", "nude"];
+const blocked = ["adult","porn","sexual","gambling","betting","nude","naked","erotic","xxx","فحش","عریاں","جوا"];
 const I18N = {
   "en-US": { dir: "ltr", free: "Free for every child", parentSetup: "Parent setup",
     parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.",
     parentName: "Parent name", childName: "Child name", className: "Class", childGender: "Child gender",
     male: "Male", female: "Female", subjects: "Subjects", maths: "Maths", science: "Science",
-    english: "English", urdu: "Urdu", addChild: "Add child", student: "Student",
+    english: "English", urdu: "Urdu", computer: "Computer", social: "Social Studies", islamiat: "Islamiat", addChild: "Add child", student: "Student",
     selectStudent: "Select student", language: "Language", ask: "Ask the teacher",
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
     clearBoard: "Clear whiteboard", scan: "Scan to learn",
@@ -56,7 +56,7 @@ const I18N = {
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
     parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
     male: "لڑکا", female: "لڑکی", subjects: "مضامین", maths: "ریاضی", science: "سائنس",
-    english: "انگریزی", urdu: "اردو", addChild: "بچہ شامل کریں", student: "طالب علم",
+    english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کریں", student: "طالب علم",
     selectStudent: "طالب علم منتخب کریں", language: "زبان", ask: "استاد سے پوچھیں",
     speak: "سوال بولیں", listen: "سنیں", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کریں", scan: "اسکین کر کے سیکھیں",
@@ -104,7 +104,7 @@ const I18N = {
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔",
     parentName: "ماں پیو دا ناں", childName: "بچے دا ناں", className: "جماعت", childGender: "بچے دی جنس",
     male: "منڈا", female: "کڑی", subjects: "مضمون", maths: "حساب", science: "سائنس",
-    english: "انگریزی", urdu: "اردو", addChild: "بچہ شامل کرو", student: "طالب علم",
+    english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کرو", student: "طالب علم",
     selectStudent: "طالب علم چنو", language: "زبان", ask: "استاد نوں پچھو",
     speak: "سوال بولو", listen: "سنو", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کرو", scan: "اسکین کر کے سکھو",
@@ -1054,7 +1054,1082 @@ const LESSONS = [
       "visual": "📖",
       "source": "local-curriculum"
     }
-  }
+  },
+{
+    "id": "shapes",
+    "keys": [
+        "shape",
+        "shapes",
+        "اشکال"
+    ],
+    "className": "1",
+    "subject": "Maths",
+    "chapter": "Shapes",
+    "page": "12",
+    "topic": "Shapes",
+    "label": "Class 1 / Maths / Shapes",
+    "en": "A circle is round, a square has 4 equal sides, and a triangle has 3 sides.",
+    "ur": "دائرہ گول ہوتا ہے، مربع کی 4 برابر sides ہوتی ہیں اور مثلث کی 3 sides ہوتی ہیں۔",
+    "pa": "دائرہ گول ہوندا اے، مربع دیاں 4 برابر sides ہوندیاں نیں تے مثلث دیاں 3 sides ہوندیاں نیں۔",
+    "example": {
+        "en": "Example: a coin is a circle and a window can be a square.",
+        "ur": "مثال: سکہ دائرہ ہے اور کھڑکی مربع ہو سکتی ہے۔",
+        "pa": "مثال: سکہ دائرہ اے تے کھڑکی مربع ہو سکدی اے۔"
+    },
+    "check": {
+        "en": "How many sides does a triangle have?",
+        "ur": "مثلث کی کتنی sides ہوتی ہیں؟",
+        "pa": "مثلث دیاں کنیاں sides ہوندیاں نیں؟"
+    },
+    "answerKeys": [
+        "3",
+        "three",
+        "تین"
+    ],
+    "weakNext": {
+        "en": "Revise Shapes with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Shapes دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Shapes دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Shapes educational diagram",
+        "description": "Age-appropriate educational visual for Shapes",
+        "visual": "🔺",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "urdu-alphabet",
+    "keys": [
+        "urdu alphabet",
+        "اردو حروف"
+    ],
+    "className": "1",
+    "subject": "Urdu",
+    "chapter": "Harf",
+    "page": "4",
+    "topic": "Urdu letters",
+    "label": "Class 1 / Urdu / Urdu letters",
+    "en": "Urdu letters start with alif, be, pe, te. Each letter has its own sound.",
+    "ur": "اردو حروف الف، ب، پ، ت سے شروع ہوتے ہیں۔ ہر حرف کی اپنی آواز ہوتی ہے۔",
+    "pa": "اردو حرف الف، ب، پ، ت توں شروع ہوندے نیں۔ ہر حرف دی اپنی آواز ہوندی اے۔",
+    "example": {
+        "en": "Example: alif is the first letter, as in Allah and anaar.",
+        "ur": "مثال: الف پہلا حرف ہے، جیسے اللہ اور انار۔",
+        "pa": "مثال: الف پہلا حرف اے، جیویں اللہ تے انار۔"
+    },
+    "check": {
+        "en": "Which letter comes first in Urdu?",
+        "ur": "اردو میں پہلا حرف کون سا ہے؟",
+        "pa": "اردو وچ پہلا حرف کون جیا اے؟"
+    },
+    "answerKeys": [
+        "alif",
+        "الف"
+    ],
+    "weakNext": {
+        "en": "Revise Urdu letters with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Urdu letters دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Urdu letters دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Urdu letters educational diagram",
+        "description": "Age-appropriate educational visual for Urdu letters",
+        "visual": "ا",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "english-alphabet",
+    "keys": [
+        "english alphabet",
+        "abc"
+    ],
+    "className": "1",
+    "subject": "English",
+    "chapter": "Alphabet",
+    "page": "5",
+    "topic": "English alphabet",
+    "label": "Class 1 / English / English alphabet",
+    "en": "The English alphabet has 26 letters, from A to Z.",
+    "ur": "انگریزی حروف 26 ہوتے ہیں، A سے Z تک۔",
+    "pa": "انگریزی حرف 26 ہوندے نیں، A توں Z تک۔",
+    "example": {
+        "en": "Example: A is for apple and B is for book.",
+        "ur": "مثال: A سے apple اور B سے book۔",
+        "pa": "مثال: A توں apple تے B توں book۔"
+    },
+    "check": {
+        "en": "How many letters are in the English alphabet?",
+        "ur": "انگریزی حروف کتنے ہوتے ہیں؟",
+        "pa": "انگریزی حرف کنے ہوندے نیں؟"
+    },
+    "answerKeys": [
+        "26"
+    ],
+    "weakNext": {
+        "en": "Revise English alphabet with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ English alphabet دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال English alphabet دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "English alphabet educational diagram",
+        "description": "Age-appropriate educational visual for English alphabet",
+        "visual": "🔤",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "animals",
+    "keys": [
+        "animals",
+        "جانور"
+    ],
+    "className": "2",
+    "subject": "Science",
+    "chapter": "Animals",
+    "page": "20",
+    "topic": "Animals",
+    "label": "Class 2 / Science / Animals",
+    "en": "Animals need food, water and a safe home. Some eat plants and some eat meat.",
+    "ur": "جانوروں کو خوراک، پانی اور محفوظ گھر چاہیے۔ کچھ پودے کھاتے ہیں اور کچھ گوشت۔",
+    "pa": "جانوراں نوں خوراک، پانی تے محفوظ گھر چاہیدا اے۔ کجھ پودے کھاندے نیں تے کجھ گوشت۔",
+    "example": {
+        "en": "Example: a cow eats grass and a lion eats meat.",
+        "ur": "مثال: گائے گھاس کھاتی ہے اور شیر گوشت کھاتا ہے۔",
+        "pa": "مثال: گاں گھاہ کھاندی اے تے شیر گوشت کھاندا اے۔"
+    },
+    "check": {
+        "en": "What do animals need to live?",
+        "ur": "جانوروں کو زندہ رہنے کے لیے کیا چاہیے؟",
+        "pa": "جانوراں نوں جیوندے رہن لئی کی چاہیدا اے؟"
+    },
+    "answerKeys": [
+        "food",
+        "water",
+        "خوراک",
+        "پانی"
+    ],
+    "weakNext": {
+        "en": "Revise Animals with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Animals دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Animals دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Animals educational diagram",
+        "description": "Age-appropriate educational visual for Animals",
+        "visual": "🦁",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "kindness",
+    "keys": [
+        "kindness",
+        "مہربانی",
+        "اخلاق"
+    ],
+    "className": "3",
+    "subject": "Islamiat",
+    "chapter": "Akhlaq",
+    "page": "15",
+    "topic": "Kindness and honesty",
+    "label": "Class 3 / Islamiat / Kindness and honesty",
+    "en": "Good character means being kind, honest and helping others. Always speak the truth.",
+    "ur": "اچھا اخلاق مہربانی، سچائی اور دوسروں کی مدد ہے۔ ہمیشہ سچ بولو۔",
+    "pa": "چنگا اخلاق مہربانی، سچائی تے دوجیاں دی مدد اے۔ ہمیشہ سچ بولو۔",
+    "example": {
+        "en": "Example: sharing your pencil with a friend is kindness.",
+        "ur": "مثال: دوست کو پنسل دینا مہربانی ہے۔",
+        "pa": "مثال: دوست نوں پنسل دینا مہربانی اے۔"
+    },
+    "check": {
+        "en": "Should we always speak the truth?",
+        "ur": "کیا ہمیں ہمیشہ سچ بولنا چاہیے؟",
+        "pa": "کی سانوں ہمیشہ سچ بولنا چاہیدا اے؟"
+    },
+    "answerKeys": [
+        "yes",
+        "ہاں",
+        "جی"
+    ],
+    "weakNext": {
+        "en": "Revise Kindness and honesty with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Kindness and honesty دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Kindness and honesty دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Kindness and honesty educational diagram",
+        "description": "Age-appropriate educational visual for Kindness and honesty",
+        "visual": "🤲",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "division",
+    "keys": [
+        "division",
+        "divide",
+        "تقسیم"
+    ],
+    "className": "4",
+    "subject": "Maths",
+    "chapter": "Division",
+    "page": "60",
+    "topic": "Division",
+    "label": "Class 4 / Maths / Division",
+    "en": "Division means sharing equally. 12 divided by 3 is 4, because 3 groups of 4 make 12.",
+    "ur": "تقسیم کا مطلب برابر بانٹنا ہے۔ 12 تقسیم 3 برابر 4 ہے، کیونکہ 4 کے 3 گروہ 12 بنتے ہیں۔",
+    "pa": "تقسیم دا مطلب برابر ونڈنا اے۔ 12 تقسیم 3 برابر 4 اے، کیوں جے 4 دے 3 گروہ 12 بندے نیں۔",
+    "example": {
+        "en": "Example: 10 sweets shared by 2 children gives 5 each.",
+        "ur": "مثال: 10 مٹھائیاں 2 بچوں میں بانٹیں تو ہر ایک کو 5 ملیں گی۔",
+        "pa": "مثال: 10 مٹھائیاں 2 بچیاں وچ ونڈو تے ہر اک نوں 5 ملن گیاں۔"
+    },
+    "check": {
+        "en": "What is 15 divided by 5?",
+        "ur": "15 تقسیم 5 کتنا ہے؟",
+        "pa": "15 تقسیم 5 کنا اے؟"
+    },
+    "answerKeys": [
+        "3"
+    ],
+    "weakNext": {
+        "en": "Revise Division with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Division دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Division دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Division educational diagram",
+        "description": "Age-appropriate educational visual for Division",
+        "visual": "➗",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "adjective",
+    "keys": [
+        "adjective",
+        "صفت"
+    ],
+    "className": "5",
+    "subject": "English",
+    "chapter": "Grammar",
+    "page": "31",
+    "topic": "Adjective",
+    "label": "Class 5 / English / Adjective",
+    "en": "An adjective describes a noun, like big, red or happy.",
+    "ur": "صفت اسم کی خوبی بتاتی ہے، جیسے بڑا، سرخ یا خوش۔",
+    "pa": "صفت اسم دی خوبی دسدی اے، جیویں وڈا، لال یا خوش۔",
+    "example": {
+        "en": "Example: in 'a red apple', red is the adjective.",
+        "ur": "مثال: 'سرخ سیب' میں سرخ صفت ہے۔",
+        "pa": "مثال: 'لال سیب' وچ لال صفت اے۔"
+    },
+    "check": {
+        "en": "In 'a big house', which word is the adjective?",
+        "ur": "'بڑا گھر' میں صفت کون سا لفظ ہے؟",
+        "pa": "'وڈا گھر' وچ صفت کون جیا لفظ اے؟"
+    },
+    "answerKeys": [
+        "big",
+        "بڑا",
+        "وڈا"
+    ],
+    "weakNext": {
+        "en": "Revise Adjective with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Adjective دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Adjective دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Adjective educational diagram",
+        "description": "Age-appropriate educational visual for Adjective",
+        "visual": "🌈",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "maps",
+    "keys": [
+        "map",
+        "maps",
+        "نقشہ"
+    ],
+    "className": "5",
+    "subject": "Social Studies",
+    "chapter": "Maps",
+    "page": "28",
+    "topic": "Maps and directions",
+    "label": "Class 5 / Social Studies / Maps and directions",
+    "en": "A map shows places from above. North is usually at the top of a map.",
+    "ur": "نقشہ جگہوں کو اوپر سے دکھاتا ہے۔ شمال عام طور پر نقشے کے اوپر ہوتا ہے۔",
+    "pa": "نقشہ تھاواں نوں اتوں وکھاندا اے۔ شمال عام طور تے نقشے دے اتے ہوندا اے۔",
+    "example": {
+        "en": "Example: find your city on a map of Pakistan.",
+        "ur": "مثال: پاکستان کے نقشے پر اپنا شہر تلاش کریں۔",
+        "pa": "مثال: پاکستان دے نقشے اتے اپنا شہر لبھو۔"
+    },
+    "check": {
+        "en": "Which direction is usually at the top of a map?",
+        "ur": "نقشے کے اوپر عام طور پر کون سی سمت ہوتی ہے؟",
+        "pa": "نقشے دے اتے عام طور تے کون جئی سمت ہوندی اے؟"
+    },
+    "answerKeys": [
+        "north",
+        "شمال"
+    ],
+    "weakNext": {
+        "en": "Revise Maps and directions with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Maps and directions دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Maps and directions دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Maps and directions educational diagram",
+        "description": "Age-appropriate educational visual for Maps and directions",
+        "visual": "🗺️",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "decimals",
+    "keys": [
+        "decimal",
+        "اعشاریہ"
+    ],
+    "className": "6",
+    "subject": "Maths",
+    "chapter": "Decimals",
+    "page": "74",
+    "topic": "Decimals",
+    "label": "Class 6 / Maths / Decimals",
+    "en": "A decimal point separates whole numbers from parts. 2.5 means 2 and a half.",
+    "ur": "اعشاری نقطہ پورے عدد کو حصے سے الگ کرتا ہے۔ 2.5 کا مطلب 2 اور آدھا ہے۔",
+    "pa": "اعشاری نقطہ پورے عدد نوں حصے توں وکھ کردا اے۔ 2.5 دا مطلب 2 تے ادھا اے۔",
+    "example": {
+        "en": "Example: 0.5 is the same as half, 1/2.",
+        "ur": "مثال: 0.5 آدھے یعنی 1/2 کے برابر ہے۔",
+        "pa": "مثال: 0.5 ادھے یعنی 1/2 دے برابر اے۔"
+    },
+    "check": {
+        "en": "What is 0.5 as a fraction?",
+        "ur": "0.5 کسر میں کیا ہے؟",
+        "pa": "0.5 کسر وچ کی اے؟"
+    },
+    "answerKeys": [
+        "1/2",
+        "half",
+        "آدھا"
+    ],
+    "weakNext": {
+        "en": "Revise Decimals with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Decimals دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Decimals دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Decimals educational diagram",
+        "description": "Age-appropriate educational visual for Decimals",
+        "visual": "🔢",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "internet-safety",
+    "keys": [
+        "internet safety",
+        "online safety",
+        "انٹرنیٹ حفاظت"
+    ],
+    "className": "6",
+    "subject": "Computer",
+    "chapter": "Safety",
+    "page": "40",
+    "topic": "Internet safety",
+    "label": "Class 6 / Computer / Internet safety",
+    "en": "Never share your name, photo, school or password with strangers online. Tell a parent if something feels wrong.",
+    "ur": "آن لائن اجنبیوں کو اپنا نام، تصویر، اسکول یا پاس ورڈ نہ بتائیں۔ کچھ غلط لگے تو والدین کو بتائیں۔",
+    "pa": "آن لائن اجنبیاں نوں اپنا ناں، تصویر، اسکول یا پاس ورڈ نہ دسو۔ کجھ غلط لگے تے ماں پیو نوں دسو۔",
+    "example": {
+        "en": "Example: if a stranger asks for your photo, do not send it and tell your parent.",
+        "ur": "مثال: اجنبی تصویر مانگے تو نہ بھیجیں اور والدین کو بتائیں۔",
+        "pa": "مثال: اجنبی تصویر منگے تے نہ بھیجو تے ماں پیو نوں دسو۔"
+    },
+    "check": {
+        "en": "Should you share your password online?",
+        "ur": "کیا پاس ورڈ آن لائن بتانا چاہیے؟",
+        "pa": "کی پاس ورڈ آن لائن دسنا چاہیدا اے؟"
+    },
+    "answerKeys": [
+        "no",
+        "نہیں",
+        "نئیں"
+    ],
+    "weakNext": {
+        "en": "Revise Internet safety with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Internet safety دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Internet safety دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Internet safety educational diagram",
+        "description": "Age-appropriate educational visual for Internet safety",
+        "visual": "🛡️",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "electricity",
+    "keys": [
+        "electricity",
+        "بجلی"
+    ],
+    "className": "7",
+    "subject": "Science",
+    "chapter": "Electricity",
+    "page": "88",
+    "topic": "Electricity",
+    "label": "Class 7 / Science / Electricity",
+    "en": "Electricity flows in a complete circuit. A switch opens or closes the circuit.",
+    "ur": "بجلی مکمل سرکٹ میں بہتی ہے۔ سوئچ سرکٹ کو کھولتا یا بند کرتا ہے۔",
+    "pa": "بجلی مکمل سرکٹ وچ وگدی اے۔ سوئچ سرکٹ نوں کھولدا یا بند کردا اے۔",
+    "example": {
+        "en": "Example: a torch lights only when its switch completes the circuit.",
+        "ur": "مثال: ٹارچ تب جلتی ہے جب سوئچ سرکٹ مکمل کرے۔",
+        "pa": "مثال: ٹارچ تد بلدی اے جد سوئچ سرکٹ مکمل کرے۔"
+    },
+    "check": {
+        "en": "What must a circuit be for a bulb to light?",
+        "ur": "بلب جلنے کے لیے سرکٹ کیسا ہونا چاہیے؟",
+        "pa": "بلب بلن لئی سرکٹ کیہو جیا ہونا چاہیدا اے؟"
+    },
+    "answerKeys": [
+        "complete",
+        "closed",
+        "مکمل"
+    ],
+    "weakNext": {
+        "en": "Revise Electricity with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Electricity دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Electricity دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Electricity educational diagram",
+        "description": "Age-appropriate educational visual for Electricity",
+        "visual": "💡",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "essay",
+    "keys": [
+        "essay",
+        "مضمون"
+    ],
+    "className": "7",
+    "subject": "English",
+    "chapter": "Writing",
+    "page": "52",
+    "topic": "Essay writing",
+    "label": "Class 7 / English / Essay writing",
+    "en": "An essay has an introduction, body paragraphs and a conclusion.",
+    "ur": "مضمون میں تعارف، درمیانی پیراگراف اور نتیجہ ہوتا ہے۔",
+    "pa": "مضمون وچ تعارف، وچلے پیراگراف تے نتیجہ ہوندا اے۔",
+    "example": {
+        "en": "Example: first write what your topic is, then details, then your ending thought.",
+        "ur": "مثال: پہلے موضوع، پھر تفصیل، آخر میں اپنا خیال لکھیں۔",
+        "pa": "مثال: پہلاں موضوع، فیر تفصیل، آخر وچ اپنا خیال لکھو۔"
+    },
+    "check": {
+        "en": "What are the three parts of an essay?",
+        "ur": "مضمون کے تین حصے کون سے ہیں؟",
+        "pa": "مضمون دے تن حصے کون جئے نیں؟"
+    },
+    "answerKeys": [
+        "introduction",
+        "body",
+        "conclusion",
+        "تعارف"
+    ],
+    "weakNext": {
+        "en": "Revise Essay writing with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Essay writing دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Essay writing دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Essay writing educational diagram",
+        "description": "Age-appropriate educational visual for Essay writing",
+        "visual": "✍️",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "ratio",
+    "keys": [
+        "ratio",
+        "تناسب"
+    ],
+    "className": "7",
+    "subject": "Maths",
+    "chapter": "Ratio",
+    "page": "96",
+    "topic": "Ratio",
+    "label": "Class 7 / Maths / Ratio",
+    "en": "A ratio compares two quantities. 2:3 means 2 parts to 3 parts.",
+    "ur": "تناسب دو مقداروں کا موازنہ ہے۔ 2:3 کا مطلب 2 حصے اور 3 حصے ہے۔",
+    "pa": "تناسب دو مقداراں دا موازنہ اے۔ 2:3 دا مطلب 2 حصے تے 3 حصے اے۔",
+    "example": {
+        "en": "Example: 2 cups rice to 3 cups water is a 2:3 ratio.",
+        "ur": "مثال: 2 کپ چاول اور 3 کپ پانی کا تناسب 2:3 ہے۔",
+        "pa": "مثال: 2 کپ چاول تے 3 کپ پانی دا تناسب 2:3 اے۔"
+    },
+    "check": {
+        "en": "In 4:5, how many parts are there in total?",
+        "ur": "4:5 میں کل کتنے حصے ہیں؟",
+        "pa": "4:5 وچ کل کنے حصے نیں؟"
+    },
+    "answerKeys": [
+        "9"
+    ],
+    "weakNext": {
+        "en": "Revise Ratio with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Ratio دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Ratio دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Ratio educational diagram",
+        "description": "Age-appropriate educational visual for Ratio",
+        "visual": "⚖️",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "geography-pakistan",
+    "keys": [
+        "pakistan geography",
+        "پاکستان جغرافیہ"
+    ],
+    "className": "7",
+    "subject": "Social Studies",
+    "chapter": "Pakistan",
+    "page": "64",
+    "topic": "Geography of Pakistan",
+    "label": "Class 7 / Social Studies / Geography of Pakistan",
+    "en": "Pakistan has mountains in the north, plains in Punjab and Sindh, and a coast on the Arabian Sea.",
+    "ur": "پاکستان کے شمال میں پہاڑ، پنجاب اور سندھ میں میدان اور بحیرہ عرب کا ساحل ہے۔",
+    "pa": "پاکستان دے شمال وچ پہاڑ، پنجاب تے سندھ وچ میدان تے بحیرہ عرب دا ساحل اے۔",
+    "example": {
+        "en": "Example: the Indus river flows through Pakistan to the sea.",
+        "ur": "مثال: دریائے سندھ پاکستان سے بہہ کر سمندر تک جاتا ہے۔",
+        "pa": "مثال: دریائے سندھ پاکستان توں وگ کے سمندر تک جاندا اے۔"
+    },
+    "check": {
+        "en": "Which sea is on Pakistan's coast?",
+        "ur": "پاکستان کے ساحل پر کون سا سمندر ہے؟",
+        "pa": "پاکستان دے ساحل اتے کون جیا سمندر اے؟"
+    },
+    "answerKeys": [
+        "arabian",
+        "عرب"
+    ],
+    "weakNext": {
+        "en": "Revise Geography of Pakistan with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Geography of Pakistan دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Geography of Pakistan دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Geography of Pakistan educational diagram",
+        "description": "Age-appropriate educational visual for Geography of Pakistan",
+        "visual": "🇵🇰",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "cells",
+    "keys": [
+        "cell",
+        "cells",
+        "خلیہ"
+    ],
+    "className": "8",
+    "subject": "Science",
+    "chapter": "Biology",
+    "page": "70",
+    "topic": "Cells",
+    "label": "Class 8 / Science / Cells",
+    "en": "The cell is the smallest unit of life. Plant cells have a cell wall; animal cells do not.",
+    "ur": "خلیہ زندگی کی سب سے چھوٹی اکائی ہے۔ پودوں کے خلیوں میں دیوار ہوتی ہے، جانوروں کے خلیوں میں نہیں۔",
+    "pa": "خلیہ زندگی دی سب توں چھوٹی اکائی اے۔ پودیاں دے خلیاں وچ کندھ ہوندی اے، جانوراں دے خلیاں وچ نئیں۔",
+    "example": {
+        "en": "Example: onion skin under a microscope shows many small cells.",
+        "ur": "مثال: خوردبین میں پیاز کی جھلی میں بہت سے چھوٹے خلیے نظر آتے ہیں۔",
+        "pa": "مثال: خوردبین وچ پیاز دی جھلی وچ بہت سارے چھوٹے خلیے وکھدے نیں۔"
+    },
+    "check": {
+        "en": "What is the smallest unit of life?",
+        "ur": "زندگی کی سب سے چھوٹی اکائی کیا ہے؟",
+        "pa": "زندگی دی سب توں چھوٹی اکائی کی اے؟"
+    },
+    "answerKeys": [
+        "cell",
+        "خلیہ"
+    ],
+    "weakNext": {
+        "en": "Revise Cells with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Cells دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Cells دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Cells educational diagram",
+        "description": "Age-appropriate educational visual for Cells",
+        "visual": "🔬",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "loops",
+    "keys": [
+        "loop",
+        "loops",
+        "coding"
+    ],
+    "className": "8",
+    "subject": "Computer",
+    "chapter": "Programming",
+    "page": "58",
+    "topic": "Coding loops",
+    "label": "Class 8 / Computer / Coding loops",
+    "en": "A loop repeats steps. Instead of writing 'move' 10 times, a loop can repeat it 10 times.",
+    "ur": "لوپ قدم دہراتا ہے۔ 'چلو' 10 بار لکھنے کے بجائے لوپ اسے 10 بار دہرا سکتا ہے۔",
+    "pa": "لوپ قدم دہراندا اے۔ 'چلو' 10 وار لکھن دی بجائے لوپ اوہنوں 10 وار دہرا سکدا اے۔",
+    "example": {
+        "en": "Example: a loop can draw a square by repeating move-and-turn 4 times.",
+        "ur": "مثال: لوپ چلنا اور مڑنا 4 بار دہرا کر مربع بنا سکتا ہے۔",
+        "pa": "مثال: لوپ چلنا تے مڑنا 4 وار دہرا کے مربع بنا سکدا اے۔"
+    },
+    "check": {
+        "en": "What does a loop do?",
+        "ur": "لوپ کیا کرتا ہے؟",
+        "pa": "لوپ کی کردا اے؟"
+    },
+    "answerKeys": [
+        "repeat",
+        "دہراتا"
+    ],
+    "weakNext": {
+        "en": "Revise Coding loops with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Coding loops دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Coding loops دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Coding loops educational diagram",
+        "description": "Age-appropriate educational visual for Coding loops",
+        "visual": "🔁",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "paragraph-urdu",
+    "keys": [
+        "urdu paragraph",
+        "اردو پیراگراف"
+    ],
+    "className": "6",
+    "subject": "Urdu",
+    "chapter": "Writing",
+    "page": "45",
+    "topic": "Urdu paragraph writing",
+    "label": "Class 6 / Urdu / Urdu paragraph writing",
+    "en": "A good paragraph has one main idea, supporting sentences and a clear ending.",
+    "ur": "اچھے پیراگراف میں ایک مرکزی خیال، مددگار جملے اور واضح اختتام ہوتا ہے۔",
+    "pa": "چنگے پیراگراف وچ اک مرکزی خیال، مددگار جملے تے واضح اختتام ہوندا اے۔",
+    "example": {
+        "en": "Example: write about your school: name, classes, teachers, why you like it.",
+        "ur": "مثال: اپنے اسکول پر لکھیں: نام، کلاسیں، استاد، کیوں پسند ہے۔",
+        "pa": "مثال: اپنے اسکول اتے لکھو: ناں، کلاساں، استاد، کیوں پسند اے۔"
+    },
+    "check": {
+        "en": "How many main ideas should one paragraph have?",
+        "ur": "ایک پیراگراف میں مرکزی خیال کتنے ہونے چاہئیں؟",
+        "pa": "اک پیراگراف وچ مرکزی خیال کنے ہون چاہیدے نیں؟"
+    },
+    "answerKeys": [
+        "one",
+        "1",
+        "ایک",
+        "اک"
+    ],
+    "weakNext": {
+        "en": "Revise Urdu paragraph writing with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Urdu paragraph writing دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Urdu paragraph writing دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Urdu paragraph writing educational diagram",
+        "description": "Age-appropriate educational visual for Urdu paragraph writing",
+        "visual": "📝",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "periodic-table",
+    "keys": [
+        "periodic table",
+        "عناصر"
+    ],
+    "className": "9",
+    "subject": "Science",
+    "chapter": "Chemistry",
+    "page": "102",
+    "topic": "Periodic table",
+    "label": "Class 9 / Science / Periodic table",
+    "en": "The periodic table arranges elements by atomic number. Hydrogen is number 1.",
+    "ur": "دوری جدول عناصر کو ایٹمی نمبر سے ترتیب دیتی ہے۔ ہائیڈروجن نمبر 1 ہے۔",
+    "pa": "دوری جدول عنصراں نوں ایٹمی نمبر نال ترتیب دیندی اے۔ ہائیڈروجن نمبر 1 اے۔",
+    "example": {
+        "en": "Example: oxygen is element 8 and carbon is element 6.",
+        "ur": "مثال: آکسیجن عنصر 8 اور کاربن عنصر 6 ہے۔",
+        "pa": "مثال: آکسیجن عنصر 8 تے کاربن عنصر 6 اے۔"
+    },
+    "check": {
+        "en": "Which element is number 1?",
+        "ur": "نمبر 1 عنصر کون سا ہے؟",
+        "pa": "نمبر 1 عنصر کون جیا اے؟"
+    },
+    "answerKeys": [
+        "hydrogen",
+        "ہائیڈروجن"
+    ],
+    "weakNext": {
+        "en": "Revise Periodic table with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Periodic table دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Periodic table دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Periodic table educational diagram",
+        "description": "Age-appropriate educational visual for Periodic table",
+        "visual": "🧪",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "binary",
+    "keys": [
+        "binary",
+        "بائنری"
+    ],
+    "className": "9",
+    "subject": "Computer",
+    "chapter": "Number systems",
+    "page": "36",
+    "topic": "Binary numbers",
+    "label": "Class 9 / Computer / Binary numbers",
+    "en": "Computers use binary: only 0 and 1. Binary 101 means 5 in decimal.",
+    "ur": "کمپیوٹر بائنری استعمال کرتا ہے: صرف 0 اور 1۔ بائنری 101 اعشاری میں 5 ہے۔",
+    "pa": "کمپیوٹر بائنری ورتدا اے: صرف 0 تے 1۔ بائنری 101 اعشاری وچ 5 اے۔",
+    "example": {
+        "en": "Example: binary 10 means 2, and binary 11 means 3.",
+        "ur": "مثال: بائنری 10 کا مطلب 2 اور 11 کا مطلب 3 ہے۔",
+        "pa": "مثال: بائنری 10 دا مطلب 2 تے 11 دا مطلب 3 اے۔"
+    },
+    "check": {
+        "en": "What is binary 101 in decimal?",
+        "ur": "بائنری 101 اعشاری میں کیا ہے؟",
+        "pa": "بائنری 101 اعشاری وچ کی اے؟"
+    },
+    "answerKeys": [
+        "5"
+    ],
+    "weakNext": {
+        "en": "Revise Binary numbers with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Binary numbers دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Binary numbers دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Binary numbers educational diagram",
+        "description": "Age-appropriate educational visual for Binary numbers",
+        "visual": "💻",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "trigonometry",
+    "keys": [
+        "trigonometry",
+        "مثلثیات"
+    ],
+    "className": "10",
+    "subject": "Maths",
+    "chapter": "Trigonometry",
+    "page": "140",
+    "topic": "Trigonometry basics",
+    "label": "Class 10 / Maths / Trigonometry basics",
+    "en": "In a right triangle, sine = opposite/hypotenuse and cosine = adjacent/hypotenuse.",
+    "ur": "قائمہ مثلث میں سائن = مقابل/وتر اور کوسائن = ملحقہ/وتر ہوتا ہے۔",
+    "pa": "قائمہ مثلث وچ سائن = مقابل/وتر تے کوسائن = ملحقہ/وتر ہوندا اے۔",
+    "example": {
+        "en": "Example: if opposite is 3 and hypotenuse is 5, sine is 3/5.",
+        "ur": "مثال: مقابل 3 اور وتر 5 ہو تو سائن 3/5 ہے۔",
+        "pa": "مثال: مقابل 3 تے وتر 5 ہووے تے سائن 3/5 اے۔"
+    },
+    "check": {
+        "en": "Sine equals opposite divided by what?",
+        "ur": "سائن مقابل تقسیم کس کے برابر ہے؟",
+        "pa": "سائن مقابل تقسیم کس دے برابر اے؟"
+    },
+    "answerKeys": [
+        "hypotenuse",
+        "وتر"
+    ],
+    "weakNext": {
+        "en": "Revise Trigonometry basics with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Trigonometry basics دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Trigonometry basics دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Trigonometry basics educational diagram",
+        "description": "Age-appropriate educational visual for Trigonometry basics",
+        "visual": "📐",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "functions",
+    "keys": [
+        "function",
+        "functions",
+        "فنکشن"
+    ],
+    "className": "11",
+    "subject": "Maths",
+    "chapter": "Functions",
+    "page": "22",
+    "topic": "Functions",
+    "label": "Class 11 / Maths / Functions",
+    "en": "A function gives exactly one output for each input. f(x)=2x gives f(3)=6.",
+    "ur": "فنکشن ہر ان پٹ کے لیے ایک ہی آؤٹ پٹ دیتا ہے۔ f(x)=2x میں f(3)=6 ہے۔",
+    "pa": "فنکشن ہر ان پٹ لئی اک ای آؤٹ پٹ دیندا اے۔ f(x)=2x وچ f(3)=6 اے۔",
+    "example": {
+        "en": "Example: a vending machine: one button gives one fixed item.",
+        "ur": "مثال: وینڈنگ مشین میں ایک بٹن سے ایک مقرر چیز ملتی ہے۔",
+        "pa": "مثال: وینڈنگ مشین وچ اک بٹن توں اک مقرر چیز ملدی اے۔"
+    },
+    "check": {
+        "en": "If f(x)=x+4, what is f(5)?",
+        "ur": "اگر f(x)=x+4 ہو تو f(5) کیا ہے؟",
+        "pa": "جے f(x)=x+4 ہووے تے f(5) کی اے؟"
+    },
+    "answerKeys": [
+        "9"
+    ],
+    "weakNext": {
+        "en": "Revise Functions with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Functions دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Functions دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Functions educational diagram",
+        "description": "Age-appropriate educational visual for Functions",
+        "visual": "📈",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "mole",
+    "keys": [
+        "mole concept",
+        "مول"
+    ],
+    "className": "11",
+    "subject": "Science",
+    "chapter": "Chemistry",
+    "page": "48",
+    "topic": "The mole",
+    "label": "Class 11 / Science / The mole",
+    "en": "One mole contains 6.022 x 10^23 particles. It lets chemists count atoms by weighing.",
+    "ur": "ایک مول میں 6.022 x 10^23 ذرات ہوتے ہیں۔ اس سے کیمیا دان وزن سے ایٹم گنتے ہیں۔",
+    "pa": "اک مول وچ 6.022 x 10^23 ذرے ہوندے نیں۔ اس نال کیمیا دان وزن نال ایٹم گندے نیں۔",
+    "example": {
+        "en": "Example: 18 grams of water is about one mole of water.",
+        "ur": "مثال: 18 گرام پانی تقریباً ایک مول پانی ہے۔",
+        "pa": "مثال: 18 گرام پانی تقریباً اک مول پانی اے۔"
+    },
+    "check": {
+        "en": "How many particles are in one mole?",
+        "ur": "ایک مول میں کتنے ذرات ہوتے ہیں؟",
+        "pa": "اک مول وچ کنے ذرے ہوندے نیں؟"
+    },
+    "answerKeys": [
+        "6.022",
+        "10^23"
+    ],
+    "weakNext": {
+        "en": "Revise The mole with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ The mole دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال The mole دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "The mole educational diagram",
+        "description": "Age-appropriate educational visual for The mole",
+        "visual": "⚗️",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "comprehension",
+    "keys": [
+        "comprehension",
+        "تفہیم"
+    ],
+    "className": "12",
+    "subject": "English",
+    "chapter": "Reading",
+    "page": "30",
+    "topic": "Reading comprehension",
+    "label": "Class 12 / English / Reading comprehension",
+    "en": "In comprehension, read the passage first, find evidence in the text, then answer in your own words.",
+    "ur": "تفہیم میں پہلے عبارت پڑھیں، متن سے ثبوت تلاش کریں، پھر اپنے الفاظ میں جواب دیں۔",
+    "pa": "تفہیم وچ پہلاں عبارت پڑھو، متن توں ثبوت لبھو، فیر اپنے لفظاں وچ جواب دیو۔",
+    "example": {
+        "en": "Example: if asked why Ali was happy, quote the line that shows his happiness.",
+        "ur": "مثال: علی خوش کیوں تھا، وہ سطر دکھائیں جو اس کی خوشی بتائے۔",
+        "pa": "مثال: علی خوش کیوں سی، اوہ سطر وکھاؤ جیہڑی اوہدی خوشی دسے۔"
+    },
+    "check": {
+        "en": "Where should comprehension answers come from?",
+        "ur": "تفہیم کے جواب کہاں سے آنے چاہئیں؟",
+        "pa": "تفہیم دے جواب کتھوں آنے چاہیدے نیں؟"
+    },
+    "answerKeys": [
+        "text",
+        "passage",
+        "متن",
+        "عبارت"
+    ],
+    "weakNext": {
+        "en": "Revise Reading comprehension with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Reading comprehension دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Reading comprehension دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Reading comprehension educational diagram",
+        "description": "Age-appropriate educational visual for Reading comprehension",
+        "visual": "📖",
+        "source": "local-curriculum"
+    }
+},
+{
+    "id": "urdu-adab",
+    "keys": [
+        "urdu adab",
+        "اردو ادب"
+    ],
+    "className": "12",
+    "subject": "Urdu",
+    "chapter": "Literature",
+    "page": "66",
+    "topic": "Urdu literature",
+    "label": "Class 12 / Urdu / Urdu literature",
+    "en": "Urdu literature includes poetry and prose. Iqbal's poetry teaches selfhood, effort and hope.",
+    "ur": "اردو ادب میں شاعری اور نثر شامل ہے۔ اقبال کی شاعری خودی، محنت اور امید سکھاتی ہے۔",
+    "pa": "اردو ادب وچ شاعری تے نثر شامل اے۔ اقبال دی شاعری خودی، محنت تے امید سکھاندی اے۔",
+    "example": {
+        "en": "Example: Iqbal urges young people to rise through effort and character.",
+        "ur": "مثال: اقبال نوجوانوں کو محنت اور کردار سے اٹھنے کی ترغیب دیتے ہیں۔",
+        "pa": "مثال: اقبال نوجواناں نوں محنت تے کردار نال اٹھن دی ترغیب دیندے نیں۔"
+    },
+    "check": {
+        "en": "What does Iqbal's poetry teach?",
+        "ur": "اقبال کی شاعری کیا سکھاتی ہے؟",
+        "pa": "اقبال دی شاعری کی سکھاندی اے؟"
+    },
+    "answerKeys": [
+        "effort",
+        "hope",
+        "محنت",
+        "امید"
+    ],
+    "weakNext": {
+        "en": "Revise Urdu literature with the example, then try the check question again.",
+        "ur": "مثال کے ساتھ Urdu literature دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+        "pa": "مثال نال Urdu literature دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+        "kind": "photo",
+        "educational": true,
+        "ageAppropriate": true,
+        "title": "Urdu literature educational diagram",
+        "description": "Age-appropriate educational visual for Urdu literature",
+        "visual": "🌙",
+        "source": "local-curriculum"
+    }
+}
 ];
 let children = [];
 try { children = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { children = []; }
@@ -1135,7 +2210,8 @@ $("addChild").addEventListener("click", () => {
   children.push(child); save(); showTeacher();
   $("setupMsg").textContent = t().saved;
 });
-function safe(text) { return !blocked.some(w => String(text).toLowerCase().includes(w)); }
+function safetyNorm(text){return String(text||"").toLowerCase().replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/[^a-z\u0600-\u06FF]/g,"");}
+function safe(text) { const n=safetyNorm(text); return !blocked.some(w => n.includes(safetyNorm(w))); }
 function pickVoice(gender, language) {
   if (!("speechSynthesis" in window)) return null;
   const vs = speechSynthesis.getVoices().filter(v =>
@@ -1178,7 +2254,10 @@ function lessonFor(question) {
   let best = null, bestLen = 0;
   for (const l of LESSONS) for (const k of l.keys) {
     const key = k.toLowerCase();
-    if (q.includes(key) && key.length > bestLen) { best = l; bestLen = key.length; }
+    const hit = /^[a-z0-9 ]+$/.test(key)
+      ? new RegExp("(^|[^a-z0-9])"+key.replace(/[.*+?^${}()|[\]\\]/g,"\\$&")+"s?([^a-z0-9]|$)").test(q)
+      : q.includes(key);
+    if (hit && key.length > bestLen) { best = l; bestLen = key.length; }
   }
   return best;
 }
@@ -1186,7 +2265,7 @@ function mediaAllowed(media) {
   // Educational photos/videos only, adult content strictly filtered.
   return !!media && (media.kind === "photo" || media.kind === "video") &&
     media.educational === true && media.ageAppropriate === true &&
-    safe((media.title || "") + " " + (media.description || ""));
+    safe([media.title,media.description,media.visual,media.source,media.url].join(" "));
 }
 $("speakBtn").addEventListener("click", () =>
   speak($("question").value.trim() || t().whatLearn));
