@@ -12,7 +12,7 @@ const I18N = {
     selectStudent: "Select student", language: "Language", ask: "Ask the teacher",
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
     clearBoard: "Clear whiteboard", scan: "Scan to learn",
-    scanNote: "Scan becomes a lightweight SVG preview. The original photo is not stored.",
+    scanNote: "Scan becomes a lightweight compressed WebP. The original photo is not stored.", scanClass:"Class",scanSubject:"Subject",scanChapter:"Chapter",scanPage:"Page",scanText:"Extracted text",
     pageImage: "Page image", installApp: "Install app",
     installIos: "On iPhone Safari: tap Share, then Add to Home Screen.",
     installDesktop: "In Chrome/Edge: open the browser menu and choose Install app. On Android Chrome: menu, then Install app / Add to Home screen.",
@@ -47,7 +47,7 @@ const I18N = {
     voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.",
     listenMissing: "Voice recognition is not available in this browser.",
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
-    svgDone: "SVG preview created on this device. Original photo was not stored.",
+    webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:" },
   "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
@@ -57,7 +57,7 @@ const I18N = {
     selectStudent: "طالب علم منتخب کریں", language: "زبان", ask: "استاد سے پوچھیں",
     speak: "سوال بولیں", listen: "سنیں", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کریں", scan: "اسکین کر کے سیکھیں",
-    scanNote: "اسکین ہلکی SVG تصویر بن جاتا ہے۔ اصل تصویر محفوظ نہیں ہوتی۔",
+    scanNote: "اسکین ہلکی WebP تصویر بن جاتا ہے۔ اصل تصویر محفوظ نہیں ہوتی۔", scanClass:"کلاس",scanSubject:"مضمون",scanChapter:"باب",scanPage:"صفحہ",scanText:"نکالا گیا متن",
     pageImage: "صفحے کی تصویر", installApp: "ایپ لگائیں",
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
@@ -92,7 +92,7 @@ const I18N = {
     voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔",
     listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔",
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
-    svgDone: "SVG پیش نظارہ اسی آلے پر بن گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
+    webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:" },
   "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", parentSetup: "ماں پیو دی ترتیب",
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔",
@@ -102,7 +102,7 @@ const I18N = {
     selectStudent: "طالب علم چنو", language: "زبان", ask: "استاد نوں پچھو",
     speak: "سوال بولو", listen: "سنو", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کرو", scan: "اسکین کر کے سکھو",
-    scanNote: "اسکین ہلکی SVG تصویر بن جاندا اے۔ اصل تصویر محفوظ نئیں ہوندی۔",
+    scanNote: "اسکین ہلکی WebP تصویر بن جاندا اے۔ اصل تصویر محفوظ نئیں ہوندی۔", scanClass:"کلاس",scanSubject:"مضمون",scanChapter:"باب",scanPage:"صفحہ",scanText:"کڈھیا گیا متن",
     pageImage: "صفحے دی تصویر", installApp: "ایپ لگائیں",
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
@@ -137,7 +137,7 @@ const I18N = {
     voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔",
     listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔",
     askPlaceholder: "مینوں کسر سکھاؤ", whatLearn: "اج تسیں کی سکھنا چاہندے او؟",
-    svgDone: "SVG پیش نظارہ ایسے آلے تے بن گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
+    webpDone: "WebP اسکین ایسے آلے تے محفوظ ہو گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
     scanFail: "ایہہ تصویر پڑھی نئیں جا سکی۔", checkQ: "ہن تسیں کوشش کرو:" }
 };
 // Free local lesson chunks (class/subject/chapter labelled). Prototype
@@ -311,30 +311,38 @@ $("scanInput").addEventListener("change", e => {
   const file = e.target.files[0]; if (!file) return;
   const url = URL.createObjectURL(file); const img = new Image();
   img.onload = () => {
-    const c = document.createElement("canvas"); c.width = 100; c.height = 140;
-    const x = c.getContext("2d");
-    x.fillStyle = "#fff"; x.fillRect(0, 0, 100, 140);
-    x.drawImage(img, 0, 0, 100, 140);
-    const data = x.getImageData(0, 0, 100, 140).data; let rects = "";
-    for (let yy = 0; yy < 140 && rects.length < 50000; yy++) {
-      let start = -1;
-      for (let xx = 0; xx <= 100; xx++) {
-        const dark = xx < 100 &&
-          (data[(yy * 100 + xx) * 4] + data[(yy * 100 + xx) * 4 + 1] +
-           data[(yy * 100 + xx) * 4 + 2]) < 360;
-        if (dark && start < 0) start = xx;
-        if (!dark && start >= 0) {
-          rects += '<rect x="' + start + '" y="' + yy + '" width="' +
-            (xx - start) + '" height="1" fill="#111827"/>'; start = -1;
-        }
-      }
-    }
-    $("svgPreview").innerHTML =
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img" ' +
-      'aria-label="Scanned page SVG preview"><rect width="100" height="140" fill="#fff"/>' +
-      rects + "</svg>";
-    $("scanMsg").textContent = t().svgDone;
-    URL.revokeObjectURL(url); e.target.value = "";
+    // Lightweight compressed WebP (Sultan, 2026-12-20): max 1600px edge,
+    // quality steps until <=300KB, readable zoom. Original never stored.
+    const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
+    const c = document.createElement("canvas");
+    c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
+    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+    const qualities = [0.82, 0.7, 0.58, 0.45]; let qi = 0;
+    const finish = blob => {
+      if (!blob) { $("scanMsg").textContent = t().scanFail; return; }
+      const reader = new FileReader();
+      reader.onload = () => {
+        const record = { format: "webp", bytes: blob.size, webp: reader.result,
+          extractedText: $("scanText").value, className: $("scanClass").value,
+          subject: $("scanSubject").value, chapter: $("scanChapter").value,
+          page: $("scanPage").value, originalStored: false };
+        try { localStorage.setItem("aiteacher96-last-scan", JSON.stringify(record)); } catch (err) {}
+        $("webpPreview").innerHTML = "";
+        const preview = document.createElement("img");
+        preview.src = reader.result; preview.alt = "Scanned page WebP";
+        preview.title = Math.round(blob.size / 1024) + " KB WebP";
+        preview.addEventListener("click", () => preview.classList.toggle("zoom"));
+        $("webpPreview").appendChild(preview);
+        $("scanMsg").textContent = t().webpDone + " (" + Math.round(blob.size / 1024) + " KB)";
+        URL.revokeObjectURL(url); e.target.value = "";
+      };
+      reader.readAsDataURL(blob);
+    };
+    const attempt = () => c.toBlob(blob => {
+      if (blob && blob.size > 300000 && qi < qualities.length - 1) { qi++; attempt(); }
+      else finish(blob);
+    }, "image/webp", qualities[qi]);
+    attempt();
   };
   img.onerror = () => { $("scanMsg").textContent = t().scanFail; URL.revokeObjectURL(url); };
   img.src = url;

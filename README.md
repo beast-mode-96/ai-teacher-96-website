@@ -6,7 +6,7 @@ stays on the parent phone/browser; no server memory.
 - Urdu, English and Punjabi Shahmukhi UI; selected language is saved
   and restored on refresh until the user changes it
 - Male student: male teacher. Female student: female teacher
-- Voice with honest fallback, whiteboard, scan-to-SVG preview
+- Voice with honest fallback, whiteboard, scan-to-WebP
 - iPhone PWA: Safari > Share > Add to Home Screen; offline after
   first load
 

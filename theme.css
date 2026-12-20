@@ -9,7 +9,7 @@ fieldset{border:2px solid #bae6fd;border-radius:14px}.subjects{display:grid;grid
 .subjects input{width:auto;margin:0}button{background:#f97316;color:#fff;border:0;border-radius:14px;padding:.85rem 1rem;font-weight:800;font-size:1rem;cursor:pointer;min-height:52px}
 button:active{transform:scale(.98)}.wide{width:100%}.row{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:.6rem}
 .row button{width:100%}canvas{width:100%;height:auto;background:#fff;border:3px solid #0b4f9c;border-radius:14px;touch-action:none}
-#svgPreview svg{width:min(100%,360px);height:auto;border:1px solid #d1d5db}
+#webpPreview img{width:min(100%,360px);height:auto;border:1px solid #d1d5db;cursor:zoom-in}#webpPreview img.zoom{width:100%;cursor:zoom-out}
 footer{text-align:center;padding:1rem;color:#4b5563}[dir=rtl] body{text-align:right}
 @media(max-width:520px){.topbar{flex-direction:column;align-items:stretch;text-align:center}.subjects{grid-template-columns:1fr 1fr}}
 .values{margin:.4rem 0;padding-inline-start:1.2rem;display:grid;gap:.45rem;font-weight:600}
