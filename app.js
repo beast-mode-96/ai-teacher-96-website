@@ -17,7 +17,9 @@ const I18N = {
     iphoneNote: "On iPhone, open this website in Safari, tap Share, then Add to Home Screen. It installs like an app and works offline after first load.",
     footer: "Local lesson prototype. Real AI engine and verified curriculum are not connected yet.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
-    assignedFor: "assigned for", teacherRule: "Male student: male teacher. Female student: female teacher.",
+    assignedFor: "assigned for", teacherRule: "Default: male student, male teacher; female student, female teacher. Parents can change anytime.",
+    teacherGender: "Teacher", parentTeacherSetting: "Parent setting: teacher for selected student",
+    teacherChangeNote: "Default matches the child. Parents can change the teacher anytime.", teacherChanged: "Teacher changed and saved on this device.",
     willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.",
     required: "Parent, child, class and at least one subject are required.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
@@ -39,7 +41,9 @@ const I18N = {
     iphoneNote: "آئی فون پر یہ ویب سائٹ سفاری میں کھولیں، شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔ یہ ایپ جیسی انسٹال ہو جائے گی اور پہلی بار کے بعد آف لائن چلے گی۔",
     footer: "مقامی سبق کا نمونہ۔ اصل AI انجن اور تصدیق شدہ نصاب ابھی منسلک نہیں ہے۔",
     noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
-    assignedFor: "کے لیے مقرر ہے", teacherRule: "لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔",
+    assignedFor: "کے لیے مقرر ہے", teacherRule: "پہلے سے: لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔ والدین کبھی بھی بدل سکتے ہیں۔",
+    teacherGender: "استاد", parentTeacherSetting: "والدین کی ترتیب: منتخب طالب علم کا استاد",
+    teacherChangeNote: "پہلے سے بچے کے مطابق ہے۔ والدین استاد کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔",
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
@@ -61,7 +65,9 @@ const I18N = {
     iphoneNote: "آئی فون تے ایہہ ویب سائٹ سفاری وچ کھولو، شیئر دباؤ، فیر ہوم اسکرین تے شامل کرو۔ ایہہ ایپ وانگ انسٹال ہو جائے گی تے پہلی وار توں بعد آف لائن چلے گی۔",
     footer: "مقامی سبق دا نمونہ۔ اصل AI انجن تے تصدیق شدہ نصاب ہالے منسلک نئیں اے۔",
     noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
-    assignedFor: "لئی مقرر اے", teacherRule: "منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔",
+    assignedFor: "لئی مقرر اے", teacherRule: "پہلاں توں: منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔ ماں پیو کدے وی بدل سکدے نیں۔",
+    teacherGender: "استاد", parentTeacherSetting: "ماں پیو دی ترتیب: چنے طالب علم دا استاد",
+    teacherChangeNote: "پہلاں توں بچے دے مطابق اے۔ ماں پیو استاد کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔",
     required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
@@ -113,7 +119,9 @@ function applyLanguage() {
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(children)); renderStudents(); }
 function teacherFor(child) {
-  const female = child && child.gender === "female";
+  const chosen = child && (child.teacherGender === "male" || child.teacherGender === "female")
+    ? child.teacherGender : child && child.gender;
+  const female = chosen === "female";
   return female
     ? { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.1 }
     : { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.9 };
@@ -135,11 +143,14 @@ function showTeacher() {
   $("teacherInfo").textContent = c
     ? teach.avatar + " " + teach.label + " " + t().assignedFor + " " + c.name
     : t().teacherRule;
+  $("teacherGenderChange").value = teach.gender;
+  $("teacherGenderChange").disabled = !c;
 }
 $("addChild").addEventListener("click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
   const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
-    className: $("className").value.trim(), gender: $("childGender").value, subjects };
+    className: $("className").value.trim(), gender: $("childGender").value,
+    teacherGender: $("teacherGender").value, subjects };
   if (!child.parent || !child.name || !child.className || !subjects.length) {
     $("setupMsg").textContent = t().required; return;
   }
@@ -260,8 +271,20 @@ $("scanInput").addEventListener("change", e => {
 });
 $("studentSelect").addEventListener("change", showTeacher);
 $("childGender").addEventListener("change", () => {
+  // Default stays gender-matched; parent may then pick either teacher.
+  $("teacherGender").value = $("childGender").value;
   $("teacherInfo").textContent = $("childGender").value === "female"
     ? "👩‍🏫 " + t().willAssignFemale : "👨‍🏫 " + t().willAssignMale;
+});
+$("teacherGender").addEventListener("change", () => {
+  $("teacherInfo").textContent = $("teacherGender").value === "female"
+    ? "👩‍🏫 " + t().willAssignFemale : "👨‍🏫 " + t().willAssignMale;
+});
+$("teacherGenderChange").addEventListener("change", () => {
+  const c = selectedChild(); if (!c) return;
+  c.teacherGender = $("teacherGenderChange").value;
+  save(); showTeacher();
+  $("setupMsg").textContent = t().teacherChanged;
 });
 $("language").addEventListener("change", applyLanguage);
 // Restore saved language before first render: refresh must not reset to
