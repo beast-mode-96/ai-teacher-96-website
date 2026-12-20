@@ -13,8 +13,10 @@ const I18N = {
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
     clearBoard: "Clear whiteboard", scan: "Scan to learn",
     scanNote: "Scan becomes a lightweight SVG preview. The original photo is not stored.",
-    pageImage: "Page image", iphone: "iPhone PWA install",
-    iphoneNote: "On iPhone, open this website in Safari, tap Share, then Add to Home Screen. It installs like an app and works offline after first load.",
+    pageImage: "Page image", installApp: "Install app",
+    installIos: "On iPhone Safari: tap Share, then Add to Home Screen.",
+    installDesktop: "In Chrome/Edge: open the browser menu and choose Install app. On Android Chrome: menu, then Install app / Add to Home screen.",
+    installed: "App installed.",
     footer: "Local lesson prototype. Real AI engine and verified curriculum are not connected yet.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
     assignedFor: "assigned for", teacherRule: "Default: male student, male teacher; female student, female teacher. Parents can change anytime.",
@@ -37,8 +39,10 @@ const I18N = {
     speak: "سوال بولیں", listen: "سنیں", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کریں", scan: "اسکین کر کے سیکھیں",
     scanNote: "اسکین ہلکی SVG تصویر بن جاتا ہے۔ اصل تصویر محفوظ نہیں ہوتی۔",
-    pageImage: "صفحے کی تصویر", iphone: "آئی فون PWA انسٹال",
-    iphoneNote: "آئی فون پر یہ ویب سائٹ سفاری میں کھولیں، شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔ یہ ایپ جیسی انسٹال ہو جائے گی اور پہلی بار کے بعد آف لائن چلے گی۔",
+    pageImage: "صفحے کی تصویر", installApp: "ایپ لگائیں",
+    installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
+    installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
+    installed: "ایپ لگ گئی۔",
     footer: "مقامی سبق کا نمونہ۔ اصل AI انجن اور تصدیق شدہ نصاب ابھی منسلک نہیں ہے۔",
     noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "کے لیے مقرر ہے", teacherRule: "پہلے سے: لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔ والدین کبھی بھی بدل سکتے ہیں۔",
@@ -61,8 +65,10 @@ const I18N = {
     speak: "سوال بولو", listen: "سنو", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کرو", scan: "اسکین کر کے سکھو",
     scanNote: "اسکین ہلکی SVG تصویر بن جاندا اے۔ اصل تصویر محفوظ نئیں ہوندی۔",
-    pageImage: "صفحے دی تصویر", iphone: "آئی فون PWA انسٹال",
-    iphoneNote: "آئی فون تے ایہہ ویب سائٹ سفاری وچ کھولو، شیئر دباؤ، فیر ہوم اسکرین تے شامل کرو۔ ایہہ ایپ وانگ انسٹال ہو جائے گی تے پہلی وار توں بعد آف لائن چلے گی۔",
+    pageImage: "صفحے دی تصویر", installApp: "ایپ لگائیں",
+    installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
+    installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
+    installed: "ایپ لگ گئی۔",
     footer: "مقامی سبق دا نمونہ۔ اصل AI انجن تے تصدیق شدہ نصاب ہالے منسلک نئیں اے۔",
     noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "لئی مقرر اے", teacherRule: "پہلاں توں: منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔ ماں پیو کدے وی بدل سکدے نیں۔",
@@ -294,6 +300,27 @@ try {
   if (savedLang && I18N[savedLang]) $("language").value = savedLang;
 } catch (e) {}
 applyLanguage();
+let installPrompt = null;
+window.addEventListener("beforeinstallprompt", e => {
+  e.preventDefault(); installPrompt = e;
+});
+window.addEventListener("appinstalled", () => {
+  installPrompt = null; $("installMsg").textContent = t().installed;
+  $("installApp").hidden = true;
+});
+if (window.matchMedia("(display-mode: standalone)").matches || navigator.standalone) {
+  $("installApp").hidden = true;
+}
+$("installApp").addEventListener("click", async () => {
+  if (installPrompt) {
+    installPrompt.prompt();
+    const choice = await installPrompt.userChoice.catch(() => null);
+    if (choice && choice.outcome === "accepted") $("installMsg").textContent = t().installed;
+    installPrompt = null; return;
+  }
+  const ios = /iphone|ipad|ipod/i.test(navigator.userAgent);
+  $("installMsg").textContent = ios ? t().installIos : t().installDesktop;
+});
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   navigator.serviceWorker.register("sw.js").catch(() => {});
 }
