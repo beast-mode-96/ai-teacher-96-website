@@ -1,6 +1,8 @@
 "use strict";
 /* AI Teacher 96 simple local parent account (Sultan, 2026-12-20).
-   Home/Teacher page is public (main). Core values are private
+   Public Home shows Sign up / Sign in first. After sign in there is
+   no teacher home first: go straight to lessons/student dashboard,
+   and a logged-in visit to Home/login/signup redirects to lessons. Core values are private
 internal only, no page (Sultan). Every other page opens only
    after signup/login. No MSR 4096 (Sultan removed it: zyada ho
    jayega). Account + session stay in this phone/browser only; no
@@ -39,6 +41,8 @@ internal only, no page (Sultan). Every other page opens only
     return p.split("/").pop() || "index.html";
   }
   function pageAccess(page, loggedIn) {
+    if (loggedIn && PUBLIC_PAGES.indexOf(page) !== -1)
+      return { ok: false, redirect: "lessons.html" };
     if (PUBLIC_PAGES.indexOf(page) !== -1) return { ok: true, redirect: null };
     if (PROTECTED_PAGES.indexOf(page) !== -1)
       return loggedIn ? { ok: true, redirect: null }
@@ -46,7 +50,7 @@ internal only, no page (Sultan). Every other page opens only
     return { ok: true, redirect: null };
   }
   function safeNext(next) {
-    return PROTECTED_PAGES.indexOf(next) !== -1 ? next : "parent.html";
+    return PROTECTED_PAGES.indexOf(next) !== -1 ? next : "lessons.html";
   }
   function makePhrase(seed) {
     var n = 0, str = String(seed || "ai-teacher-96");
