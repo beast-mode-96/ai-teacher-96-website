@@ -12,3 +12,4 @@ button:active{transform:scale(.98)}.wide{width:100%}.row{display:grid;grid-templ
 #svgPreview svg{width:min(100%,360px);height:auto;border:1px solid #d1d5db}
 footer{text-align:center;padding:1rem;color:#4b5563}[dir=rtl] body{text-align:right}
 @media(max-width:520px){.topbar{flex-direction:column;align-items:stretch;text-align:center}.subjects{grid-template-columns:1fr 1fr}}
+.values{margin:.4rem 0;padding-inline-start:1.2rem;display:grid;gap:.45rem;font-weight:600}
