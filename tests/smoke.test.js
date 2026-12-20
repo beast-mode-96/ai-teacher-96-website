@@ -81,3 +81,14 @@ test("male teacher male voice, female teacher female voice",()=>{
   assert.match(s,/FEMALE_VOICE_NAMES/); assert.match(s,/MALE_VOICE_NAMES/);
   assert.match(s,/AndroidTTS\.speak\(text, lang\(\), teach\.pitch, teach\.gender/);
   assert.equal((s.match(/voiceGenderFallback:/g)||[]).length,3); });
+test("only necessary parent verifications",()=>{
+  const tests=fs.readFileSync(path.join(root,"tests.html"),"utf8");
+  const lib=fs.readFileSync(path.join(root,"library.html"),"utf8");
+  const parent=fs.readFileSync(path.join(root,"parent.html"),"utf8");
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  for(const id of ["verify96Btn","phraseBtn"]) assert.doesNotMatch(tests,new RegExp(id));
+  assert.doesNotMatch(lib,/voiceVerifyBtn/);
+  assert.doesNotMatch(parent,/parent96Account/);
+  assert.doesNotMatch(app,/on\("verify96Btn"|on\("phraseBtn"|on\("voiceVerifyBtn"|no96Account/);
+  assert.match(tests,/id="phraseInput"/); assert.match(tests,/id="phraseSpeakBtn"/);
+  assert.match(app,/parentPhraseFirst/); });
