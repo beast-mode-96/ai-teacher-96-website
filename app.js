@@ -2230,7 +2230,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=39";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=40";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;
@@ -2866,10 +2866,22 @@ function renderLessons() {
   const grid = $("lessonTopics"); if (!grid) return;
   const c = selectedChild(), dict = t();
   const done = new Set(((c && c.history) || []).map(h => h.topic));
+  const doneCount = LESSONS.filter(l => done.has(l.topic)).length;
   if ($("lessonProgress")) $("lessonProgress").textContent = c
     ? c.name + " — " + c.className + " · " + dict.progressTopics + ": " +
-      LESSONS.filter(l => done.has(l.topic)).length + "/" + LESSONS.length
+      doneCount + "/" + LESSONS.length
     : dict.pickStudentFirst;
+  const path = $("progressPath");
+  if (path) { path.innerHTML = "";
+    const steps = 10, filled = Math.round(doneCount / LESSONS.length * steps);
+    for (let i = 0; i < steps; i++) {
+      if (i) { const line = document.createElement("span"); line.className = "pathLine"; path.appendChild(line); }
+      const st = document.createElement("span");
+      st.className = "step" + (i < filled ? " done" : i === filled && c ? " now" : "");
+      st.textContent = i < filled ? "★" : String(i + 1); path.appendChild(st); }
+    const pt = document.createElement("span"); pt.className = "pathText";
+    pt.textContent = c ? "⭐ " + doneCount + "/" + LESSONS.length : dict.pickStudentFirst;
+    path.appendChild(pt); }
   const subjects = [...new Set(LESSONS.map(l => l.subject))];
   const pills = $("subjectPills");
   if (pills) { pills.innerHTML = "";
@@ -2884,9 +2896,11 @@ function renderLessons() {
   LESSONS.filter(l => !lessonSubjectFilter || l.subject === lessonSubjectFilter)
     .forEach(l => {
       const card = document.createElement("article");
-      card.className = "lessonCard" + (childClass && l.className === childClass ? " myClass" : "");
+      card.className = "lessonCard" + (childClass && l.className === childClass ? " myClass" : "") + (done.has(l.topic) ? " done" : "");
+      const icon = document.createElement("div"); icon.className = "lessonIcon"; icon.setAttribute("aria-hidden", "true");
+      icon.textContent = mediaAllowed(l.media) ? l.media.visual : "📘";
       const h = document.createElement("h3");
-      h.textContent = (mediaAllowed(l.media) ? l.media.visual + " " : "") + l.topic;
+      h.textContent = l.topic;
       const meta = document.createElement("p");
       meta.textContent = l.label + " / " + l.chapter + " / Page " + l.page +
         (done.has(l.topic) ? " · ✓ " + dict.doneTopic : "") +
@@ -2897,7 +2911,7 @@ function renderLessons() {
         try { localStorage.setItem("aiTeacher96.pendingLesson.v1",
           "Teach me " + (l.keys[0] || l.topic)); } catch(e) {}
         location.href = "index.html"; });
-      card.append(h, meta, btn); grid.appendChild(card); });
+      card.append(icon, h, meta, btn); grid.appendChild(card); });
 }
 
 // Weekly recap per child, parent weekly test gate, 2-week evaluation.

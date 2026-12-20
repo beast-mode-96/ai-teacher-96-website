@@ -97,7 +97,7 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
-  assert.match(app,/audio-ur\.js\?v=39/);
+  assert.match(app,/audio-ur\.js\?v=40/);
   assert.equal((app.match(/bigListen:/g)||[]).length,3);
   const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
   const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
