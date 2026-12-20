@@ -21,4 +21,9 @@ and parent-phone pairing are not built yet.
   `tests.html` Tests & recap, `library.html` Library,
   `values.html` Core values. Same theme, navbar, footer, quick-nav
   and phone bottom navigation on every page.
-- No login/sign up pages: parent setup is simple and local only.
+- Home/Teacher is public. Core values are private. Parent setup,
+  Lessons, Scan, Tests, Library and Core values open after simple
+  local parent
+  signup/login (`login.html`, `signup.html`, `auth.js` guard with
+  redirect to login, logout, local session, account phrase shown
+  after login). No MSR 4096.

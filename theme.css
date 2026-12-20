@@ -253,3 +253,11 @@ footer{
   .bottomNav a{flex:1 0 auto;text-align:center;text-decoration:none;color:#bcd9f7;font-weight:800;font-size:.8rem;padding:.55rem .6rem;border-radius:12px;white-space:nowrap}
   .bottomNav a.active{background:var(--orange);color:#fff}
 }
+
+.authBar{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem;padding:.8rem 1.15rem;border-top:8px solid var(--teal)}
+.authBar .authWho{font-weight:900;color:var(--navy)}
+.authBar .authPhrase{font-weight:800;color:var(--teal);overflow-wrap:anywhere}
+.authBar a{font-weight:900;color:var(--blue)}
+.authBar button{margin-inline-start:auto}
+.authCard{border-top:8px solid var(--orange);max-width:560px;margin-inline:auto}
+.authCard form{display:grid;gap:.4rem}

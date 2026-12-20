@@ -5,7 +5,7 @@ const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
 const blocked = ["adult","porn","sexual","gambling","betting","nude","naked","erotic","xxx","فحش","عریاں","جوا"];
 const I18N = {
-  "en-US": { dir: "ltr", free: "Free for every child", homeTeacher:"Home / Teacher", lessons:"Student lessons", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", homeNote:"One easy page for each job. Pick where you want to go.", parentSetup: "Parent setup",
+  "en-US": { dir: "ltr", free: "Free for every child", homeTeacher:"Home / Teacher", lessons:"Student lessons", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", homeNote:"One easy page for each job. Pick where you want to go.", login:"Login", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"Parents login here. Home is open for everyone; Parent setup, Lessons, Scan, Tests, Library and Core values open after login. Account stays in this phone/browser only.", signupNote:"Parents sign up free. No fees, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"Home is open for everyone. Parent setup, Lessons, Scan, Tests, Library and Core values open after parent signup/login.", welcome:"Welcome", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 6 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
     parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.",
     parentName: "Parent name", childName: "Child name", className: "Class", childGender: "Child gender",
     male: "Male", female: "Female", subjects: "Subjects", maths: "Maths", science: "Science",
@@ -53,7 +53,7 @@ const I18N = {
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
-  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", homeTeacher:"گھر / استاد", lessons:"طالب علم کے اسباق", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", homeNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", parentSetup: "والدین کی ترتیب",
+  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", homeTeacher:"گھر / استاد", lessons:"طالب علم کے اسباق", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", homeNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"والدین یہاں لاگ ان کریں۔ گھر سب کے لیے کھلا ہے؛ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ، لائبریری اور بنیادی اقدار لاگ ان کے بعد کھلیں گی۔ اکاؤنٹ صرف اسی فون/براؤزر میں رہتا ہے۔", signupNote:"والدین مفت سائن اپ کریں۔ کوئی فیس نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"گھر سب کے لیے کھلا ہے۔ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ، لائبریری اور بنیادی اقدار والدین کے سائن اپ/لاگ ان کے بعد کھلیں گی۔", welcome:"خوش آمدید", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 6 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
     parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
     male: "لڑکا", female: "لڑکی", subjects: "مضامین", maths: "ریاضی", science: "سائنس",
@@ -100,8 +100,8 @@ const I18N = {
     listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔",
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
-    scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:" },
-  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", homeTeacher:"گھر / استاد", lessons:"طالب علم دے سبق", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", homeNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", parentSetup: "ماں پیو دی ترتیب",
+    scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
+  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", homeTeacher:"گھر / استاد", lessons:"طالب علم دے سبق", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", homeNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"ماں پیو ایتھے لاگ ان کرن۔ گھر سب لئی کھلا اے؛ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ، لائبریری تے بنیادی قدراں لاگ ان توں بعد کھلن گئیاں۔ اکاؤنٹ صرف ایسے فون/براؤزر وچ رہندا اے۔", signupNote:"ماں پیو مفت سائن اپ کرن۔ کوئی فیس نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"گھر سب لئی کھلا اے۔ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ، لائبریری تے بنیادی قدراں ماں پیو دے سائن اپ/لاگ ان توں بعد کھلن گئیاں۔", welcome:"جی آیاں نوں", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 6 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔",
     parentName: "ماں پیو دا ناں", childName: "بچے دا ناں", className: "جماعت", childGender: "بچے دی جنس",
     male: "منڈا", female: "کڑی", subjects: "مضمون", maths: "حساب", science: "سائنس",
@@ -148,7 +148,7 @@ const I18N = {
     listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔",
     askPlaceholder: "مینوں کسر سکھاؤ", whatLearn: "اج تسیں کی سکھنا چاہندے او؟",
     webpDone: "WebP اسکین ایسے آلے تے محفوظ ہو گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
-    scanFail: "ایہہ تصویر پڑھی نئیں جا سکی۔", checkQ: "ہن تسیں کوشش کرو:" }
+    scanFail: "ایہہ تصویر پڑھی نئیں جا سکی۔", checkQ: "ہن تسیں کوشش کرو:", ocrDone: "مفت مقامی OCR نے ایسے آلے تے صفحہ پڑھ لیا۔ متن جانچ لو۔" }
 };
 // Free local curriculum chunks (class/subject/chapter/page labelled),
 // expanded one by one. Local curriculum, not a verified textbook.
@@ -2146,7 +2146,7 @@ function applyLanguage() {
   });
   if ($("question")) $("question").placeholder = dict.askPlaceholder;
   try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
-  renderStudents(); showTeacher(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
+  renderStudents(); showTeacher(); renderAuthBar(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(children)); renderStudents(); }
 function teacherFor(child) {
@@ -2979,6 +2979,64 @@ on("schoolSubmitBtn","click", () => {
   list.push({school,bookTitle:book,reviewStatus:"pending-master-admin",usable:false,date:new Date().toISOString()});
   localStorage.setItem("aiTeacher96.schoolBooks.v1",JSON.stringify(list));
   $("moreMsg").textContent=t().libraryPending;
+});
+
+
+/* Simple local parent signup/login (Sultan, 2026-12-20): Home and
+   Core values private; Parent/Lessons/Scan/Tests/Library/Values after
+   signup/login (auth.js guard in head). No MSR 4096. Account phrase
+   is shown after login. Session stays in this phone/browser. */
+function authStatusText(status) {
+  const d = t();
+  return { "fill-all": d.authFillAll, "username-invalid": d.authUsernameInvalid,
+    "password-short": d.authPasswordShort, "password-mismatch": d.authPasswordMismatch,
+    "user-exists": d.authUserExists, "account-exists-login": d.authAccountExists,
+    "wrong-login": d.authWrongLogin, "storage-failed": d.authStorageFailed }[status] || status;
+}
+function renderAuthBar() {
+  const bar = $("authBar"); if (!bar || !window.AT96Auth) return;
+  const acct = window.AT96Auth.currentAccount(); const d = t();
+  bar.innerHTML = "";
+  if (acct) {
+    const who = document.createElement("span"); who.className = "authWho";
+    who.textContent = d.welcome + ", " + acct.name + " (" + acct.username + ")";
+    const phrase = document.createElement("span"); phrase.className = "authPhrase";
+    phrase.id = "accountPhraseBar";
+    phrase.textContent = d.accountPhrase + ": " + acct.phrase;
+    const out = document.createElement("button"); out.type = "button";
+    out.id = "logoutBtn"; out.className = "btnSecondary"; out.textContent = d.logout;
+    out.addEventListener("click", () => {
+      window.AT96Auth.logout(); location.href = "index.html";
+    });
+    bar.append(who, phrase, out);
+  } else {
+    const note = document.createElement("span"); note.className = "authWho";
+    note.textContent = d.loginFirstNote;
+    const login = document.createElement("a"); login.href = "login.html";
+    login.textContent = d.login;
+    const signup = document.createElement("a"); signup.href = "signup.html";
+    signup.textContent = d.signup;
+    bar.append(note, login, signup);
+  }
+}
+function nextAfterAuth() {
+  const next = new URLSearchParams(location.search).get("next");
+  return window.AT96Auth ? window.AT96Auth.safeNext(next) : "parent.html";
+}
+on("loginForm", "submit", async ev => {
+  ev.preventDefault();
+  const r = await window.AT96Auth.login({
+    username: $("loginUsername").value, password: $("loginPassword").value });
+  if (r.ok) location.href = nextAfterAuth();
+  else $("loginMsg").textContent = authStatusText(r.status);
+});
+on("signupForm", "submit", async ev => {
+  ev.preventDefault();
+  const r = await window.AT96Auth.signup({
+    name: $("signupName").value, username: $("signupUsername").value,
+    password: $("signupPassword").value, confirm: $("signupConfirm").value });
+  if (r.ok) location.href = nextAfterAuth();
+  else $("signupMsg").textContent = authStatusText(r.status);
 });
 
 on("language","change", applyLanguage);
