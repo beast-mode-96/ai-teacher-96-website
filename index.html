@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Teacher 96</title>
+<meta name="theme-color" content="#0b4f9c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Teacher 96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="theme.css?v=2">
+<link rel="manifest" href="manifest.webmanifest"></head>
+<body><header class="topbar"><strong>AI Teacher 96</strong><span data-i18n="free">Free for every child</span></header>
+<main>
+<section class="card"><h1 data-i18n="parentSetup">Parent setup</h1>
+<p data-i18n="parentNote">Only parents add children. Data stays in this phone/browser. No server memory.</p>
+<label><span data-i18n="parentName">Parent name</span><input id="parentName" autocomplete="name"></label>
+<label><span data-i18n="childName">Child name</span><input id="childName"></label>
+<label><span data-i18n="className">Class</span><input id="className" placeholder="Class 5"></label>
+<label><span data-i18n="childGender">Child gender</span><select id="childGender"><option value="male" data-i18n="male">Male</option><option value="female" data-i18n="female">Female</option></select></label>
+<p id="teacherInfo" role="status"></p>
+<fieldset><legend data-i18n="subjects">Subjects</legend><div class="subjects">
+<label><input type="checkbox" class="subject" value="Maths"><span data-i18n="maths">Maths</span></label>
+<label><input type="checkbox" class="subject" value="Science"><span data-i18n="science">Science</span></label>
+<label><input type="checkbox" class="subject" value="English"><span data-i18n="english">English</span></label>
+<label><input type="checkbox" class="subject" value="Urdu"><span data-i18n="urdu">Urdu</span></label></div></fieldset>
+<button id="addChild" class="wide" type="button" data-i18n="addChild">Add child</button><p id="setupMsg" role="status"></p></section>
+<section class="card"><h2 data-i18n="student">Student</h2>
+<label><span data-i18n="selectStudent">Select student</span><select id="studentSelect"></select></label>
+<label><span data-i18n="language">Language</span><select id="language">
+<option value="en-US">English</option><option value="ur-PK">اردو</option>
+<option value="pa-PK">پنجابی شاہ مکھی</option></select></label>
+<label><span data-i18n="ask">Ask the teacher</span><input id="question"></label>
+<div class="row"><button id="speakBtn" type="button" data-i18n="speak">Speak question</button>
+<button id="listenBtn" type="button" data-i18n="listen">Listen</button>
+<button id="answerBtn" type="button" data-i18n="answer">Answer</button></div>
+<p id="answer" role="status"></p><p id="voiceNote" role="status"></p></section>
+<section class="card"><h2 data-i18n="whiteboard">Whiteboard</h2><canvas id="board" width="640" height="360"></canvas>
+<div class="row"><button id="clearBoard" type="button" data-i18n="clearBoard">Clear whiteboard</button></div></section>
+<section class="card"><h2 data-i18n="scan">Scan to learn</h2>
+<p data-i18n="scanNote">Scan becomes a lightweight SVG preview. The original photo is not stored.</p>
+<label><span data-i18n="pageImage">Page image</span><input id="scanInput" type="file" accept="image/*"></label>
+<div id="svgPreview" aria-live="polite"></div><p id="scanMsg" role="status"></p></section>
+<section class="card"><h2 data-i18n="iphone">iPhone PWA install</h2>
+<p data-i18n="iphoneNote">On iPhone, open this website in Safari, tap Share, then Add to Home Screen. It installs like an app and works offline after first load.</p></section>
+</main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
+<script src="app.js?v=2"></script></body></html>

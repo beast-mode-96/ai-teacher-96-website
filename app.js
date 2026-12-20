@@ -1,0 +1,276 @@
+"use strict";
+const $ = id => document.getElementById(id);
+const KEY = "aiTeacher96.children.v1";
+const LANG_KEY = "aiTeacher96.language.v1";
+const blocked = ["adult", "porn", "sexual", "gambling", "betting", "nude"];
+const I18N = {
+  "en-US": { dir: "ltr", free: "Free for every child", parentSetup: "Parent setup",
+    parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.",
+    parentName: "Parent name", childName: "Child name", className: "Class", childGender: "Child gender",
+    male: "Male", female: "Female", subjects: "Subjects", maths: "Maths", science: "Science",
+    english: "English", urdu: "Urdu", addChild: "Add child", student: "Student",
+    selectStudent: "Select student", language: "Language", ask: "Ask the teacher",
+    speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
+    clearBoard: "Clear whiteboard", scan: "Scan to learn",
+    scanNote: "Scan becomes a lightweight SVG preview. The original photo is not stored.",
+    pageImage: "Page image", iphone: "iPhone PWA install",
+    iphoneNote: "On iPhone, open this website in Safari, tap Share, then Add to Home Screen. It installs like an app and works offline after first load.",
+    footer: "Local lesson prototype. Real AI engine and verified curriculum are not connected yet.",
+    noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
+    assignedFor: "assigned for", teacherRule: "Male student: male teacher. Female student: female teacher.",
+    willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.",
+    required: "Parent, child, class and at least one subject are required.",
+    saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
+    voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.",
+    listenMissing: "Voice recognition is not available in this browser.",
+    askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
+    svgDone: "SVG preview created on this device. Original photo was not stored.",
+    scanFail: "Could not read that image.", checkQ: "Now you try:" },
+  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", parentSetup: "والدین کی ترتیب",
+    parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
+    parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
+    male: "لڑکا", female: "لڑکی", subjects: "مضامین", maths: "ریاضی", science: "سائنس",
+    english: "انگریزی", urdu: "اردو", addChild: "بچہ شامل کریں", student: "طالب علم",
+    selectStudent: "طالب علم منتخب کریں", language: "زبان", ask: "استاد سے پوچھیں",
+    speak: "سوال بولیں", listen: "سنیں", answer: "جواب", whiteboard: "وائٹ بورڈ",
+    clearBoard: "وائٹ بورڈ صاف کریں", scan: "اسکین کر کے سیکھیں",
+    scanNote: "اسکین ہلکی SVG تصویر بن جاتا ہے۔ اصل تصویر محفوظ نہیں ہوتی۔",
+    pageImage: "صفحے کی تصویر", iphone: "آئی فون PWA انسٹال",
+    iphoneNote: "آئی فون پر یہ ویب سائٹ سفاری میں کھولیں، شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔ یہ ایپ جیسی انسٹال ہو جائے گی اور پہلی بار کے بعد آف لائن چلے گی۔",
+    footer: "مقامی سبق کا نمونہ۔ اصل AI انجن اور تصدیق شدہ نصاب ابھی منسلک نہیں ہے۔",
+    noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
+    assignedFor: "کے لیے مقرر ہے", teacherRule: "لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔",
+    willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔",
+    required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔",
+    saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
+    voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔",
+    listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔",
+    askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
+    svgDone: "SVG پیش نظارہ اسی آلے پر بن گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
+    scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:" },
+  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", parentSetup: "ماں پیو دی ترتیب",
+    parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔",
+    parentName: "ماں پیو دا ناں", childName: "بچے دا ناں", className: "جماعت", childGender: "بچے دی جنس",
+    male: "منڈا", female: "کڑی", subjects: "مضمون", maths: "حساب", science: "سائنس",
+    english: "انگریزی", urdu: "اردو", addChild: "بچہ شامل کرو", student: "طالب علم",
+    selectStudent: "طالب علم چنو", language: "زبان", ask: "استاد نوں پچھو",
+    speak: "سوال بولو", listen: "سنو", answer: "جواب", whiteboard: "وائٹ بورڈ",
+    clearBoard: "وائٹ بورڈ صاف کرو", scan: "اسکین کر کے سکھو",
+    scanNote: "اسکین ہلکی SVG تصویر بن جاندا اے۔ اصل تصویر محفوظ نئیں ہوندی۔",
+    pageImage: "صفحے دی تصویر", iphone: "آئی فون PWA انسٹال",
+    iphoneNote: "آئی فون تے ایہہ ویب سائٹ سفاری وچ کھولو، شیئر دباؤ، فیر ہوم اسکرین تے شامل کرو۔ ایہہ ایپ وانگ انسٹال ہو جائے گی تے پہلی وار توں بعد آف لائن چلے گی۔",
+    footer: "مقامی سبق دا نمونہ۔ اصل AI انجن تے تصدیق شدہ نصاب ہالے منسلک نئیں اے۔",
+    noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
+    assignedFor: "لئی مقرر اے", teacherRule: "منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔",
+    willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔",
+    required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔",
+    saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
+    voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔",
+    listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔",
+    askPlaceholder: "مینوں کسر سکھاؤ", whatLearn: "اج تسیں کی سکھنا چاہندے او؟",
+    svgDone: "SVG پیش نظارہ ایسے آلے تے بن گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
+    scanFail: "ایہہ تصویر پڑھی نئیں جا سکی۔", checkQ: "ہن تسیں کوشش کرو:" }
+};
+// Free local lesson chunks (class/subject/chapter labelled). Prototype
+// curriculum stub only; not a verified textbook or real AI engine.
+const LESSONS = [
+  { keys: ["fraction", "کسر"], label: "Class 5 / Maths / Fractions",
+    en: "A fraction is a part of a whole. In 1/2, the bottom number 2 means the whole is divided into 2 equal parts, and the top number 1 means we take 1 part.",
+    ur: "کسر پورے کا ایک حصہ ہوتا ہے۔ 1/2 میں نیچے والا عدد 2 بتاتا ہے کہ پورے کو 2 برابر حصوں میں بانٹا گیا ہے، اور اوپر والا عدد 1 بتاتا ہے کہ ہم نے 1 حصہ لیا ہے۔",
+    pa: "کسر پورے دا اک حصہ ہوندا اے۔ 1/2 وچ تھلے والا عدد 2 دسدا اے کہ پورے نوں 2 برابر حصیاں وچ ونڈیا گیا اے، تے اتے والا عدد 1 دسدا اے کہ اساں 1 حصہ لیا اے۔",
+    check: "3/4 mein neeche wala number kya batata hai?" },
+  { keys: ["addition", "add", "جمع"], label: "Class 3 / Maths / Addition",
+    en: "Addition means joining groups together. 7 + 5: start at 7, count 5 more: 8, 9, 10, 11, 12. So 7 + 5 = 12.",
+    ur: "جمع کا مطلب ہے گروہوں کو ملانا۔ 7 + 5: سات سے شروع کریں، پانچ اور گنیں: 8، 9، 10، 11، 12۔ اس لیے 7 + 5 = 12۔",
+    pa: "جمع دا مطلب اے گروہاں نوں ملانا۔ 7 + 5: ست توں شروع کرو، پنج ہور گنو: 8، 9، 10، 11، 12۔ اس لئی 7 + 5 = 12۔",
+    check: "8 + 6 kitna hota hai?" },
+  { keys: ["photosynthesis", "plant", "پودا"], label: "Class 6 / Science / Plants",
+    en: "Photosynthesis is how green plants make food. Leaves use sunlight, water and air to make food and release oxygen.",
+    ur: "ضیائی تالیف وہ عمل ہے جس سے سبز پودے خوراک بناتے ہیں۔ پتے سورج کی روشنی، پانی اور ہوا استعمال کر کے خوراک بناتے ہیں اور آکسیجن خارج کرتے ہیں۔",
+    pa: "ضیائی تالیف اوہ عمل اے جس نال ہرے پودے خوراک بناندے نیں۔ پتے سورج دی روشنی، پانی تے ہوا ورت کے خوراک بناندے نیں تے آکسیجن کڈھدے نیں۔",
+    check: "Poday ko khorak banane ke liye kya chahiye?" },
+  { keys: ["noun", "grammar", "اسم"], label: "Class 4 / English / Grammar",
+    en: "A noun is the name of a person, place or thing. Examples: Ali, Lahore, book, school.",
+    ur: "اسم کسی شخص، جگہ یا چیز کا نام ہوتا ہے۔ مثالیں: علی، لاہور، کتاب، اسکول۔",
+    pa: "اسم کسے بندے، تھاں یا چیز دا ناں ہوندا اے۔ مثالاں: علی، لاہور، کتاب، اسکول۔",
+    check: "Apne sheher ka naam noun hai ya nahi?" }
+];
+let children = [];
+try { children = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { children = []; }
+function lang() { return $("language").value; }
+function t() { return I18N[lang()] || I18N["en-US"]; }
+function applyLanguage() {
+  const dict = t();
+  document.documentElement.lang = lang().slice(0, 2);
+  document.documentElement.dir = dict.dir;
+  document.querySelectorAll("[data-i18n]").forEach(el => {
+    const k = el.getAttribute("data-i18n");
+    if (dict[k]) el.textContent = dict[k];
+  });
+  $("question").placeholder = dict.askPlaceholder;
+  try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
+  renderStudents(); showTeacher();
+}
+function save() { localStorage.setItem(KEY, JSON.stringify(children)); renderStudents(); }
+function teacherFor(child) {
+  const female = child && child.gender === "female";
+  return female
+    ? { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.1 }
+    : { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.9 };
+}
+function renderStudents() {
+  const s = $("studentSelect"); const keep = s.value; s.innerHTML = "";
+  children.forEach((c, i) => {
+    const o = document.createElement("option"); o.value = i;
+    o.textContent = c.name + " — " + c.className + " — " + teacherFor(c).label;
+    s.appendChild(o);
+  });
+  if (!children.length) {
+    const o = document.createElement("option"); o.textContent = t().noStudent; s.appendChild(o);
+  } else if (keep !== "") s.value = keep;
+}
+function selectedChild() { return children[Number($("studentSelect").value)] || null; }
+function showTeacher() {
+  const c = selectedChild(); const teach = teacherFor(c);
+  $("teacherInfo").textContent = c
+    ? teach.avatar + " " + teach.label + " " + t().assignedFor + " " + c.name
+    : t().teacherRule;
+}
+$("addChild").addEventListener("click", () => {
+  const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
+  const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
+    className: $("className").value.trim(), gender: $("childGender").value, subjects };
+  if (!child.parent || !child.name || !child.className || !subjects.length) {
+    $("setupMsg").textContent = t().required; return;
+  }
+  children.push(child); save(); showTeacher();
+  $("setupMsg").textContent = t().saved;
+});
+function safe(text) { return !blocked.some(w => String(text).toLowerCase().includes(w)); }
+function pickVoice(gender, language) {
+  if (!("speechSynthesis" in window)) return null;
+  const vs = speechSynthesis.getVoices().filter(v =>
+    v.lang && v.lang.toLowerCase().startsWith(language.slice(0, 2)));
+  const hints = gender === "female"
+    ? ["female", "woman", "zira", "samantha", "aria", "jenny"]
+    : ["male", "man", "david", "daniel", "alex", "guy"];
+  return vs.find(v => hints.some(h => v.name.toLowerCase().includes(h))) || vs[0] || null;
+}
+function speak(text) {
+  if (!safe(text)) { $("answer").textContent = t().blockedMsg; return; }
+  $("voiceNote").textContent = "";
+  const teach = teacherFor(selectedChild());
+  // Android WebView bridge (phone TTS). It reports honestly via note if
+  // the language voice is missing; English is never spoken as Urdu/Punjabi.
+  if (window.AndroidTTS && window.AndroidTTS.speak) {
+    if (window.AndroidTTS.speak(text, lang(), teach.pitch) === "missing") {
+      $("voiceNote").textContent = t().voiceMissing;
+    }
+    return;
+  }
+  if (!("speechSynthesis" in window)) { $("voiceNote").textContent = t().voiceMissing; return; }
+  const trySpeak = () => {
+    const v = pickVoice(teach.gender, lang());
+    if (!v && !lang().startsWith("en")) { $("voiceNote").textContent = t().voiceMissing; return; }
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang(); u.pitch = teach.pitch; if (v) u.voice = v;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  };
+  if (speechSynthesis.getVoices().length) trySpeak();
+  else { speechSynthesis.onvoiceschanged = trySpeak; setTimeout(trySpeak, 600); }
+}
+function lessonFor(question) {
+  const q = String(question || "").toLowerCase();
+  return LESSONS.find(l => l.keys.some(k => q.includes(k.toLowerCase()))) || null;
+}
+$("speakBtn").addEventListener("click", () =>
+  speak($("question").value.trim() || t().whatLearn));
+$("answerBtn").addEventListener("click", () => {
+  const q = $("question").value.trim();
+  if (!safe(q)) { $("answer").textContent = t().blockedMsg; return; }
+  const lesson = lessonFor(q);
+  const code = lang().startsWith("ur") ? "ur" : lang().startsWith("pa") ? "pa" : "en";
+  const msg = lesson
+    ? lesson[code] + " " + t().checkQ + " " + lesson.check
+    : t().whatLearn;
+  $("answer").textContent = (lesson ? "[" + lesson.label + "] " : "") + msg;
+  drawBoard(lesson ? lesson.label : "AI Teacher 96");
+  speak(msg);
+});
+$("listenBtn").addEventListener("click", () => {
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { $("answer").textContent = t().listenMissing; return; }
+  const r = new R(); r.lang = lang();
+  r.onresult = e => { $("question").value = e.results[0][0].transcript; };
+  r.start();
+});
+const board = $("board"), ctx = board.getContext("2d");
+ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.strokeStyle = "#0b4f9c";
+let drawing = false;
+function drawBoard(text) {
+  ctx.clearRect(0, 0, board.width, board.height);
+  ctx.fillStyle = "#0b4f9c"; ctx.font = "bold 34px system-ui";
+  ctx.fillText(text, 24, 60);
+}
+function pos(e) {
+  const r = board.getBoundingClientRect();
+  return { x: (e.clientX - r.left) * board.width / r.width,
+           y: (e.clientY - r.top) * board.height / r.height };
+}
+board.addEventListener("pointerdown", e => {
+  drawing = true; const p = pos(e); ctx.beginPath(); ctx.moveTo(p.x, p.y);
+});
+board.addEventListener("pointermove", e => {
+  if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
+});
+board.addEventListener("pointerup", () => drawing = false);
+$("clearBoard").addEventListener("click", () =>
+  ctx.clearRect(0, 0, board.width, board.height));
+$("scanInput").addEventListener("change", e => {
+  const file = e.target.files[0]; if (!file) return;
+  const url = URL.createObjectURL(file); const img = new Image();
+  img.onload = () => {
+    const c = document.createElement("canvas"); c.width = 100; c.height = 140;
+    const x = c.getContext("2d");
+    x.fillStyle = "#fff"; x.fillRect(0, 0, 100, 140);
+    x.drawImage(img, 0, 0, 100, 140);
+    const data = x.getImageData(0, 0, 100, 140).data; let rects = "";
+    for (let yy = 0; yy < 140 && rects.length < 50000; yy++) {
+      let start = -1;
+      for (let xx = 0; xx <= 100; xx++) {
+        const dark = xx < 100 &&
+          (data[(yy * 100 + xx) * 4] + data[(yy * 100 + xx) * 4 + 1] +
+           data[(yy * 100 + xx) * 4 + 2]) < 360;
+        if (dark && start < 0) start = xx;
+        if (!dark && start >= 0) {
+          rects += '<rect x="' + start + '" y="' + yy + '" width="' +
+            (xx - start) + '" height="1" fill="#111827"/>'; start = -1;
+        }
+      }
+    }
+    $("svgPreview").innerHTML =
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 140" role="img" ' +
+      'aria-label="Scanned page SVG preview"><rect width="100" height="140" fill="#fff"/>' +
+      rects + "</svg>";
+    $("scanMsg").textContent = t().svgDone;
+    URL.revokeObjectURL(url); e.target.value = "";
+  };
+  img.onerror = () => { $("scanMsg").textContent = t().scanFail; URL.revokeObjectURL(url); };
+  img.src = url;
+});
+$("studentSelect").addEventListener("change", showTeacher);
+$("childGender").addEventListener("change", () => {
+  $("teacherInfo").textContent = $("childGender").value === "female"
+    ? "👩‍🏫 " + t().willAssignFemale : "👨‍🏫 " + t().willAssignMale;
+});
+$("language").addEventListener("change", applyLanguage);
+// Restore saved language before first render: refresh must not reset to
+// English until the user changes it.
+try {
+  const savedLang = localStorage.getItem(LANG_KEY);
+  if (savedLang && I18N[savedLang]) $("language").value = savedLang;
+} catch (e) {}
+applyLanguage();
+if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+  navigator.serviceWorker.register("sw.js").catch(() => {});
+}
