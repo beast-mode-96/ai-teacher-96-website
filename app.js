@@ -3038,7 +3038,7 @@ function renderAuthBar() {
 }
 function nextAfterAuth() {
   const next = new URLSearchParams(location.search).get("next");
-  return window.AT96Auth ? window.AT96Auth.safeNext(next) : "lessons.html";
+  return window.AT96Auth ? window.AT96Auth.safeNext(next) : "index.html";
 }
 on("loginForm", "submit", async ev => {
   ev.preventDefault();
