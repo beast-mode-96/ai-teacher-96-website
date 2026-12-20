@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=6">
+<link rel="stylesheet" href="theme.css?v=7">
 <link rel="manifest" href="manifest.webmanifest"></head>
 <body><header class="topbar"><strong>AI Teacher 96</strong><span data-i18n="free">Free for every child</span></header>
 <main>
@@ -19,8 +19,8 @@
 <label><span data-i18n="childName">Child name</span><input id="childName"></label>
 <label><span data-i18n="className">Class</span><input id="className" placeholder="Class 5"></label>
 <label><span data-i18n="childGender">Child gender</span><select id="childGender"><option value="male" data-i18n="male">Male</option><option value="female" data-i18n="female">Female</option></select></label>
-<label><span data-i18n="teacherGender">Teacher</span><select id="teacherGender"><option value="male" data-i18n="maleTeacher">Male teacher</option><option value="female" data-i18n="femaleTeacher">Female teacher</option></select></label>
-<p data-i18n="teacherChangeNote">Default matches the child. Parents can change the teacher anytime.</p>
+<label><span data-i18n="teacherGender">Teacher</span><select id="teacherGender"><option value="" data-i18n="chooseTeacher">Choose teacher</option><option value="male" data-i18n="maleTeacher">Male teacher</option><option value="female" data-i18n="femaleTeacher">Female teacher</option></select></label>
+<p data-i18n="teacherChangeNote">No default. Parents choose the teacher and can change anytime.</p>
 <p id="teacherInfo" role="status"></p>
 <fieldset><legend data-i18n="subjects">Subjects</legend><div class="subjects">
 <label><input type="checkbox" class="subject" value="Maths"><span data-i18n="maths">Maths</span></label>
@@ -33,7 +33,7 @@
 <div class="row"><button id="enrolVoiceBtn" type="button" data-i18n="enrolVoice">Child: repeat phrase to enrol voice</button></div></section>
 <section class="card"><h2 data-i18n="student">Student</h2>
 <label><span data-i18n="selectStudent">Select student</span><select id="studentSelect"></select></label>
-<label><span data-i18n="parentTeacherSetting">Parent setting: teacher for selected student</span><select id="teacherGenderChange"><option value="male" data-i18n="maleTeacher">Male teacher</option><option value="female" data-i18n="femaleTeacher">Female teacher</option></select></label>
+<label><span data-i18n="parentTeacherSetting">Parent setting: teacher for selected student</span><select id="teacherGenderChange"><option value="" data-i18n="chooseTeacher">Choose teacher</option><option value="male" data-i18n="maleTeacher">Male teacher</option><option value="female" data-i18n="femaleTeacher">Female teacher</option></select></label>
 <label><span data-i18n="language">Language</span><select id="language">
 <option value="en-US">English</option><option value="ur-PK">اردو</option>
 <option value="pa-PK">پنجابی شاہ مکھی</option></select></label>
@@ -72,4 +72,4 @@
 <li data-i18n="value9">Voice recognition only. No face or photo recognition.</li></ul></section>
 <section class="card"><button id="installApp" class="wide" type="button" data-i18n="installApp">Install app</button><p id="installMsg" role="status"></p></section>
 </main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
-<script src="app.js?v=6"></script></body></html>
+<script src="app.js?v=7"></script></body></html>

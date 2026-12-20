@@ -38,9 +38,9 @@ const I18N = {
     evalSaved: "Evaluation saved on this device.", pickStudentFirst: "Select a student first.", phraseCheck: "Account phrase (test / parent-teacher meeting)", checkPhrase: "Check phrase + parent voice 96", accountPhrase: "Account phrase", phraseOriginal: "Phrase matched: original account. Parent voice verification by 96 is still pending, not connected yet.", phraseWrong: "Phrase did not match: not the original account.", speakPhrase: "Parent: speak the phrase", phraseHeard: "Heard", voiceEnrolNote: "Child voice is added only here in parent profile settings, verified by repeating the phrase. No face/photo, no audio stored.", enrolVoice: "Child: repeat phrase to enrol voice", voiceEnrolled: "Child voice enrolled on this device. No audio stored.",
     footer: "Local lesson prototype. Real AI engine and verified curriculum are not connected yet.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
-    assignedFor: "assigned for", teacherRule: "Default: male student, male teacher; female student, female teacher. Parents can change anytime.",
+    assignedFor: "assigned for", teacherRule: "No default teacher. Parents choose male or female teacher for each child and can change anytime.", chooseTeacher: "Choose teacher", chooseTeacherRequired: "Parent must choose male or female teacher.",
     teacherGender: "Teacher", parentTeacherSetting: "Parent setting: teacher for selected student",
-    teacherChangeNote: "Default matches the child. Parents can change the teacher anytime.", teacherChanged: "Teacher changed and saved on this device.",
+    teacherChangeNote: "No default. Parents choose the teacher and can change anytime.", teacherChanged: "Teacher changed and saved on this device.",
     willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.",
     required: "Parent, child, class and at least one subject are required.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
@@ -83,9 +83,9 @@ const I18N = {
     evalSaved: "تشخیص اسی آلے پر محفوظ ہو گئی۔", pickStudentFirst: "پہلے طالب علم منتخب کریں۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / والدین استاد ملاقات)", checkPhrase: "فقرہ + والدین آواز 96 جانچیں", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ ہے۔ 96 سے والدین آواز تصدیق ابھی باقی ہے، منسلک نہیں ہے۔", phraseWrong: "فقرہ نہیں ملا: اصل اکاؤنٹ نہیں ہے۔", speakPhrase: "والدین: فقرہ بول کر دہرائیں", phraseHeard: "سنا گیا", voiceEnrolNote: "بچے کی آواز صرف یہاں والدین پروفائل سیٹنگز میں شامل ہوگی، فقرہ دہرا کر تصدیق ہوگی۔ چہرہ/تصویر نہیں، آواز محفوظ نہیں ہوتی۔", enrolVoice: "بچہ: فقرہ دہرا کر آواز شامل کریں", voiceEnrolled: "بچے کی آواز اسی آلے پر شامل ہو گئی۔ آواز محفوظ نہیں ہوئی۔",
     footer: "مقامی سبق کا نمونہ۔ اصل AI انجن اور تصدیق شدہ نصاب ابھی منسلک نہیں ہے۔",
     noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
-    assignedFor: "کے لیے مقرر ہے", teacherRule: "پہلے سے: لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔ والدین کبھی بھی بدل سکتے ہیں۔",
+    assignedFor: "کے لیے مقرر ہے", teacherRule: "کوئی پہلے سے مقرر استاد نہیں ہے۔ والدین ہر بچے کے لیے مرد یا خاتون استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", chooseTeacher: "استاد منتخب کریں", chooseTeacherRequired: "والدین کو مرد یا خاتون استاد منتخب کرنا ضروری ہے۔",
     teacherGender: "استاد", parentTeacherSetting: "والدین کی ترتیب: منتخب طالب علم کا استاد",
-    teacherChangeNote: "پہلے سے بچے کے مطابق ہے۔ والدین استاد کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
+    teacherChangeNote: "کوئی پہلے سے مقرر نہیں ہے۔ والدین استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔",
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
@@ -128,9 +128,9 @@ const I18N = {
     evalSaved: "تشخیص ایسے آلے تے محفوظ ہو گئی۔", pickStudentFirst: "پہلاں طالب علم چنو۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / ماں پیو استاد ملاقات)", checkPhrase: "فقرہ + ماں پیو آواز 96 جانچو", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ اے۔ 96 نال ماں پیو آواز تصدیق ہالے باقی اے، منسلک نئیں اے۔", phraseWrong: "فقرہ نئیں ملیا: اصل اکاؤنٹ نئیں اے۔", speakPhrase: "ماں پیو: فقرہ بول کے دہراؤ", phraseHeard: "سنیا گیا", voiceEnrolNote: "بچے دی آواز صرف ایتھے ماں پیو پروفائل سیٹنگز وچ شامل ہووے گی، فقرہ دہرا کے تصدیق ہووے گی۔ چہرہ/تصویر نئیں، آواز محفوظ نئیں ہوندی۔", enrolVoice: "بچہ: فقرہ دہرا کے آواز شامل کرو", voiceEnrolled: "بچے دی آواز ایسے آلے تے شامل ہو گئی۔ آواز محفوظ نئیں ہوئی۔",
     footer: "مقامی سبق دا نمونہ۔ اصل AI انجن تے تصدیق شدہ نصاب ہالے منسلک نئیں اے۔",
     noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
-    assignedFor: "لئی مقرر اے", teacherRule: "پہلاں توں: منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔ ماں پیو کدے وی بدل سکدے نیں۔",
+    assignedFor: "لئی مقرر اے", teacherRule: "کوئی پہلاں توں مقرر استاد نئیں اے۔ ماں پیو ہر بچے لئی مرد یا خاتون استاد خود چنن تے کدے وی بدل سکدے نیں۔", chooseTeacher: "استاد چنو", chooseTeacherRequired: "ماں پیو نوں مرد یا خاتون استاد چننا ضروری اے۔",
     teacherGender: "استاد", parentTeacherSetting: "ماں پیو دی ترتیب: چنے طالب علم دا استاد",
-    teacherChangeNote: "پہلاں توں بچے دے مطابق اے۔ ماں پیو استاد کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
+    teacherChangeNote: "کوئی پہلاں توں مقرر نئیں اے۔ ماں پیو استاد خود چنن تے کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔",
     required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
@@ -182,18 +182,19 @@ function applyLanguage() {
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(children)); renderStudents(); }
 function teacherFor(child) {
+  // No default: only the parent's explicit male/female choice counts.
+  // Child gender never decides the teacher (Sultan, 2026-12-20).
   const chosen = child && (child.teacherGender === "male" || child.teacherGender === "female")
-    ? child.teacherGender : child && child.gender;
-  const female = chosen === "female";
-  return female
-    ? { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.1 }
-    : { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.9 };
+    ? child.teacherGender : "";
+  if (chosen === "female") return { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.1 };
+  if (chosen === "male") return { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.9 };
+  return null;
 }
 function renderStudents() {
   const s = $("studentSelect"); const keep = s.value; s.innerHTML = "";
   children.forEach((c, i) => {
     const o = document.createElement("option"); o.value = i;
-    o.textContent = c.name + " — " + c.className + " — " + teacherFor(c).label;
+    o.textContent = c.name + " — " + c.className + " — " + (teacherFor(c) ? teacherFor(c).label : t().chooseTeacher);
     s.appendChild(o);
   });
   if (!children.length) {
@@ -203,10 +204,10 @@ function renderStudents() {
 function selectedChild() { return children[Number($("studentSelect").value)] || null; }
 function showTeacher() {
   const c = selectedChild(); const teach = teacherFor(c);
-  $("teacherInfo").textContent = c
+  $("teacherInfo").textContent = c && teach
     ? teach.avatar + " " + teach.label + " " + t().assignedFor + " " + c.name
-    : t().teacherRule;
-  $("teacherGenderChange").value = teach.gender;
+    : c ? t().chooseTeacherRequired : t().teacherRule;
+  $("teacherGenderChange").value = teach ? teach.gender : "";
   $("teacherGenderChange").disabled = !c;
 }
 $("addChild").addEventListener("click", () => {
@@ -216,6 +217,9 @@ $("addChild").addEventListener("click", () => {
     teacherGender: $("teacherGender").value, parent96Account: $("parent96Account").value.trim(), subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString(), accountPhrase: makePhrase($("parentName").value.trim() + "|" + $("childName").value.trim() + "|" + $("className").value.trim()) };
   if (!child.parent || !child.name || !child.className || !subjects.length) {
     $("setupMsg").textContent = t().required; return;
+  }
+  if (child.teacherGender !== "male" && child.teacherGender !== "female") {
+    $("setupMsg").textContent = t().chooseTeacherRequired; return;
   }
   children.push(child); save(); showTeacher();
   $("setupMsg").textContent = t().saved;
@@ -233,7 +237,7 @@ function pickVoice(gender, language) {
 function speak(text) {
   if (!safe(text)) { $("answer").textContent = t().blockedMsg; return; }
   $("voiceNote").textContent = "";
-  const teach = teacherFor(selectedChild());
+  const teach = teacherFor(selectedChild()) || { gender: "", pitch: 1 };
   // Android WebView bridge (phone TTS). It reports honestly via note if
   // the language voice is missing; English is never spoken as Urdu/Punjabi.
   if (window.AndroidTTS && window.AndroidTTS.speak) {
@@ -336,18 +340,15 @@ $("scanInput").addEventListener("change", e => {
   img.src = url;
 });
 $("studentSelect").addEventListener("change", showTeacher);
-$("childGender").addEventListener("change", () => {
-  // Default stays gender-matched; parent may then pick either teacher.
-  $("teacherGender").value = $("childGender").value;
-  $("teacherInfo").textContent = $("childGender").value === "female"
-    ? "👩‍🏫 " + t().willAssignFemale : "👨‍🏫 " + t().willAssignMale;
-});
+// Child gender never sets the teacher: no default (Sultan, 2026-12-20).
+// The parent explicitly chooses male or female teacher per child.
 $("teacherGender").addEventListener("change", () => {
   $("teacherInfo").textContent = $("teacherGender").value === "female"
     ? "👩‍🏫 " + t().willAssignFemale : "👨‍🏫 " + t().willAssignMale;
 });
 $("teacherGenderChange").addEventListener("change", () => {
   const c = selectedChild(); if (!c) return;
+  if ($("teacherGenderChange").value !== "male" && $("teacherGenderChange").value !== "female") return;
   c.teacherGender = $("teacherGenderChange").value;
   save(); showTeacher();
   $("setupMsg").textContent = t().teacherChanged;
