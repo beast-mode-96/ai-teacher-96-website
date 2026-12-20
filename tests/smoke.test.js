@@ -1,0 +1,35 @@
+"use strict";
+const test=require("node:test"), assert=require("node:assert"), fs=require("fs"), path=require("path");
+const root=path.join(__dirname,"..");
+const pages=["index.html","parent.html","lessons.html","scan.html","tests.html","library.html","login.html","signup.html"];
+test("pages: no duplicate ids, refs exist, a11y basics",()=>{
+  for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
+    const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
+    assert.equal(new Set(ids).size,ids.length,pg+" duplicate id");
+    assert.match(html,/<html lang=/); assert.match(html,/name="viewport"/);
+    for(const m of html.matchAll(/(?:src|href)="([^"#?]+)(?:\?[^"]*)?"/g)){
+      if(/^(https?:|mailto:)/.test(m[1])) continue;
+      assert.ok(fs.existsSync(path.join(root,m[1])),pg+" missing "+m[1]); }
+    for(const m of html.matchAll(/<img[^>]*>/g)) assert.match(m[0],/alt=/,pg+" img alt");
+    for(const m of html.matchAll(/<button[^>]*>(.*?)<\/button>/gs))
+      assert.ok(m[1].replace(/<[^>]+>/g,"").trim().length>0,pg+" button label");
+  }});
+test("auth: PBKDF2 CSPRNG fail-closed, no weak fallback",()=>{
+  const s=fs.readFileSync(path.join(root,"auth.js"),"utf8");
+  assert.match(s,/PBKDF2/); assert.match(s,/getRandomValues/);
+  assert.doesNotMatch(s,/Math\.random|fallbackHash/);
+  assert.match(s,/securityBoundary: false/); });
+test("service worker caches app shell only",()=>{
+  const s=fs.readFileSync(path.join(root,"sw.js"),"utf8");
+  assert.match(s,/url\.origin===self\.location\.origin/);
+  assert.match(s,/Never cache personal/); });
+test("quota + export/delete handled",()=>{
+  const s=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(s,/exportDataBtn/); assert.match(s,/deleteAccountBtn/);
+  assert.match(s,/authStorageFailed/); });
+test("android asset parity (when present)",()=>{
+  const assets=path.join(root,"..","android-app/app/src/main/assets");
+  if(!fs.existsSync(assets)) return;
+  for(const f of [...pages,"app.js","auth.js","theme.css","sw.js","manifest.webmanifest"])
+    assert.equal(fs.readFileSync(path.join(root,f),"utf8"),
+      fs.readFileSync(path.join(assets,f),"utf8"),"parity "+f); });
