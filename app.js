@@ -38,7 +38,7 @@ const I18N = {
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
     voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.", voiceGenderFallback: "This phone has no matching male/female voice for this language, so pitch is adjusted instead. Install a matching voice in phone settings for a real male/female teacher voice.",
     listenMissing: "Voice recognition is not available in this browser.", listening: "Listening… speak now.",
-    askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
+    askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?", bigListen: "▶ Listen and learn", micAsk: "🎤 Ask by voice", easyNote: "Easy: press the big button. The teacher will speak.", urduRecorded: "Urdu recorded voice is playing.",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
   "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔ سبق شروع کرنے سے استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"والدین، یہاں سے شروع کریں", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"والدین یہاں لاگ ان کریں۔ استاد والا صفحہ سب کے لیے کھلا ہے؛ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری لاگ ان کے بعد کھلیں گے۔ اکاؤنٹ صرف اسی فون/براؤزر میں رہتا ہے۔", signupNote:"والدین مفت سائن اپ کریں۔ کوئی فیس نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"استاد والا صفحہ سب کے لیے کھلا ہے۔ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری والدین کے سائن اپ/لاگ ان کے بعد کھلیں گے۔", welcome:"خوش آمدید", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
@@ -72,9 +72,9 @@ const I18N = {
     willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔", teacherTalking: "استاد بول رہے ہیں", teacherSilent: "استاد خاموش ہیں", talkingFaceNote: "متحرک استاد کا چہرہ: آواز کے ساتھ منہ ہلتا ہے، خاموشی پر رک جاتا ہے۔ بھاری ویڈیو نہیں ہے۔",
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔", deleteChild:"منتخب بچہ حذف کریں", duplicateChild:"یہ بچہ پہلے سے شامل ہے۔", invalidClass:"جماعت 1 سے 12 تک ہو۔", answerAll:"پہلے ہر سوال کا جواب دیں۔", parentPhraseFirst:"والد/والدہ: پہلے اکاؤنٹ فقرہ لکھیں یا بولیں، پھر ٹیسٹ شروع کریں۔", fileTooBig:"تصویر بہت بڑی ہے یا تصویر نہیں ہے۔ چھوٹی تصویر منتخب کریں۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
-    voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔", voiceGenderFallback: "اس فون میں اس زبان کی ملتی جلتی مرد/عورت آواز نہیں ہے، اس لیے آواز کا اتار چڑھاؤ بدلا گیا ہے۔ اصل مرد/عورت استاد آواز کے لیے فون سیٹنگز میں ملتی آواز انسٹال کریں۔",
+    voiceMissing: "اس سوال کی ریکارڈ شدہ آواز نہیں ہے۔ متن پڑھیں، یا سبق منتخب کر کے بڑا بٹن دبائیں، استاد اردو میں بولے گا۔", voiceGenderFallback: "اس فون میں اس زبان کی ملتی جلتی مرد/عورت آواز نہیں ہے، اس لیے آواز کا اتار چڑھاؤ بدلا گیا ہے۔ اصل مرد/عورت استاد آواز کے لیے فون سیٹنگز میں ملتی آواز انسٹال کریں۔",
     listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔", listening: "سن رہا ہے… اب بولو۔",
-    askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
+    askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟", bigListen: "▶ سنیں اور سیکھیں", micAsk: "🎤 بول کر پوچھیں", easyNote: "آسان ہے: بڑا بٹن دبائیں، استاد اردو میں بولے گا۔ فون میں اردو آواز ہونا ضروری نہیں۔", urduRecorded: "اردو ریکارڈ شدہ آواز چل رہی ہے۔",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
   "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", teacherPage:"استاد", lessons:"طالب علم دے سبق", lessonsNote:"موضوع چنو۔ سبق شروع کرن نال استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کرو", allSubjects:"سارے مضمون", doneTopic:"ہو گیا", progressTopics:"مکمل موضوع", myClass:"میری جماعت", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"ماں پیو، ایتھوں شروع کرو", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"ماں پیو ایتھے لاگ ان کرن۔ استاد والا صفحہ سب لئی کھلا اے؛ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری لاگ ان توں بعد کھلن گے۔ اکاؤنٹ صرف ایسے فون/براؤزر وچ رہندا اے۔", signupNote:"ماں پیو مفت سائن اپ کرن۔ کوئی فیس نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"استاد والا صفحہ سب لئی کھلا اے۔ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری ماں پیو دے سائن اپ/لاگ ان توں بعد کھلن گے۔", welcome:"جی آیاں نوں", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
@@ -110,7 +110,7 @@ const I18N = {
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
     voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔", voiceGenderFallback: "ایس فون وچ ایس زبان دی ملدی مرد/عورت آواز نئیں اے، ایس لئی آواز دا اتار چڑھاؤ بدلیا گیا اے۔ اصل مرد/عورت استاد آواز لئی فون سیٹنگز وچ ملدی آواز انسٹال کرو۔",
     listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔", listening: "سن رہیا اے… ہن بولو۔",
-    askPlaceholder: "مینوں کسر سکھاؤ", whatLearn: "اج تسیں کی سکھنا چاہندے او؟",
+    askPlaceholder: "مینوں کسر سکھاؤ", whatLearn: "اج تسیں کی سکھنا چاہندے او؟", bigListen: "▶ سنو تے سکھو", micAsk: "🎤 بول کے پچھو", easyNote: "سوکھا اے: وڈا بٹن دباؤ، استاد بولے گا۔", urduRecorded: "اردو ریکارڈ شدہ آواز چل رہی اے۔",
     webpDone: "WebP اسکین ایسے آلے تے محفوظ ہو گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
     scanFail: "ایہہ تصویر پڑھی نئیں جا سکی۔", checkQ: "ہن تسیں کوشش کرو:", ocrDone: "مفت مقامی OCR نے ایسے آلے تے صفحہ پڑھ لیا۔ متن جانچ لو۔" }
 };
@@ -2221,7 +2221,41 @@ function pickVoice(gender, language) {
   // Only an opposite-gender voice exists: use it pitch-shifted, honest note.
   return { voice: vs[0]||null, fallback: !!vs.length };
 }
-function speak(text) {
+// Recorded Urdu pack (Sultan 2026-12-20: Urdu voice not working, method
+// too tough): 44 lessons + 9 phrases, free gTTS like FirstStep96, embedded
+// in audio-ur.js, lazy-loaded only for Urdu, plays offline. No phone
+// Urdu voice install needed. Fallback is a clear simple note, never
+// English pretending to be Urdu.
+let urduAudioPromise=null, currentAudio=null;
+function loadUrduAudio(){
+  if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
+  if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=39";
+    sc.onload=()=>res(window.AT96_AUDIO_UR||null);
+    sc.onerror=()=>res(null); document.head.appendChild(sc); });
+  return urduAudioPromise;
+}
+async function playRecordedUrdu(key){
+  const pack=await loadUrduAudio();
+  if(!pack || !pack[key]) return false;
+  try{
+    if(currentAudio){ currentAudio.pause(); }
+    if("speechSynthesis" in window) speechSynthesis.cancel();
+    currentAudio=new Audio(pack[key]);
+    currentAudio.onplay=()=>setTalking(true);
+    currentAudio.onended=()=>setTalking(false);
+    currentAudio.onerror=()=>setTalking(false);
+    await currentAudio.play();
+    if($("voiceNote")) $("voiceNote").textContent=t().urduRecorded;
+    return true;
+  }catch(e){ setTalking(false); return false; }
+}
+function speak(text, recordedKey) {
+  if(lang().startsWith("ur") && recordedKey){
+    playRecordedUrdu(recordedKey).then(ok=>{
+      if(!ok && $("voiceNote")) $("voiceNote").textContent=t().voiceMissing; });
+    return;
+  }
   if (!safe(text)) { if($("answer")) $("answer").textContent = t().blockedMsg; return; }
   if($("voiceNote")) $("voiceNote").textContent = "";
   const teach = teacherFor(selectedChild()) || { gender: "", pitch: 1, rate: 0.95 };
@@ -2279,7 +2313,7 @@ function mediaAllowed(media) {
 on("question","keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("answerBtn").click();}});
 on("speakBtn","click", () =>
   speak($("question").value.trim() || t().whatLearn));
-on("answerBtn","click", () => {
+function answerQuestion() {
   const q = $("question").value.trim();
   if (!safe(q)) { $("answer").textContent = t().blockedMsg; return; }
   const lesson = lessonFor(q);
@@ -2299,7 +2333,22 @@ on("answerBtn","click", () => {
       sc.history.push({ date: new Date().toISOString(), topic: lesson.topic, subject: lesson.subject });
     sc.history=sc.history.slice(-500); save(); }
   drawBoard(lesson ? lesson.label : "AI Teacher 96");
-  speak(msg);
+  // Urdu: recorded lesson voice. English/Punjabi: phone voice as before.
+  if(lang().startsWith("ur")) speak(msg, lesson ? lesson.id : "phrase-not-covered");
+  else speak(msg);
+}
+on("answerBtn","click", answerQuestion);
+// ONE big button flow (Sultan: method too tough): press it, teacher speaks.
+// Empty question = greeting/what-to-learn; typed/matched = lesson answer.
+on("bigListenBtn","click", () => {
+  const q = $("question") ? $("question").value.trim() : "";
+  if(!q){
+    if($("answer")) $("answer").textContent = t().whatLearn;
+    if(lang().startsWith("ur")) speak(t().whatLearn, "phrase-greeting");
+    else speak(t().whatLearn);
+    return;
+  }
+  answerQuestion();
 });
 on("listenBtn","click", () => {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -2307,7 +2356,8 @@ on("listenBtn","click", () => {
   const r = new R(); r.lang = lang();
   if ($("voiceNote")) $("voiceNote").textContent = t().listening;
   r.onresult = e => { $("question").value = e.results[0][0].transcript;
-    if ($("voiceNote")) $("voiceNote").textContent = ""; };
+    if ($("voiceNote")) $("voiceNote").textContent = "";
+    answerQuestion(); }; // heard it -> teacher answers, no extra tap
   r.onerror = () => { if ($("voiceNote")) $("voiceNote").textContent = "";
     $("answer").textContent = t().listenMissing; };
   r.onend = () => { if ($("voiceNote") && $("voiceNote").textContent === t().listening)

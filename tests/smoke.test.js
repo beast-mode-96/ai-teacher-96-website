@@ -92,3 +92,17 @@ test("only necessary parent verifications",()=>{
   assert.doesNotMatch(app,/on\("verify96Btn"|on\("phraseBtn"|on\("voiceVerifyBtn"|no96Account/);
   assert.match(tests,/id="phraseInput"/); assert.match(tests,/id="phraseSpeakBtn"/);
   assert.match(app,/parentPhraseFirst/); });
+test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method)",()=>{
+  const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
+  assert.match(app,/audio-ur\.js\?v=39/);
+  assert.equal((app.match(/bigListen:/g)||[]).length,3);
+  const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
+  const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
+  const lessons=[...app.matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]);
+  assert.equal(lessons.length,44);
+  for(const id of lessons) assert.ok(data[id]&&data[id].startsWith("data:audio/ogg"),"urdu audio "+id);
+  assert.equal(Object.keys(data).filter(k=>k.startsWith("phrase-")).length,9);
+  assert.equal(Object.keys(data).length,53); });
