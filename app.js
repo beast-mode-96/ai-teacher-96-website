@@ -39,7 +39,7 @@ const I18N = {
     required: "Parent, child, class and at least one subject are required.", deleteChild:"Delete selected child", duplicateChild:"This child is already added.", invalidClass:"Class must be 1 to 12.", answerAll:"Answer every question first.", parentPhraseFirst:"Parent: write or speak the account phrase first, then start the test.", fileTooBig:"Photo is too large or not an image. Choose a smaller image.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
     voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.",
-    listenMissing: "Voice recognition is not available in this browser.",
+    listenMissing: "Voice recognition is not available in this browser.", listening: "Listening… speak now.",
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
@@ -77,7 +77,7 @@ const I18N = {
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔", deleteChild:"منتخب بچہ حذف کریں", duplicateChild:"یہ بچہ پہلے سے شامل ہے۔", invalidClass:"جماعت 1 سے 12 تک ہو۔", answerAll:"پہلے ہر سوال کا جواب دیں۔", parentPhraseFirst:"والد/والدہ: پہلے اکاؤنٹ فقرہ لکھیں یا بولیں، پھر ٹیسٹ شروع کریں۔", fileTooBig:"تصویر بہت بڑی ہے یا تصویر نہیں ہے۔ چھوٹی تصویر منتخب کریں۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
     voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔",
-    listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔",
+    listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔", listening: "سن رہا ہے… اب بولو۔",
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
@@ -115,7 +115,7 @@ const I18N = {
     required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔", deleteChild:"چنیا بچہ مٹاؤ", duplicateChild:"ایہہ بچہ پہلاں توں شامل اے۔", invalidClass:"جماعت 1 توں 12 تک ہووے۔", answerAll:"پہلاں ہر سوال دا جواب دیو۔", parentPhraseFirst:"ماں پیو: پہلاں اکاؤنٹ فقرہ لکھو یا بولو، فیر ٹیسٹ شروع کرو۔", fileTooBig:"تصویر بہت وڈی اے یا تصویر نئیں اے۔ چھوٹی تصویر چنو۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
     voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔",
-    listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔",
+    listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔", listening: "سن رہیا اے… ہن بولو۔",
     askPlaceholder: "مینوں کسر سکھاؤ", whatLearn: "اج تسیں کی سکھنا چاہندے او؟",
     webpDone: "WebP اسکین ایسے آلے تے محفوظ ہو گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
     scanFail: "ایہہ تصویر پڑھی نئیں جا سکی۔", checkQ: "ہن تسیں کوشش کرو:", ocrDone: "مفت مقامی OCR نے ایسے آلے تے صفحہ پڑھ لیا۔ متن جانچ لو۔" }
@@ -2285,9 +2285,15 @@ on("listenBtn","click", () => {
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
   if (!R) { $("answer").textContent = t().listenMissing; return; }
   const r = new R(); r.lang = lang();
-  r.onresult = e => { $("question").value = e.results[0][0].transcript; };
-  r.onerror = () => { $("answer").textContent = t().listenMissing; };
-  try { r.start(); } catch(e){ $("answer").textContent = t().listenMissing; }
+  if ($("voiceNote")) $("voiceNote").textContent = t().listening;
+  r.onresult = e => { $("question").value = e.results[0][0].transcript;
+    if ($("voiceNote")) $("voiceNote").textContent = ""; };
+  r.onerror = () => { if ($("voiceNote")) $("voiceNote").textContent = "";
+    $("answer").textContent = t().listenMissing; };
+  r.onend = () => { if ($("voiceNote") && $("voiceNote").textContent === t().listening)
+    $("voiceNote").textContent = ""; };
+  try { r.start(); } catch(e){ if ($("voiceNote")) $("voiceNote").textContent = "";
+    $("answer").textContent = t().listenMissing; }
 });
 const board = $("board"), ctx = board ? board.getContext("2d") : null;
 if (ctx) { ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.strokeStyle = "#0b4f9c"; }
@@ -2841,6 +2847,9 @@ function nextEvalDue(c) {
   return new Date(base + 14 * 86400000).toISOString().slice(0, 10);
 }
 function showRecap() { showPhrase();
+  // Recap box lives on Tests page only; student change on Teacher page
+  // must not crash (Sultan button check 2026-12-20).
+  if (!$("recapBox") || !$("testMsg")) return;
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
   const r = recapFor(c);

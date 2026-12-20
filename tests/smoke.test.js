@@ -52,3 +52,13 @@ test("Teacher first clean: no top welcome/install clutter logged in",()=>{
   assert.doesNotMatch(app,/authWho|accountPhraseBar|homeStudentBtn/);
   const parent=fs.readFileSync(path.join(root,"parent.html"),"utf8");
   assert.match(parent,/accountPhraseBox/); });
+
+test("Teacher buttons wired + recap guard (Sultan button check)",()=>{
+  const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  for(const id of ["speakBtn","listenBtn","answerBtn","clearBoard","studentSelect","language","teacherGenderChange","installApp"])
+    assert.match(idx,new RegExp('id="'+id+'"'),"missing "+id);
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  for(const id of ["speakBtn","listenBtn","answerBtn","clearBoard","studentSelect","language","teacherGenderChange","installApp"])
+    assert.match(app,new RegExp('on\\("'+id+'"'),"unwired "+id);
+  assert.match(app,/if \(!\$\("recapBox"\) \|\| !\$\("testMsg"\)\) return;/);
+  assert.equal((app.match(/listening:/g)||[]).length,3); });
