@@ -1,7 +1,7 @@
 "use strict";
 /* AI Teacher 96 simple local parent account (Sultan, 2026-12-20).
-   Home/Teacher page is public (main). Core values are private in
-every project (Sultan). Every other page opens only
+   Home/Teacher page is public (main). Core values are private
+internal only, no page (Sultan). Every other page opens only
    after signup/login. No MSR 4096 (Sultan removed it: zyada ho
    jayega). Account + session stay in this phone/browser only; no
    server memory, no money. Password is stored only as a salted
@@ -11,7 +11,7 @@ every project (Sultan). Every other page opens only
   var SESSION_KEY = "aiTeacher96.session.v1";
   var PUBLIC_PAGES = ["index.html", "login.html", "signup.html", ""];
   var PROTECTED_PAGES = ["parent.html", "lessons.html", "scan.html",
-    "tests.html", "library.html", "values.html"];
+    "tests.html", "library.html"];
   var PHRASE_WORDS = ["sun", "moon", "book", "star", "river", "garden",
     "light", "friend", "school", "hope", "peace", "brave"];
 
