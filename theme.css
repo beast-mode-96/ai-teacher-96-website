@@ -253,7 +253,3 @@ footer{
   .bottomNav a{flex:1 0 auto;text-align:center;text-decoration:none;color:#bcd9f7;font-weight:800;font-size:.8rem;padding:.55rem .6rem;border-radius:12px;white-space:nowrap}
   .bottomNav a.active{background:var(--orange);color:#fff}
 }
-.authCard{border-top:8px solid var(--navy);max-width:720px;margin:0 auto;width:100%}
-.authBtn{display:grid;place-items:center;text-align:center;text-decoration:none;background:var(--orange);color:#fff;font-weight:900;font-size:1.05rem;border-radius:16px;padding:1rem;min-height:60px;box-shadow:0 5px 0 var(--orange-dark)}
-.authBtn:hover{filter:brightness(1.06)}
-.pcLogin{border-top-color:var(--navy)} .pcSignup{border-top-color:var(--teal)}
