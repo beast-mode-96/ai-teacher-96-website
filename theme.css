@@ -1,4 +1,4 @@
-/* AI Teacher 96 — one theme for every screen.
+/* AI Teacher 96 — app-first, one theme for every screen. Bottom nav, clean screens, phone size priority, no website clutter (Sultan, 2026-12-20).
    Phone first, children friendly, professional. Logical properties keep
    Urdu / Punjabi Shahmukhi (RTL) correct without a second stylesheet. */
 :root{
@@ -41,7 +41,7 @@ body{
 @media(max-width:480px){.freeBadge{display:none}}
 
 /* ---------- layout ---------- */
-main{max-width:1060px; margin:0 auto; padding:1rem .9rem 2rem; display:grid; gap:1.1rem}
+main{max-width:860px; margin:0 auto; padding:1rem .9rem 6.5rem; display:grid; gap:1.1rem}
 .quickNav{
   display:flex; gap:.5rem; overflow-x:auto; padding:.15rem .1rem .35rem;
   scrollbar-width:none;
@@ -245,7 +245,17 @@ footer{
 .pcParent{border-top-color:var(--blue)} .pcLessons{border-top-color:var(--orange)}
 .pcScan{border-top-color:var(--teal)} .pcTests{border-top-color:var(--gold)}
 .pcLibrary{border-top-color:#7c3aed} .pcValues{border-top-color:#db2777}
-.bottomNav{display:none}
+.bottomNav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--navy);border-top:4px solid var(--orange);padding:.45rem .4rem calc(.45rem + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(11,47,87,.22)}
+.bottomNav a{flex:1 1 0;text-align:center;text-decoration:none;color:#bcd9f7;font-weight:800;font-size:.78rem;line-height:1.25;padding:.5rem .25rem;border-radius:12px}
+.bottomNav a::before{display:block;font-size:1.15rem;line-height:1.2}
+.bottomNav a:nth-child(1)::before{content:"\1F469\200D\1F3EB"}
+.bottomNav a:nth-child(2)::before{content:"\1F468\200D\1F469\200D\1F467"}
+.bottomNav a:nth-child(3)::before{content:"\1F4DA"}
+.bottomNav a:nth-child(4)::before{content:"\1F4F7"}
+.bottomNav a:nth-child(5)::before{content:"\270F\FE0F"}
+.bottomNav a:nth-child(6)::before{content:"\1F4D6"}
+.bottomNav a.active{background:var(--orange);color:#fff}
+@media(min-width:900px){body{background:#e8f3fe}main{background:var(--cream);box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(11,47,87,.16);min-height:100vh}.bottomNav{max-width:860px;margin-inline:auto;border-radius:20px 20px 0 0}}
 @media(max-width:760px){
   body{padding-bottom:76px}
   .bottomNav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--navy);border-top:4px solid var(--orange);overflow-x:auto;scrollbar-width:none;padding:.45rem .4rem calc(.45rem + env(safe-area-inset-bottom))}
