@@ -27,6 +27,15 @@ const I18N = {
     value7: "Own language first: Urdu, Punjabi, English — Finland",
     value8: "Every topic with an example, educational photos/videos only; adult content strictly filtered",
     value9: "Voice recognition only. No face or photo recognition.",
+    parent96Account: "Parent 96 account (added to account)", weeklyRecap: "Weekly recap & tests",
+    recapNote: "Each child has a separate weekly recap. At weekly test time one parent must pass, verified by the 96 account added to the profile, proving the parent is present and supervising so the child cannot cheat or take the parent test alone. Evaluation test every 2 weeks.",
+    showRecap: "Show weekly recap", parentTest: "Parent weekly test", verify96: "Verify with 96", evalTest: "2-week evaluation test",
+    topicsLearned: "Topics learned this week", weakAreas: "Weak / not covered yet", nextStep: "Next", lessonsWeek: "Lessons this week",
+    noRecap: "No lessons recorded this week yet.", evalDue: "Next evaluation due", submitTest: "Submit test",
+    testScore: "Score", parentPassPending: "Test passed. 96 verification is pending: real MSR 4096 verification is not connected yet, so no final pass is recorded.",
+    testFailed: "Not passed yet. Please revise and try again.", no96Account: "Add a parent 96 account to the child profile first.",
+    verifyPending: "Real MSR 4096 verification is not connected yet. No pass is recorded.",
+    evalSaved: "Evaluation saved on this device.", pickStudentFirst: "Select a student first.",
     footer: "Local lesson prototype. Real AI engine and verified curriculum are not connected yet.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
     assignedFor: "assigned for", teacherRule: "Default: male student, male teacher; female student, female teacher. Parents can change anytime.",
@@ -63,6 +72,15 @@ const I18N = {
     value7: "پہلے اپنی زبان: اردو، پنجابی، انگریزی — فن لینڈ",
     value8: "ہر موضوع مثال کے ساتھ، صرف تعلیمی تصاویر/ویڈیوز؛ بالغ مواد سختی سے فلٹر",
     value9: "صرف آواز کی پہچان۔ چہرے یا تصویر کی پہچان نہیں۔",
+    parent96Account: "والدین کا 96 اکاؤنٹ (اکاؤنٹ میں شامل)", weeklyRecap: "ہفتہ وار جائزہ اور ٹیسٹ",
+    recapNote: "ہر بچے کا الگ ہفتہ وار جائزہ ہے۔ ہفتہ وار ٹیسٹ کے وقت والدین میں سے کسی ایک کا پاس ہونا ضروری ہے، تصدیق پروفائل میں شامل 96 اکاؤنٹ سے ہوگی، اس سے ثابت ہوگا والدین موجود اور نگرانی کر رہے ہیں تاکہ بچہ نقل نہ کرے اور والدین کا ٹیسٹ اکیلا نہ دے۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
+    showRecap: "ہفتہ وار جائزہ دکھائیں", parentTest: "والدین کا ہفتہ وار ٹیسٹ", verify96: "96 سے تصدیق کریں", evalTest: "2 ہفتے کا تشخیصی ٹیسٹ",
+    topicsLearned: "اس ہفتے سیکھے گئے موضوعات", weakAreas: "کمزور / ابھی باقی", nextStep: "اگلا قدم", lessonsWeek: "اس ہفتے کے اسباق",
+    noRecap: "اس ہفتے ابھی کوئی سبق درج نہیں ہے۔", evalDue: "اگلا تشخیصی ٹیسٹ", submitTest: "ٹیسٹ جمع کریں",
+    testScore: "نمبر", parentPassPending: "ٹیسٹ پاس ہو گیا۔ 96 تصدیق باقی ہے: اصل MSR 4096 تصدیق ابھی منسلک نہیں ہے، اس لیے حتمی پاس درج نہیں ہوا۔",
+    testFailed: "ابھی پاس نہیں ہوا۔ دہرا کر دوبارہ کوشش کریں۔", no96Account: "پہلے بچے کے پروفائل میں والدین کا 96 اکاؤنٹ شامل کریں۔",
+    verifyPending: "اصل MSR 4096 تصدیق ابھی منسلک نہیں ہے۔ کوئی پاس درج نہیں ہوا۔",
+    evalSaved: "تشخیص اسی آلے پر محفوظ ہو گئی۔", pickStudentFirst: "پہلے طالب علم منتخب کریں۔",
     footer: "مقامی سبق کا نمونہ۔ اصل AI انجن اور تصدیق شدہ نصاب ابھی منسلک نہیں ہے۔",
     noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "کے لیے مقرر ہے", teacherRule: "پہلے سے: لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔ والدین کبھی بھی بدل سکتے ہیں۔",
@@ -99,6 +117,15 @@ const I18N = {
     value7: "پہلاں اپنی زبان: اردو، پنجابی، انگریزی — فن لینڈ",
     value8: "ہر موضوع مثال نال، صرف تعلیمی تصویراں/ویڈیوز؛ بالغ مواد سختی نال فلٹر",
     value9: "صرف آواز دی پہچان۔ چہرے یا تصویر دی پہچان نئیں۔",
+    parent96Account: "ماں پیو دا 96 اکاؤنٹ (اکاؤنٹ وچ شامل)", weeklyRecap: "ہفتہ وار جائزہ تے ٹیسٹ",
+    recapNote: "ہر بچے دا الگ ہفتہ وار جائزہ اے۔ ہفتہ وار ٹیسٹ ویلے ماں پیو وچوں کسے اک دا پاس ہونا ضروری اے، تصدیق پروفائل وچ شامل 96 اکاؤنٹ نال ہووے گی، اس نال ثابت ہووے گا ماں پیو موجود تے نگرانی کر رہے نیں تاں کہ بچہ نقل نہ کرے تے ماں پیو دا ٹیسٹ اکلا نہ دے۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
+    showRecap: "ہفتہ وار جائزہ وکھاؤ", parentTest: "ماں پیو دا ہفتہ وار ٹیسٹ", verify96: "96 نال تصدیق کرو", evalTest: "2 ہفتے دا تشخیصی ٹیسٹ",
+    topicsLearned: "ایس ہفتے سکھے موضوع", weakAreas: "کمزور / ہالے باقی", nextStep: "اگلا قدم", lessonsWeek: "ایس ہفتے دے سبق",
+    noRecap: "ایس ہفتے ہالے کوئی سبق درج نئیں اے۔", evalDue: "اگلا تشخیصی ٹیسٹ", submitTest: "ٹیسٹ جمع کرو",
+    testScore: "نمبر", parentPassPending: "ٹیسٹ پاس ہو گیا۔ 96 تصدیق باقی اے: اصل MSR 4096 تصدیق ہالے منسلک نئیں اے، اس لئی حتمی پاس درج نئیں ہویا۔",
+    testFailed: "ہالے پاس نئیں ہویا۔ دہرا کے دوبارہ کوشش کرو۔", no96Account: "پہلاں بچے دے پروفائل وچ ماں پیو دا 96 اکاؤنٹ شامل کرو۔",
+    verifyPending: "اصل MSR 4096 تصدیق ہالے منسلک نئیں اے۔ کوئی پاس درج نئیں ہویا۔",
+    evalSaved: "تشخیص ایسے آلے تے محفوظ ہو گئی۔", pickStudentFirst: "پہلاں طالب علم چنو۔",
     footer: "مقامی سبق دا نمونہ۔ اصل AI انجن تے تصدیق شدہ نصاب ہالے منسلک نئیں اے۔",
     noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "لئی مقرر اے", teacherRule: "پہلاں توں: منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔ ماں پیو کدے وی بدل سکدے نیں۔",
@@ -186,7 +213,7 @@ $("addChild").addEventListener("click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
   const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
     className: $("className").value.trim(), gender: $("childGender").value,
-    teacherGender: $("teacherGender").value, subjects };
+    teacherGender: $("teacherGender").value, parent96Account: $("parent96Account").value.trim(), subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString() };
   if (!child.parent || !child.name || !child.className || !subjects.length) {
     $("setupMsg").textContent = t().required; return;
   }
@@ -241,6 +268,9 @@ $("answerBtn").addEventListener("click", () => {
     ? lesson[code] + " " + t().checkQ + " " + lesson.check
     : t().whatLearn;
   $("answer").textContent = (lesson ? "[" + lesson.label + "] " : "") + msg;
+  const sc = selectedChild();
+  if (lesson && sc) { if (!Array.isArray(sc.history)) sc.history = [];
+    sc.history.push({ date: new Date().toISOString(), topic: lesson.label, subject: lesson.label.split("/")[1] ? lesson.label.split("/")[1].trim() : "" }); save(); }
   drawBoard(lesson ? lesson.label : "AI Teacher 96");
   speak(msg);
 });
@@ -322,6 +352,91 @@ $("teacherGenderChange").addEventListener("change", () => {
   save(); showTeacher();
   $("setupMsg").textContent = t().teacherChanged;
 });
+
+// Weekly recap per child, parent weekly test gate, 2-week evaluation.
+// All records stay local. 96 verification is an honest placeholder:
+// real MSR 4096 wiring is pending and no pass is ever faked.
+const QUIZ = [
+  { q: "7 + 5 = ?", options: ["10", "12", "13"], answer: 1 },
+  { q: "In 1/2, the bottom number means?", options: ["Equal parts", "Nothing", "Only colour"], answer: 0 },
+  { q: "Plants make food using?", options: ["Sunlight and water", "Only night", "Plastic"], answer: 0 }
+];
+let quizMode = null;
+function recapFor(c) {
+  const now = Date.now();
+  const week = (Array.isArray(c.history) ? c.history : []).filter(h => {
+    const t = new Date(h.date).getTime(); return !isNaN(t) && t <= now && t > now - 7 * 86400000; });
+  const topics = [...new Set(week.map(h => h.topic).filter(Boolean))];
+  const covered = new Set(week.map(h => h.subject).filter(Boolean));
+  const weak = (c.subjects || []).filter(x => !covered.has(x));
+  return { lessons: week.length, topics, weak, next: weak[0] || (topics[0] ? "Revise: " + topics[0] : "-") };
+}
+function nextEvalDue(c) {
+  let base = null;
+  (Array.isArray(c.evaluations) ? c.evaluations : []).forEach(e => {
+    const t = new Date(e.date).getTime(); if (!isNaN(t) && (!base || t > base)) base = t; });
+  if (!base) { const t = new Date(c.createdAt).getTime(); base = isNaN(t) ? Date.now() : t; }
+  return new Date(base + 14 * 86400000).toISOString().slice(0, 10);
+}
+function showRecap() {
+  const c = selectedChild();
+  if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
+  const r = recapFor(c);
+  $("recapBox").innerHTML = "";
+  const lines = [c.name + " — " + c.className,
+    t().lessonsWeek + ": " + r.lessons,
+    t().topicsLearned + ": " + (r.topics.join(", ") || t().noRecap),
+    t().weakAreas + ": " + (r.weak.join(", ") || "-"),
+    t().nextStep + ": " + r.next,
+    t().evalDue + ": " + nextEvalDue(c)];
+  lines.forEach(line => { const p = document.createElement("p"); p.textContent = line; $("recapBox").appendChild(p); });
+}
+function startQuiz(mode) {
+  const c = selectedChild();
+  if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
+  if (mode === "parent" && !c.parent96Account) { $("testMsg").textContent = t().no96Account; return; }
+  quizMode = mode; $("quizBox").innerHTML = "";
+  QUIZ.forEach((item, qi) => {
+    const p = document.createElement("p"); p.textContent = (qi + 1) + ". " + item.q; $("quizBox").appendChild(p);
+    item.options.forEach((opt, oi) => {
+      const label = document.createElement("label");
+      const input = document.createElement("input");
+      input.type = "radio"; input.name = "quiz" + qi; input.value = oi;
+      label.appendChild(input); label.appendChild(document.createTextNode(" " + opt));
+      $("quizBox").appendChild(label);
+    });
+  });
+  const btn = document.createElement("button"); btn.type = "button"; btn.textContent = t().submitTest;
+  btn.addEventListener("click", submitQuiz); $("quizBox").appendChild(btn);
+}
+function submitQuiz() {
+  const c = selectedChild(); if (!c || !quizMode) return;
+  let score = 0;
+  QUIZ.forEach((item, qi) => {
+    const picked = document.querySelector('input[name="quiz' + qi + '"]:checked');
+    if (picked && Number(picked.value) === item.answer) score++;
+  });
+  const total = QUIZ.length, passed = score >= Math.ceil(total * 0.6);
+  if (quizMode === "parent") {
+    if (!Array.isArray(c.parentTests)) c.parentTests = [];
+    c.parentTests.push({ date: new Date().toISOString(), score, total, testPassed: passed, verified96: false, status: passed ? "96-verification-pending" : "test-failed" });
+    save();
+    $("testMsg").textContent = t().testScore + ": " + score + "/" + total + ". " + (passed ? t().parentPassPending : t().testFailed);
+  } else {
+    if (!Array.isArray(c.evaluations)) c.evaluations = [];
+    c.evaluations.push({ date: new Date().toISOString(), score, total }); save(); showRecap();
+    $("testMsg").textContent = t().testScore + ": " + score + "/" + total + ". " + t().evalSaved + " " + t().evalDue + ": " + nextEvalDue(c);
+  }
+  quizMode = null; $("quizBox").innerHTML = "";
+}
+$("recapBtn").addEventListener("click", showRecap);
+$("parentTestBtn").addEventListener("click", () => startQuiz("parent"));
+$("evalBtn").addEventListener("click", () => startQuiz("eval"));
+$("verify96Btn").addEventListener("click", () => {
+  const c = selectedChild();
+  $("testMsg").textContent = (!c || !c.parent96Account) ? t().no96Account : t().verifyPending;
+});
+$("studentSelect").addEventListener("change", showRecap);
 $("language").addEventListener("change", applyLanguage);
 // Restore saved language before first render: refresh must not reset to
 // English until the user changes it.

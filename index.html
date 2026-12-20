@@ -8,13 +8,14 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=5">
+<link rel="stylesheet" href="theme.css?v=6">
 <link rel="manifest" href="manifest.webmanifest"></head>
 <body><header class="topbar"><strong>AI Teacher 96</strong><span data-i18n="free">Free for every child</span></header>
 <main>
 <section class="card"><h1 data-i18n="parentSetup">Parent setup</h1>
 <p data-i18n="parentNote">Only parents add children. Data stays in this phone/browser. No server memory.</p>
 <label><span data-i18n="parentName">Parent name</span><input id="parentName" autocomplete="name"></label>
+<label><span data-i18n="parent96Account">Parent 96 account (added to account)</span><input id="parent96Account" autocomplete="username"></label>
 <label><span data-i18n="childName">Child name</span><input id="childName"></label>
 <label><span data-i18n="className">Class</span><input id="className" placeholder="Class 5"></label>
 <label><span data-i18n="childGender">Child gender</span><select id="childGender"><option value="male" data-i18n="male">Male</option><option value="female" data-i18n="female">Female</option></select></label>
@@ -44,6 +45,14 @@
 <p data-i18n="scanNote">Scan becomes a lightweight SVG preview. The original photo is not stored.</p>
 <label><span data-i18n="pageImage">Page image</span><input id="scanInput" type="file" accept="image/*"></label>
 <div id="svgPreview" aria-live="polite"></div><p id="scanMsg" role="status"></p></section>
+<section class="card"><h2 data-i18n="weeklyRecap">Weekly recap &amp; tests</h2>
+<p data-i18n="recapNote">Each child has a separate weekly recap. One parent must pass the weekly test, verified by the 96 account added to the profile. Evaluation test every 2 weeks.</p>
+<div class="row"><button id="recapBtn" type="button" data-i18n="showRecap">Show weekly recap</button>
+<button id="parentTestBtn" type="button" data-i18n="parentTest">Parent weekly test</button>
+<button id="verify96Btn" type="button" data-i18n="verify96">Verify with 96</button>
+<button id="evalBtn" type="button" data-i18n="evalTest">2-week evaluation test</button></div>
+<div id="recapBox" aria-live="polite"></div><div id="quizBox" aria-live="polite"></div>
+<p id="testMsg" role="status"></p></section>
 <section class="card"><h2 data-i18n="coreValues">Core values</h2><ul class="values">
 <li data-i18n="value1">Every child together, at their own pace — Canada</li>
 <li data-i18n="value2">Truth, never a wrong answer — Finland</li>
@@ -56,4 +65,4 @@
 <li data-i18n="value9">Voice recognition only. No face or photo recognition.</li></ul></section>
 <section class="card"><button id="installApp" class="wide" type="button" data-i18n="installApp">Install app</button><p id="installMsg" role="status"></p></section>
 </main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
-<script src="app.js?v=5"></script></body></html>
+<script src="app.js?v=6"></script></body></html>
