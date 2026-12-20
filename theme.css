@@ -3,7 +3,7 @@
 main{max-width:760px;margin:auto;padding:1rem;display:grid;gap:1rem}
 .card{background:#fff;border:2px solid #bae6fd;border-radius:20px;padding:1rem;box-shadow:0 3px 12px #0b4f9c22}
 h1,h2{color:#0b4f9c;margin:.2rem 0 .6rem}label{display:block;margin:.7rem 0;font-weight:600}
-input,select{width:100%;padding:.75rem;margin-top:.3rem;border:2px solid #93c5fd;border-radius:12px;font-size:1rem;background:#fff}
+input,select,textarea{width:100%;padding:.75rem;margin-top:.3rem;border:2px solid #93c5fd;border-radius:12px;font-size:1rem;background:#fff}
 fieldset{border:2px solid #bae6fd;border-radius:14px}.subjects{display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
 .subjects label{display:flex;align-items:center;gap:.5rem;background:#f0f9ff;border-radius:12px;padding:.6rem;margin:0}
 .subjects input{width:auto;margin:0}button{background:#f97316;color:#fff;border:0;border-radius:14px;padding:.85rem 1rem;font-weight:800;font-size:1rem;cursor:pointer;min-height:52px}
@@ -13,3 +13,6 @@ button:active{transform:scale(.98)}.wide{width:100%}.row{display:grid;grid-templ
 footer{text-align:center;padding:1rem;color:#4b5563}[dir=rtl] body{text-align:right}
 @media(max-width:520px){.topbar{flex-direction:column;align-items:stretch;text-align:center}.subjects{grid-template-columns:1fr 1fr}}
 .values{margin:.4rem 0;padding-inline-start:1.2rem;display:grid;gap:.45rem;font-weight:600}
+.guideWrap{position:relative;background:#111827;border-radius:14px;overflow:hidden}
+.guideWrap video{width:100%;display:block;max-height:60vh;object-fit:cover}
+.guideFrame{position:absolute;inset:6% 8%;border:4px solid #f97316;border-radius:12px;box-shadow:0 0 0 999px #0008;pointer-events:none}

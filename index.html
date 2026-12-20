@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=9">
+<link rel="stylesheet" href="theme.css?v=10">
 <link rel="manifest" href="manifest.webmanifest"></head>
 <body><header class="topbar"><strong>AI Teacher 96</strong><span data-i18n="free">Free for every child</span></header>
 <main>
@@ -47,13 +47,29 @@
 <section class="card"><h2 data-i18n="scan">Scan to learn</h2>
 <p data-i18n="scanNote">Scan becomes a lightweight compressed WebP. The original photo is not stored.</p>
 <p data-i18n="sharedNote">Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.</p>
+<h3 data-i18n="scanHelp">Scan help: poor camera or cannot scan?</h3>
+<p data-i18n="scanHelpNote">Use the guide box camera, gallery photo, or read the page aloud / type it. Poor photos are cleaned before WebP.</p>
+<div class="row"><button id="guideCameraBtn" type="button" data-i18n="guideCamera">Guide camera</button>
+<button id="hearGuideBtn" type="button" data-i18n="hearGuide">Hear scan help</button>
+<button id="galleryBtn" type="button" data-i18n="galleryPhoto">Gallery photo</button></div>
+<div class="row"><button id="readAloudBtn" type="button" data-i18n="readAloud">Read page aloud</button>
+<button id="typeTextBtn" type="button" data-i18n="typeText">Type page text</button>
+<button id="schoolLibraryBtn" type="button" data-i18n="schoolLibrary">School library</button></div>
+<p data-i18n="schoolLibraryNote">School library: school gives books once, no home scanning. Needs Master Admin approved school books; not connected yet.</p>
+<div id="guideBox" hidden><div class="guideWrap"><video id="guideVideo" playsinline muted></video><div class="guideFrame" aria-hidden="true"></div></div>
+<label><input id="autoCapture" type="checkbox" checked style="width:auto"> <span data-i18n="autoCapture">Auto capture when page is steady</span></label>
+<div class="row"><button id="captureBtn" type="button" data-i18n="capturePage">Capture page</button>
+<button id="stopCameraBtn" type="button" data-i18n="stopCamera">Stop camera</button></div></div>
+<label><input id="enhanceScan" type="checkbox" checked style="width:auto"> <span data-i18n="enhanceNote">Clean poor photo automatically (brightness, contrast, sharpen)</span></label>
+<p id="scanHelpMsg" role="status"></p>
 <label><span data-i18n="pageImage">Page image</span><input id="scanInput" type="file" accept="image/*" multiple></label>
+<input id="cameraFallback" type="file" accept="image/*" capture="environment" hidden>
 <label><span data-i18n="scanClass">Class</span><input id="scanClass"></label>
 <label><span data-i18n="scanSubject">Subject</span><input id="scanSubject"></label>
 <label><span data-i18n="scanBookTitle">Book title</span><input id="scanBookTitle"></label>
 <label><span data-i18n="scanChapter">Chapter</span><input id="scanChapter"></label>
 <label><span data-i18n="scanPage">Page</span><input id="scanPage"></label>
-<label><span data-i18n="scanText">Extracted text</span><input id="scanText"></label>
+<label><span data-i18n="scanText">Extracted text</span><textarea id="scanText" rows="3"></textarea></label>
 <label><span data-i18n="scanMode">Storage mode</span><select id="scanMode">
 <option value="text-first" data-i18n="modeTextFirst">Text first (WebP only for diagrams)</option>
 <option value="text-only" data-i18n="modeTextOnly">Text only (smallest)</option>
@@ -95,4 +111,4 @@
 <li data-i18n="value9">Voice recognition only. No face or photo recognition.</li></ul></section>
 <section class="card"><button id="installApp" class="wide" type="button" data-i18n="installApp">Install app</button><p id="installMsg" role="status"></p></section>
 </main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
-<script src="app.js?v=9"></script></body></html>
+<script src="app.js?v=10"></script></body></html>
