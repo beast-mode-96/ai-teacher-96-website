@@ -277,3 +277,10 @@ footer{
 .authCard{border-top:8px solid var(--orange);max-width:560px;margin-inline:auto}
 .authCard form{display:grid;gap:.4rem}
 .authSwitch{display:grid;gap:.55rem;margin-top:1rem;text-align:center;font-weight:800;color:var(--navy)}
+
+/* Clear bottom logout (Sultan, 2026-12-20): bottom nav + page bottom, logged in only. */
+[hidden]{display:none!important}
+.bottomLogoutCard{border-top:8px solid #dc2626;padding:1rem}
+.bottomLogoutBtn{display:grid;place-items:center;width:100%;min-height:64px;border:0;border-radius:16px;background:#dc2626;color:#fff;font-weight:900;font-size:1.2rem;box-shadow:0 5px 0 #991b1b;cursor:pointer}
+.bottomNav .bottomNavLogout{flex:1 0 auto;min-height:52px;border:0;border-radius:12px;background:#dc2626;color:#fff;font-weight:900;font-size:.82rem;line-height:1.2;padding:.5rem .65rem;box-shadow:none;cursor:pointer;white-space:nowrap}
+.bottomNav .bottomNavLogout::before{content:"\1F6AA";display:block;font-size:1.15rem;line-height:1.2}

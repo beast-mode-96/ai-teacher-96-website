@@ -3008,9 +3008,19 @@ function authStatusText(status) {
     "user-exists": d.authUserExists, "account-exists-login": d.authAccountExists,
     "wrong-login": d.authWrongLogin, "storage-failed": d.authStorageFailed }[status] || status;
 }
+document.addEventListener("click", ev => {
+  const btn = ev.target.closest ? ev.target.closest(".logoutBtn") : null;
+  if (!btn || !window.AT96Auth) return;
+  window.AT96Auth.logout(); location.href = "index.html";
+});
 function renderAuthBar() {
+  const acct = window.AT96Auth ? window.AT96Auth.currentAccount() : null; const d = t();
+  document.querySelectorAll(".logoutBtn").forEach(btn => {
+    btn.hidden = !acct; btn.textContent = d.logout;
+  });
+  const bottomSection = $("bottomLogoutSection");
+  if (bottomSection) bottomSection.hidden = !acct;
   const bar = $("authBar"); if (!bar || !window.AT96Auth) return;
-  const acct = window.AT96Auth.currentAccount(); const d = t();
   bar.innerHTML = "";
   if (acct) {
     const who = document.createElement("span"); who.className = "authWho";
@@ -3028,11 +3038,8 @@ function renderAuthBar() {
     go.href = "lessons.html";
     go.textContent = d.lessons;
     const out = document.createElement("button"); out.type = "button";
-    out.id = "logoutBtn"; out.className = "authBigBtn authBigSecondary";
+    out.id = "logoutBtn"; out.className = "logoutBtn authBigBtn authBigSecondary";
     out.textContent = d.logout;
-    out.addEventListener("click", () => {
-      window.AT96Auth.logout(); location.href = "index.html";
-    });
     row.append(go, out);
     bar.append(who, phrase, student, row);
   } else {

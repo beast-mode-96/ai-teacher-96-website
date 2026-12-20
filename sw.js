@@ -1,5 +1,5 @@
 "use strict";
-const CACHE_NAME="ai-teacher96-v32";
+const CACHE_NAME="ai-teacher96-v33";
 const CACHE_FILES=["./","index.html","parent.html","lessons.html","scan.html","tests.html","library.html","login.html","signup.html","auth.js?v=32","theme.css?v=32","app.js?v=32","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 const STATIC=/\.(?:html|css|js|png|webmanifest)$/;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CACHE_FILES)).then(()=>self.skipWaiting()))});

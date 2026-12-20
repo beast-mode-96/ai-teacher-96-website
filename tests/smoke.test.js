@@ -33,3 +33,12 @@ test("android asset parity (when present)",()=>{
   for(const f of [...pages,"app.js","auth.js","theme.css","sw.js","manifest.webmanifest"])
     assert.equal(fs.readFileSync(path.join(root,f),"utf8"),
       fs.readFileSync(path.join(assets,f),"utf8"),"parity "+f); });
+test("bottom logout on Teacher + protected pages, logged-in only",()=>{
+  for(const pg of pages.slice(0,6)){ const html=fs.readFileSync(path.join(root,pg),"utf8");
+    assert.match(html,/bottomLogoutSection/,pg+" page-bottom logout");
+    assert.match(html,/bottomNavLogout/,pg+" bottom-nav logout"); }
+  for(const pg of ["login.html","signup.html"]){ const html=fs.readFileSync(path.join(root,pg),"utf8");
+    assert.doesNotMatch(html,/logoutBtn/,pg+" clean auth page"); }
+  const s=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(s,/closest\("\.logoutBtn"\)/);
+  assert.match(s,/btn\.hidden = !acct/); });
