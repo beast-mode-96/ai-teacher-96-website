@@ -16,3 +16,23 @@ footer{text-align:center;padding:1rem;color:#4b5563}[dir=rtl] body{text-align:ri
 .guideWrap{position:relative;background:#111827;border-radius:14px;overflow:hidden}
 .guideWrap video{width:100%;display:block;max-height:60vh;object-fit:cover}
 .guideFrame{position:absolute;inset:6% 8%;border:4px solid #f97316;border-radius:12px;box-shadow:0 0 0 999px #0008;pointer-events:none}
+
+.lessonStage{display:grid;grid-template-columns:190px 1fr;gap:1rem;align-items:start}
+.teacherFace{margin:0;text-align:center;background:#f0f9ff;border:2px solid #bae6fd;border-radius:20px;padding:.6rem}
+.teacherFace svg{width:100%;height:auto;display:block}
+.teacherFace figcaption{display:grid;gap:.2rem;margin-top:.45rem;color:#0b4f9c}
+.teacherFace figcaption span{font-size:.9rem;font-weight:700;color:#475569}
+.teacherFace .femaleHair,.teacherFace .femaleDress,.teacherFace .maleHair,.teacherFace .maleDress{display:none}
+.teacherFace[data-gender="female"] .femaleHair,.teacherFace[data-gender="female"] .femaleDress{display:block}
+.teacherFace[data-gender="male"] .maleHair,.teacherFace[data-gender="male"] .maleDress{display:block}
+.teacherFace[data-gender="male"] .chooseFace,.teacherFace[data-gender="female"] .chooseFace{display:none}
+.teacherFace .mouth{transform-origin:100px 126px;transform:scaleY(.35);opacity:0}
+.teacherFace.talking .mouth{opacity:1;animation:mouthTalk .18s ease-in-out infinite alternate}
+.teacherFace.talking .smile{opacity:0}
+.teacherFace.talking .teacherHead{animation:headTalk .5s ease-in-out infinite alternate;transform-origin:100px 120px}
+.teacherFace .eyes{transform-origin:100px 94px;animation:blink 4.5s infinite}
+@keyframes mouthTalk{from{transform:scaleY(.3)}to{transform:scaleY(1.45)}}
+@keyframes headTalk{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(2px) rotate(.6deg)}}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
+@media(max-width:560px){.lessonStage{grid-template-columns:118px 1fr;gap:.6rem}.teacherFace{padding:.35rem}.teacherFace figcaption{font-size:.85rem}}
+@media(prefers-reduced-motion:reduce){.teacherFace.talking .mouth,.teacherFace.talking .teacherHead,.teacherFace .eyes{animation:none}.teacherFace.talking .mouth{transform:scaleY(1)}}

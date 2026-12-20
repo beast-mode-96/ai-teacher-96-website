@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=11">
+<link rel="stylesheet" href="theme.css?v=12">
 <link rel="manifest" href="manifest.webmanifest"></head>
 <body><header class="topbar"><strong>AI Teacher 96</strong><span data-i18n="free">Free for every child</span></header>
 <main>
@@ -42,8 +42,35 @@
 <button id="listenBtn" type="button" data-i18n="listen">Listen</button>
 <button id="answerBtn" type="button" data-i18n="answer">Answer</button></div>
 <p id="answer" role="status"></p><p id="voiceNote" role="status"></p></section>
-<section class="card"><h2 data-i18n="whiteboard">Whiteboard</h2><canvas id="board" width="640" height="360"></canvas>
-<div class="row"><button id="clearBoard" type="button" data-i18n="clearBoard">Clear whiteboard</button></div></section>
+<section class="card"><h2 data-i18n="whiteboard">Whiteboard</h2>
+<div class="lessonStage">
+<figure id="teacherFace" class="teacherFace" data-gender="" aria-live="polite">
+<svg viewBox="0 0 200 220" role="img" aria-label="AI teacher" xmlns="http://www.w3.org/2000/svg">
+<defs><linearGradient id="faceBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
+<rect width="200" height="220" rx="24" fill="url(#faceBg)"/>
+<circle cx="100" cy="92" r="66" fill="#ffffff" opacity=".55"/>
+<g class="teacherHead">
+<g class="femaleHair"><path d="M100 18c-38 0-58 27-58 66 0 34 10 58 24 76h68c14-18 24-42 24-76 0-39-20-66-58-66z" fill="#0f766e"/><path d="M100 28c-30 0-47 22-47 54 0 28 8 50 20 66h54c12-16 20-38 20-66 0-32-17-54-47-54z" fill="#14b8a6"/></g>
+<g class="maleHair"><path d="M52 82c-3-38 18-60 48-60s51 22 48 60c-8-24-20-34-48-34s-40 10-48 34z" fill="#1f2937"/></g>
+<ellipse cx="100" cy="94" rx="42" ry="48" fill="#f2c29b"/>
+<ellipse cx="58" cy="96" rx="8" ry="12" fill="#f2c29b"/><ellipse cx="142" cy="96" rx="8" ry="12" fill="#f2c29b"/>
+<g class="maleHair"><path d="M58 78c2-30 18-44 42-44s40 14 42 44c-10-18-22-25-42-25s-32 7-42 25z" fill="#1f2937"/><path d="M72 128c6 14 16 21 28 21s22-7 28-21c-8 5-17 7-28 7s-20-2-28-7z" fill="#374151" opacity=".9"/></g>
+<path d="M72 82q10-6 20 0M108 82q10-6 20 0" stroke="#4b2e2b" stroke-width="4" stroke-linecap="round" fill="none"/>
+<g class="eyes"><ellipse cx="82" cy="94" rx="6" ry="7" fill="#1f2937"/><ellipse cx="118" cy="94" rx="6" ry="7" fill="#1f2937"/><circle cx="84" cy="91" r="2" fill="#fff"/><circle cx="120" cy="91" r="2" fill="#fff"/></g>
+<path d="M100 96q-5 14 3 18" stroke="#c47f52" stroke-width="3" stroke-linecap="round" fill="none"/>
+<circle cx="70" cy="112" r="8" fill="#f9a8a8" opacity=".55"/><circle cx="130" cy="112" r="8" fill="#f9a8a8" opacity=".55"/>
+<ellipse id="teacherMouth" class="mouth" cx="100" cy="126" rx="13" ry="4" fill="#7f1d1d"/>
+<path class="smile" d="M86 124q14 12 28 0" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round" fill="none"/>
+</g>
+<g class="femaleDress"><path d="M42 220c4-38 26-58 58-58s54 20 58 58z" fill="#0b4f9c"/><path d="M82 166h36l-18 30z" fill="#ffffff"/><circle cx="100" cy="204" r="5" fill="#f97316"/></g>
+<g class="maleDress"><path d="M38 220c5-40 28-60 62-60s57 20 62 60z" fill="#1e3a5f"/><path d="M80 164h40l-20 34z" fill="#ffffff"/><path d="M96 176h8l4 34h-16z" fill="#f97316"/><path d="M80 164l20 34-14 22M120 164l-20 34 14 22" stroke="#0f2748" stroke-width="5" fill="none"/></g>
+<g class="chooseFace"><circle cx="100" cy="94" r="44" fill="#e5e7eb"/><text x="100" y="106" text-anchor="middle" font-size="42" font-weight="700" fill="#0b4f9c">?</text><path d="M44 220c6-36 27-54 56-54s50 18 56 54z" fill="#9ca3af"/></g>
+</svg>
+<figcaption><strong id="teacherFaceLabel">Choose teacher</strong><span id="teacherTalkState">Teacher is silent</span></figcaption>
+</figure>
+<div class="boardWrap"><canvas id="board" width="640" height="360"></canvas>
+<div class="row"><button id="clearBoard" type="button" data-i18n="clearBoard">Clear whiteboard</button></div></div>
+</div></section>
 <section class="card"><h2 data-i18n="scan">Scan to learn</h2>
 <p data-i18n="scanNote">Scan becomes a lightweight compressed WebP. The original photo is not stored.</p>
 <p data-i18n="sharedNote">Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.</p>
@@ -113,4 +140,4 @@
 <p data-i18n="freeNote">Free for parents, students and schools. No fees, no ads, no paid API or server cost passed to users. Free tiers only; warning before any free limit.</p></section>
 <section class="card"><button id="installApp" class="wide" type="button" data-i18n="installApp">Install app</button><p id="installMsg" role="status"></p></section>
 </main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
-<script src="app.js?v=11"></script></body></html>
+<script src="app.js?v=12"></script></body></html>

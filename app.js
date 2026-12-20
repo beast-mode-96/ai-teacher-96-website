@@ -44,7 +44,7 @@ const I18N = {
     assignedFor: "assigned for", teacherRule: "No default teacher. Parents choose male or female teacher for each child and can change anytime.", chooseTeacher: "Choose teacher", chooseTeacherRequired: "Parent must choose male or female teacher.",
     teacherGender: "Teacher", parentTeacherSetting: "Parent setting: teacher for selected student",
     teacherChangeNote: "No default. Parents choose the teacher and can change anytime.", teacherChanged: "Teacher changed and saved on this device.",
-    willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.",
+    willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.", teacherTalking: "Teacher is speaking", teacherSilent: "Teacher is silent", talkingFaceNote: "Animated teacher face: mouth moves with the voice, stops when silent. No heavy video.",
     required: "Parent, child, class and at least one subject are required.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
     voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.",
@@ -92,7 +92,7 @@ const I18N = {
     assignedFor: "کے لیے مقرر ہے", teacherRule: "کوئی پہلے سے مقرر استاد نہیں ہے۔ والدین ہر بچے کے لیے مرد یا خاتون استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", chooseTeacher: "استاد منتخب کریں", chooseTeacherRequired: "والدین کو مرد یا خاتون استاد منتخب کرنا ضروری ہے۔",
     teacherGender: "استاد", parentTeacherSetting: "والدین کی ترتیب: منتخب طالب علم کا استاد",
     teacherChangeNote: "کوئی پہلے سے مقرر نہیں ہے۔ والدین استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
-    willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔",
+    willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔", teacherTalking: "استاد بول رہے ہیں", teacherSilent: "استاد خاموش ہیں", talkingFaceNote: "متحرک استاد کا چہرہ: آواز کے ساتھ منہ ہلتا ہے، خاموشی پر رک جاتا ہے۔ بھاری ویڈیو نہیں ہے۔",
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
     voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔",
@@ -140,7 +140,7 @@ const I18N = {
     assignedFor: "لئی مقرر اے", teacherRule: "کوئی پہلاں توں مقرر استاد نئیں اے۔ ماں پیو ہر بچے لئی مرد یا خاتون استاد خود چنن تے کدے وی بدل سکدے نیں۔", chooseTeacher: "استاد چنو", chooseTeacherRequired: "ماں پیو نوں مرد یا خاتون استاد چننا ضروری اے۔",
     teacherGender: "استاد", parentTeacherSetting: "ماں پیو دی ترتیب: چنے طالب علم دا استاد",
     teacherChangeNote: "کوئی پہلاں توں مقرر نئیں اے۔ ماں پیو استاد خود چنن تے کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
-    willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔",
+    willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔", teacherTalking: "استاد بول رہے نیں", teacherSilent: "استاد خاموش نیں", talkingFaceNote: "متحرک استاد دا چہرہ: آواز نال منہ ہلدا اے، خاموشی تے رک جاندا اے۔ بھاری ویڈیو نئیں اے۔",
     required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
     voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔",
@@ -218,6 +218,25 @@ function showTeacher() {
     : c ? t().chooseTeacherRequired : t().teacherRule;
   $("teacherGenderChange").value = teach ? teach.gender : "";
   $("teacherGenderChange").disabled = !c;
+  const face = $("teacherFace");
+  if (face) {
+    face.dataset.gender = teach ? teach.gender : "";
+    $("teacherFaceLabel").textContent = teach ? teach.label : t().chooseTeacher;
+    if (!face.classList.contains("talking")) $("teacherTalkState").textContent = t().teacherSilent;
+  }
+}
+let talkTimer = null;
+function setTalking(on) {
+  const face = $("teacherFace"); if (!face) return;
+  face.classList.toggle("talking", !!on);
+  $("teacherTalkState").textContent = on ? t().teacherTalking : t().teacherSilent;
+}
+function talkForEstimatedTime(text) {
+  // Android bridge has no end callback: estimate from text length so the
+  // mouth moves with the voice and stops when speech should be finished.
+  clearTimeout(talkTimer); setTalking(true);
+  const ms = Math.min(30000, Math.max(1200, String(text || "").length * 75));
+  talkTimer = setTimeout(() => setTalking(false), ms);
 }
 $("addChild").addEventListener("click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
@@ -251,17 +270,22 @@ function speak(text) {
   // the language voice is missing; English is never spoken as Urdu/Punjabi.
   if (window.AndroidTTS && window.AndroidTTS.speak) {
     if (window.AndroidTTS.speak(text, lang(), teach.pitch) === "missing") {
-      $("voiceNote").textContent = t().voiceMissing;
-    }
+      $("voiceNote").textContent = t().voiceMissing; setTalking(false);
+    } else talkForEstimatedTime(text);
     return;
   }
-  if (!("speechSynthesis" in window)) { $("voiceNote").textContent = t().voiceMissing; return; }
+  if (!("speechSynthesis" in window)) { $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
   const trySpeak = () => {
     const v = pickVoice(teach.gender, lang());
-    if (!v && !lang().startsWith("en")) { $("voiceNote").textContent = t().voiceMissing; return; }
+    if (!v && !lang().startsWith("en")) { $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang(); u.pitch = teach.pitch; if (v) u.voice = v;
+    // Mouth moves while the teacher speaks, stops when silent.
+    u.onstart = () => { clearTimeout(talkTimer); setTalking(true); };
+    u.onend = () => setTalking(false);
+    u.onerror = () => setTalking(false);
     speechSynthesis.cancel(); speechSynthesis.speak(u);
+    talkForEstimatedTime(text); // safety stop if end event never fires
   };
   if (speechSynthesis.getVoices().length) trySpeak();
   else { speechSynthesis.onvoiceschanged = trySpeak; setTimeout(trySpeak, 600); }
@@ -737,8 +761,15 @@ $("studentSelect").addEventListener("change", showTeacher);
 // Child gender never sets the teacher: no default (Sultan, 2026-12-20).
 // The parent explicitly chooses male or female teacher per child.
 $("teacherGender").addEventListener("change", () => {
-  $("teacherInfo").textContent = $("teacherGender").value === "female"
-    ? "👩‍🏫 " + t().willAssignFemale : "👨‍🏫 " + t().willAssignMale;
+  const g = $("teacherGender").value;
+  $("teacherInfo").textContent = g === "female" ? "👩‍🏫 " + t().willAssignFemale
+    : g === "male" ? "👨‍🏫 " + t().willAssignMale : t().chooseTeacherRequired;
+  const face = $("teacherFace");
+  if (face && !selectedChild()) {
+    face.dataset.gender = (g === "male" || g === "female") ? g : "";
+    $("teacherFaceLabel").textContent = g === "female" ? t().femaleTeacher
+      : g === "male" ? t().maleTeacher : t().chooseTeacher;
+  }
 });
 $("teacherGenderChange").addEventListener("change", () => {
   const c = selectedChild(); if (!c) return;
