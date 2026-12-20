@@ -38,7 +38,7 @@ const I18N = {
     willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.", teacherTalking: "Teacher is speaking", teacherSilent: "Teacher is silent", talkingFaceNote: "Animated teacher face: mouth moves with the voice, stops when silent. No heavy video.",
     required: "Parent, child, class and at least one subject are required.", deleteChild:"Delete selected child", duplicateChild:"This child is already added.", invalidClass:"Class must be 1 to 12.", answerAll:"Answer every question first.", parentPhraseFirst:"Parent: write or speak the account phrase first, then start the test.", fileTooBig:"Photo is too large or not an image. Choose a smaller image.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
-    voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.",
+    voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.", voiceGenderFallback: "This phone has no matching male/female voice for this language, so pitch is adjusted instead. Install a matching voice in phone settings for a real male/female teacher voice.",
     listenMissing: "Voice recognition is not available in this browser.", listening: "Listening… speak now.",
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
@@ -76,7 +76,7 @@ const I18N = {
     willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔", teacherTalking: "استاد بول رہے ہیں", teacherSilent: "استاد خاموش ہیں", talkingFaceNote: "متحرک استاد کا چہرہ: آواز کے ساتھ منہ ہلتا ہے، خاموشی پر رک جاتا ہے۔ بھاری ویڈیو نہیں ہے۔",
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔", deleteChild:"منتخب بچہ حذف کریں", duplicateChild:"یہ بچہ پہلے سے شامل ہے۔", invalidClass:"جماعت 1 سے 12 تک ہو۔", answerAll:"پہلے ہر سوال کا جواب دیں۔", parentPhraseFirst:"والد/والدہ: پہلے اکاؤنٹ فقرہ لکھیں یا بولیں، پھر ٹیسٹ شروع کریں۔", fileTooBig:"تصویر بہت بڑی ہے یا تصویر نہیں ہے۔ چھوٹی تصویر منتخب کریں۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
-    voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔",
+    voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔", voiceGenderFallback: "اس فون میں اس زبان کی ملتی جلتی مرد/عورت آواز نہیں ہے، اس لیے آواز کا اتار چڑھاؤ بدلا گیا ہے۔ اصل مرد/عورت استاد آواز کے لیے فون سیٹنگز میں ملتی آواز انسٹال کریں۔",
     listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔", listening: "سن رہا ہے… اب بولو۔",
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
@@ -114,7 +114,7 @@ const I18N = {
     willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔", teacherTalking: "استاد بول رہے نیں", teacherSilent: "استاد خاموش نیں", talkingFaceNote: "متحرک استاد دا چہرہ: آواز نال منہ ہلدا اے، خاموشی تے رک جاندا اے۔ بھاری ویڈیو نئیں اے۔",
     required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔", deleteChild:"چنیا بچہ مٹاؤ", duplicateChild:"ایہہ بچہ پہلاں توں شامل اے۔", invalidClass:"جماعت 1 توں 12 تک ہووے۔", answerAll:"پہلاں ہر سوال دا جواب دیو۔", parentPhraseFirst:"ماں پیو: پہلاں اکاؤنٹ فقرہ لکھو یا بولو، فیر ٹیسٹ شروع کرو۔", fileTooBig:"تصویر بہت وڈی اے یا تصویر نئیں اے۔ چھوٹی تصویر چنو۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
-    voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔",
+    voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔", voiceGenderFallback: "ایس فون وچ ایس زبان دی ملدی مرد/عورت آواز نئیں اے، ایس لئی آواز دا اتار چڑھاؤ بدلیا گیا اے۔ اصل مرد/عورت استاد آواز لئی فون سیٹنگز وچ ملدی آواز انسٹال کرو۔",
     listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔", listening: "سن رہیا اے… ہن بولو۔",
     askPlaceholder: "مینوں کسر سکھاؤ", whatLearn: "اج تسیں کی سکھنا چاہندے او؟",
     webpDone: "WebP اسکین ایسے آلے تے محفوظ ہو گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
@@ -2131,8 +2131,8 @@ function teacherFor(child) {
   // Child gender never decides the teacher (Sultan, 2026-12-20).
   const chosen = child && (child.teacherGender === "male" || child.teacherGender === "female")
     ? child.teacherGender : "";
-  if (chosen === "female") return { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.1 };
-  if (chosen === "male") return { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.9 };
+  if (chosen === "female") return { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.25, rate: 0.96 };
+  if (chosen === "male") return { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.75, rate: 0.92 };
   return null;
 }
 function renderStudents() {
@@ -2201,33 +2201,59 @@ on("deleteChildBtn","click", () => { const c=selectedChild(); if(!c){$("setupMsg
   $("setupMsg").textContent=t().saved; });
 function safetyNorm(text){return String(text||"").toLowerCase().replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/[^a-z\u0600-\u06FF]/g,"");}
 function safe(text) { const n=safetyNorm(text); return !blocked.some(w => n.includes(safetyNorm(w))); }
+// Male teacher = male voice, female teacher = female voice (Sultan,
+// 2026-12-20): choose by voice name/URI, pitch-shift as support.
+// Female checked first so "female"/"woman" never match "male"/"man".
+const FEMALE_VOICE_NAMES=["female","woman","zira","samantha","aria","jenny","emma","joanna","salli","ivy","kendra","kimberly","amy","nicole","karen","moira","tessa","veena","heera","priya","uzma","gul","ayesha","fatima","harleen","vaani","hazel","catherine","susan","linda","heather","allison","ava","serena","fiona","kate","stephanie","natasha"];
+const MALE_VOICE_NAMES=["male","man","david","daniel","alex","fred","james","george","ryan","christopher","eric","brian","matthew","guy","andrew","asad","bilal","ahmed","ali","harman","ojas","ravi","hemant","mark","paul","richard","thomas","arthur","rishi","aaron","gordon","lee","oliver","liam","noah"];
+function voiceGenderOf(v){
+  const hay=" "+String((v&&v.name)||"").toLowerCase()+" "+String((v&&v.voiceURI)||"").toLowerCase()+" ";
+  const hit=list=>list.some(n=>new RegExp("(^|[^a-z])"+n+"([^a-z]|$)").test(hay));
+  if(hit(FEMALE_VOICE_NAMES))return "female";
+  if(hit(MALE_VOICE_NAMES))return "male";
+  return "";
+}
 function pickVoice(gender, language) {
-  if (!("speechSynthesis" in window)) return null;
-  const vs = speechSynthesis.getVoices().filter(v =>
-    v.lang && v.lang.toLowerCase().startsWith(language.slice(0, 2)));
-  const hints = gender === "female"
-    ? ["female", "woman", "zira", "samantha", "aria", "jenny"]
-    : ["male", "man", "david", "daniel", "alex", "guy"];
-  return vs.find(v => hints.some(h => v.name.toLowerCase().includes(h))) || vs[0] || null;
+  if (!("speechSynthesis" in window)) return { voice: null, fallback: false };
+  const prefix=language.slice(0,2).toLowerCase();
+  const vs=speechSynthesis.getVoices()
+    .filter(v=>v.lang&&v.lang.toLowerCase().startsWith(prefix))
+    .sort((a,b)=>(a.lang.toLowerCase()===language.toLowerCase()?0:1)-(b.lang.toLowerCase()===language.toLowerCase()?0:1));
+  if(!gender) return { voice: vs[0]||null, fallback: false };
+  const match=vs.find(v=>voiceGenderOf(v)===gender);
+  if(match) return { voice: match, fallback: false };
+  const neutral=vs.find(v=>!voiceGenderOf(v));
+  if(neutral) return { voice: neutral, fallback: false };
+  // Only an opposite-gender voice exists: use it pitch-shifted, honest note.
+  return { voice: vs[0]||null, fallback: !!vs.length };
 }
 function speak(text) {
   if (!safe(text)) { if($("answer")) $("answer").textContent = t().blockedMsg; return; }
   if($("voiceNote")) $("voiceNote").textContent = "";
-  const teach = teacherFor(selectedChild()) || { gender: "", pitch: 1 };
-  // Android WebView bridge (phone TTS). It reports honestly via note if
+  const teach = teacherFor(selectedChild()) || { gender: "", pitch: 1, rate: 0.95 };
+  // Android WebView bridge (phone TTS) gets the teacher gender too, so the
+  // native engine picks a male/female voice. Honest fallback via note if
   // the language voice is missing; English is never spoken as Urdu/Punjabi.
   if (window.AndroidTTS && window.AndroidTTS.speak) {
-    if (window.AndroidTTS.speak(text, lang(), teach.pitch) === "missing") {
+    const r = window.AndroidTTS.speak(text, lang(), teach.pitch, teach.gender || "");
+    if (r === "missing") {
       if($("voiceNote")) $("voiceNote").textContent = t().voiceMissing; setTalking(false);
-    } else talkForEstimatedTime(text);
+    } else {
+      if (r === "ok-fallback" && $("voiceNote")) $("voiceNote").textContent = t().voiceGenderFallback;
+      talkForEstimatedTime(text);
+    }
     return;
   }
   if (!("speechSynthesis" in window)) { if($("voiceNote")) $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
+  let spoken=false;
   const trySpeak = () => {
-    const v = pickVoice(teach.gender, lang());
+    if (spoken) return; spoken=true;
+    const picked = pickVoice(teach.gender, lang());
+    const v = picked.voice;
     if (!v && !lang().startsWith("en")) { if($("voiceNote")) $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
+    if (picked.fallback && $("voiceNote")) $("voiceNote").textContent = t().voiceGenderFallback;
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = lang(); u.pitch = teach.pitch; if (v) u.voice = v;
+    u.lang = lang(); u.pitch = teach.pitch; u.rate = teach.rate || 0.95; if (v) u.voice = v;
     // Mouth moves while the teacher speaks, stops when silent.
     u.onstart = () => { clearTimeout(talkTimer); setTalking(true); };
     u.onend = () => setTalking(false);

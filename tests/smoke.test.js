@@ -75,3 +75,9 @@ test("Student lessons different from Teacher page",()=>{
   assert.match(app,/function renderLessons/);
   assert.match(app,/pendingLesson/);
   assert.equal((app.match(/startLesson:/g)||[]).length,3); });
+test("male teacher male voice, female teacher female voice",()=>{
+  const s=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(s,/pitch: 0\.75/); assert.match(s,/pitch: 1\.25/);
+  assert.match(s,/FEMALE_VOICE_NAMES/); assert.match(s,/MALE_VOICE_NAMES/);
+  assert.match(s,/AndroidTTS\.speak\(text, lang\(\), teach\.pitch, teach\.gender/);
+  assert.equal((s.match(/voiceGenderFallback:/g)||[]).length,3); });
