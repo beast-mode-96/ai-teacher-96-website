@@ -35,7 +35,7 @@ const I18N = {
     testScore: "Score", parentPassPending: "Test passed. 96 verification is pending: real MSR 4096 verification is not connected yet, so no final pass is recorded.",
     testFailed: "Not passed yet. Please revise and try again.", no96Account: "Add a parent 96 account to the child profile first.",
     verifyPending: "Parent voice verification by 96 (like child voice recognition, local on the parent phone, no face/photo) is not connected yet. No pass is recorded.",
-    evalSaved: "Evaluation saved on this device.", pickStudentFirst: "Select a student first.", phraseCheck: "Account phrase (test / parent-teacher meeting)", checkPhrase: "Check phrase + parent voice 96", accountPhrase: "Account phrase", phraseOriginal: "Phrase matched: original account. Parent voice verification by 96 is still pending, not connected yet.", phraseWrong: "Phrase did not match: not the original account.", speakPhrase: "Parent: speak the phrase", phraseHeard: "Heard",
+    evalSaved: "Evaluation saved on this device.", pickStudentFirst: "Select a student first.", phraseCheck: "Account phrase (test / parent-teacher meeting)", checkPhrase: "Check phrase + parent voice 96", accountPhrase: "Account phrase", phraseOriginal: "Phrase matched: original account. Parent voice verification by 96 is still pending, not connected yet.", phraseWrong: "Phrase did not match: not the original account.", speakPhrase: "Parent: speak the phrase", phraseHeard: "Heard", voiceEnrolNote: "Child voice is added only here in parent profile settings, verified by repeating the phrase. No face/photo, no audio stored.", enrolVoice: "Child: repeat phrase to enrol voice", voiceEnrolled: "Child voice enrolled on this device. No audio stored.",
     footer: "Local lesson prototype. Real AI engine and verified curriculum are not connected yet.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
     assignedFor: "assigned for", teacherRule: "Default: male student, male teacher; female student, female teacher. Parents can change anytime.",
@@ -80,7 +80,7 @@ const I18N = {
     testScore: "نمبر", parentPassPending: "ٹیسٹ پاس ہو گیا۔ 96 تصدیق باقی ہے: اصل MSR 4096 تصدیق ابھی منسلک نہیں ہے، اس لیے حتمی پاس درج نہیں ہوا۔",
     testFailed: "ابھی پاس نہیں ہوا۔ دہرا کر دوبارہ کوشش کریں۔", no96Account: "پہلے بچے کے پروفائل میں والدین کا 96 اکاؤنٹ شامل کریں۔",
     verifyPending: "96 سے والدین کی آواز کی تصدیق (بچوں کی آواز کی پہچان کی طرح، والدین کے فون میں مقامی، چہرہ/تصویر نہیں) ابھی منسلک نہیں ہے۔ کوئی پاس درج نہیں ہوا۔",
-    evalSaved: "تشخیص اسی آلے پر محفوظ ہو گئی۔", pickStudentFirst: "پہلے طالب علم منتخب کریں۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / والدین استاد ملاقات)", checkPhrase: "فقرہ + والدین آواز 96 جانچیں", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ ہے۔ 96 سے والدین آواز تصدیق ابھی باقی ہے، منسلک نہیں ہے۔", phraseWrong: "فقرہ نہیں ملا: اصل اکاؤنٹ نہیں ہے۔", speakPhrase: "والدین: فقرہ بول کر دہرائیں", phraseHeard: "سنا گیا",
+    evalSaved: "تشخیص اسی آلے پر محفوظ ہو گئی۔", pickStudentFirst: "پہلے طالب علم منتخب کریں۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / والدین استاد ملاقات)", checkPhrase: "فقرہ + والدین آواز 96 جانچیں", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ ہے۔ 96 سے والدین آواز تصدیق ابھی باقی ہے، منسلک نہیں ہے۔", phraseWrong: "فقرہ نہیں ملا: اصل اکاؤنٹ نہیں ہے۔", speakPhrase: "والدین: فقرہ بول کر دہرائیں", phraseHeard: "سنا گیا", voiceEnrolNote: "بچے کی آواز صرف یہاں والدین پروفائل سیٹنگز میں شامل ہوگی، فقرہ دہرا کر تصدیق ہوگی۔ چہرہ/تصویر نہیں، آواز محفوظ نہیں ہوتی۔", enrolVoice: "بچہ: فقرہ دہرا کر آواز شامل کریں", voiceEnrolled: "بچے کی آواز اسی آلے پر شامل ہو گئی۔ آواز محفوظ نہیں ہوئی۔",
     footer: "مقامی سبق کا نمونہ۔ اصل AI انجن اور تصدیق شدہ نصاب ابھی منسلک نہیں ہے۔",
     noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "کے لیے مقرر ہے", teacherRule: "پہلے سے: لڑکے کے لیے مرد استاد، لڑکی کے لیے خاتون استاد۔ والدین کبھی بھی بدل سکتے ہیں۔",
@@ -125,7 +125,7 @@ const I18N = {
     testScore: "نمبر", parentPassPending: "ٹیسٹ پاس ہو گیا۔ 96 تصدیق باقی اے: اصل MSR 4096 تصدیق ہالے منسلک نئیں اے، اس لئی حتمی پاس درج نئیں ہویا۔",
     testFailed: "ہالے پاس نئیں ہویا۔ دہرا کے دوبارہ کوشش کرو۔", no96Account: "پہلاں بچے دے پروفائل وچ ماں پیو دا 96 اکاؤنٹ شامل کرو۔",
     verifyPending: "96 نال ماں پیو دی آواز دی تصدیق (بچیاں دی آواز دی پہچان وانگ، ماں پیو دے فون وچ مقامی، چہرہ/تصویر نئیں) ہالے منسلک نئیں اے۔ کوئی پاس درج نئیں ہویا۔",
-    evalSaved: "تشخیص ایسے آلے تے محفوظ ہو گئی۔", pickStudentFirst: "پہلاں طالب علم چنو۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / ماں پیو استاد ملاقات)", checkPhrase: "فقرہ + ماں پیو آواز 96 جانچو", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ اے۔ 96 نال ماں پیو آواز تصدیق ہالے باقی اے، منسلک نئیں اے۔", phraseWrong: "فقرہ نئیں ملیا: اصل اکاؤنٹ نئیں اے۔", speakPhrase: "ماں پیو: فقرہ بول کے دہراؤ", phraseHeard: "سنیا گیا",
+    evalSaved: "تشخیص ایسے آلے تے محفوظ ہو گئی۔", pickStudentFirst: "پہلاں طالب علم چنو۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / ماں پیو استاد ملاقات)", checkPhrase: "فقرہ + ماں پیو آواز 96 جانچو", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ اے۔ 96 نال ماں پیو آواز تصدیق ہالے باقی اے، منسلک نئیں اے۔", phraseWrong: "فقرہ نئیں ملیا: اصل اکاؤنٹ نئیں اے۔", speakPhrase: "ماں پیو: فقرہ بول کے دہراؤ", phraseHeard: "سنیا گیا", voiceEnrolNote: "بچے دی آواز صرف ایتھے ماں پیو پروفائل سیٹنگز وچ شامل ہووے گی، فقرہ دہرا کے تصدیق ہووے گی۔ چہرہ/تصویر نئیں، آواز محفوظ نئیں ہوندی۔", enrolVoice: "بچہ: فقرہ دہرا کے آواز شامل کرو", voiceEnrolled: "بچے دی آواز ایسے آلے تے شامل ہو گئی۔ آواز محفوظ نئیں ہوئی۔",
     footer: "مقامی سبق دا نمونہ۔ اصل AI انجن تے تصدیق شدہ نصاب ہالے منسلک نئیں اے۔",
     noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
     assignedFor: "لئی مقرر اے", teacherRule: "پہلاں توں: منڈے لئی مرد استاد، کڑی لئی خاتون استاد۔ ماں پیو کدے وی بدل سکدے نیں۔",
@@ -370,6 +370,19 @@ function makePhrase(seed) {
   for (let j = 0; j < 4; j++) { n = (n * 1103515245 + 12345) >>> 0; words.push(PHRASE_WORDS[n % PHRASE_WORDS.length]); }
   return words.join("-") + "-" + (100 + (n % 900));
 }
+const PHRASE_BY_LANG = {
+  en: PHRASE_WORDS,
+  ur: ["سورج","چاند","کتاب","ستارہ","دریا","باغ","روشنی","دوست","اسکول","امید","امن","بہادر"],
+  pa: ["سورج","چن","کتاب","تارا","دریا","باغ","چانن","بیلی","اسکول","آس","امن","بہادر"]
+};
+function phraseInLang(c, code) {
+  const words = PHRASE_BY_LANG[code] || PHRASE_BY_LANG.en;
+  const seed = c.parent + "|" + c.name + "|" + c.className + "|" + code;
+  let n = 0; for (let i = 0; i < seed.length; i++) n = (n * 31 + seed.charCodeAt(i)) >>> 0;
+  const out = [];
+  for (let j = 0; j < 4; j++) { n = (n * 1103515245 + 12345) >>> 0; out.push(words[n % words.length]); }
+  return out.join("-") + "-" + (100 + (n % 900));
+}
 function ensurePhrase(c) {
   if (c && !c.accountPhrase) { c.accountPhrase = makePhrase(c.parent + "|" + c.name + "|" + c.className); save(); }
   return c ? c.accountPhrase : "";
@@ -377,6 +390,8 @@ function ensurePhrase(c) {
 function showPhrase() {
   const c = selectedChild();
   $("accountPhraseBox").textContent = c ? t().accountPhrase + ": " + ensurePhrase(c) : "";
+  $("phraseAllBox").textContent = c
+    ? "English: " + phraseInLang(c, "en") + " | اردو: " + phraseInLang(c, "ur") + " | پنجابی: " + phraseInLang(c, "pa") : "";
 }
 function recapFor(c) {
   const now = Date.now();
@@ -473,6 +488,24 @@ $("phraseSpeakBtn").addEventListener("click", () => {
       (got === ensurePhrase(c).toLowerCase() ? t().phraseOriginal : t().phraseWrong);
   };
   r.onerror = () => { $("testMsg").textContent = t().listenMissing; };
+  r.start();
+});
+$("enrolVoiceBtn").addEventListener("click", () => {
+  const c = selectedChild();
+  if (!c) { $("setupMsg").textContent = t().pickStudentFirst; return; }
+  const R = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if (!R) { $("setupMsg").textContent = t().listenMissing; return; }
+  const code = lang().startsWith("ur") ? "ur" : lang().startsWith("pa") ? "pa" : "en";
+  const r = new R(); r.lang = lang();
+  r.onresult = e => {
+    const heard = e.results[0][0].transcript;
+    const got = heard.trim().toLowerCase().replace(/[\s_]+/g, "-");
+    if (got === phraseInLang(c, code).toLowerCase()) {
+      c.voiceEnrolled = { language: code, date: new Date().toISOString(), phraseMatched: true, audioStored: false };
+      save(); $("setupMsg").textContent = t().voiceEnrolled;
+    } else $("setupMsg").textContent = t().phraseHeard + ": " + heard + ". " + t().phraseWrong;
+  };
+  r.onerror = () => { $("setupMsg").textContent = t().listenMissing; };
   r.start();
 });
 $("language").addEventListener("change", applyLanguage);
