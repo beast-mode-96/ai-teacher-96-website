@@ -28,7 +28,7 @@ const I18N = {
     value8: "Every topic with an example, educational photos/videos only; adult content strictly filtered",
     value9: "Voice recognition only. No face or photo recognition.",
     parent96Account: "Parent 96 account (added to account)", weeklyRecap: "Weekly recap & tests",
-    recapNote: "Each child has a separate weekly recap. At weekly test time one parent must pass, verified by the 96 account added to the profile, proving the parent is present and supervising so the child cannot cheat or take the parent test alone. Evaluation test every 2 weeks.",
+    recapNote: "Each child has a separate weekly recap. Every child test requires one parent present with 96 verification at test time, so the child cannot cheat. At weekly test time one parent must also pass, verified by the 96 account added to the profile. Evaluation test every 2 weeks.",
     showRecap: "Show weekly recap", parentTest: "Parent weekly test", verify96: "Verify with 96", evalTest: "2-week evaluation test",
     topicsLearned: "Topics learned this week", weakAreas: "Weak / not covered yet", nextStep: "Next", lessonsWeek: "Lessons this week",
     noRecap: "No lessons recorded this week yet.", evalDue: "Next evaluation due", submitTest: "Submit test",
@@ -73,7 +73,7 @@ const I18N = {
     value8: "ہر موضوع مثال کے ساتھ، صرف تعلیمی تصاویر/ویڈیوز؛ بالغ مواد سختی سے فلٹر",
     value9: "صرف آواز کی پہچان۔ چہرے یا تصویر کی پہچان نہیں۔",
     parent96Account: "والدین کا 96 اکاؤنٹ (اکاؤنٹ میں شامل)", weeklyRecap: "ہفتہ وار جائزہ اور ٹیسٹ",
-    recapNote: "ہر بچے کا الگ ہفتہ وار جائزہ ہے۔ ہفتہ وار ٹیسٹ کے وقت والدین میں سے کسی ایک کا پاس ہونا ضروری ہے، تصدیق پروفائل میں شامل 96 اکاؤنٹ سے ہوگی، اس سے ثابت ہوگا والدین موجود اور نگرانی کر رہے ہیں تاکہ بچہ نقل نہ کرے اور والدین کا ٹیسٹ اکیلا نہ دے۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
+    recapNote: "ہر بچے کا الگ ہفتہ وار جائزہ ہے۔ بچے کے ہر ٹیسٹ کے وقت والدین میں سے کسی ایک کا ساتھ ہونا اور 96 تصدیق ضروری ہے تاکہ بچہ نقل نہ کرے۔ ہفتہ وار ٹیسٹ میں والدین کا پاس ہونا بھی ضروری ہے، تصدیق پروفائل میں شامل 96 اکاؤنٹ سے ہوگی۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
     showRecap: "ہفتہ وار جائزہ دکھائیں", parentTest: "والدین کا ہفتہ وار ٹیسٹ", verify96: "96 سے تصدیق کریں", evalTest: "2 ہفتے کا تشخیصی ٹیسٹ",
     topicsLearned: "اس ہفتے سیکھے گئے موضوعات", weakAreas: "کمزور / ابھی باقی", nextStep: "اگلا قدم", lessonsWeek: "اس ہفتے کے اسباق",
     noRecap: "اس ہفتے ابھی کوئی سبق درج نہیں ہے۔", evalDue: "اگلا تشخیصی ٹیسٹ", submitTest: "ٹیسٹ جمع کریں",
@@ -118,7 +118,7 @@ const I18N = {
     value8: "ہر موضوع مثال نال، صرف تعلیمی تصویراں/ویڈیوز؛ بالغ مواد سختی نال فلٹر",
     value9: "صرف آواز دی پہچان۔ چہرے یا تصویر دی پہچان نئیں۔",
     parent96Account: "ماں پیو دا 96 اکاؤنٹ (اکاؤنٹ وچ شامل)", weeklyRecap: "ہفتہ وار جائزہ تے ٹیسٹ",
-    recapNote: "ہر بچے دا الگ ہفتہ وار جائزہ اے۔ ہفتہ وار ٹیسٹ ویلے ماں پیو وچوں کسے اک دا پاس ہونا ضروری اے، تصدیق پروفائل وچ شامل 96 اکاؤنٹ نال ہووے گی، اس نال ثابت ہووے گا ماں پیو موجود تے نگرانی کر رہے نیں تاں کہ بچہ نقل نہ کرے تے ماں پیو دا ٹیسٹ اکلا نہ دے۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
+    recapNote: "ہر بچے دا الگ ہفتہ وار جائزہ اے۔ بچے دے ہر ٹیسٹ ویلے ماں پیو وچوں کسے اک دا نال ہونا تے 96 تصدیق ضروری اے تاں کہ بچہ نقل نہ کرے۔ ہفتہ وار ٹیسٹ وچ ماں پیو دا پاس ہونا وی ضروری اے، تصدیق پروفائل وچ شامل 96 اکاؤنٹ نال ہووے گی۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
     showRecap: "ہفتہ وار جائزہ وکھاؤ", parentTest: "ماں پیو دا ہفتہ وار ٹیسٹ", verify96: "96 نال تصدیق کرو", evalTest: "2 ہفتے دا تشخیصی ٹیسٹ",
     topicsLearned: "ایس ہفتے سکھے موضوع", weakAreas: "کمزور / ہالے باقی", nextStep: "اگلا قدم", lessonsWeek: "ایس ہفتے دے سبق",
     noRecap: "ایس ہفتے ہالے کوئی سبق درج نئیں اے۔", evalDue: "اگلا تشخیصی ٹیسٹ", submitTest: "ٹیسٹ جمع کرو",
@@ -394,7 +394,7 @@ function showRecap() {
 function startQuiz(mode) {
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
-  if (mode === "parent" && !c.parent96Account) { $("testMsg").textContent = t().no96Account; return; }
+  if (!c.parent96Account) { $("testMsg").textContent = t().no96Account; return; }
   quizMode = mode; $("quizBox").innerHTML = "";
   QUIZ.forEach((item, qi) => {
     const p = document.createElement("p"); p.textContent = (qi + 1) + ". " + item.q; $("quizBox").appendChild(p);
@@ -424,7 +424,7 @@ function submitQuiz() {
     $("testMsg").textContent = t().testScore + ": " + score + "/" + total + ". " + (passed ? t().parentPassPending : t().testFailed);
   } else {
     if (!Array.isArray(c.evaluations)) c.evaluations = [];
-    c.evaluations.push({ date: new Date().toISOString(), score, total }); save(); showRecap();
+    c.evaluations.push({ date: new Date().toISOString(), score, total, parentSupervised96: false, status: "96-verification-pending" }); save(); showRecap();
     $("testMsg").textContent = t().testScore + ": " + score + "/" + total + ". " + t().evalSaved + " " + t().evalDue + ": " + nextEvalDue(c);
   }
   quizMode = null; $("quizBox").innerHTML = "";
