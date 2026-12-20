@@ -1,4 +1,4 @@
-/* AI Teacher 96 — app-first, one theme for every screen. Bottom nav, clean screens, phone size priority, no website clutter (Sultan, 2026-12-20).
+/* AI Teacher 96 — app-first, one theme for every screen. Bottom nav, clean screens, phone size priority, no website clutter (Sultan, 2026-12-20). Responsive: phone app style bottom nav, computer wide website layout, same theme.css.
    Phone first, children friendly, professional. Logical properties keep
    Urdu / Punjabi Shahmukhi (RTL) correct without a second stylesheet. */
 :root{
@@ -43,7 +43,7 @@ body{
 /* ---------- layout ---------- */
 main{max-width:860px; margin:0 auto; padding:1rem .9rem 6.5rem; display:grid; gap:1.1rem}
 .quickNav{
-  display:flex; gap:.5rem; overflow-x:auto; padding:.15rem .1rem .35rem;
+  display:none; gap:.5rem; overflow-x:auto; padding:.15rem .1rem .35rem;
   scrollbar-width:none;
 }
 .quickNav::-webkit-scrollbar{display:none}
@@ -255,7 +255,16 @@ footer{
 .bottomNav a:nth-child(5)::before{content:"\270F\FE0F"}
 .bottomNav a:nth-child(6)::before{content:"\1F4D6"}
 .bottomNav a.active{background:var(--orange);color:#fff}
-@media(min-width:900px){body{background:#e8f3fe}main{background:var(--cream);box-shadow:0 0 0 1px var(--line),0 18px 50px rgba(11,47,87,.16);min-height:100vh}.bottomNav{max-width:860px;margin-inline:auto;border-radius:20px 20px 0 0}}
+@media(min-width:900px){
+  /* Computer: wide website layout, same theme. Phone keeps app bottom nav. */
+  body{background:var(--cream);padding-bottom:0}
+  main{max-width:1060px;padding:1.2rem 1.2rem 2.5rem;background:transparent;box-shadow:none}
+  .bottomNav{display:none}
+  .quickNav{display:flex}
+  .lessonStage{grid-template-columns:320px 1fr}
+  .pageCards{grid-template-columns:repeat(3,1fr)}
+  .authBigRow{max-width:640px}
+}
 @media(max-width:760px){
   body{padding-bottom:76px}
   .bottomNav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--navy);border-top:4px solid var(--orange);overflow-x:auto;scrollbar-width:none;padding:.45rem .4rem calc(.45rem + env(safe-area-inset-bottom))}
