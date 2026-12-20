@@ -26,4 +26,4 @@ and parent-phone pairing are not built yet.
   and Library open after simple local parent
   signup/login (`login.html`, `signup.html`, `auth.js` guard with
   redirect to login, logout, local session, account phrase shown
-  after login). No MSR 4096.
+  after login). No extra login system.

@@ -4,7 +4,7 @@
    sign up, go straight to the Teacher page (Sultan correction). A
    logged-in visit to login/signup also goes to Teacher. Core values are private
 internal only, no page (Sultan). Every other page opens only
-   after signup/login. No MSR 4096 (Sultan removed it: zyada ho
+   after signup/login. No extra login system (Sultan removed it: zyada ho
    jayega). Account + session stay in this phone/browser only; no
    server memory, no money. Password is stored only as a salted
    SHA-256 hash, never as plain text. */
