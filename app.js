@@ -2997,10 +2997,10 @@ on("schoolSubmitBtn","click", () => {
 });
 
 
-/* Simple local parent signup/login (Sultan, 2026-12-20): Teacher page shows big Sign up / Sign in first, teacher below; logged in shows student + logout. Home and
+/* Simple local parent signup/login (Sultan, 2026-12-20): Teacher page shows big Sign up / Sign in first, teacher below; logged in hides top bar, Teacher first, logout bottom only. Home and
    Core values private internal, no page; Parent/Lessons/Scan/Tests/Library after
    signup/login (auth.js guard in head). No extra login system. Account phrase
-   is shown after login. Session stays in this phone/browser. */
+   is shown in Parent settings only. Session stays in this phone/browser. */
 function authStatusText(status) {
   const d = t();
   return { "fill-all": d.authFillAll, "username-invalid": d.authUsernameInvalid,
@@ -3020,43 +3020,32 @@ function renderAuthBar() {
   });
   const bottomSection = $("bottomLogoutSection");
   if (bottomSection) bottomSection.hidden = !acct;
+  // Account phrase lives in Parent settings only (Sultan 2026-12-20),
+  // never in the top welcome bar.
+  if ($("accountPhraseBox"))
+    $("accountPhraseBox").textContent = acct ? d.accountPhrase + ": " + acct.phrase : "";
   const bar = $("authBar"); if (!bar || !window.AT96Auth) return;
   bar.innerHTML = "";
   if (acct) {
-    const who = document.createElement("span"); who.className = "authWho";
-    who.textContent = d.welcome + ", " + acct.name + " (" + acct.username + ")";
-    const phrase = document.createElement("span"); phrase.className = "authPhrase";
-    phrase.id = "accountPhraseBar";
-    phrase.textContent = d.accountPhrase + ": " + acct.phrase;
-    const child = (typeof selectedChild === "function") ? selectedChild() : null;
-    const student = document.createElement("span"); student.className = "authStudent";
-    student.id = "authStudent";
-    student.textContent = d.selectStudent + ": " + (child ? child.name + " \u2014 " + child.className : d.noStudent);
-    const row = document.createElement("div"); row.className = "authBigRow";
-    const go = document.createElement("a");
-    go.id = "homeStudentBtn"; go.className = "authBigBtn authBigPrimary";
-    go.href = "lessons.html";
-    go.textContent = d.lessons;
-    const out = document.createElement("button"); out.type = "button";
-    out.id = "logoutBtn"; out.className = "logoutBtn authBigBtn authBigSecondary";
-    out.textContent = d.logout;
-    row.append(go, out);
-    bar.append(who, phrase, student, row);
-  } else {
-    const text = document.createElement("div"); text.className = "authFirstText";
-    const title = document.createElement("strong"); title.textContent = d.authFirstTitle;
-    const note = document.createElement("span"); note.textContent = d.loginFirstNote;
-    text.append(title, note);
-    const row = document.createElement("div"); row.className = "authBigRow";
-    const signup = document.createElement("a");
-    signup.id = "homeSignupBtn"; signup.className = "authBigBtn authBigPrimary";
-    signup.href = "signup.html"; signup.textContent = d.signup;
-    const login = document.createElement("a");
-    login.id = "homeSigninBtn"; login.className = "authBigBtn authBigSecondary";
-    login.href = "login.html"; login.textContent = d.login;
-    row.append(signup, login);
-    bar.append(text, row);
+    // Logged in: no top welcome/account clutter, Teacher first clean.
+    // Logout is bottom only.
+    bar.hidden = true;
+    return;
   }
+  bar.hidden = false;
+  const text = document.createElement("div"); text.className = "authFirstText";
+  const title = document.createElement("strong"); title.textContent = d.authFirstTitle;
+  const note = document.createElement("span"); note.textContent = d.loginFirstNote;
+  text.append(title, note);
+  const row = document.createElement("div"); row.className = "authBigRow";
+  const signup = document.createElement("a");
+  signup.id = "homeSignupBtn"; signup.className = "authBigBtn authBigPrimary";
+  signup.href = "signup.html"; signup.textContent = d.signup;
+  const login = document.createElement("a");
+  login.id = "homeSigninBtn"; login.className = "authBigBtn authBigSecondary";
+  login.href = "login.html"; login.textContent = d.login;
+  row.append(signup, login);
+  bar.append(text, row);
 }
 function nextAfterAuth() {
   const next = new URLSearchParams(location.search).get("next");

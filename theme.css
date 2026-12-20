@@ -70,7 +70,9 @@ main{max-width:860px; margin:0 auto; padding:1rem .9rem 6.5rem; display:grid; ga
 .scan{border-top:8px solid var(--teal)}
 .tests{border-top:8px solid var(--gold)}
 .library{border-top:8px solid #7c3aed}
-.installCard{border-top:8px solid var(--orange); text-align:center}
+.installCard{text-align:center}
+.installSmall{padding:.4rem;text-align:center}
+.installSmallBtn{padding:.45rem 1rem;font-size:.9rem;border-radius:999px}
 
 /* ---------- hero: teacher + whiteboard ---------- */
 .hero{background:var(--navy); border:0; color:#fff; padding:1.2rem}

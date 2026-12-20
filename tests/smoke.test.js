@@ -42,3 +42,13 @@ test("bottom logout on Teacher + protected pages, logged-in only",()=>{
   const s=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(s,/closest\("\.logoutBtn"\)/);
   assert.match(s,/btn\.hidden = !acct/); });
+
+test("Teacher first clean: no top welcome/install clutter logged in",()=>{
+  const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.ok(idx.indexOf('id="learn"') < idx.indexOf('id="install"'),"install below teacher");
+  assert.match(idx,/installSmallBtn/);
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(app,/bar\.hidden = true/);
+  assert.doesNotMatch(app,/authWho|accountPhraseBar|homeStudentBtn/);
+  const parent=fs.readFileSync(path.join(root,"parent.html"),"utf8");
+  assert.match(parent,/accountPhraseBox/); });
