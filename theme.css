@@ -101,6 +101,7 @@ main{max-width:860px; margin:0 auto; padding:1rem .9rem 6.5rem; display:grid; ga
   width:100%; height:auto; min-height:220px; display:block;
   background:#fff; border:3px solid var(--teal); border-radius:14px; touch-action:none;
 }
+.teacherSelects{margin-top:1.1rem;background:#fff;border-radius:20px;padding:1rem;border-top:8px solid var(--orange)}
 .askPanel{
   margin-top:1.1rem; background:#fff; color:var(--ink);
   border-radius:20px; padding:1rem;
