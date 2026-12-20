@@ -45,26 +45,68 @@
 <section class="card"><h2 data-i18n="whiteboard">Whiteboard</h2>
 <div class="lessonStage">
 <figure id="teacherFace" class="teacherFace" data-gender="" aria-live="polite">
-<svg viewBox="0 0 200 220" role="img" aria-label="AI teacher" xmlns="http://www.w3.org/2000/svg">
-<defs><linearGradient id="faceBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#dbeafe"/><stop offset="1" stop-color="#fef3c7"/></linearGradient></defs>
-<rect width="200" height="220" rx="24" fill="url(#faceBg)"/>
-<circle cx="100" cy="92" r="66" fill="#ffffff" opacity=".55"/>
-<g class="teacherHead">
-<g class="femaleHair"><path d="M100 18c-38 0-58 27-58 66 0 34 10 58 24 76h68c14-18 24-42 24-76 0-39-20-66-58-66z" fill="#0f766e"/><path d="M100 28c-30 0-47 22-47 54 0 28 8 50 20 66h54c12-16 20-38 20-66 0-32-17-54-47-54z" fill="#14b8a6"/></g>
-<g class="maleHair"><path d="M52 82c-3-38 18-60 48-60s51 22 48 60c-8-24-20-34-48-34s-40 10-48 34z" fill="#1f2937"/></g>
-<ellipse cx="100" cy="94" rx="42" ry="48" fill="#f2c29b"/>
-<ellipse cx="58" cy="96" rx="8" ry="12" fill="#f2c29b"/><ellipse cx="142" cy="96" rx="8" ry="12" fill="#f2c29b"/>
-<g class="maleHair"><path d="M58 78c2-30 18-44 42-44s40 14 42 44c-10-18-22-25-42-25s-32 7-42 25z" fill="#1f2937"/><path d="M72 128c6 14 16 21 28 21s22-7 28-21c-8 5-17 7-28 7s-20-2-28-7z" fill="#374151" opacity=".9"/></g>
-<path d="M72 82q10-6 20 0M108 82q10-6 20 0" stroke="#4b2e2b" stroke-width="4" stroke-linecap="round" fill="none"/>
-<g class="eyes"><ellipse cx="82" cy="94" rx="6" ry="7" fill="#1f2937"/><ellipse cx="118" cy="94" rx="6" ry="7" fill="#1f2937"/><circle cx="84" cy="91" r="2" fill="#fff"/><circle cx="120" cy="91" r="2" fill="#fff"/></g>
-<path d="M100 96q-5 14 3 18" stroke="#c47f52" stroke-width="3" stroke-linecap="round" fill="none"/>
-<circle cx="70" cy="112" r="8" fill="#f9a8a8" opacity=".55"/><circle cx="130" cy="112" r="8" fill="#f9a8a8" opacity=".55"/>
-<ellipse id="teacherMouth" class="mouth" cx="100" cy="126" rx="13" ry="4" fill="#7f1d1d"/>
-<path class="smile" d="M86 124q14 12 28 0" stroke="#7f1d1d" stroke-width="4" stroke-linecap="round" fill="none"/>
+<svg viewBox="0 0 240 260" role="img" aria-label="AI teacher" xmlns="http://www.w3.org/2000/svg">
+<defs>
+<linearGradient id="faceBg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#e0f2fe"/><stop offset=".55" stop-color="#f0f9ff"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+<radialGradient id="skin" cx=".5" cy=".38" r=".75"><stop offset="0" stop-color="#ffd9b3"/><stop offset=".65" stop-color="#f4c08a"/><stop offset="1" stop-color="#e5a267"/></radialGradient>
+<linearGradient id="hijab" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset=".55" stop-color="#0f766e"/><stop offset="1" stop-color="#115e59"/></linearGradient>
+<linearGradient id="hairM" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#374151"/><stop offset="1" stop-color="#111827"/></linearGradient>
+<linearGradient id="suit" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d4e89"/><stop offset="1" stop-color="#0b2f57"/></linearGradient>
+<linearGradient id="dressF" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2563eb"/><stop offset="1" stop-color="#1e3a8a"/></linearGradient>
+<radialGradient id="iris" cx=".4" cy=".35" r=".8"><stop offset="0" stop-color="#8a5a2b"/><stop offset="1" stop-color="#3b2314"/></radialGradient>
+</defs>
+<rect width="240" height="260" rx="26" fill="url(#faceBg)"/>
+<circle cx="120" cy="112" r="86" fill="#ffffff" opacity=".55"/>
+<circle cx="34" cy="42" r="16" fill="#bae6fd" opacity=".7"/><circle cx="208" cy="58" r="12" fill="#fde68a" opacity=".8"/>
+<circle cx="202" cy="196" r="20" fill="#bae6fd" opacity=".55"/><circle cx="30" cy="204" r="14" fill="#fde68a" opacity=".6"/>
+<path d="M104 158 h32 v34 c0 10 -32 10 -32 0Z" fill="#e5a267"/><path d="M104 158 h32 v13 c-10 7 -22 7 -32 0Z" fill="#c47f52" opacity=".55"/><g class="femaleDress">
+<path d="M40 260 C46 216 78 192 120 192 C162 192 194 216 200 260Z" fill="#0f2447"/>
+<path d="M92 196 L120 228 L148 196 L138 192 L120 210 L102 192Z" fill="#132c52"/><path d="M92 196 L120 228 L148 196" stroke="#d4af37" stroke-width="5" fill="none" stroke-linejoin="round"/><circle cx="92" cy="244" r="5" fill="#d4af37"/><circle cx="148" cy="244" r="5" fill="#d4af37"/>
+<path d="M70 224 C92 212 148 212 170 224" stroke="#93c5fd" stroke-width="4" stroke-linecap="round" fill="none" opacity=".7"/>
+<circle cx="120" cy="238" r="8" fill="#f97316"/><circle cx="120" cy="238" r="3.4" fill="#ffedd5"/>
+<path d="M52 260 C58 232 72 214 92 204M188 260 C182 232 168 214 148 204" stroke="#172554" stroke-width="4" fill="none" opacity=".45"/>
+</g><g class="maleDress">
+<path d="M34 260 C40 214 76 190 120 190 C164 190 200 214 206 260Z" fill="url(#suit)"/>
+<path d="M92 192 L120 236 L148 192 L134 188 L120 206 L106 188Z" fill="#ffffff"/>
+<path d="M114 204 h12 l5 42 h-22Z" fill="#f97316"/><path d="M112 196 h16 l-8 12Z" fill="#ea580c"/>
+<path d="M92 192 L120 236 L98 260 M148 192 L120 236 L142 260" stroke="#081f3d" stroke-width="5" fill="none" stroke-linejoin="round"/>
+<path d="M158 226 h24 l-5 12 h-16Z" fill="#ffffff"/><circle cx="82" cy="244" r="4" fill="#fbbf24"/>
+<path d="M48 260 C54 230 68 210 90 200M192 260 C186 230 172 210 150 200" stroke="#081f3d" stroke-width="4" fill="none" opacity=".5"/>
+</g><g class="teacherHead"><g class="femaleHair">
+<path d="M168 52 C196 74 200 124 188 178 C182 204 168 220 156 224 C170 190 172 140 160 96Z" fill="#4a2c1a"/>
+<path d="M172 70 C190 96 192 140 182 182" stroke="#7c4a2d" stroke-width="5" stroke-linecap="round" fill="none" opacity=".7"/>
+<ellipse cx="66" cy="116" rx="9" ry="14" fill="#eab083"/><ellipse cx="174" cy="116" rx="9" ry="14" fill="#eab083"/>
+<circle cx="174" cy="134" r="6" fill="none" stroke="#f59e0b" stroke-width="3"/>
+<ellipse cx="120" cy="108" rx="53" ry="63" fill="url(#skin)"/>
+<path d="M64 108 C58 52 84 22 122 22 C158 22 182 50 176 104 C172 70 156 50 128 46 C98 42 72 62 66 96Z" fill="#4a2c1a"/>
+<path d="M78 54 C98 36 134 32 158 46M84 68 C106 50 140 46 162 60" stroke="#8a5a33" stroke-width="4" stroke-linecap="round" fill="none" opacity=".8"/>
+<path d="M66 96 C62 128 66 154 76 172 C68 140 68 112 74 84Z" fill="#4a2c1a"/>
+<path d="M158 34 C176 44 186 64 188 88 C180 62 168 46 150 38Z" fill="#5b3a22"/>
+</g><g class="maleHair">
+<ellipse cx="66" cy="116" rx="10" ry="15" fill="#eab083"/><ellipse cx="174" cy="116" rx="10" ry="15" fill="#eab083"/>
+<ellipse cx="120" cy="108" rx="54" ry="62" fill="url(#skin)"/>
+<path d="M64 104 C58 52 84 24 120 24 C156 24 182 52 176 104 C172 72 158 54 132 50 C104 46 76 60 66 92 C64 98 64 104 64 104Z" fill="url(#hairM)"/>
+<path d="M78 58 C96 40 128 34 156 46M84 70 C104 52 136 46 160 58" stroke="#6b7280" stroke-width="3.4" stroke-linecap="round" fill="none" opacity=".65"/>
+<path d="M150 44 C136 58 112 62 88 58 C112 66 140 62 158 50Z" fill="#111827"/>
+<path d="M70 124 C72 162 92 186 120 186 C148 186 168 162 170 124 C164 152 146 166 120 166 C94 166 76 152 70 124Z" fill="#111827"/><path d="M84 158 C96 174 144 174 156 158M92 170 C106 180 134 180 148 170" stroke="#374151" stroke-width="3.4" stroke-linecap="round" fill="none"/>
+<path d="M92 166 Q120 176 148 166" stroke="#4b5563" stroke-width="3" stroke-linecap="round" fill="none" opacity=".7"/>
 </g>
-<g class="femaleDress"><path d="M42 220c4-38 26-58 58-58s54 20 58 58z" fill="#0b4f9c"/><path d="M82 166h36l-18 30z" fill="#ffffff"/><circle cx="100" cy="204" r="5" fill="#f97316"/></g>
-<g class="maleDress"><path d="M38 220c5-40 28-60 62-60s57 20 62 60z" fill="#1e3a5f"/><path d="M80 164h40l-20 34z" fill="#ffffff"/><path d="M96 176h8l4 34h-16z" fill="#f97316"/><path d="M80 164l20 34-14 22M120 164l-20 34 14 22" stroke="#0f2748" stroke-width="5" fill="none"/></g>
-<g class="chooseFace"><circle cx="100" cy="94" r="44" fill="#e5e7eb"/><text x="100" y="106" text-anchor="middle" font-size="42" font-weight="700" fill="#0b4f9c">?</text><path d="M44 220c6-36 27-54 56-54s50 18 56 54z" fill="#9ca3af"/></g>
+<path d="M82 96 Q98 88 112 95M128 95 Q142 88 158 96" stroke="#4a2c1a" stroke-width="5" stroke-linecap="round" fill="none"/>
+<g class="eyes"><path d="M83 112 Q98 100 113 112 Q98 122 83 112Z" fill="#ffffff"/>
+<circle cx="98" cy="111" r="7.5" fill="url(#iris)"/><circle cx="98" cy="111" r="3.4" fill="#111827"/>
+<circle cx="100.6" cy="108" r="2" fill="#ffffff"/><circle cx="95.6" cy="114.5" r="1.1" fill="#ffffff" opacity=".85"/>
+<path d="M83 112 Q98 99 113 112" stroke="#3b2314" stroke-width="3.4" stroke-linecap="round" fill="none"/><path d="M127 112 Q142 100 157 112 Q142 122 127 112Z" fill="#ffffff"/>
+<circle cx="142" cy="111" r="7.5" fill="url(#iris)"/><circle cx="142" cy="111" r="3.4" fill="#111827"/>
+<circle cx="144.6" cy="108" r="2" fill="#ffffff"/><circle cx="139.6" cy="114.5" r="1.1" fill="#ffffff" opacity=".85"/>
+<path d="M127 112 Q142 99 157 112" stroke="#3b2314" stroke-width="3.4" stroke-linecap="round" fill="none"/></g>
+<path d="M120 112 Q114 130 118 136 Q122 140 128 137" stroke="#c47f52" stroke-width="3.2" stroke-linecap="round" fill="none"/>
+<circle cx="84" cy="134" r="10" fill="#fb923c" opacity=".28"/><circle cx="156" cy="134" r="10" fill="#fb923c" opacity=".28"/>
+<g class="mouthGroup"><ellipse id="teacherMouth" class="mouth" cx="120" cy="151" rx="14" ry="9" fill="#7f1d1d"/><ellipse class="tongue" cx="120" cy="156" rx="8" ry="4" fill="#e11d48" opacity=".85"/>
+<path class="smile" d="M101 147 Q120 163 139 147 Q120 155 101 147Z" fill="#ffffff" stroke="#9a3412" stroke-width="3" stroke-linejoin="round"/></g></g><g class="chooseFace">
+<circle cx="120" cy="108" r="58" fill="#e5e7eb"/><circle cx="120" cy="108" r="58" fill="none" stroke="#cbd5e1" stroke-width="4"/>
+<text x="120" y="132" text-anchor="middle" font-size="64" font-weight="800" fill="#0b4f9c" font-family="system-ui">?</text>
+<path d="M46 260 C52 220 82 198 120 198 C158 198 188 220 194 260Z" fill="#9ca3af"/>
+</g>
 </svg>
 <figcaption><strong id="teacherFaceLabel">Choose teacher</strong><span id="teacherTalkState">Teacher is silent</span></figcaption>
 </figure>

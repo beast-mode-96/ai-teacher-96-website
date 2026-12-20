@@ -13,7 +13,7 @@ const I18N = {
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
     clearBoard: "Clear whiteboard", scan: "Scan to learn",
     scanNote: "Scan becomes a lightweight compressed WebP. The original photo is not stored.", scanClass:"Class",scanSubject:"Subject",scanChapter:"Chapter",scanPage:"Page",scanText:"Extracted text",
-    scanMode:"Storage mode", modeTextFirst:"Text first (WebP only for diagrams)", modeTextOnly:"Text only (smallest)", modeWebpAll:"WebP every page (largest)", scanDiagram:"This page has a diagram/picture (keep WebP)", neededChapters:"Scan only needed chapters (e.g. 1,3,5)", planClasses:"Children / different classes", planBooks:"Books per class", planPages:"Pages per book", perClassWord:"per class", textSaved:"Text page saved on this device. No WebP stored, so size stays small.", textNeeded:"Text-first mode needs extracted text for this page, or tick diagram to keep WebP. OCR is not connected yet.", archivePrompt:"Old class / over one year: archive or delete this book to free space.", chapterSkipped:"Chapter not in needed list, page skipped.", scanBookTitle:"Book title", batchPages:"Pages to scan (estimate first)", estimateBtn:"Estimate size before scanning", storageMeter:"Book storage on this phone", deleteBook:"Delete book", pagesWord:"pages", totalWord:"Total library", childWord:"Selected child", limitWord:"limit", storageWarn:"Warning: storage is near the limit. Delete an old book before scanning more.", storageBlocked:"Storage limit reached. This page was not saved. Delete an old book first.", duplicatePage:"This page is already saved. Siblings share the same copy, so 0 KB was added.", labelsRequired:"Write class, subject and page first, so duplicate pages can be stopped.", estimateText:"Estimate", perPageWord:"per page", maxWord:"maximum", remainingWord:"remaining", noBooks:"No scanned books yet.", bookDeleted:"Book deleted. Space freed", sharedNote:"Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.", pageTooBig:"Page could not be compressed under 300 KB, so it was not saved.", scanHelp:"Scan help: poor camera or cannot scan?", scanHelpNote:"Use the guide box camera, gallery photo, or read the page aloud / type it. Poor photos are cleaned before WebP.", guideCamera:"Guide camera", hearGuide:"Hear scan help", galleryPhoto:"Gallery photo", readAloud:"Read page aloud", typeText:"Type page text", schoolLibrary:"School library", schoolLibraryNote:"School library: school gives books once, no home scanning. Needs Master Admin approved school books; not connected yet.", autoCapture:"Auto capture when page is steady", capturePage:"Capture page", stopCamera:"Stop camera", enhanceNote:"Clean poor photo automatically (brightness, contrast, sharpen)", cameraReady:"Keep the whole page inside the orange box, in good light. Hold still.", cameraFail:"Camera could not open in this browser. Use gallery photo, read aloud, or type the page.", captured:"Page captured. Cleaning and saving as WebP.", guideSpoken:"Put the page flat in good light. Keep the whole page inside the box. Hold the phone still. The photo is taken when the page is steady, or press Capture page. If scanning is hard, use gallery photo, or read the page aloud.", readAloudDone:"Heard and written in page text. Check it, then it saves as text.", schoolLibraryPending:"School library is not connected yet. It needs Master Admin approved school books, then no home scanning will be needed.", 
+    scanMode:"Storage mode", modeTextFirst:"Text first (WebP only for diagrams)", modeTextOnly:"Text only (smallest)", modeWebpAll:"WebP every page (largest)", scanDiagram:"This page has a diagram/picture (keep WebP)", neededChapters:"Scan only needed chapters (e.g. 1,3,5)", planClasses:"Children / different classes", planBooks:"Books per class", planPages:"Pages per book", perClassWord:"per class", textSaved:"Text page saved on this device. No WebP stored, so size stays small.", textNeeded:"Text-first mode needs extracted text for this page, or tick diagram to keep WebP. Free local OCR is used where this browser supports it; otherwise read aloud or type.", archivePrompt:"Old class / over one year: archive or delete this book to free space.", chapterSkipped:"Chapter not in needed list, page skipped.", scanBookTitle:"Book title", batchPages:"Pages to scan (estimate first)", estimateBtn:"Estimate size before scanning", storageMeter:"Book storage on this phone", deleteBook:"Delete book", pagesWord:"pages", totalWord:"Total library", childWord:"Selected child", limitWord:"limit", storageWarn:"Warning: storage is near the limit. Delete an old book before scanning more.", storageBlocked:"Storage limit reached. This page was not saved. Delete an old book first.", duplicatePage:"This page is already saved. Siblings share the same copy, so 0 KB was added.", labelsRequired:"Write class, subject and page first, so duplicate pages can be stopped.", estimateText:"Estimate", perPageWord:"per page", maxWord:"maximum", remainingWord:"remaining", noBooks:"No scanned books yet.", bookDeleted:"Book deleted. Space freed", sharedNote:"Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.", pageTooBig:"Page could not be compressed under 300 KB, so it was not saved.", scanHelp:"Scan help: poor camera or cannot scan?", scanHelpNote:"Use the guide box camera, gallery photo, or read the page aloud / type it. Poor photos are cleaned before WebP.", guideCamera:"Guide camera", hearGuide:"Hear scan help", galleryPhoto:"Gallery photo", readAloud:"Read page aloud", typeText:"Type page text", schoolLibrary:"School library", schoolLibraryNote:"School library: school gives books once, no home scanning. Needs Master Admin approved school books; not connected yet.", autoCapture:"Auto capture when page is steady", capturePage:"Capture page", stopCamera:"Stop camera", enhanceNote:"Clean poor photo automatically (brightness, contrast, sharpen)", cameraReady:"Keep the whole page inside the orange box, in good light. Hold still.", cameraFail:"Camera could not open in this browser. Use gallery photo, read aloud, or type the page.", captured:"Page captured. Cleaning and saving as WebP.", guideSpoken:"Put the page flat in good light. Keep the whole page inside the box. Hold the phone still. The photo is taken when the page is steady, or press Capture page. If scanning is hard, use gallery photo, or read the page aloud.", readAloudDone:"Heard and written in page text. Check it, then it saves as text.", schoolLibraryPending:"School library is not connected yet. It needs Master Admin approved school books, then no home scanning will be needed.", 
     pageImage: "Page image", installApp: "Install app",
     installIos: "On iPhone Safari: tap Share, then Add to Home Screen.",
     installDesktop: "In Chrome/Edge: open the browser menu and choose Install app. On Android Chrome: menu, then Install app / Add to Home screen.",
@@ -51,7 +51,7 @@ const I18N = {
     listenMissing: "Voice recognition is not available in this browser.",
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
-    scanFail: "Could not read that image.", checkQ: "Now you try:" },
+    scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
   "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
     parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
@@ -149,29 +149,912 @@ const I18N = {
     webpDone: "WebP اسکین ایسے آلے تے محفوظ ہو گیا۔ اصل تصویر محفوظ نئیں ہوئی۔",
     scanFail: "ایہہ تصویر پڑھی نئیں جا سکی۔", checkQ: "ہن تسیں کوشش کرو:" }
 };
-// Free local lesson chunks (class/subject/chapter labelled). Prototype
-// curriculum stub only; not a verified textbook or real AI engine.
+// Free local curriculum chunks (class/subject/chapter/page labelled),
+// expanded one by one. Local curriculum, not a verified textbook.
+// Every chunk: example, filtered educational visual, check question,
+// weak-area next step, answers in Urdu/English/Punjabi Shahmukhi.
 const LESSONS = [
-  { keys: ["fraction", "کسر"], label: "Class 5 / Maths / Fractions",
-    en: "A fraction is a part of a whole. In 1/2, the bottom number 2 means the whole is divided into 2 equal parts, and the top number 1 means we take 1 part.",
-    ur: "کسر پورے کا ایک حصہ ہوتا ہے۔ 1/2 میں نیچے والا عدد 2 بتاتا ہے کہ پورے کو 2 برابر حصوں میں بانٹا گیا ہے، اور اوپر والا عدد 1 بتاتا ہے کہ ہم نے 1 حصہ لیا ہے۔",
-    pa: "کسر پورے دا اک حصہ ہوندا اے۔ 1/2 وچ تھلے والا عدد 2 دسدا اے کہ پورے نوں 2 برابر حصیاں وچ ونڈیا گیا اے، تے اتے والا عدد 1 دسدا اے کہ اساں 1 حصہ لیا اے۔",
-    check: "3/4 mein neeche wala number kya batata hai?" },
-  { keys: ["addition", "add", "جمع"], label: "Class 3 / Maths / Addition",
-    en: "Addition means joining groups together. 7 + 5: start at 7, count 5 more: 8, 9, 10, 11, 12. So 7 + 5 = 12.",
-    ur: "جمع کا مطلب ہے گروہوں کو ملانا۔ 7 + 5: سات سے شروع کریں، پانچ اور گنیں: 8، 9، 10، 11، 12۔ اس لیے 7 + 5 = 12۔",
-    pa: "جمع دا مطلب اے گروہاں نوں ملانا۔ 7 + 5: ست توں شروع کرو، پنج ہور گنو: 8، 9، 10، 11، 12۔ اس لئی 7 + 5 = 12۔",
-    check: "8 + 6 kitna hota hai?" },
-  { keys: ["photosynthesis", "plant", "پودا"], label: "Class 6 / Science / Plants",
-    en: "Photosynthesis is how green plants make food. Leaves use sunlight, water and air to make food and release oxygen.",
-    ur: "ضیائی تالیف وہ عمل ہے جس سے سبز پودے خوراک بناتے ہیں۔ پتے سورج کی روشنی، پانی اور ہوا استعمال کر کے خوراک بناتے ہیں اور آکسیجن خارج کرتے ہیں۔",
-    pa: "ضیائی تالیف اوہ عمل اے جس نال ہرے پودے خوراک بناندے نیں۔ پتے سورج دی روشنی، پانی تے ہوا ورت کے خوراک بناندے نیں تے آکسیجن کڈھدے نیں۔",
-    check: "Poday ko khorak banane ke liye kya chahiye?" },
-  { keys: ["noun", "grammar", "اسم"], label: "Class 4 / English / Grammar",
-    en: "A noun is the name of a person, place or thing. Examples: Ali, Lahore, book, school.",
-    ur: "اسم کسی شخص، جگہ یا چیز کا نام ہوتا ہے۔ مثالیں: علی، لاہور، کتاب، اسکول۔",
-    pa: "اسم کسے بندے، تھاں یا چیز دا ناں ہوندا اے۔ مثالاں: علی، لاہور، کتاب، اسکول۔",
-    check: "Apne sheher ka naam noun hai ya nahi?" }
+  {
+    "id": "fractions",
+    "keys": [
+      "fraction",
+      "کسر"
+    ],
+    "className": "5",
+    "subject": "Maths",
+    "chapter": "Fractions",
+    "page": "42",
+    "topic": "Fractions",
+    "label": "Class 5 / Maths / Fractions",
+    "en": "A fraction is a part of a whole. In 1/2, the bottom number 2 means the whole is divided into 2 equal parts, and the top number 1 means we take 1 part.",
+    "ur": "کسر پورے کا ایک حصہ ہوتا ہے۔ 1/2 میں نیچے والا عدد 2 بتاتا ہے کہ پورے کو 2 برابر حصوں میں بانٹا گیا ہے، اور اوپر والا عدد 1 بتاتا ہے کہ ہم نے 1 حصہ لیا ہے۔",
+    "pa": "کسر پورے دا اک حصہ ہوندا اے۔ 1/2 وچ تھلے والا عدد 2 دسدا اے کہ پورے نوں 2 برابر حصیاں وچ ونڈیا گیا اے، تے اتے والا عدد 1 دسدا اے کہ اساں 1 حصہ لیا اے۔",
+    "example": {
+      "en": "Example: half a roti is 1/2. Three quarters of a pizza is 3/4.",
+      "ur": "مثال: half a roti is 1/2. Three quarters of a pizza is 3/4.",
+      "pa": "مثال: half a roti is 1/2. Three quarters of a pizza is 3/4."
+    },
+    "check": {
+      "en": "In 3/4, what does the bottom number 4 tell us?",
+      "ur": "اب آپ کوشش کریں: In 3/4, what does the bottom number 4 tell us?",
+      "pa": "ہن تسیں کوشش کرو: In 3/4, what does the bottom number 4 tell us?"
+    },
+    "answerKeys": [
+      "4",
+      "four",
+      "parts",
+      "حصے"
+    ],
+    "weakNext": {
+      "en": "Revise Fractions with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Fractions دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Fractions دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Fractions educational diagram",
+      "description": "Age-appropriate educational visual for Fractions",
+      "visual": "🍕",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "addition",
+    "keys": [
+      "addition",
+      "add",
+      "جمع"
+    ],
+    "className": "3",
+    "subject": "Maths",
+    "chapter": "Addition",
+    "page": "18",
+    "topic": "Addition",
+    "label": "Class 3 / Maths / Addition",
+    "en": "Addition means joining groups together. 7 + 5: start at 7, count 5 more: 8, 9, 10, 11, 12. So 7 + 5 = 12.",
+    "ur": "جمع کا مطلب ہے گروہوں کو ملانا۔ 7 + 5: سات سے شروع کریں، پانچ اور گنیں: 8، 9، 10، 11، 12۔ اس لیے 7 + 5 = 12۔",
+    "pa": "جمع دا مطلب اے گروہاں نوں ملانا۔ 7 + 5: ست توں شروع کرو، پنج ہور گنو: 8، 9، 10، 11، 12۔ اس لئی 7 + 5 = 12۔",
+    "example": {
+      "en": "Example: 4 apples and 3 more apples make 7 apples.",
+      "ur": "مثال: 4 apples and 3 more apples make 7 apples.",
+      "pa": "مثال: 4 apples and 3 more apples make 7 apples."
+    },
+    "check": {
+      "en": "What is 8 + 6?",
+      "ur": "اب آپ کوشش کریں: What is 8 + 6?",
+      "pa": "ہن تسیں کوشش کرو: What is 8 + 6?"
+    },
+    "answerKeys": [
+      "14"
+    ],
+    "weakNext": {
+      "en": "Revise Addition with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Addition دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Addition دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Addition educational diagram",
+      "description": "Age-appropriate educational visual for Addition",
+      "visual": "🍎",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "photosynthesis",
+    "keys": [
+      "photosynthesis",
+      "plant",
+      "پودا"
+    ],
+    "className": "6",
+    "subject": "Science",
+    "chapter": "Plants",
+    "page": "55",
+    "topic": "Photosynthesis",
+    "label": "Class 6 / Science / Photosynthesis",
+    "en": "Photosynthesis is how green plants make food. Leaves use sunlight, water and air to make food and release oxygen.",
+    "ur": "ضیائی تالیف وہ عمل ہے جس سے سبز پودے خوراک بناتے ہیں۔ پتے سورج کی روشنی، پانی اور ہوا استعمال کر کے خوراک بناتے ہیں اور آکسیجن خارج کرتے ہیں۔",
+    "pa": "ضیائی تالیف اوہ عمل اے جس نال ہرے پودے خوراک بناندے نیں۔ پتے سورج دی روشنی، پانی تے ہوا ورت کے خوراک بناندے نیں تے آکسیجن کڈھدے نیں۔",
+    "example": {
+      "en": "Example: a plant kept in sunlight grows green; a plant kept in darkness becomes weak and yellow.",
+      "ur": "مثال: a plant kept in sunlight grows green; a plant kept in darkness becomes weak and yellow.",
+      "pa": "مثال: a plant kept in sunlight grows green; a plant kept in darkness becomes weak and yellow."
+    },
+    "check": {
+      "en": "What three things does a leaf need to make food?",
+      "ur": "اب آپ کوشش کریں: What three things does a leaf need to make food?",
+      "pa": "ہن تسیں کوشش کرو: What three things does a leaf need to make food?"
+    },
+    "answerKeys": [
+      "sunlight",
+      "water",
+      "air",
+      "روشنی"
+    ],
+    "weakNext": {
+      "en": "Revise Photosynthesis with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Photosynthesis دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Photosynthesis دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Photosynthesis educational diagram",
+      "description": "Age-appropriate educational visual for Photosynthesis",
+      "visual": "🌿",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "noun",
+    "keys": [
+      "noun",
+      "grammar",
+      "اسم"
+    ],
+    "className": "4",
+    "subject": "English",
+    "chapter": "Grammar",
+    "page": "23",
+    "topic": "Noun",
+    "label": "Class 4 / English / Noun",
+    "en": "A noun is the name of a person, place or thing.",
+    "ur": "اسم کسی شخص، جگہ یا چیز کا نام ہوتا ہے۔",
+    "pa": "اسم کسے بندے، تھاں یا چیز دا ناں ہوندا اے۔",
+    "example": {
+      "en": "Example: Ali, Lahore, book and school are nouns.",
+      "ur": "مثال: Ali, Lahore, book and school are nouns.",
+      "pa": "مثال: Ali, Lahore, book and school are nouns."
+    },
+    "check": {
+      "en": "Is the name of your city a noun?",
+      "ur": "اب آپ کوشش کریں: Is the name of your city a noun?",
+      "pa": "ہن تسیں کوشش کرو: Is the name of your city a noun?"
+    },
+    "answerKeys": [
+      "yes",
+      "ہاں"
+    ],
+    "weakNext": {
+      "en": "Revise Noun with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Noun دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Noun دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Noun educational diagram",
+      "description": "Age-appropriate educational visual for Noun",
+      "visual": "📚",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "counting",
+    "keys": [
+      "counting",
+      "count",
+      "گنتی"
+    ],
+    "className": "1",
+    "subject": "Maths",
+    "chapter": "Numbers",
+    "page": "6",
+    "topic": "Counting 1 to 20",
+    "label": "Class 1 / Maths / Counting 1 to 20",
+    "en": "Counting means saying numbers in order: 1, 2, 3, 4, 5. Each next number is one more than the number before it.",
+    "ur": "گنتی کا مطلب ہے عدد ترتیب سے بولنا: 1، 2، 3، 4، 5۔ ہر اگلا عدد پچھلے عدد سے ایک زیادہ ہوتا ہے۔",
+    "pa": "گنتی دا مطلب اے عدد ترتیب نال بولنا: 1، 2، 3، 4، 5۔ ہر اگلا عدد پچھلے عدد توں اک ودھ ہوندا اے۔",
+    "example": {
+      "en": "Example: count 5 pencils one by one and touch each pencil as you say its number.",
+      "ur": "مثال: count 5 pencils one by one and touch each pencil as you say its number.",
+      "pa": "مثال: count 5 pencils one by one and touch each pencil as you say its number."
+    },
+    "check": {
+      "en": "What number comes after 9?",
+      "ur": "اب آپ کوشش کریں: What number comes after 9?",
+      "pa": "ہن تسیں کوشش کرو: What number comes after 9?"
+    },
+    "answerKeys": [
+      "10"
+    ],
+    "weakNext": {
+      "en": "Revise Counting 1 to 20 with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Counting 1 to 20 دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Counting 1 to 20 دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Counting 1 to 20 educational diagram",
+      "description": "Age-appropriate educational visual for Counting 1 to 20",
+      "visual": "✏️",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "subtraction",
+    "keys": [
+      "subtraction",
+      "subtract",
+      "minus",
+      "تفریق"
+    ],
+    "className": "2",
+    "subject": "Maths",
+    "chapter": "Subtraction",
+    "page": "31",
+    "topic": "Subtraction",
+    "label": "Class 2 / Maths / Subtraction",
+    "en": "Subtraction means taking away. 9 - 4: start at 9 and count back 4: 8, 7, 6, 5. So 9 - 4 = 5.",
+    "ur": "تفریق کا مطلب ہے کم کرنا۔ 9 - 4: نو سے شروع کریں اور چار پیچھے گنیں: 8، 7، 6، 5۔ اس لیے 9 - 4 = 5۔",
+    "pa": "تفریق دا مطلب اے گھٹ کرنا۔ 9 - 4: نو توں شروع کرو تے چار پچھے گنو: 8، 7، 6، 5۔ اس لئی 9 - 4 = 5۔",
+    "example": {
+      "en": "Example: you have 10 mangoes and give 3 to a friend; 7 mangoes remain.",
+      "ur": "مثال: you have 10 mangoes and give 3 to a friend; 7 mangoes remain.",
+      "pa": "مثال: you have 10 mangoes and give 3 to a friend; 7 mangoes remain."
+    },
+    "check": {
+      "en": "What is 12 - 5?",
+      "ur": "اب آپ کوشش کریں: What is 12 - 5?",
+      "pa": "ہن تسیں کوشش کرو: What is 12 - 5?"
+    },
+    "answerKeys": [
+      "7"
+    ],
+    "weakNext": {
+      "en": "Revise Subtraction with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Subtraction دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Subtraction دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Subtraction educational diagram",
+      "description": "Age-appropriate educational visual for Subtraction",
+      "visual": "🥭",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "water",
+    "keys": [
+      "water cycle",
+      "water",
+      "پانی"
+    ],
+    "className": "3",
+    "subject": "Science",
+    "chapter": "Water",
+    "page": "40",
+    "topic": "Water cycle",
+    "label": "Class 3 / Science / Water cycle",
+    "en": "Water rises from rivers and seas as vapour, cools into clouds, falls as rain, and collects again. This round journey is the water cycle.",
+    "ur": "پانی دریاؤں اور سمندروں سے بھاپ بن کر اوپر جاتا ہے، ٹھنڈا ہو کر بادل بنتا ہے، بارش بن کر گرتا ہے اور پھر جمع ہو جاتا ہے۔ یہ چکر آبی چکر کہلاتا ہے۔",
+    "pa": "پانی دریاواں تے سمندراں توں بھاپ بن کے اتے جاندا اے، ٹھنڈا ہو کے بدل بندا اے، مینہ بن کے ڈگدا اے تے فیر جمع ہو جاندا اے۔ ایہہ چکر آبی چکر کہلاندا اے۔",
+    "example": {
+      "en": "Example: wet clothes dry in sunlight because water becomes vapour; clouds bring that water back as rain.",
+      "ur": "مثال: wet clothes dry in sunlight because water becomes vapour; clouds bring that water back as rain.",
+      "pa": "مثال: wet clothes dry in sunlight because water becomes vapour; clouds bring that water back as rain."
+    },
+    "check": {
+      "en": "What do clouds drop on the ground?",
+      "ur": "اب آپ کوشش کریں: What do clouds drop on the ground?",
+      "pa": "ہن تسیں کوشش کرو: What do clouds drop on the ground?"
+    },
+    "answerKeys": [
+      "rain",
+      "بارش"
+    ],
+    "weakNext": {
+      "en": "Revise Water cycle with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Water cycle دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Water cycle دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Water cycle educational diagram",
+      "description": "Age-appropriate educational visual for Water cycle",
+      "visual": "🌧️",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "multiplication",
+    "keys": [
+      "multiplication",
+      "multiply",
+      "times table",
+      "ضرب"
+    ],
+    "className": "4",
+    "subject": "Maths",
+    "chapter": "Multiplication",
+    "page": "47",
+    "topic": "Multiplication",
+    "label": "Class 4 / Maths / Multiplication",
+    "en": "Multiplication is repeated addition. 4 x 3 means 4 + 4 + 4 = 12, three groups of four.",
+    "ur": "ضرب بار بار جمع کرنے کا نام ہے۔ 4 x 3 کا مطلب ہے 4 + 4 + 4 = 12، یعنی چار کے تین گروہ۔",
+    "pa": "ضرب بار بار جمع کرن دا ناں اے۔ 4 x 3 دا مطلب اے 4 + 4 + 4 = 12، یعنی چار دے تن گروہ۔",
+    "example": {
+      "en": "Example: 5 rows of 2 chairs make 5 x 2 = 10 chairs.",
+      "ur": "مثال: 5 rows of 2 chairs make 5 x 2 = 10 chairs.",
+      "pa": "مثال: 5 rows of 2 chairs make 5 x 2 = 10 chairs."
+    },
+    "check": {
+      "en": "What is 6 x 3?",
+      "ur": "اب آپ کوشش کریں: What is 6 x 3?",
+      "pa": "ہن تسیں کوشش کرو: What is 6 x 3?"
+    },
+    "answerKeys": [
+      "18"
+    ],
+    "weakNext": {
+      "en": "Revise Multiplication with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Multiplication دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Multiplication دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Multiplication educational diagram",
+      "description": "Age-appropriate educational visual for Multiplication",
+      "visual": "🪑",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "solar",
+    "keys": [
+      "solar system",
+      "planet",
+      "earth",
+      "سیارہ"
+    ],
+    "className": "5",
+    "subject": "Science",
+    "chapter": "Space",
+    "page": "62",
+    "topic": "Solar system",
+    "label": "Class 5 / Science / Solar system",
+    "en": "The Sun is at the centre of our solar system. Eight planets move around the Sun, and Earth is the third planet from the Sun.",
+    "ur": "سورج ہمارے نظام شمسی کے مرکز میں ہے۔ آٹھ سیارے سورج کے گرد گھومتے ہیں، اور زمین سورج سے تیسرا سیارہ ہے۔",
+    "pa": "سورج ساڈے نظام شمسی دے مرکز وچ اے۔ اٹھ سیارے سورج دے گرد گھمدے نیں، تے زمین سورج توں تیجا سیارہ اے۔",
+    "example": {
+      "en": "Example: Earth takes one year to go around the Sun once.",
+      "ur": "مثال: Earth takes one year to go around the Sun once.",
+      "pa": "مثال: Earth takes one year to go around the Sun once."
+    },
+    "check": {
+      "en": "Which planet do we live on?",
+      "ur": "اب آپ کوشش کریں: Which planet do we live on?",
+      "pa": "ہن تسیں کوشش کرو: Which planet do we live on?"
+    },
+    "answerKeys": [
+      "earth",
+      "زمین"
+    ],
+    "weakNext": {
+      "en": "Revise Solar system with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Solar system دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Solar system دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Solar system educational diagram",
+      "description": "Age-appropriate educational visual for Solar system",
+      "visual": "🌍",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "verb",
+    "keys": [
+      "verb",
+      "فعل"
+    ],
+    "className": "5",
+    "subject": "English",
+    "chapter": "Grammar",
+    "page": "35",
+    "topic": "Verb",
+    "label": "Class 5 / English / Verb",
+    "en": "A verb is an action word. It tells what someone or something does.",
+    "ur": "فعل عمل بتانے والا لفظ ہے۔ یہ بتاتا ہے کہ کوئی کیا کرتا ہے۔",
+    "pa": "فعل کم دسن والا لفظ اے۔ ایہہ دسدا اے کہ کوئی کی کردا اے۔",
+    "example": {
+      "en": "Example: run, read, write and play are verbs. Ali reads a book: reads is the verb.",
+      "ur": "مثال: run, read, write and play are verbs. Ali reads a book: reads is the verb.",
+      "pa": "مثال: run, read, write and play are verbs. Ali reads a book: reads is the verb."
+    },
+    "check": {
+      "en": "In 'Sara plays cricket', which word is the verb?",
+      "ur": "اب آپ کوشش کریں: In 'Sara plays cricket', which word is the verb?",
+      "pa": "ہن تسیں کوشش کرو: In 'Sara plays cricket', which word is the verb?"
+    },
+    "answerKeys": [
+      "plays"
+    ],
+    "weakNext": {
+      "en": "Revise Verb with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Verb دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Verb دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Verb educational diagram",
+      "description": "Age-appropriate educational visual for Verb",
+      "visual": "🏏",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "algebra",
+    "keys": [
+      "algebra",
+      "variable",
+      "الجبرا"
+    ],
+    "className": "6",
+    "subject": "Maths",
+    "chapter": "Algebra",
+    "page": "71",
+    "topic": "Algebra introduction",
+    "label": "Class 6 / Maths / Algebra introduction",
+    "en": "In algebra, a letter like x stands for an unknown number. If x + 3 = 10, then x = 7 because 7 + 3 = 10.",
+    "ur": "الجبرا میں x جیسا حرف نامعلوم عدد کو ظاہر کرتا ہے۔ اگر x + 3 = 10 ہو تو x = 7 ہوگا کیونکہ 7 + 3 = 10۔",
+    "pa": "الجبرا وچ x ورگا حرف نامعلوم عدد نوں ظاہر کردا اے۔ جے x + 3 = 10 ہووے تے x = 7 ہووے گا کیوں جے 7 + 3 = 10۔",
+    "example": {
+      "en": "Example: a bag has x marbles; adding 2 marbles makes 9, so x = 7.",
+      "ur": "مثال: a bag has x marbles; adding 2 marbles makes 9, so x = 7.",
+      "pa": "مثال: a bag has x marbles; adding 2 marbles makes 9, so x = 7."
+    },
+    "check": {
+      "en": "If x + 5 = 12, what is x?",
+      "ur": "اب آپ کوشش کریں: If x + 5 = 12, what is x?",
+      "pa": "ہن تسیں کوشش کرو: If x + 5 = 12, what is x?"
+    },
+    "answerKeys": [
+      "7"
+    ],
+    "weakNext": {
+      "en": "Revise Algebra introduction with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Algebra introduction دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Algebra introduction دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Algebra introduction educational diagram",
+      "description": "Age-appropriate educational visual for Algebra introduction",
+      "visual": "🎒",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "body",
+    "keys": [
+      "human body",
+      "body",
+      "heart",
+      "جسم"
+    ],
+    "className": "6",
+    "subject": "Science",
+    "chapter": "Human body",
+    "page": "80",
+    "topic": "Human body",
+    "label": "Class 6 / Science / Human body",
+    "en": "The heart pumps blood around the body. The lungs take in oxygen from the air, and the brain controls thinking and movement.",
+    "ur": "دل جسم میں خون پمپ کرتا ہے۔ پھیپھڑے ہوا سے آکسیجن لیتے ہیں، اور دماغ سوچ اور حرکت کو قابو میں رکھتا ہے۔",
+    "pa": "دل جسم وچ خون پمپ کردا اے۔ پھیپھڑے ہوا توں آکسیجن لیندے نیں، تے دماغ سوچ تے حرکت نوں قابو وچ رکھدا اے۔",
+    "example": {
+      "en": "Example: after running, your heart beats faster to send more oxygen to your muscles.",
+      "ur": "مثال: after running, your heart beats faster to send more oxygen to your muscles.",
+      "pa": "مثال: after running, your heart beats faster to send more oxygen to your muscles."
+    },
+    "check": {
+      "en": "Which organ pumps blood?",
+      "ur": "اب آپ کوشش کریں: Which organ pumps blood?",
+      "pa": "ہن تسیں کوشش کرو: Which organ pumps blood?"
+    },
+    "answerKeys": [
+      "heart",
+      "دل"
+    ],
+    "weakNext": {
+      "en": "Revise Human body with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Human body دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Human body دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Human body educational diagram",
+      "description": "Age-appropriate educational visual for Human body",
+      "visual": "❤️",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "percentage",
+    "keys": [
+      "percentage",
+      "percent",
+      "فیصد"
+    ],
+    "className": "7",
+    "subject": "Maths",
+    "chapter": "Percentage",
+    "page": "52",
+    "topic": "Percentage",
+    "label": "Class 7 / Maths / Percentage",
+    "en": "Percent means out of 100. 25% means 25 out of 100, which is one quarter.",
+    "ur": "فیصد کا مطلب ہے سو میں سے۔ 25% کا مطلب ہے سو میں سے 25، یعنی ایک چوتھائی۔",
+    "pa": "فیصد دا مطلب اے سو وچوں۔ 25% دا مطلب اے سو وچوں 25، یعنی اک چوتھائی۔",
+    "example": {
+      "en": "Example: 50% of 200 rupees is 100 rupees.",
+      "ur": "مثال: 50% of 200 rupees is 100 rupees.",
+      "pa": "مثال: 50% of 200 rupees is 100 rupees."
+    },
+    "check": {
+      "en": "What is 10% of 100?",
+      "ur": "اب آپ کوشش کریں: What is 10% of 100?",
+      "pa": "ہن تسیں کوشش کرو: What is 10% of 100?"
+    },
+    "answerKeys": [
+      "10"
+    ],
+    "weakNext": {
+      "en": "Revise Percentage with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Percentage دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Percentage دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Percentage educational diagram",
+      "description": "Age-appropriate educational visual for Percentage",
+      "visual": "💯",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "forces",
+    "keys": [
+      "force",
+      "friction",
+      "gravity",
+      "قوت"
+    ],
+    "className": "7",
+    "subject": "Science",
+    "chapter": "Forces",
+    "page": "66",
+    "topic": "Forces",
+    "label": "Class 7 / Science / Forces",
+    "en": "A force is a push or a pull. Gravity pulls objects towards Earth, and friction slows moving objects when surfaces rub.",
+    "ur": "قوت دھکا یا کھنچاؤ ہے۔ کشش ثقل چیزوں کو زمین کی طرف کھینچتی ہے، اور رگڑ سطحوں کے رگڑنے سے حرکت کو سست کرتی ہے۔",
+    "pa": "قوت دھکا یا کھچاؤ اے۔ کشش ثقل چیزاں نوں زمین ول کھچدی اے، تے رگڑ سطحاں دے رگڑن نال حرکت نوں سست کردی اے۔",
+    "example": {
+      "en": "Example: a ball rolling on rough ground stops sooner than a ball on a smooth floor because friction is greater.",
+      "ur": "مثال: a ball rolling on rough ground stops sooner than a ball on a smooth floor because friction is greater.",
+      "pa": "مثال: a ball rolling on rough ground stops sooner than a ball on a smooth floor because friction is greater."
+    },
+    "check": {
+      "en": "Which force pulls a falling apple to Earth?",
+      "ur": "اب آپ کوشش کریں: Which force pulls a falling apple to Earth?",
+      "pa": "ہن تسیں کوشش کرو: Which force pulls a falling apple to Earth?"
+    },
+    "answerKeys": [
+      "gravity",
+      "کشش"
+    ],
+    "weakNext": {
+      "en": "Revise Forces with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Forces دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Forces دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Forces educational diagram",
+      "description": "Age-appropriate educational visual for Forces",
+      "visual": "🍏",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "tense",
+    "keys": [
+      "tense",
+      "past tense",
+      "present tense"
+    ],
+    "className": "8",
+    "subject": "English",
+    "chapter": "Grammar",
+    "page": "44",
+    "topic": "Tenses",
+    "label": "Class 8 / English / Tenses",
+    "en": "Tense shows time. Present tense is now: I play. Past tense is finished: I played. Future tense is coming: I will play.",
+    "ur": "زمانہ وقت بتاتا ہے۔ حال اب کا وقت ہے: میں کھیلتا ہوں۔ ماضی گزرا وقت ہے: میں کھیلا۔ مستقبل آنے والا وقت ہے: میں کھیلوں گا۔",
+    "pa": "زمانہ وقت دسدا اے۔ حال ہن دا وقت اے: میں کھیڈدا آں۔ ماضی گزریا وقت اے: میں کھیڈیا۔ مستقبل آن والا وقت اے: میں کھیڈاں گا۔",
+    "example": {
+      "en": "Example: Yesterday we visited Lahore. Visited is past tense.",
+      "ur": "مثال: Yesterday we visited Lahore. Visited is past tense.",
+      "pa": "مثال: Yesterday we visited Lahore. Visited is past tense."
+    },
+    "check": {
+      "en": "In 'She will read tomorrow', is the tense past or future?",
+      "ur": "اب آپ کوشش کریں: In 'She will read tomorrow', is the tense past or future?",
+      "pa": "ہن تسیں کوشش کرو: In 'She will read tomorrow', is the tense past or future?"
+    },
+    "answerKeys": [
+      "future"
+    ],
+    "weakNext": {
+      "en": "Revise Tenses with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Tenses دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Tenses دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Tenses educational diagram",
+      "description": "Age-appropriate educational visual for Tenses",
+      "visual": "⏰",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "computer",
+    "keys": [
+      "computer",
+      "input",
+      "output",
+      "کمپیوٹر"
+    ],
+    "className": "8",
+    "subject": "Computer",
+    "chapter": "Basics",
+    "page": "12",
+    "topic": "Input and output",
+    "label": "Class 8 / Computer / Input and output",
+    "en": "A computer takes input, processes it, and gives output. Keyboard and mouse are input devices; monitor and printer are output devices.",
+    "ur": "کمپیوٹر معلومات لیتا ہے، اس پر عمل کرتا ہے اور نتیجہ دیتا ہے۔ کی بورڈ اور ماؤس معلومات دینے والے آلات ہیں؛ مانیٹر اور پرنٹر نتیجہ دینے والے آلات ہیں۔",
+    "pa": "کمپیوٹر معلومات لیندا اے، اوس تے عمل کردا اے تے نتیجہ دیندا اے۔ کی بورڈ تے ماؤس معلومات دین والے آلے نیں؛ مانیٹر تے پرنٹر نتیجہ دین والے آلے نیں۔",
+    "example": {
+      "en": "Example: you type with a keyboard (input) and see letters on the monitor (output).",
+      "ur": "مثال: you type with a keyboard (input) and see letters on the monitor (output).",
+      "pa": "مثال: you type with a keyboard (input) and see letters on the monitor (output)."
+    },
+    "check": {
+      "en": "Is a printer input or output?",
+      "ur": "اب آپ کوشش کریں: Is a printer input or output?",
+      "pa": "ہن تسیں کوشش کرو: Is a printer input or output?"
+    },
+    "answerKeys": [
+      "output"
+    ],
+    "weakNext": {
+      "en": "Revise Input and output with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Input and output دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Input and output دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Input and output educational diagram",
+      "description": "Age-appropriate educational visual for Input and output",
+      "visual": "💻",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "pythagoras",
+    "keys": [
+      "pythagoras",
+      "right triangle",
+      "مثلث"
+    ],
+    "className": "9",
+    "subject": "Maths",
+    "chapter": "Geometry",
+    "page": "93",
+    "topic": "Pythagoras theorem",
+    "label": "Class 9 / Maths / Pythagoras theorem",
+    "en": "In a right-angled triangle, the square of the hypotenuse equals the sum of the squares of the other two sides: a² + b² = c².",
+    "ur": "قائمہ زاویہ مثلث میں وتر کا مربع باقی دو اضلاع کے مربعوں کے مجموعے کے برابر ہوتا ہے: a² + b² = c²۔",
+    "pa": "قائمہ زاویہ مثلث وچ وتر دا مربع باقی دو ضلعاں دے مربعااں دے مجموعے دے برابر ہوندا اے: a² + b² = c²۔",
+    "example": {
+      "en": "Example: sides 3 and 4 give hypotenuse 5, because 9 + 16 = 25.",
+      "ur": "مثال: sides 3 and 4 give hypotenuse 5, because 9 + 16 = 25.",
+      "pa": "مثال: sides 3 and 4 give hypotenuse 5, because 9 + 16 = 25."
+    },
+    "check": {
+      "en": "If the sides are 6 and 8, what is the hypotenuse?",
+      "ur": "اب آپ کوشش کریں: If the sides are 6 and 8, what is the hypotenuse?",
+      "pa": "ہن تسیں کوشش کرو: If the sides are 6 and 8, what is the hypotenuse?"
+    },
+    "answerKeys": [
+      "10"
+    ],
+    "weakNext": {
+      "en": "Revise Pythagoras theorem with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Pythagoras theorem دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Pythagoras theorem دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Pythagoras theorem educational diagram",
+      "description": "Age-appropriate educational visual for Pythagoras theorem",
+      "visual": "📐",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "atom",
+    "keys": [
+      "atom",
+      "proton",
+      "electron",
+      "ایٹم"
+    ],
+    "className": "9",
+    "subject": "Science",
+    "chapter": "Chemistry",
+    "page": "28",
+    "topic": "Atom",
+    "label": "Class 9 / Science / Atom",
+    "en": "An atom has a nucleus with protons and neutrons, and electrons move around the nucleus. Protons are positive and electrons are negative.",
+    "ur": "ایٹم کے مرکز میں پروٹان اور نیوٹران ہوتے ہیں، اور الیکٹران مرکز کے گرد گھومتے ہیں۔ پروٹان مثبت اور الیکٹران منفی ہوتے ہیں۔",
+    "pa": "ایٹم دے مرکز وچ پروٹان تے نیوٹران ہوندے نیں، تے الیکٹران مرکز دے گرد گھمدے نیں۔ پروٹان مثبت تے الیکٹران منفی ہوندے نیں۔",
+    "example": {
+      "en": "Example: a hydrogen atom has one proton and one electron.",
+      "ur": "مثال: a hydrogen atom has one proton and one electron.",
+      "pa": "مثال: a hydrogen atom has one proton and one electron."
+    },
+    "check": {
+      "en": "Which particle in an atom is negative?",
+      "ur": "اب آپ کوشش کریں: Which particle in an atom is negative?",
+      "pa": "ہن تسیں کوشش کرو: Which particle in an atom is negative?"
+    },
+    "answerKeys": [
+      "electron",
+      "الیکٹران"
+    ],
+    "weakNext": {
+      "en": "Revise Atom with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Atom دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Atom دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Atom educational diagram",
+      "description": "Age-appropriate educational visual for Atom",
+      "visual": "⚛️",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "acids",
+    "keys": [
+      "acid",
+      "base",
+      "alkali",
+      "تیزاب"
+    ],
+    "className": "10",
+    "subject": "Science",
+    "chapter": "Chemistry",
+    "page": "57",
+    "topic": "Acids and bases",
+    "label": "Class 10 / Science / Acids and bases",
+    "en": "Acids taste sour and turn blue litmus red. Bases feel soapy and turn red litmus blue. Never taste chemicals in a laboratory.",
+    "ur": "تیزاب کھٹے ہوتے ہیں اور نیلے لٹمس کو سرخ کر دیتے ہیں۔ اساس صابن جیسی محسوس ہوتی ہے اور سرخ لٹمس کو نیلا کر دیتی ہے۔ تجربہ گاہ میں کیمیکل کبھی نہ چکھیں۔",
+    "pa": "تیزاب کھٹے ہوندے نیں تے نیلے لٹمس نوں سرخ کر دیندے نیں۔ اساس صابن ورگی محسوس ہوندی اے تے سرخ لٹمس نوں نیلا کر دیندی اے۔ تجربہ گاہ وچ کیمیکل کدی نہ چکھو۔",
+    "example": {
+      "en": "Example: lemon juice is acidic; soap solution is basic.",
+      "ur": "مثال: lemon juice is acidic; soap solution is basic.",
+      "pa": "مثال: lemon juice is acidic; soap solution is basic."
+    },
+    "check": {
+      "en": "What colour does an acid turn blue litmus?",
+      "ur": "اب آپ کوشش کریں: What colour does an acid turn blue litmus?",
+      "pa": "ہن تسیں کوشش کرو: What colour does an acid turn blue litmus?"
+    },
+    "answerKeys": [
+      "red",
+      "سرخ"
+    ],
+    "weakNext": {
+      "en": "Revise Acids and bases with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Acids and bases دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Acids and bases دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Acids and bases educational diagram",
+      "description": "Age-appropriate educational visual for Acids and bases",
+      "visual": "🧪",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "urdu-grammar",
+    "keys": [
+      "urdu grammar",
+      "ism",
+      "اردو گرامر"
+    ],
+    "className": "5",
+    "subject": "Urdu",
+    "chapter": "Grammar",
+    "page": "19",
+    "topic": "Ism (noun in Urdu)",
+    "label": "Class 5 / Urdu / Ism (noun in Urdu)",
+    "en": "In Urdu grammar, an ism is the name of a person, place or thing, just like a noun in English.",
+    "ur": "اردو گرامر میں اسم کسی شخص، جگہ یا چیز کے نام کو کہتے ہیں۔",
+    "pa": "اردو گرامر وچ اسم کسے بندے، تھاں یا چیز دے ناں نوں کہندے نیں۔",
+    "example": {
+      "en": "Example: کتاب، اسکول اور علی اسم ہیں۔",
+      "ur": "مثال: کتاب، اسکول اور علی اسم ہیں۔",
+      "pa": "مثال: کتاب، اسکول اور علی اسم ہیں۔"
+    },
+    "check": {
+      "en": "Is 'کتاب' an ism?",
+      "ur": "اب آپ کوشش کریں: Is 'کتاب' an ism?",
+      "pa": "ہن تسیں کوشش کرو: Is 'کتاب' an ism?"
+    },
+    "answerKeys": [
+      "yes",
+      "ہاں",
+      "جی"
+    ],
+    "weakNext": {
+      "en": "Revise Ism (noun in Urdu) with the example, then try the check question again.",
+      "ur": "مثال کے ساتھ Ism (noun in Urdu) دوبارہ پڑھیں، پھر جانچ والا سوال دوبارہ کوشش کریں۔",
+      "pa": "مثال نال Ism (noun in Urdu) دوبارہ پڑھو، فیر جانچ والا سوال دوبارہ کوشش کرو۔"
+    },
+    "media": {
+      "kind": "photo",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Ism (noun in Urdu) educational diagram",
+      "description": "Age-appropriate educational visual for Ism (noun in Urdu)",
+      "visual": "📖",
+      "source": "local-curriculum"
+    }
+  }
 ];
 let children = [];
 try { children = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { children = []; }
@@ -292,7 +1175,18 @@ function speak(text) {
 }
 function lessonFor(question) {
   const q = String(question || "").toLowerCase();
-  return LESSONS.find(l => l.keys.some(k => q.includes(k.toLowerCase()))) || null;
+  let best = null, bestLen = 0;
+  for (const l of LESSONS) for (const k of l.keys) {
+    const key = k.toLowerCase();
+    if (q.includes(key) && key.length > bestLen) { best = l; bestLen = key.length; }
+  }
+  return best;
+}
+function mediaAllowed(media) {
+  // Educational photos/videos only, adult content strictly filtered.
+  return !!media && (media.kind === "photo" || media.kind === "video") &&
+    media.educational === true && media.ageAppropriate === true &&
+    safe((media.title || "") + " " + (media.description || ""));
 }
 $("speakBtn").addEventListener("click", () =>
   speak($("question").value.trim() || t().whatLearn));
@@ -301,13 +1195,17 @@ $("answerBtn").addEventListener("click", () => {
   if (!safe(q)) { $("answer").textContent = t().blockedMsg; return; }
   const lesson = lessonFor(q);
   const code = lang().startsWith("ur") ? "ur" : lang().startsWith("pa") ? "pa" : "en";
+  const visual = lesson && mediaAllowed(lesson.media)
+    ? " " + lesson.media.visual + " " + lesson.media.title + "." : "";
   const msg = lesson
-    ? lesson[code] + " " + t().checkQ + " " + lesson.check
+    ? lesson[code] + " " + lesson.example[code] + visual + " " +
+      t().checkQ + " " + lesson.check[code] + " " + t().nextStep + ": " + lesson.weakNext[code]
     : t().whatLearn;
-  $("answer").textContent = (lesson ? "[" + lesson.label + "] " : "") + msg;
+  $("answer").textContent = (lesson
+    ? "[" + lesson.label + " / Chapter " + lesson.chapter + " / Page " + lesson.page + "] " : "") + msg;
   const sc = selectedChild();
   if (lesson && sc) { if (!Array.isArray(sc.history)) sc.history = [];
-    sc.history.push({ date: new Date().toISOString(), topic: lesson.label, subject: lesson.label.split("/")[1] ? lesson.label.split("/")[1].trim() : "" }); save(); }
+    sc.history.push({ date: new Date().toISOString(), topic: lesson.topic, subject: lesson.subject }); save(); }
   drawBoard(lesson ? lesson.label : "AI Teacher 96");
   speak(msg);
 });
@@ -582,7 +1480,22 @@ function scanMeta(pageValue) {
   meta.bookKey = bookKeyOf(meta); meta.key = pageKeyOf(meta);
   return meta;
 }
+async function tryLocalOcr(file) {
+  // Free local OCR only: browser TextDetector runs on this device,
+  // nothing is uploaded and no paid API is used. Printed English only;
+  // Urdu/Punjabi pages stay read-aloud / type. Honest empty on failure.
+  if (!("TextDetector" in window) || !window.createImageBitmap) return "";
+  try {
+    const bitmap = await createImageBitmap(file);
+    const blocks = await new window.TextDetector().detect(bitmap);
+    return blocks.map(b => b.rawValue || "").join(" ").trim();
+  } catch (e) { return ""; }
+}
 async function saveScanFile(file, pageValue) {
+  if (!$("scanText").value.trim()) {
+    const ocrText = await tryLocalOcr(file);
+    if (ocrText) { $("scanText").value = ocrText; $("scanHelpMsg").textContent = t().ocrDone; }
+  }
   const meta = scanMeta(pageValue);
   if (!normPart(meta.className) || !normPart(meta.subject) || !normPart(meta.page))
     return { ok: false, message: t().labelsRequired };

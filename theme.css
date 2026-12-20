@@ -19,18 +19,18 @@ footer{text-align:center;padding:1rem;color:#4b5563}[dir=rtl] body{text-align:ri
 
 .lessonStage{display:grid;grid-template-columns:190px 1fr;gap:1rem;align-items:start}
 .teacherFace{margin:0;text-align:center;background:#f0f9ff;border:2px solid #bae6fd;border-radius:20px;padding:.6rem}
-.teacherFace svg{width:100%;height:auto;display:block}
+.teacherFace svg{width:100%;height:auto;display:block;border-radius:18px;box-shadow:0 8px 22px #0b4f9c2b}
 .teacherFace figcaption{display:grid;gap:.2rem;margin-top:.45rem;color:#0b4f9c}
 .teacherFace figcaption span{font-size:.9rem;font-weight:700;color:#475569}
 .teacherFace .femaleHair,.teacherFace .femaleDress,.teacherFace .maleHair,.teacherFace .maleDress{display:none}
 .teacherFace[data-gender="female"] .femaleHair,.teacherFace[data-gender="female"] .femaleDress{display:block}
 .teacherFace[data-gender="male"] .maleHair,.teacherFace[data-gender="male"] .maleDress{display:block}
 .teacherFace[data-gender="male"] .chooseFace,.teacherFace[data-gender="female"] .chooseFace{display:none}
-.teacherFace .mouth{transform-origin:100px 126px;transform:scaleY(.35);opacity:0}
+.teacherFace .mouth{transform-origin:120px 151px;transform:scaleY(.35);opacity:0}
 .teacherFace.talking .mouth{opacity:1;animation:mouthTalk .18s ease-in-out infinite alternate}
-.teacherFace.talking .smile{opacity:0}
-.teacherFace.talking .teacherHead{animation:headTalk .5s ease-in-out infinite alternate;transform-origin:100px 120px}
-.teacherFace .eyes{transform-origin:100px 94px;animation:blink 4.5s infinite}
+.teacherFace.talking .smile{opacity:0}.teacherFace .tongue{opacity:0}.teacherFace.talking .tongue{opacity:.9}
+.teacherFace.talking .teacherHead{animation:headTalk .5s ease-in-out infinite alternate;transform-origin:120px 150px}
+.teacherFace .eyes{transform-origin:120px 111px;animation:blink 4.5s infinite}
 @keyframes mouthTalk{from{transform:scaleY(.3)}to{transform:scaleY(1.45)}}
 @keyframes headTalk{from{transform:translateY(0) rotate(-.6deg)}to{transform:translateY(2px) rotate(.6deg)}}
 @keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.12)}}
