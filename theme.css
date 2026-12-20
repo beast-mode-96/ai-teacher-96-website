@@ -70,14 +70,13 @@ main{max-width:860px; margin:0 auto; padding:1rem .9rem 6.5rem; display:grid; ga
 .scan{border-top:8px solid var(--teal)}
 .tests{border-top:8px solid var(--gold)}
 .library{border-top:8px solid #7c3aed}
-.valuesCard{border-top:8px solid #db2777}
 .installCard{border-top:8px solid var(--orange); text-align:center}
 
 /* ---------- hero: teacher + whiteboard ---------- */
 .hero{background:var(--navy); border:0; color:#fff; padding:1.2rem}
 .heroHead{display:flex; align-items:flex-start; justify-content:space-between; gap:1rem; margin-bottom:1rem}
 .heroHead h1{margin:0; font-size:1.9rem; line-height:1.2; color:#fff}
-.eyebrow{margin:0 0 .15rem !important; color:var(--gold) !important; font-weight:900; letter-spacing:.06em; text-transform:uppercase; font-size:.82rem}
+.eyebrow{margin:0 0 .15rem !important; color:#fcd34d !important; font-weight:900; letter-spacing:.06em; text-transform:uppercase; font-size:.82rem}
 .heroBadge{
   flex:none; background:var(--orange); color:#fff; font-weight:900;
   padding:.4rem .9rem; border-radius:999px; margin-top:.35rem;
@@ -154,7 +153,7 @@ legend{font-weight:900; color:var(--navy); padding:0 .4rem}
 /* ---------- buttons: equal, justified ---------- */
 button{
   appearance:none; border:0; cursor:pointer; font-family:inherit;
-  background:var(--orange); color:#fff; font-weight:900; font-size:1rem;
+  background:var(--orange-dark); color:#fff; font-weight:900; font-size:1rem;
   border-radius:16px; padding:.85rem 1rem; min-height:54px; width:100%;
   box-shadow:0 5px 0 var(--orange-dark);
 }
@@ -186,21 +185,6 @@ progress{width:100%; height:18px; accent-color:var(--teal)}
 .guideWrap{position:relative; background:#111827; border-radius:16px; overflow:hidden}
 .guideWrap video{width:100%; display:block; max-height:60vh; object-fit:cover}
 .guideFrame{position:absolute; inset:6% 8%; border:4px solid var(--orange); border-radius:14px; box-shadow:0 0 0 999px rgba(0,0,0,.5); pointer-events:none}
-
-/* ---------- core values tiles ---------- */
-.values{
-  list-style:none; margin:.6rem 0; padding:0;
-  display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:.65rem;
-}
-.values li{
-  font-weight:700; color:var(--navy); border-radius:16px; padding:.85rem 1rem;
-  border:1.5px solid var(--line); background:#fff;
-}
-.values li:nth-child(5n+1){background:#e8f3fe}
-.values li:nth-child(5n+2){background:#e6f6f3}
-.values li:nth-child(5n+3){background:#fff3d6}
-.values li:nth-child(5n+4){background:#ffe9f3}
-.values li:nth-child(5n+5){background:#f0eaff}
 
 footer{
   text-align:center; padding:1.2rem 1rem 2rem; color:var(--muted); font-weight:600;
@@ -245,7 +229,7 @@ footer{
 .pageCard:hover,.pageCard:focus-visible{border-color:var(--orange)}
 .pcParent{border-top-color:var(--blue)} .pcLessons{border-top-color:var(--orange)}
 .pcScan{border-top-color:var(--teal)} .pcTests{border-top-color:var(--gold)}
-.pcLibrary{border-top-color:#7c3aed} .pcValues{border-top-color:#db2777}
+.pcLibrary{border-top-color:#7c3aed}
 .bottomNav{display:flex;position:fixed;inset-inline:0;bottom:0;z-index:30;background:var(--navy);border-top:4px solid var(--orange);padding:.45rem .4rem calc(.45rem + env(safe-area-inset-bottom));box-shadow:0 -8px 24px rgba(11,47,87,.22)}
 .bottomNav a{flex:1 1 0;text-align:center;text-decoration:none;color:#bcd9f7;font-weight:800;font-size:.78rem;line-height:1.25;padding:.5rem .25rem;border-radius:12px}
 .bottomNav a::before{display:block;font-size:1.15rem;line-height:1.2}
@@ -281,7 +265,7 @@ footer{
 .authFirstText span{color:var(--muted);font-weight:700}
 .authBigRow{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
 .authBigBtn{display:grid;place-items:center;text-align:center;text-decoration:none;font-weight:900;font-size:1.18rem;line-height:1.25;min-height:64px;padding:.9rem 1rem;border-radius:16px;color:#fff;width:100%}
-.authBigPrimary{background:var(--orange);box-shadow:0 5px 0 var(--orange-dark)}
+.authBigPrimary{background:var(--orange-dark);box-shadow:0 5px 0 var(--orange-dark)}
 .authBigSecondary{background:var(--blue);box-shadow:0 5px 0 var(--navy)}
 .authBigBtn:hover{filter:brightness(1.06)}
 .authBigBtn:active{transform:translateY(3px);box-shadow:0 2px 0 var(--navy)}

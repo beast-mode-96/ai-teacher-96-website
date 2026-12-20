@@ -33,6 +33,8 @@ internal only, no page (Sultan). Every other page opens only
   function getSession() {
     var s = read(SESSION_KEY), a = getAccount();
     if (!s || !a || s.username !== a.username) return null;
+    var started = new Date(s.loginAt).getTime();
+    if (!started || Date.now() - started > 30 * 86400000) { remove(SESSION_KEY); return null; }
     return s;
   }
   function isLoggedIn() { return !!getSession(); }
@@ -99,7 +101,7 @@ internal only, no page (Sultan). Every other page opens only
     var password = String(input.password || "");
     if (!name || !username || !password) return { ok: false, status: "fill-all" };
     if (!/^[a-z0-9._-]{3,30}$/.test(username)) return { ok: false, status: "username-invalid" };
-    if (password.length < 6) return { ok: false, status: "password-short" };
+    if (password.length < 8) return { ok: false, status: "password-short" };
     if (input.confirm !== undefined && String(input.confirm) !== password)
       return { ok: false, status: "password-mismatch" };
     return { ok: true, name: name, username: username };

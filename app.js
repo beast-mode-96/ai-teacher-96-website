@@ -5,7 +5,7 @@ const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
 const blocked = ["adult","porn","sexual","gambling","betting","nude","naked","erotic","xxx","فحش","عریاں","جوا"];
 const I18N = {
-  "en-US": { dir: "ltr", free: "Free for every child", teacherPage:"Teacher", lessons:"Student lessons", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Parents, start here", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"Parents login here. Teacher page is open for everyone; Parent setup, Lessons, Scan, Tests and Library open after login. Account stays in this phone/browser only.", signupNote:"Parents sign up free. No fees, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"Teacher page is open for everyone. Parent setup, Lessons, Scan, Tests and Library open after parent signup/login.", welcome:"Welcome", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 6 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
+  "en-US": { dir: "ltr", free: "Free for every child", teacherPage:"Teacher", lessons:"Student lessons", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Parents, start here", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"Parents login here. Teacher page is open for everyone; Parent setup, Lessons, Scan, Tests and Library open after login. Account stays in this phone/browser only.", signupNote:"Parents sign up free. No fees, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"Teacher page is open for everyone. Parent setup, Lessons, Scan, Tests and Library open after parent signup/login.", welcome:"Welcome", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 8 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
     parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.",
     parentName: "Parent name", childName: "Child name", className: "Class", childGender: "Child gender",
     male: "Male", female: "Female", subjects: "Subjects", maths: "Maths", science: "Science",
@@ -19,16 +19,6 @@ const I18N = {
     installIos: "On iPhone Safari: tap Share, then Add to Home Screen.",
     installDesktop: "In Chrome/Edge: open the browser menu and choose Install app. On Android Chrome: menu, then Install app / Add to Home screen.",
     installed: "App installed.",
-    coreValues: "Core values",
-    value1: "Every child together, at their own pace — Canada",
-    value2: "Truth, never a wrong answer — Finland",
-    value3: "Respect, never shame a mistake — Japan",
-    value4: "Understanding, not memorising — Singapore",
-    value5: "Free education for every child — Finland",
-    value6: "Privacy: data stays on the parent phone — Estonia",
-    value7: "Own language first: Urdu, Punjabi, English — Finland",
-    value8: "Every topic with an example, educational photos/videos only; adult content strictly filtered",
-    value9: "Voice recognition only. No face or photo recognition.",
     value10: "No money from anyone: free for parents, students and schools. No fees, no ads.",
     freeNote: "Free for parents, students and schools. No fees, no ads, no paid API or server cost passed to users. Free tiers only; warning before any free limit.",
     parent96Account: "Parent 96 account (added to account)", weeklyRecap: "Weekly recap & tests",
@@ -46,14 +36,14 @@ const I18N = {
     teacherGender: "Teacher", parentTeacherSetting: "Parent setting: teacher for selected student",
     teacherChangeNote: "No default. Parents choose the teacher and can change anytime.", teacherChanged: "Teacher changed and saved on this device.",
     willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.", teacherTalking: "Teacher is speaking", teacherSilent: "Teacher is silent", talkingFaceNote: "Animated teacher face: mouth moves with the voice, stops when silent. No heavy video.",
-    required: "Parent, child, class and at least one subject are required.",
+    required: "Parent, child, class and at least one subject are required.", deleteChild:"Delete selected child", duplicateChild:"This child is already added.", invalidClass:"Class must be 1 to 12.", answerAll:"Answer every question first.", parentPhraseFirst:"Parent: write or speak the account phrase first, then start the test.", fileTooBig:"Photo is too large or not an image. Choose a smaller image.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.",
     voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.",
     listenMissing: "Voice recognition is not available in this browser.",
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
-  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", teacherPage:"استاد", lessons:"طالب علم کے اسباق", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"والدین، یہاں سے شروع کریں", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"والدین یہاں لاگ ان کریں۔ استاد والا صفحہ سب کے لیے کھلا ہے؛ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری لاگ ان کے بعد کھلیں گے۔ اکاؤنٹ صرف اسی فون/براؤزر میں رہتا ہے۔", signupNote:"والدین مفت سائن اپ کریں۔ کوئی فیس نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"استاد والا صفحہ سب کے لیے کھلا ہے۔ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری والدین کے سائن اپ/لاگ ان کے بعد کھلیں گے۔", welcome:"خوش آمدید", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 6 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
+  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", teacherPage:"استاد", lessons:"طالب علم کے اسباق", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"والدین، یہاں سے شروع کریں", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"والدین یہاں لاگ ان کریں۔ استاد والا صفحہ سب کے لیے کھلا ہے؛ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری لاگ ان کے بعد کھلیں گے۔ اکاؤنٹ صرف اسی فون/براؤزر میں رہتا ہے۔", signupNote:"والدین مفت سائن اپ کریں۔ کوئی فیس نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"استاد والا صفحہ سب کے لیے کھلا ہے۔ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری والدین کے سائن اپ/لاگ ان کے بعد کھلیں گے۔", welcome:"خوش آمدید", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
     parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
     male: "لڑکا", female: "لڑکی", subjects: "مضامین", maths: "ریاضی", science: "سائنس",
@@ -67,16 +57,6 @@ const I18N = {
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
     installed: "ایپ لگ گئی۔",
-    coreValues: "بنیادی اقدار",
-    value1: "ہر بچہ ساتھ، اپنی رفتار سے — کینیڈا",
-    value2: "سچ، کبھی غلط جواب نہیں — فن لینڈ",
-    value3: "عزت، غلطی پر کبھی شرمندہ نہیں — جاپان",
-    value4: "سمجھ، رٹا نہیں — سنگاپور",
-    value5: "ہر بچے کے لیے مفت تعلیم — فن لینڈ",
-    value6: "رازداری: ڈیٹا والدین کے فون میں — ایسٹونیا",
-    value7: "پہلے اپنی زبان: اردو، پنجابی، انگریزی — فن لینڈ",
-    value8: "ہر موضوع مثال کے ساتھ، صرف تعلیمی تصاویر/ویڈیوز؛ بالغ مواد سختی سے فلٹر",
-    value9: "صرف آواز کی پہچان۔ چہرے یا تصویر کی پہچان نہیں۔",
     value10: "کسی کا کوئی پیسہ نہیں لگے گا: والدین، طالب علموں اور اسکولوں کے لیے مفت۔ کوئی فیس نہیں، کوئی اشتہار نہیں۔",
     freeNote: "والدین، طالب علموں اور اسکولوں کے لیے مفت۔ کوئی فیس نہیں، کوئی اشتہار نہیں، کوئی ادا شدہ API یا سرور خرچ صارفین پر نہیں ڈالا جائے گا۔ صرف مفت حدیں؛ کسی مفت حد سے پہلے انتباہ دیا جائے گا۔",
     parent96Account: "والدین کا 96 اکاؤنٹ (اکاؤنٹ میں شامل)", weeklyRecap: "ہفتہ وار جائزہ اور ٹیسٹ",
@@ -94,14 +74,14 @@ const I18N = {
     teacherGender: "استاد", parentTeacherSetting: "والدین کی ترتیب: منتخب طالب علم کا استاد",
     teacherChangeNote: "کوئی پہلے سے مقرر نہیں ہے۔ والدین استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔", teacherTalking: "استاد بول رہے ہیں", teacherSilent: "استاد خاموش ہیں", talkingFaceNote: "متحرک استاد کا چہرہ: آواز کے ساتھ منہ ہلتا ہے، خاموشی پر رک جاتا ہے۔ بھاری ویڈیو نہیں ہے۔",
-    required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔",
+    required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔", deleteChild:"منتخب بچہ حذف کریں", duplicateChild:"یہ بچہ پہلے سے شامل ہے۔", invalidClass:"جماعت 1 سے 12 تک ہو۔", answerAll:"پہلے ہر سوال کا جواب دیں۔", parentPhraseFirst:"والد/والدہ: پہلے اکاؤنٹ فقرہ لکھیں یا بولیں، پھر ٹیسٹ شروع کریں۔", fileTooBig:"تصویر بہت بڑی ہے یا تصویر نہیں ہے۔ چھوٹی تصویر منتخب کریں۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔",
     voiceMissing: "اس زبان کی آواز اس فون میں انسٹال نہیں ہے۔ متن دکھایا گیا ہے؛ سننے کے لیے فون سیٹنگز میں زبان کی آواز انسٹال کریں۔",
     listenMissing: "اس براؤزر میں آواز کی پہچان دستیاب نہیں ہے۔",
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
-  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", teacherPage:"استاد", lessons:"طالب علم دے سبق", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"ماں پیو، ایتھوں شروع کرو", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"ماں پیو ایتھے لاگ ان کرن۔ استاد والا صفحہ سب لئی کھلا اے؛ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری لاگ ان توں بعد کھلن گے۔ اکاؤنٹ صرف ایسے فون/براؤزر وچ رہندا اے۔", signupNote:"ماں پیو مفت سائن اپ کرن۔ کوئی فیس نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"استاد والا صفحہ سب لئی کھلا اے۔ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری ماں پیو دے سائن اپ/لاگ ان توں بعد کھلن گے۔", welcome:"جی آیاں نوں", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 6 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
+  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", teacherPage:"استاد", lessons:"طالب علم دے سبق", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"ماں پیو، ایتھوں شروع کرو", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"ماں پیو ایتھے لاگ ان کرن۔ استاد والا صفحہ سب لئی کھلا اے؛ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری لاگ ان توں بعد کھلن گے۔ اکاؤنٹ صرف ایسے فون/براؤزر وچ رہندا اے۔", signupNote:"ماں پیو مفت سائن اپ کرن۔ کوئی فیس نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"استاد والا صفحہ سب لئی کھلا اے۔ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری ماں پیو دے سائن اپ/لاگ ان توں بعد کھلن گے۔", welcome:"جی آیاں نوں", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔",
     parentName: "ماں پیو دا ناں", childName: "بچے دا ناں", className: "جماعت", childGender: "بچے دی جنس",
     male: "منڈا", female: "کڑی", subjects: "مضمون", maths: "حساب", science: "سائنس",
@@ -115,16 +95,6 @@ const I18N = {
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
     installed: "ایپ لگ گئی۔",
-    coreValues: "بنیادی قدراں",
-    value1: "ہر بچہ نال، اپنی رفتار نال — کینیڈا",
-    value2: "سچ، کدے غلط جواب نئیں — فن لینڈ",
-    value3: "عزت، غلطی تے کدے شرمندہ نئیں — جاپان",
-    value4: "سمجھ، رٹا نئیں — سنگاپور",
-    value5: "ہر بچے لئی مفت تعلیم — فن لینڈ",
-    value6: "رازداری: ڈیٹا ماں پیو دے فون وچ — ایسٹونیا",
-    value7: "پہلاں اپنی زبان: اردو، پنجابی، انگریزی — فن لینڈ",
-    value8: "ہر موضوع مثال نال، صرف تعلیمی تصویراں/ویڈیوز؛ بالغ مواد سختی نال فلٹر",
-    value9: "صرف آواز دی پہچان۔ چہرے یا تصویر دی پہچان نئیں۔",
     value10: "کسے دا کوئی پیسہ نئیں لگے گا: ماں پیو، طالب علماں تے اسکولاں لئی مفت۔ کوئی فیس نئیں، کوئی اشتہار نئیں۔",
     freeNote: "ماں پیو، طالب علماں تے اسکولاں لئی مفت۔ کوئی فیس نئیں، کوئی اشتہار نئیں، کوئی ادا شدہ API یا سرور خرچ صارفین تے نئیں پایا جائے گا۔ صرف مفت حداں؛ کسے مفت حد توں پہلاں خبردار کیتا جائے گا۔",
     parent96Account: "ماں پیو دا 96 اکاؤنٹ (اکاؤنٹ وچ شامل)", weeklyRecap: "ہفتہ وار جائزہ تے ٹیسٹ",
@@ -142,7 +112,7 @@ const I18N = {
     teacherGender: "استاد", parentTeacherSetting: "ماں پیو دی ترتیب: چنے طالب علم دا استاد",
     teacherChangeNote: "کوئی پہلاں توں مقرر نئیں اے۔ ماں پیو استاد خود چنن تے کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔", teacherTalking: "استاد بول رہے نیں", teacherSilent: "استاد خاموش نیں", talkingFaceNote: "متحرک استاد دا چہرہ: آواز نال منہ ہلدا اے، خاموشی تے رک جاندا اے۔ بھاری ویڈیو نئیں اے۔",
-    required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔",
+    required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔", deleteChild:"چنیا بچہ مٹاؤ", duplicateChild:"ایہہ بچہ پہلاں توں شامل اے۔", invalidClass:"جماعت 1 توں 12 تک ہووے۔", answerAll:"پہلاں ہر سوال دا جواب دیو۔", parentPhraseFirst:"ماں پیو: پہلاں اکاؤنٹ فقرہ لکھو یا بولو، فیر ٹیسٹ شروع کرو۔", fileTooBig:"تصویر بہت وڈی اے یا تصویر نئیں اے۔ چھوٹی تصویر چنو۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔",
     voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔",
     listenMissing: "ایس براؤزر وچ آواز دی پہچان دستیاب نئیں اے۔",
@@ -2132,8 +2102,12 @@ const LESSONS = [
     }
 }
 ];
-let children = [];
-try { children = JSON.parse(localStorage.getItem(KEY) || "[]"); } catch (e) { children = []; }
+let allChildren = [];
+try { allChildren = JSON.parse(localStorage.getItem(KEY) || "[]"); if (!Array.isArray(allChildren)) allChildren = []; } catch (e) { allChildren = []; }
+function accountUsername(){ try { return window.AT96Auth && window.AT96Auth.currentAccount() ? window.AT96Auth.currentAccount().username : ""; } catch(e){ return ""; } }
+function refreshChildren(){ const u=accountUsername(); children = u ? allChildren.filter(c=>!c.owner || c.owner===u) : []; }
+let children = []; refreshChildren();
+const STUDENT_KEY="aiTeacher96.selectedStudent.v1";
 function lang() { const el=$("language"); if (el && el.value) return el.value; try { return localStorage.getItem(LANG_KEY) || "en-US"; } catch(e){ return "en-US"; } }
 function t() { return I18N[lang()] || I18N["en-US"]; }
 function applyLanguage() {
@@ -2148,7 +2122,10 @@ function applyLanguage() {
   try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
   renderStudents(); showTeacher(); renderAuthBar(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
 }
-function save() { localStorage.setItem(KEY, JSON.stringify(children)); renderStudents(); }
+function save() { const u=accountUsername(); children.forEach(c=>{ if(u && !c.owner) c.owner=u; });
+  const others=allChildren.filter(c=>c.owner && u && c.owner!==u); allChildren=others.concat(children);
+  try { localStorage.setItem(KEY, JSON.stringify(allChildren)); } catch(e){ const m=$("setupMsg")||$("voiceNote")||$("testMsg"); if(m) m.textContent=t().authStorageFailed; }
+  renderStudents(); }
 function teacherFor(child) {
   // No default: only the parent's explicit male/female choice counts.
   // Child gender never decides the teacher (Sultan, 2026-12-20).
@@ -2159,7 +2136,7 @@ function teacherFor(child) {
   return null;
 }
 function renderStudents() {
-  const s = $("studentSelect"); if (!s) return; const keep = s.value; s.innerHTML = "";
+  const s = $("studentSelect"); if (!s) return; let keep = s.value; try { if(keep==="") keep=localStorage.getItem(STUDENT_KEY)||""; } catch(e){} s.innerHTML = "";
   children.forEach((c, i) => {
     const o = document.createElement("option"); o.value = i;
     o.textContent = c.name + " — " + c.className + " — " + (teacherFor(c) ? teacherFor(c).label : t().chooseTeacher);
@@ -2167,7 +2144,7 @@ function renderStudents() {
   });
   if (!children.length) {
     const o = document.createElement("option"); o.textContent = t().noStudent; s.appendChild(o);
-  } else if (keep !== "") s.value = keep;
+  } else if (keep !== "" && children[Number(keep)]) s.value = keep;
 }
 function selectedChild() { const s=$("studentSelect"); if (!s) return children[0] || null; return children[Number(s.value)] || null; }
 function showTeacher() {
@@ -2188,7 +2165,7 @@ let talkTimer = null;
 function setTalking(on) {
   const face = $("teacherFace"); if (!face) return;
   face.classList.toggle("talking", !!on);
-  $("teacherTalkState").textContent = on ? t().teacherTalking : t().teacherSilent;
+  if ($("teacherTalkState")) $("teacherTalkState").textContent = on ? t().teacherTalking : t().teacherSilent;
 }
 function talkForEstimatedTime(text) {
   // Android bridge has no end callback: estimate from text length so the
@@ -2202,8 +2179,15 @@ on("addChild","click", () => {
   const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
     className: $("className").value.trim(), gender: $("childGender").value,
     teacherGender: $("teacherGender").value, parent96Account: $("parent96Account").value.trim(), subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString(), accountPhrase: makePhrase($("parentName").value.trim() + "|" + $("childName").value.trim() + "|" + $("className").value.trim()) };
-  if (!child.parent || !child.name || !child.className || !subjects.length) {
+  const classNo = Number(String(child.className).replace(/[^0-9]/g,""));
+  if (!child.parent || !child.name || !child.className || !child.gender || !subjects.length) {
     $("setupMsg").textContent = t().required; return;
+  }
+  if (!classNo || classNo < 1 || classNo > 12) { $("setupMsg").textContent = t().invalidClass; return; }
+  child.className = "Class " + classNo; child.name = child.name.slice(0,60); child.parent = child.parent.slice(0,60);
+  child.owner = accountUsername();
+  if (children.some(c=>c.name.toLowerCase()===child.name.toLowerCase() && c.className===child.className)) {
+    $("setupMsg").textContent = t().duplicateChild; return;
   }
   if (child.teacherGender !== "male" && child.teacherGender !== "female") {
     $("setupMsg").textContent = t().chooseTeacherRequired; return;
@@ -2211,6 +2195,10 @@ on("addChild","click", () => {
   children.push(child); save(); showTeacher();
   $("setupMsg").textContent = t().saved;
 });
+on("deleteChildBtn","click", () => { const c=selectedChild(); if(!c){$("setupMsg").textContent=t().pickStudentFirst;return;}
+  if(!window.confirm(t().deleteChild+": "+c.name+"?")) return;
+  children=children.filter(x=>x!==c); try{localStorage.removeItem(STUDENT_KEY);}catch(e){} save(); showTeacher(); showPhrase();
+  $("setupMsg").textContent=t().saved; });
 function safetyNorm(text){return String(text||"").toLowerCase().replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/[^a-z\u0600-\u06FF]/g,"");}
 function safe(text) { const n=safetyNorm(text); return !blocked.some(w => n.includes(safetyNorm(w))); }
 function pickVoice(gender, language) {
@@ -2223,21 +2211,21 @@ function pickVoice(gender, language) {
   return vs.find(v => hints.some(h => v.name.toLowerCase().includes(h))) || vs[0] || null;
 }
 function speak(text) {
-  if (!safe(text)) { $("answer").textContent = t().blockedMsg; return; }
-  $("voiceNote").textContent = "";
+  if (!safe(text)) { if($("answer")) $("answer").textContent = t().blockedMsg; return; }
+  if($("voiceNote")) $("voiceNote").textContent = "";
   const teach = teacherFor(selectedChild()) || { gender: "", pitch: 1 };
   // Android WebView bridge (phone TTS). It reports honestly via note if
   // the language voice is missing; English is never spoken as Urdu/Punjabi.
   if (window.AndroidTTS && window.AndroidTTS.speak) {
     if (window.AndroidTTS.speak(text, lang(), teach.pitch) === "missing") {
-      $("voiceNote").textContent = t().voiceMissing; setTalking(false);
+      if($("voiceNote")) $("voiceNote").textContent = t().voiceMissing; setTalking(false);
     } else talkForEstimatedTime(text);
     return;
   }
-  if (!("speechSynthesis" in window)) { $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
+  if (!("speechSynthesis" in window)) { if($("voiceNote")) $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
   const trySpeak = () => {
     const v = pickVoice(teach.gender, lang());
-    if (!v && !lang().startsWith("en")) { $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
+    if (!v && !lang().startsWith("en")) { if($("voiceNote")) $("voiceNote").textContent = t().voiceMissing; setTalking(false); return; }
     const u = new SpeechSynthesisUtterance(text);
     u.lang = lang(); u.pitch = teach.pitch; if (v) u.voice = v;
     // Mouth moves while the teacher speaks, stops when silent.
@@ -2268,6 +2256,7 @@ function mediaAllowed(media) {
     media.educational === true && media.ageAppropriate === true &&
     safe([media.title,media.description,media.visual,media.source,media.url].join(" "));
 }
+on("question","keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("answerBtn").click();}});
 on("speakBtn","click", () =>
   speak($("question").value.trim() || t().whatLearn));
 on("answerBtn","click", () => {
@@ -2285,7 +2274,10 @@ on("answerBtn","click", () => {
     ? "[" + lesson.label + " / Chapter " + lesson.chapter + " / Page " + lesson.page + "] " : "") + msg;
   const sc = selectedChild();
   if (lesson && sc) { if (!Array.isArray(sc.history)) sc.history = [];
-    sc.history.push({ date: new Date().toISOString(), topic: lesson.topic, subject: lesson.subject }); save(); }
+    const today=new Date().toISOString().slice(0,10);
+    if(!sc.history.some(h=>String(h.date).slice(0,10)===today && h.topic===lesson.topic))
+      sc.history.push({ date: new Date().toISOString(), topic: lesson.topic, subject: lesson.subject });
+    sc.history=sc.history.slice(-500); save(); }
   drawBoard(lesson ? lesson.label : "AI Teacher 96");
   speak(msg);
 });
@@ -2294,7 +2286,8 @@ on("listenBtn","click", () => {
   if (!R) { $("answer").textContent = t().listenMissing; return; }
   const r = new R(); r.lang = lang();
   r.onresult = e => { $("question").value = e.results[0][0].transcript; };
-  r.start();
+  r.onerror = () => { $("answer").textContent = t().listenMissing; };
+  try { r.start(); } catch(e){ $("answer").textContent = t().listenMissing; }
 });
 const board = $("board"), ctx = board ? board.getContext("2d") : null;
 if (ctx) { ctx.lineWidth = 4; ctx.lineCap = "round"; ctx.strokeStyle = "#0b4f9c"; }
@@ -2303,7 +2296,9 @@ function drawBoard(text) {
   if (!board || !ctx) return;
   ctx.clearRect(0, 0, board.width, board.height);
   ctx.fillStyle = "#0b4f9c"; ctx.font = "bold 34px system-ui";
-  ctx.fillText(text, 24, 60);
+  const words=String(text).split(" "); let line="",y=60;
+  words.forEach(w=>{ if(ctx.measureText(line+" "+w).width>board.width-48){ctx.fillText(line,24,y);y+=42;line=w;} else line=line?line+" "+w:w; });
+  if(line) ctx.fillText(line,24,y);
 }
 function pos(e) {
   const r = board.getBoundingClientRect();
@@ -2317,8 +2312,9 @@ if (board) board.addEventListener("pointermove", e => {
   if (!drawing) return; const p = pos(e); ctx.lineTo(p.x, p.y); ctx.stroke();
 });
 if (board) board.addEventListener("pointerup", () => drawing = false);
-on("clearBoard","click", () =>
-  ctx.clearRect(0, 0, board.width, board.height));
+if (board) board.addEventListener("pointercancel", () => drawing = false);
+if (board) board.addEventListener("pointerleave", () => drawing = false);
+on("clearBoard","click", () => { if(ctx&&board) ctx.clearRect(0, 0, board.width, board.height); });
 // Book storage guard (Sultan, 2026-12-20): parents scan books one by
 // one, data stays on this phone, size is guarded so five children in
 // one home never grow into tens of GB. Page <=300KB, book <=75MB,
@@ -2473,7 +2469,7 @@ function renderStorage() {
     const btn = document.createElement("button"); btn.type = "button"; btn.textContent = dict.deleteBook;
     btn.addEventListener("click", async () => {
       if (!window.confirm(dict.deleteBook + ": " + (book.bookTitle || book.subject) + "?")) return;
-      try { await idbDeleteBook(book.bookKey); } catch (e) {}
+      try { await idbDeleteBook(book.bookKey); } catch (e) { $("scanMsg").textContent=t().storageBlocked; return; }
       const freed = book.bytes;
       bookPages = bookPages.filter(pg => (pg.bookKey || bookKeyOf(pg)) !== book.bookKey);
       renderStorage(); showEstimate();
@@ -2571,10 +2567,13 @@ async function tryLocalOcr(file) {
   try {
     const bitmap = await createImageBitmap(file);
     const blocks = await new window.TextDetector().detect(bitmap);
-    return blocks.map(b => b.rawValue || "").join(" ").trim();
+    const out=blocks.map(b => b.rawValue || "").join(" ").trim(); if(bitmap.close) bitmap.close(); return out;
   } catch (e) { return ""; }
 }
-async function saveScanFile(file, pageValue) {
+async function saveScanFile(file, pageValue, typedText) {
+  if (!file || !String(file.type||"").startsWith("image/") || file.size > 25000000)
+    return { ok:false, message:t().fileTooBig };
+  if (typedText !== undefined) $("scanText").value = typedText;
   if (!$("scanText").value.trim()) {
     const ocrText = await tryLocalOcr(file);
     if (ocrText) { $("scanText").value = ocrText; $("scanHelpMsg").textContent = t().ocrDone; }
@@ -2583,7 +2582,7 @@ async function saveScanFile(file, pageValue) {
   if (!normPart(meta.className) || !normPart(meta.subject) || !normPart(meta.page))
     return { ok: false, message: t().labelsRequired };
   const needed = $("neededChapters").value.split(/[,,\s]+/).map(x => normPart(x)).filter(Boolean);
-  if (needed.length && meta.chapter && !needed.includes(normPart(meta.chapter)))
+  if (needed.length && (!meta.chapter || !needed.includes(normPart(meta.chapter))))
     return { ok: true, skipped: true, message: t().chapterSkipped };
   const mode = $("scanMode").value;
   const keepWebp = mode === "webp-every-page" || (mode === "text-first" && $("scanDiagram").checked);
@@ -2620,17 +2619,20 @@ async function saveScanFile(file, pageValue) {
       const im = new Image(); im.onload = () => resolve(im); im.onerror = reject; im.src = url;
     });
     const blob = await encodeWebp(img);
-    if (!blob) return { ok: false, message: t().pageTooBig };
+    if (!blob || blob.type !== "image/webp") return { ok: false, message: t().pageTooBig };
     const record = { ...meta, format: "webp", bytes: blob.size, originalStored: false,
       savedAt: new Date().toISOString() };
     const guard = guardAdd(bookPages, record);
     if (!guard.ok) return { ok: false, message: t().storageBlocked + " (" + guard.status + ")" };
     try {
       await idbPut("blobs", { key: record.key, blob });
-      await idbPut("meta", record);
+      try { await idbPut("meta", record); } catch(e2) {
+        try { const db=await openBookDb(); db.transaction("blobs","readwrite").objectStore("blobs").delete(record.key); } catch(e3){}
+        throw e2; }
     } catch (e) { return { ok: false, message: t().storageBlocked }; }
     bookPages.push(record);
-    const previewUrl = URL.createObjectURL(blob);
+    if (window.__scanPreviewUrl) URL.revokeObjectURL(window.__scanPreviewUrl);
+    const previewUrl = URL.createObjectURL(blob); window.__scanPreviewUrl=previewUrl;
     $("webpPreview").innerHTML = "";
     const preview = document.createElement("img");
     preview.src = previewUrl; preview.alt = "Scanned page WebP";
@@ -2652,7 +2654,7 @@ on("scanInput","change", async e => {
   let saved = 0, duplicates = 0; const messages = [];
   for (let i = 0; i < files.length; i++) {
     const pageValue = Number.isFinite(startPage) && $("scanPage").value !== "" ? startPage + i : $("scanPage").value;
-    const result = await saveScanFile(files[i], pageValue);
+    const result = await saveScanFile(files[i], pageValue, i===0 ? $("scanText").value : "");
     if (result.ok && result.duplicate) duplicates++;
     else if (result.ok) saved++;
     if (result.message) messages.push(result.message);
@@ -2675,7 +2677,9 @@ function stopGuideCamera() {
   if (guideStream) { guideStream.getTracks().forEach(tr => tr.stop()); guideStream = null; }
   $("guideBox").hidden = true; lastFrame = null; steadyCount = 0;
 }
+let capturing=false;
 async function captureGuidePage() {
+  if(capturing) return; capturing=true; setTimeout(()=>capturing=false,1500);
   const v = $("guideVideo");
   if (!v.videoWidth) return;
   const c = document.createElement("canvas");
@@ -2726,6 +2730,8 @@ on("guideCameraBtn","click", async () => {
   }
 });
 on("captureBtn","click", captureGuidePage);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopGuideCamera();});
+window.addEventListener("pagehide",stopGuideCamera);
 on("stopCameraBtn","click", stopGuideCamera);
 on("cameraFallback","change", async e => {
   const f = e.target.files[0]; if (!f) return;
@@ -2750,10 +2756,10 @@ on("readAloudBtn","click", () => {
     $("scanHelpMsg").textContent = t().readAloudDone;
   };
   r.onerror = () => { $("scanHelpMsg").textContent = t().listenMissing; };
-  r.start();
+  try { r.start(); } catch(e){}
 });
 loadBooks();
-on("studentSelect","change", showTeacher);
+on("studentSelect","change", () => { try{localStorage.setItem(STUDENT_KEY,$("studentSelect").value);}catch(e){} showTeacher(); renderAuthBar(); });
 // Child gender never sets the teacher: no default (Sultan, 2026-12-20).
 // The parent explicitly chooses male or female teacher per child.
 on("teacherGender","change", () => {
@@ -2779,10 +2785,11 @@ on("teacherGenderChange","change", () => {
 // All records stay local. 96 verification is an honest placeholder:
 // real MSR 4096 wiring is pending and no pass is ever faked.
 const QUIZ = [
-  { q: "7 + 5 = ?", options: ["10", "12", "13"], answer: 1 },
-  { q: "In 1/2, the bottom number means?", options: ["Equal parts", "Nothing", "Only colour"], answer: 0 },
-  { q: "Plants make food using?", options: ["Sunlight and water", "Only night", "Plastic"], answer: 0 }
+  { q:{en:"7 + 5 = ?",ur:"7 + 5 = ؟",pa:"7 + 5 = ؟"}, options:{en:["10","12","13"],ur:["10","12","13"],pa:["10","12","13"]}, answer: 1 },
+  { q:{en:"In 1/2, the bottom number means?",ur:"1/2 میں نیچے والا نمبر کیا بتاتا ہے؟",pa:"1/2 وچ تھلے والا نمبر کی دسدا اے؟"}, options:{en:["Equal parts","Nothing","Only colour"],ur:["برابر حصے","کچھ نہیں","صرف رنگ"],pa:["برابر حصے","کجھ نئیں","صرف رنگ"]}, answer: 0 },
+  { q:{en:"Plants make food using?",ur:"پودے خوراک کس سے بناتے ہیں؟",pa:"بوٹے خوراک کس نال بناندے نیں؟"}, options:{en:["Sunlight and water","Only night","Plastic"],ur:["دھوپ اور پانی","صرف رات","پلاسٹک"],pa:["دھپ تے پانی","صرف رات","پلاسٹک"]}, answer: 0 }
 ];
+function quizCode(){ return lang().startsWith("ur")?"ur":lang().startsWith("pa")?"pa":"en"; }
 let quizMode = null;
 const PHRASE_WORDS = ["sun","moon","book","star","river","garden","light","friend","school","hope","peace","brave"];
 function makePhrase(seed) {
@@ -2848,10 +2855,12 @@ function startQuiz(mode) {
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
   if (!c.parent96Account) { $("testMsg").textContent = t().no96Account; return; }
+  const phraseGot = ($("phraseInput") ? $("phraseInput").value : "").trim().toLowerCase().replace(/[\s_]+/g,"-");
+  if (phraseGot !== ensurePhrase(c).toLowerCase()) { $("testMsg").textContent = t().parentPhraseFirst; showPhrase(); return; }
   quizMode = mode; $("quizBox").innerHTML = "";
   QUIZ.forEach((item, qi) => {
-    const p = document.createElement("p"); p.textContent = (qi + 1) + ". " + item.q; $("quizBox").appendChild(p);
-    item.options.forEach((opt, oi) => {
+    const p = document.createElement("p"); p.textContent = (qi + 1) + ". " + item.q[quizCode()]; $("quizBox").appendChild(p);
+    item.options[quizCode()].forEach((opt, oi) => {
       const label = document.createElement("label");
       const input = document.createElement("input");
       input.type = "radio"; input.name = "quiz" + qi; input.value = oi;
@@ -2864,6 +2873,8 @@ function startQuiz(mode) {
 }
 function submitQuiz() {
   const c = selectedChild(); if (!c || !quizMode) return;
+  if (QUIZ.some((item,qi)=>!document.querySelector('input[name="quiz'+qi+'"]:checked'))) {
+    $("testMsg").textContent=t().answerAll; return; }
   let score = 0;
   QUIZ.forEach((item, qi) => {
     const picked = document.querySelector('input[name="quiz' + qi + '"]:checked');
@@ -2910,7 +2921,7 @@ on("phraseSpeakBtn","click", () => {
       (got === ensurePhrase(c).toLowerCase() ? t().phraseOriginal : t().phraseWrong);
   };
   r.onerror = () => { $("testMsg").textContent = t().listenMissing; };
-  r.start();
+  try { r.start(); } catch(e){}
 });
 on("enrolVoiceBtn","click", () => {
   const c = selectedChild();
@@ -2928,7 +2939,7 @@ on("enrolVoiceBtn","click", () => {
     } else $("setupMsg").textContent = t().phraseHeard + ": " + heard + ". " + t().phraseWrong;
   };
   r.onerror = () => { $("setupMsg").textContent = t().listenMissing; };
-  r.start();
+  try { r.start(); } catch(e){}
 });
 
 // Library / report / exam / pairing / voice / school prototype.
@@ -2952,11 +2963,12 @@ on("examBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   if(!c.parent96Account){$("moreMsg").textContent=t().no96Account;return;}
   $("moreBox").innerHTML=""; moreLine(t().examNote);
-  LESSONS.slice(0,5).forEach((l,i)=>moreLine((i+1)+". "+l.topic+": "+l.check.en));
+  LESSONS.slice(0,5).forEach((l,i)=>moreLine((i+1)+". "+l.topic+": "+l.check[quizCode()]));
 });
 on("pairBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
-  const code=makePhrase(c.name+"|"+Date.now()).split("-").pop();
+  const code=String(100000+Math.floor(Math.random()*900000));
+  try{sessionStorage.setItem("aiTeacher96.pairing",JSON.stringify({code,expires:Date.now()+300000,child:c.name}));}catch(e){}
   $("moreBox").innerHTML=""; moreLine(t().pairingNote); moreLine(code);
 });
 on("voiceVerifyBtn","click", () => {
@@ -2976,8 +2988,9 @@ on("schoolSubmitBtn","click", () => {
   const school=$("schoolName").value.trim(), book=$("schoolBook").value.trim();
   if(!school||!book||!safe(school+" "+book)){$("moreMsg").textContent=t().blockedMsg;return;}
   let list=[]; try{list=JSON.parse(localStorage.getItem("aiTeacher96.schoolBooks.v1")||"[]");}catch(e){}
+  if(list.some(x=>x.school.toLowerCase()===school.toLowerCase()&&x.bookTitle.toLowerCase()===book.toLowerCase())){$("moreMsg").textContent=t().libraryPending;return;}
   list.push({school,bookTitle:book,reviewStatus:"pending-master-admin",usable:false,date:new Date().toISOString()});
-  localStorage.setItem("aiTeacher96.schoolBooks.v1",JSON.stringify(list));
+  try{localStorage.setItem("aiTeacher96.schoolBooks.v1",JSON.stringify(list));}catch(e){$("moreMsg").textContent=t().authStorageFailed;return;}
   $("moreMsg").textContent=t().libraryPending;
 });
 
