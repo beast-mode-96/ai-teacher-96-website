@@ -21,3 +21,6 @@ and parent-phone pairing are not built yet.
   `tests.html` Tests & recap, `library.html` Library,
   `values.html` Core values. Same theme, navbar, footer, quick-nav
   and phone bottom navigation on every page.
+- `login.html` / `signup.html`: parent login and sign up open the real
+  MSR 4096 device+fingerprint flow. No password route; AI Teacher
+  session wiring is pending and stated honestly on the pages.
