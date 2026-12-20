@@ -1,7 +1,7 @@
 "use strict";
 /* AI Teacher 96 simple local parent account (Sultan, 2026-12-20).
-   Public Home shows Sign up / Sign in first. After sign in there is
-   no teacher home first: go straight to lessons/student dashboard,
+   Public Teacher page shows Sign up / Sign in first. After sign in there is
+   no Teacher page first: go straight to lessons/student dashboard,
    and a logged-in visit to Home/login/signup redirects to lessons. Core values are private
 internal only, no page (Sultan). Every other page opens only
    after signup/login. No MSR 4096 (Sultan removed it: zyada ho

@@ -16,13 +16,13 @@ AI teaching engine, verified curriculum/RAG, student voice recognition
 and parent-phone pairing are not built yet.
 
 ## Pages
-- `index.html` Home / Teacher, `parent.html` Parent setup,
+- `index.html` Teacher, `parent.html` Parent setup,
   `lessons.html` Student lessons, `scan.html` Scan books,
   `tests.html` Tests & recap, `library.html` Library.
   No core values page: core values are private internal teacher
   behaviour rules only. Same theme, navbar, footer, quick-nav
   and phone bottom navigation on every page.
-- Home/Teacher is public. Parent setup, Lessons, Scan, Tests
+- Teacher is public. Parent setup, Lessons, Scan, Tests
   and Library open after simple local parent
   signup/login (`login.html`, `signup.html`, `auth.js` guard with
   redirect to login, logout, local session, account phrase shown
