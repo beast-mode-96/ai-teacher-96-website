@@ -62,3 +62,16 @@ test("Teacher buttons wired + recap guard (Sultan button check)",()=>{
     assert.match(app,new RegExp('on\\("'+id+'"'),"unwired "+id);
   assert.match(app,/if \(!\$\("recapBox"\) \|\| !\$\("testMsg"\)\) return;/);
   assert.equal((app.match(/listening:/g)||[]).length,3); });
+
+test("Student lessons different from Teacher page",()=>{
+  const les=fs.readFileSync(path.join(root,"lessons.html"),"utf8");
+  const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  for(const id of ["teacherFace","board","speakBtn","listenBtn","answerBtn","question"])
+    assert.doesNotMatch(les,new RegExp('id="'+id+'"'),"lessons duplicate "+id);
+  for(const id of ["lessonTopics","subjectPills","lessonProgress"])
+    assert.match(les,new RegExp('id="'+id+'"'),"lessons missing "+id);
+  assert.match(idx,/id="teacherFace"/); assert.match(idx,/id="board"/);
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(app,/function renderLessons/);
+  assert.match(app,/pendingLesson/);
+  assert.equal((app.match(/startLesson:/g)||[]).length,3); });

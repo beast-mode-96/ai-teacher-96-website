@@ -286,3 +286,16 @@ footer{
 .bottomLogoutBtn{display:grid;place-items:center;width:100%;min-height:64px;border:0;border-radius:16px;background:#dc2626;color:#fff;font-weight:900;font-size:1.2rem;box-shadow:0 5px 0 #991b1b;cursor:pointer}
 .bottomNav .bottomNavLogout{flex:1 0 auto;min-height:52px;border:0;border-radius:12px;background:#dc2626;color:#fff;font-weight:900;font-size:.82rem;line-height:1.2;padding:.5rem .65rem;box-shadow:none;cursor:pointer;white-space:nowrap}
 .bottomNav .bottomNavLogout::before{content:"\1F6AA";display:block;font-size:1.15rem;line-height:1.2}
+
+/* Student lessons: curriculum grid, different from Teacher page */
+.lessonsHero .heroHead{align-items:flex-start}
+#lessonProgress{font-weight:700;margin:.6rem 0}
+.subjectPills{display:flex;flex-wrap:wrap;gap:.45rem;margin:.6rem 0 1rem}
+.subjectPill{border:2px solid #0b4f9c;background:#fff;color:#0b4f9c;border-radius:999px;padding:.45rem .9rem;font-weight:700;cursor:pointer}
+.subjectPill.active{background:#f97316;border-color:#f97316;color:#fff}
+.lessonGrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:.8rem}
+.lessonCard{background:#fff;border:2px solid #dbeafe;border-top:6px solid #0b4f9c;border-radius:14px;padding:.9rem;display:flex;flex-direction:column;gap:.45rem}
+.lessonCard.myClass{border-color:#f97316;border-top-color:#f97316}
+.lessonCard h3{margin:0;font-size:1.05rem}
+.lessonCard p{margin:0;color:#475569;font-size:.9rem;flex:1}
+.startLessonBtn{width:100%}
