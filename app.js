@@ -13,6 +13,7 @@ const I18N = {
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
     clearBoard: "Clear whiteboard", scan: "Scan to learn",
     scanNote: "Scan becomes a lightweight compressed WebP. The original photo is not stored.", scanClass:"Class",scanSubject:"Subject",scanChapter:"Chapter",scanPage:"Page",scanText:"Extracted text",
+    scanMode:"Storage mode", modeTextFirst:"Text first (WebP only for diagrams)", modeTextOnly:"Text only (smallest)", modeWebpAll:"WebP every page (largest)", scanDiagram:"This page has a diagram/picture (keep WebP)", neededChapters:"Scan only needed chapters (e.g. 1,3,5)", planClasses:"Children / different classes", planBooks:"Books per class", planPages:"Pages per book", perClassWord:"per class", textSaved:"Text page saved on this device. No WebP stored, so size stays small.", textNeeded:"Text-first mode needs extracted text for this page, or tick diagram to keep WebP. OCR is not connected yet.", archivePrompt:"Old class / over one year: archive or delete this book to free space.", chapterSkipped:"Chapter not in needed list, page skipped.", scanBookTitle:"Book title", batchPages:"Pages to scan (estimate first)", estimateBtn:"Estimate size before scanning", storageMeter:"Book storage on this phone", deleteBook:"Delete book", pagesWord:"pages", totalWord:"Total library", childWord:"Selected child", limitWord:"limit", storageWarn:"Warning: storage is near the limit. Delete an old book before scanning more.", storageBlocked:"Storage limit reached. This page was not saved. Delete an old book first.", duplicatePage:"This page is already saved. Siblings share the same copy, so 0 KB was added.", labelsRequired:"Write class, subject and page first, so duplicate pages can be stopped.", estimateText:"Estimate", perPageWord:"per page", maxWord:"maximum", remainingWord:"remaining", noBooks:"No scanned books yet.", bookDeleted:"Book deleted. Space freed", sharedNote:"Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.", pageTooBig:"Page could not be compressed under 300 KB, so it was not saved.", 
     pageImage: "Page image", installApp: "Install app",
     installIos: "On iPhone Safari: tap Share, then Add to Home Screen.",
     installDesktop: "In Chrome/Edge: open the browser menu and choose Install app. On Android Chrome: menu, then Install app / Add to Home screen.",
@@ -58,6 +59,7 @@ const I18N = {
     speak: "سوال بولیں", listen: "سنیں", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کریں", scan: "اسکین کر کے سیکھیں",
     scanNote: "اسکین ہلکی WebP تصویر بن جاتا ہے۔ اصل تصویر محفوظ نہیں ہوتی۔", scanClass:"کلاس",scanSubject:"مضمون",scanChapter:"باب",scanPage:"صفحہ",scanText:"نکالا گیا متن",
+    scanMode:"محفوظ کرنے کا طریقہ", modeTextFirst:"پہلے متن (WebP صرف خاکوں کے لیے)", modeTextOnly:"صرف متن (سب سے چھوٹا)", modeWebpAll:"ہر صفحہ WebP (سب سے بڑا)", scanDiagram:"اس صفحے پر خاکہ/تصویر ہے (WebP رکھیں)", neededChapters:"صرف ضروری ابواب اسکین کریں (مثلاً 1,3,5)", planClasses:"بچے / مختلف جماعتیں", planBooks:"فی جماعت کتابیں", planPages:"فی کتاب صفحات", perClassWord:"فی جماعت", textSaved:"متن والا صفحہ اسی آلے پر محفوظ ہو گیا۔ WebP محفوظ نہیں ہوا، سائز چھوٹا رہا۔", textNeeded:"متن والے طریقے کے لیے اس صفحے کا متن لکھیں، یا خاکہ منتخب کر کے WebP رکھیں۔ OCR ابھی منسلک نہیں ہے۔", archivePrompt:"پرانی جماعت / ایک سال سے زیادہ: جگہ خالی کرنے کے لیے یہ کتاب محفوظ خانے میں رکھیں یا حذف کریں۔", chapterSkipped:"باب ضروری فہرست میں نہیں ہے، صفحہ چھوڑ دیا گیا۔", scanBookTitle:"کتاب کا نام", batchPages:"اسکین کرنے والے صفحات (پہلے اندازہ)", estimateBtn:"اسکین سے پہلے سائز کا اندازہ", storageMeter:"اس فون میں کتابوں کی جگہ", deleteBook:"کتاب حذف کریں", pagesWord:"صفحات", totalWord:"کل لائبریری", childWord:"منتخب بچہ", limitWord:"حد", storageWarn:"انتباہ: جگہ حد کے قریب ہے۔ مزید اسکین سے پہلے پرانی کتاب حذف کریں۔", storageBlocked:"جگہ کی حد پوری ہو گئی۔ یہ صفحہ محفوظ نہیں ہوا۔ پہلے پرانی کتاب حذف کریں۔", duplicatePage:"یہ صفحہ پہلے سے محفوظ ہے۔ بہن بھائی ایک ہی نقل استعمال کریں گے، 0 KB شامل ہوا۔", labelsRequired:"پہلے کلاس، مضمون اور صفحہ لکھیں تاکہ دہرایا صفحہ روکا جا سکے۔", estimateText:"اندازہ", perPageWord:"فی صفحہ", maxWord:"زیادہ سے زیادہ", remainingWord:"باقی جگہ", noBooks:"ابھی کوئی اسکین شدہ کتاب نہیں ہے۔", bookDeleted:"کتاب حذف ہو گئی۔ جگہ خالی ہوئی", sharedNote:"والدین ایک ایک کر کے کتابیں اسکین کر سکتے ہیں۔ ڈیٹا اسی فون میں رہتا ہے۔ ایک جیسی کلاس/مضمون/کتاب/باب/صفحہ سب بہن بھائیوں کے لیے ایک ہی بار محفوظ ہوتا ہے۔", pageTooBig:"صفحہ 300 KB سے کم نہیں ہو سکا، اس لیے محفوظ نہیں ہوا۔", 
     pageImage: "صفحے کی تصویر", installApp: "ایپ لگائیں",
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
@@ -103,6 +105,7 @@ const I18N = {
     speak: "سوال بولو", listen: "سنو", answer: "جواب", whiteboard: "وائٹ بورڈ",
     clearBoard: "وائٹ بورڈ صاف کرو", scan: "اسکین کر کے سکھو",
     scanNote: "اسکین ہلکی WebP تصویر بن جاندا اے۔ اصل تصویر محفوظ نئیں ہوندی۔", scanClass:"کلاس",scanSubject:"مضمون",scanChapter:"باب",scanPage:"صفحہ",scanText:"کڈھیا گیا متن",
+    scanMode:"محفوظ کرن دا طریقہ", modeTextFirst:"پہلاں متن (WebP صرف خاکیاں لئی)", modeTextOnly:"صرف متن (سب توں چھوٹا)", modeWebpAll:"ہر صفحہ WebP (سب توں وڈا)", scanDiagram:"ایس صفحے تے خاکہ/تصویر اے (WebP رکھو)", neededChapters:"صرف ضروری باب اسکین کرو (مثلاً 1,3,5)", planClasses:"بچے / وکھریاں جماعتاں", planBooks:"فی جماعت کتاباں", planPages:"فی کتاب صفحے", perClassWord:"فی جماعت", textSaved:"متن والا صفحہ ایسے آلے تے محفوظ ہو گیا۔ WebP محفوظ نئیں ہویا، سائز چھوٹا رہیا۔", textNeeded:"متن والے طریقے لئی ایس صفحے دا متن لکھو، یا خاکہ چن کے WebP رکھو۔ OCR ہالے منسلک نئیں اے۔", archivePrompt:"پرانی جماعت / اک سال توں ودھ: تھاں خالی کرن لئی ایہہ کتاب محفوظ خانے وچ رکھو یا حذف کرو۔", chapterSkipped:"باب ضروری فہرست وچ نئیں اے، صفحہ چھڈ دتا گیا۔", scanBookTitle:"کتاب دا ناں", batchPages:"اسکین کرن والے صفحے (پہلاں اندازہ)", estimateBtn:"اسکین توں پہلاں سائز دا اندازہ", storageMeter:"ایس فون وچ کتاباں دی تھاں", deleteBook:"کتاب حذف کرو", pagesWord:"صفحے", totalWord:"کل لائبریری", childWord:"چنیا بچہ", limitWord:"حد", storageWarn:"خبردار: تھاں حد دے نیڑے اے۔ ہور اسکین توں پہلاں پرانی کتاب حذف کرو۔", storageBlocked:"تھاں دی حد پوری ہو گئی۔ ایہہ صفحہ محفوظ نئیں ہویا۔ پہلاں پرانی کتاب حذف کرو۔", duplicatePage:"ایہہ صفحہ پہلاں توں محفوظ اے۔ بھین بھرا اک ہی نقل ورتن گے، 0 KB شامل ہویا۔", labelsRequired:"پہلاں کلاس، مضمون تے صفحہ لکھو تاں کہ دہرایا صفحہ روکیا جا سکے۔", estimateText:"اندازہ", perPageWord:"فی صفحہ", maxWord:"ودھ توں ودھ", remainingWord:"باقی تھاں", noBooks:"ہالے کوئی اسکین شدہ کتاب نئیں اے۔", bookDeleted:"کتاب حذف ہو گئی۔ تھاں خالی ہوئی", sharedNote:"ماں پیو اک اک کر کے کتاباں اسکین کر سکدے نیں۔ ڈیٹا ایسے فون وچ رہندا اے۔ اک جئی کلاس/مضمون/کتاب/باب/صفحہ سارے بھین بھراواں لئی اک ہی وار محفوظ ہوندا اے۔", pageTooBig:"صفحہ 300 KB توں گھٹ نئیں ہو سکیا، اس لئی محفوظ نئیں ہویا۔", 
     pageImage: "صفحے دی تصویر", installApp: "ایپ لگائیں",
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
@@ -178,7 +181,7 @@ function applyLanguage() {
   });
   $("question").placeholder = dict.askPlaceholder;
   try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
-  renderStudents(); showTeacher();
+  renderStudents(); showTeacher(); if (typeof renderStorage === "function") { renderStorage(); showEstimate(); }
 }
 function save() { localStorage.setItem(KEY, JSON.stringify(children)); renderStudents(); }
 function teacherFor(child) {
@@ -307,46 +310,304 @@ board.addEventListener("pointermove", e => {
 board.addEventListener("pointerup", () => drawing = false);
 $("clearBoard").addEventListener("click", () =>
   ctx.clearRect(0, 0, board.width, board.height));
-$("scanInput").addEventListener("change", e => {
-  const file = e.target.files[0]; if (!file) return;
-  const url = URL.createObjectURL(file); const img = new Image();
-  img.onload = () => {
-    // Lightweight compressed WebP (Sultan, 2026-12-20): max 1600px edge,
-    // quality steps until <=300KB, readable zoom. Original never stored.
+// Book storage guard (Sultan, 2026-12-20): parents scan books one by
+// one, data stays on this phone, size is guarded so five children in
+// one home never grow into tens of GB. Page <=300KB, book <=75MB,
+// child <=400MB, whole library <=1GB, warning at 80%. Duplicate page
+// (same class/subject/book/chapter/page) is stored once and shared by
+// siblings. Pages live in IndexedDB (localStorage is far too small).
+const STORAGE_LIMITS = { pageMaxBytes: 300000, bookMaxBytes: 75000000,
+  childMaxBytes: 400000000, totalMaxBytes: 1000000000, warnRatio: 0.8,
+  typicalPageBytes: 150000 };
+let bookPages = [];
+function normPart(v) { return String(v || "").trim().toLowerCase().replace(/\s+/g, " "); }
+function bookKeyOf(m) { return [normPart(m.className), normPart(m.subject),
+  normPart(m.bookTitle || m.subject)].join("|"); }
+function pageKeyOf(m) { return bookKeyOf(m) + "|" + normPart(m.chapter) + "|" + normPart(m.page); }
+function formatBytes(n) { n = Math.max(0, Number(n) || 0);
+  if (n < 1000) return n + " B";
+  if (n < 1000000) return Math.round(n / 1000) + " KB";
+  if (n < 1000000000) return (n / 1000000).toFixed(1) + " MB";
+  return (n / 1000000000).toFixed(2) + " GB"; }
+function storageUsage(pages) {
+  const u = { totalBytes: 0, pageCount: pages.length, books: {}, children: {} };
+  pages.forEach(pg => { const b = Number(pg.bytes) || 0, bk = pg.bookKey || bookKeyOf(pg);
+    u.totalBytes += b;
+    if (!u.books[bk]) u.books[bk] = { bookKey: bk, bytes: 0, pages: 0,
+      className: pg.className || "", subject: pg.subject || "", bookTitle: pg.bookTitle || "" };
+    u.books[bk].bytes += b; u.books[bk].pages += 1;
+    (pg.childIds || []).forEach(id => {
+      if (!u.children[id]) u.children[id] = { childId: id, bytes: 0, pages: 0 };
+      u.children[id].bytes += b; u.children[id].pages += 1; });
+  }); return u;
+}
+function estimateBatch(count, pages) {
+  const u = storageUsage(pages);
+  const avg = u.pageCount ? Math.round(u.totalBytes / u.pageCount) : STORAGE_LIMITS.typicalPageBytes;
+  const perPage = Math.min(STORAGE_LIMITS.pageMaxBytes, Math.max(1, avg));
+  const est = count * perPage;
+  return { pages: count, perPageBytes: perPage, estimateBytes: est,
+    maxBytes: count * STORAGE_LIMITS.pageMaxBytes,
+    remainingBytes: Math.max(0, STORAGE_LIMITS.totalMaxBytes - u.totalBytes),
+    fitsTotal: u.totalBytes + est <= STORAGE_LIMITS.totalMaxBytes,
+    warning: u.totalBytes + est >= STORAGE_LIMITS.totalMaxBytes * STORAGE_LIMITS.warnRatio };
+}
+
+function estimateHousehold() {
+  const classes = Math.max(1, Math.floor(Number($("planClasses").value) || 5));
+  const books = Math.max(1, Math.floor(Number($("planBooks").value) || 6));
+  const pages = Math.max(1, Math.floor(Number($("planPages").value) || 200));
+  const mode = $("scanMode").value;
+  const perPage = mode === "webp-every-page" ? STORAGE_LIMITS.typicalPageBytes
+    : mode === "text-only" ? 4000 : Math.round(4000 + 0.2 * STORAGE_LIMITS.typicalPageBytes);
+  const perClass = books * pages * perPage, total = classes * perClass;
+  return { classes, books, pages, mode, perPage, perClass, total,
+    totalPages: classes * books * pages,
+    warning: total >= STORAGE_LIMITS.totalMaxBytes * STORAGE_LIMITS.warnRatio };
+}
+function archiveCandidates() {
+  const current = new Set(children.map(c => normPart(c.className)));
+  const u = storageUsage(bookPages), out = [];
+  Object.values(u.books).forEach(book => {
+    const pages = bookPages.filter(pg => (pg.bookKey || bookKeyOf(pg)) === book.bookKey);
+    const oldest = Math.min(...pages.map(pg => new Date(pg.savedAt).getTime()).filter(t => !isNaN(t)), Date.now());
+    if ((current.size && !current.has(normPart(book.className))) || Date.now() - oldest > 365 * 86400000)
+      out.push(book.bookKey);
+  });
+  return out;
+}
+function guardAdd(pages, cand) {
+  const bytes = Number(cand.bytes) || 0, key = cand.key || pageKeyOf(cand), bk = cand.bookKey || bookKeyOf(cand);
+  if (!normPart(cand.className) || !normPart(cand.subject) || !normPart(cand.page))
+    return { ok: false, status: "labels-required", addedBytes: 0 };
+  if (bytes > STORAGE_LIMITS.pageMaxBytes) return { ok: false, status: "page-over-cap", addedBytes: 0 };
+  const existing = pages.find(pg => (pg.key || pageKeyOf(pg)) === key);
+  if (existing) return { ok: true, status: "duplicate-shared", duplicate: true, addedBytes: 0, existing };
+  const u = storageUsage(pages);
+  const bookBytes = u.books[bk] ? u.books[bk].bytes : 0;
+  if (bookBytes + bytes > STORAGE_LIMITS.bookMaxBytes) return { ok: false, status: "book-over-cap", addedBytes: 0 };
+  for (const id of (cand.childIds || [])) {
+    const cb = u.children[id] ? u.children[id].bytes : 0;
+    if (cb + bytes > STORAGE_LIMITS.childMaxBytes) return { ok: false, status: "child-over-cap", addedBytes: 0 };
+  }
+  if (u.totalBytes + bytes > STORAGE_LIMITS.totalMaxBytes) return { ok: false, status: "total-over-cap", addedBytes: 0 };
+  const warnings = [];
+  if (u.totalBytes + bytes >= STORAGE_LIMITS.totalMaxBytes * STORAGE_LIMITS.warnRatio) warnings.push("total");
+  if (bookBytes + bytes >= STORAGE_LIMITS.bookMaxBytes * STORAGE_LIMITS.warnRatio) warnings.push("book");
+  (cand.childIds || []).forEach(id => { const cb = u.children[id] ? u.children[id].bytes : 0;
+    if (cb + bytes >= STORAGE_LIMITS.childMaxBytes * STORAGE_LIMITS.warnRatio) warnings.push("child"); });
+  return { ok: true, status: warnings.length ? "saved-with-warning" : "ok", duplicate: false, addedBytes: bytes, warnings };
+}
+function childIdOf(c) { return c ? normPart(c.name) + "|" + normPart(c.className) : ""; }
+function openBookDb() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) { reject(new Error("no-indexeddb")); return; }
+    const req = indexedDB.open("aiTeacher96.books.v1", 1);
+    req.onupgradeneeded = () => { const db = req.result;
+      if (!db.objectStoreNames.contains("meta")) db.createObjectStore("meta", { keyPath: "key" });
+      if (!db.objectStoreNames.contains("blobs")) db.createObjectStore("blobs", { keyPath: "key" }); };
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+function idbAll(store) {
+  return openBookDb().then(db => new Promise((resolve, reject) => {
+    const req = db.transaction(store, "readonly").objectStore(store).getAll();
+    req.onsuccess = () => resolve(req.result || []);
+    req.onerror = () => reject(req.error);
+  }));
+}
+function idbPut(store, value) {
+  return openBookDb().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(store, "readwrite");
+    tx.objectStore(store).put(value);
+    tx.oncomplete = () => resolve(true);
+    tx.onerror = () => reject(tx.error);
+  }));
+}
+function idbDeleteBook(bookKey) {
+  const keys = bookPages.filter(pg => (pg.bookKey || bookKeyOf(pg)) === bookKey).map(pg => pg.key);
+  return openBookDb().then(db => new Promise((resolve, reject) => {
+    const tx = db.transaction(["meta", "blobs"], "readwrite");
+    keys.forEach(k => { tx.objectStore("meta").delete(k); tx.objectStore("blobs").delete(k); });
+    tx.oncomplete = () => resolve(keys.length);
+    tx.onerror = () => reject(tx.error);
+  }));
+}
+function renderStorage() {
+  const u = storageUsage(bookPages), dict = t(), c = selectedChild();
+  const pct = Math.min(100, Math.round(u.totalBytes / STORAGE_LIMITS.totalMaxBytes * 100));
+  const childBytes = c && u.children[childIdOf(c)] ? u.children[childIdOf(c)].bytes : 0;
+  const box = $("storageMeterBox"); box.innerHTML = "";
+  const lines = [
+    dict.totalWord + ": " + formatBytes(u.totalBytes) + " / " + formatBytes(STORAGE_LIMITS.totalMaxBytes) +
+      " " + dict.limitWord + " (" + pct + "%, " + u.pageCount + " " + dict.pagesWord + ")",
+    dict.childWord + (c ? " (" + c.name + ")" : "") + ": " + formatBytes(childBytes) + " / " +
+      formatBytes(STORAGE_LIMITS.childMaxBytes) + " " + dict.limitWord,
+    dict.remainingWord + ": " + formatBytes(Math.max(0, STORAGE_LIMITS.totalMaxBytes - u.totalBytes))];
+  if (u.totalBytes >= STORAGE_LIMITS.totalMaxBytes * STORAGE_LIMITS.warnRatio) lines.push(dict.storageWarn);
+  lines.forEach(line => { const p = document.createElement("p"); p.textContent = line; box.appendChild(p); });
+  const bar = document.createElement("progress");
+  bar.max = STORAGE_LIMITS.totalMaxBytes; bar.value = u.totalBytes; bar.style.width = "100%";
+  box.appendChild(bar);
+  const list = $("bookList"); list.innerHTML = "";
+  const books = Object.values(u.books).sort((a, b) => b.bytes - a.bytes);
+  if (!books.length) { const p = document.createElement("p"); p.textContent = dict.noBooks; list.appendChild(p); }
+  books.forEach(book => {
+    const row = document.createElement("div"); row.className = "row";
+    const label = document.createElement("p");
+    const archiveNote = archiveCandidates().includes(book.bookKey) ? " " + dict.archivePrompt : "";
+    label.textContent = (book.bookTitle || book.subject) + " — " + book.className + " / " + book.subject +
+      ": " + book.pages + " " + dict.pagesWord + ", " + formatBytes(book.bytes) + " / " +
+      formatBytes(STORAGE_LIMITS.bookMaxBytes) + " " + dict.limitWord + archiveNote;
+    const btn = document.createElement("button"); btn.type = "button"; btn.textContent = dict.deleteBook;
+    btn.addEventListener("click", async () => {
+      if (!window.confirm(dict.deleteBook + ": " + (book.bookTitle || book.subject) + "?")) return;
+      try { await idbDeleteBook(book.bookKey); } catch (e) {}
+      const freed = book.bytes;
+      bookPages = bookPages.filter(pg => (pg.bookKey || bookKeyOf(pg)) !== book.bookKey);
+      renderStorage(); showEstimate();
+      $("scanMsg").textContent = dict.bookDeleted + ": " + formatBytes(freed);
+    });
+    row.appendChild(label); row.appendChild(btn); list.appendChild(row);
+  });
+}
+function showEstimate() {
+  const count = Math.max(0, Math.floor(Number($("batchPages").value) || 0));
+  const e = estimateBatch(count, bookPages), dict = t();
+  $("estimateMsg").textContent = dict.estimateText + ": " + e.pages + " " + dict.pagesWord + " × " +
+    formatBytes(e.perPageBytes) + " " + dict.perPageWord + " = " + formatBytes(e.estimateBytes) +
+    " (" + dict.maxWord + " " + formatBytes(e.maxBytes) + "). " + dict.remainingWord + ": " +
+    formatBytes(e.remainingBytes) + "." + (e.warning ? " " + dict.storageWarn : "");
+  const plan = estimateHousehold();
+  $("planMsg").textContent = plan.classes + " × " + plan.books + " × " + plan.pages + " = " +
+    plan.totalPages + " " + dict.pagesWord + " × " + formatBytes(plan.perPage) + " = " +
+    formatBytes(plan.total) + " (" + formatBytes(plan.perClass) + " " + dict.perClassWord + ")." +
+    (plan.warning ? " " + dict.storageWarn : "");
+  return e;
+}
+$("estimateBtn").addEventListener("click", showEstimate);
+$("batchPages").addEventListener("input", showEstimate);
+["planClasses","planBooks","planPages","scanMode"].forEach(id => $(id).addEventListener("input", showEstimate));
+async function loadBooks() {
+  try { bookPages = await idbAll("meta"); } catch (e) { bookPages = []; }
+  renderStorage(); showEstimate();
+}
+function encodeWebp(img) {
+  return new Promise(resolve => {
     const scale = Math.min(1, 1600 / Math.max(img.naturalWidth, img.naturalHeight));
-    const c = document.createElement("canvas");
-    c.width = Math.round(img.naturalWidth * scale); c.height = Math.round(img.naturalHeight * scale);
-    c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
-    const qualities = [0.82, 0.7, 0.58, 0.45]; let qi = 0;
-    const finish = blob => {
-      if (!blob) { $("scanMsg").textContent = t().scanFail; return; }
-      const reader = new FileReader();
-      reader.onload = () => {
-        const record = { format: "webp", bytes: blob.size, webp: reader.result,
-          extractedText: $("scanText").value, className: $("scanClass").value,
-          subject: $("scanSubject").value, chapter: $("scanChapter").value,
-          page: $("scanPage").value, originalStored: false };
-        try { localStorage.setItem("aiteacher96-last-scan", JSON.stringify(record)); } catch (err) {}
-        $("webpPreview").innerHTML = "";
-        const preview = document.createElement("img");
-        preview.src = reader.result; preview.alt = "Scanned page WebP";
-        preview.title = Math.round(blob.size / 1024) + " KB WebP";
-        preview.addEventListener("click", () => preview.classList.toggle("zoom"));
-        $("webpPreview").appendChild(preview);
-        $("scanMsg").textContent = t().webpDone + " (" + Math.round(blob.size / 1024) + " KB)";
-        URL.revokeObjectURL(url); e.target.value = "";
-      };
-      reader.readAsDataURL(blob);
+    let w = Math.round(img.naturalWidth * scale), h = Math.round(img.naturalHeight * scale);
+    const qualities = [0.78, 0.66, 0.55, 0.45, 0.35, 0.28];
+    const attempt = (width, height) => {
+      const c = document.createElement("canvas"); c.width = width; c.height = height;
+      c.getContext("2d").drawImage(img, 0, 0, width, height);
+      let qi = 0;
+      const step = () => c.toBlob(blob => {
+        if (blob && blob.size > 180000 && qi < qualities.length - 1) { qi++; step(); return; }
+        if (blob && blob.size > STORAGE_LIMITS.pageMaxBytes && Math.max(width, height) > 800) {
+          attempt(Math.round(width * 0.8), Math.round(height * 0.8)); return;
+        }
+        resolve(blob && blob.size <= STORAGE_LIMITS.pageMaxBytes ? blob : null);
+      }, "image/webp", qualities[qi]);
+      step();
     };
-    const attempt = () => c.toBlob(blob => {
-      if (blob && blob.size > 300000 && qi < qualities.length - 1) { qi++; attempt(); }
-      else finish(blob);
-    }, "image/webp", qualities[qi]);
-    attempt();
-  };
-  img.onerror = () => { $("scanMsg").textContent = t().scanFail; URL.revokeObjectURL(url); };
-  img.src = url;
+    attempt(w, h);
+  });
+}
+function scanMeta(pageValue) {
+  const c = selectedChild();
+  const meta = { className: $("scanClass").value.trim() || (c ? c.className : ""),
+    subject: $("scanSubject").value.trim(), bookTitle: $("scanBookTitle").value.trim(),
+    chapter: $("scanChapter").value.trim(), page: String(pageValue),
+    extractedText: $("scanText").value, childIds: c ? [childIdOf(c)] : [] };
+  meta.bookKey = bookKeyOf(meta); meta.key = pageKeyOf(meta);
+  return meta;
+}
+async function saveScanFile(file, pageValue) {
+  const meta = scanMeta(pageValue);
+  if (!normPart(meta.className) || !normPart(meta.subject) || !normPart(meta.page))
+    return { ok: false, message: t().labelsRequired };
+  const needed = $("neededChapters").value.split(/[,,\s]+/).map(x => normPart(x)).filter(Boolean);
+  if (needed.length && meta.chapter && !needed.includes(normPart(meta.chapter)))
+    return { ok: true, skipped: true, message: t().chapterSkipped };
+  const mode = $("scanMode").value;
+  const keepWebp = mode === "webp-every-page" || (mode === "text-first" && $("scanDiagram").checked);
+  if (!keepWebp) {
+    if (!meta.extractedText.trim()) return { ok: false, message: t().textNeeded };
+    const dupText = guardAdd(bookPages, { ...meta, bytes: 1 });
+    if (dupText.duplicate) {
+      const existing = dupText.existing;
+      existing.childIds = [...new Set([...(existing.childIds || []), ...meta.childIds])];
+      try { await idbPut("meta", existing); } catch (e) {}
+      renderStorage(); return { ok: true, duplicate: true, message: t().duplicatePage };
+    }
+    const textBytes = new Blob([meta.extractedText]).size;
+    const record = { ...meta, format: "text", bytes: textBytes, originalStored: false,
+      savedAt: new Date().toISOString() };
+    const guard = guardAdd(bookPages, record);
+    if (!guard.ok) return { ok: false, message: t().storageBlocked + " (" + guard.status + ")" };
+    try { await idbPut("meta", record); } catch (e) { return { ok: false, message: t().storageBlocked }; }
+    bookPages.push(record); renderStorage(); showEstimate();
+    return { ok: true, message: t().textSaved + " (" + formatBytes(textBytes) + ")" };
+  }
+  const dup = guardAdd(bookPages, { ...meta, bytes: 1 });
+  if (dup.duplicate) {
+    const existing = dup.existing;
+    const before = (existing.childIds || []).length;
+    existing.childIds = [...new Set([...(existing.childIds || []), ...meta.childIds])];
+    if (existing.childIds.length !== before) { try { await idbPut("meta", existing); } catch (e) {} }
+    renderStorage();
+    return { ok: true, duplicate: true, message: t().duplicatePage };
+  }
+  const url = URL.createObjectURL(file);
+  try {
+    const img = await new Promise((resolve, reject) => {
+      const im = new Image(); im.onload = () => resolve(im); im.onerror = reject; im.src = url;
+    });
+    const blob = await encodeWebp(img);
+    if (!blob) return { ok: false, message: t().pageTooBig };
+    const record = { ...meta, format: "webp", bytes: blob.size, originalStored: false,
+      savedAt: new Date().toISOString() };
+    const guard = guardAdd(bookPages, record);
+    if (!guard.ok) return { ok: false, message: t().storageBlocked + " (" + guard.status + ")" };
+    try {
+      await idbPut("blobs", { key: record.key, blob });
+      await idbPut("meta", record);
+    } catch (e) { return { ok: false, message: t().storageBlocked }; }
+    bookPages.push(record);
+    const previewUrl = URL.createObjectURL(blob);
+    $("webpPreview").innerHTML = "";
+    const preview = document.createElement("img");
+    preview.src = previewUrl; preview.alt = "Scanned page WebP";
+    preview.title = formatBytes(blob.size) + " WebP";
+    preview.addEventListener("click", () => preview.classList.toggle("zoom"));
+    $("webpPreview").appendChild(preview);
+    renderStorage(); showEstimate();
+    return { ok: true, message: t().webpDone + " (" + formatBytes(blob.size) + ")" +
+      (guard.warnings && guard.warnings.length ? " " + t().storageWarn : "") };
+  } catch (e) {
+    return { ok: false, message: t().scanFail };
+  } finally { URL.revokeObjectURL(url); }
+}
+$("scanInput").addEventListener("change", async e => {
+  const files = [...e.target.files].sort((a, b) => a.name.localeCompare(b.name));
+  if (!files.length) return;
+  $("batchPages").value = files.length; showEstimate();
+  const startPage = Number($("scanPage").value);
+  let saved = 0, duplicates = 0; const messages = [];
+  for (let i = 0; i < files.length; i++) {
+    const pageValue = Number.isFinite(startPage) && $("scanPage").value !== "" ? startPage + i : $("scanPage").value;
+    const result = await saveScanFile(files[i], pageValue);
+    if (result.ok && result.duplicate) duplicates++;
+    else if (result.ok) saved++;
+    if (result.message) messages.push(result.message);
+    if (!result.ok) break;
+  }
+  $("scanMsg").textContent = messages[messages.length - 1] || "";
+  if (files.length > 1) $("scanMsg").textContent += " [" + saved + "/" + files.length + ", duplicate " + duplicates + "]";
+  e.target.value = "";
 });
+loadBooks();
 $("studentSelect").addEventListener("change", showTeacher);
 // Child gender never sets the teacher: no default (Sultan, 2026-12-20).
 // The parent explicitly chooses male or female teacher per child.
@@ -476,7 +737,7 @@ $("verify96Btn").addEventListener("click", () => {
   const c = selectedChild();
   $("testMsg").textContent = (!c || !c.parent96Account) ? t().no96Account : t().verifyPending;
 });
-$("studentSelect").addEventListener("change", () => { showRecap(); showPhrase(); });
+$("studentSelect").addEventListener("change", () => { showRecap(); showPhrase(); renderStorage(); showEstimate(); });
 $("phraseBtn").addEventListener("click", () => {
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }

@@ -8,7 +8,7 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=8">
+<link rel="stylesheet" href="theme.css?v=9">
 <link rel="manifest" href="manifest.webmanifest"></head>
 <body><header class="topbar"><strong>AI Teacher 96</strong><span data-i18n="free">Free for every child</span></header>
 <main>
@@ -46,12 +46,30 @@
 <div class="row"><button id="clearBoard" type="button" data-i18n="clearBoard">Clear whiteboard</button></div></section>
 <section class="card"><h2 data-i18n="scan">Scan to learn</h2>
 <p data-i18n="scanNote">Scan becomes a lightweight compressed WebP. The original photo is not stored.</p>
-<label><span data-i18n="pageImage">Page image</span><input id="scanInput" type="file" accept="image/*"></label>
+<p data-i18n="sharedNote">Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.</p>
+<label><span data-i18n="pageImage">Page image</span><input id="scanInput" type="file" accept="image/*" multiple></label>
 <label><span data-i18n="scanClass">Class</span><input id="scanClass"></label>
 <label><span data-i18n="scanSubject">Subject</span><input id="scanSubject"></label>
+<label><span data-i18n="scanBookTitle">Book title</span><input id="scanBookTitle"></label>
 <label><span data-i18n="scanChapter">Chapter</span><input id="scanChapter"></label>
 <label><span data-i18n="scanPage">Page</span><input id="scanPage"></label>
 <label><span data-i18n="scanText">Extracted text</span><input id="scanText"></label>
+<label><span data-i18n="scanMode">Storage mode</span><select id="scanMode">
+<option value="text-first" data-i18n="modeTextFirst">Text first (WebP only for diagrams)</option>
+<option value="text-only" data-i18n="modeTextOnly">Text only (smallest)</option>
+<option value="webp-every-page" data-i18n="modeWebpAll">WebP every page (largest)</option></select></label>
+<label><input id="scanDiagram" type="checkbox" style="width:auto"> <span data-i18n="scanDiagram">This page has a diagram/picture (keep WebP)</span></label>
+<label><span data-i18n="neededChapters">Scan only needed chapters (e.g. 1,3,5)</span><input id="neededChapters" placeholder="1,3,5"></label>
+<label><span data-i18n="batchPages">Pages to scan (estimate first)</span><input id="batchPages" type="number" min="1" value="200"></label>
+<label><span data-i18n="planClasses">Children / different classes</span><input id="planClasses" type="number" min="1" value="5"></label>
+<label><span data-i18n="planBooks">Books per class</span><input id="planBooks" type="number" min="1" value="6"></label>
+<label><span data-i18n="planPages">Pages per book</span><input id="planPages" type="number" min="1" value="200"></label>
+<p id="planMsg" role="status"></p>
+<div class="row"><button id="estimateBtn" type="button" data-i18n="estimateBtn">Estimate size before scanning</button></div>
+<p id="estimateMsg" role="status"></p>
+<h3 data-i18n="storageMeter">Book storage on this phone</h3>
+<div id="storageMeterBox" aria-live="polite"></div>
+<div id="bookList" aria-live="polite"></div>
 <div id="webpPreview" aria-live="polite"></div><p id="scanMsg" role="status"></p></section>
 <section class="card"><h2 data-i18n="weeklyRecap">Weekly recap &amp; tests</h2>
 <p data-i18n="recapNote">Each child has a separate weekly recap. One parent must pass the weekly test, verified by the 96 account added to the profile. Evaluation test every 2 weeks.</p>
@@ -77,4 +95,4 @@
 <li data-i18n="value9">Voice recognition only. No face or photo recognition.</li></ul></section>
 <section class="card"><button id="installApp" class="wide" type="button" data-i18n="installApp">Install app</button><p id="installMsg" role="status"></p></section>
 </main><footer data-i18n="footer">Local lesson prototype. Real AI engine and verified curriculum are not connected yet.</footer>
-<script src="app.js?v=8"></script></body></html>
+<script src="app.js?v=9"></script></body></html>
