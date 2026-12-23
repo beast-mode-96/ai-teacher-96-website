@@ -2,23 +2,23 @@
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Teacher 96 — Teacher</title>
-<meta name="description" content="Free AI teacher for every child. Urdu, English and Punjabi Shahmukhi. No fees, no ads, data stays on the parent phone.">
+<meta name="description" content="AI teacher free to start for every child. Urdu, English and Punjabi Shahmukhi. No payment needed to start, no ads, data stays on the parent phone.">
 <meta name="theme-color" content="#070b1e">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=41">
+<link rel="stylesheet" href="theme.css?v=44">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="auth.js?v=41"></script></head>
-<body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free for every child</small></span></a><span class="freeBadge" data-i18n="free">Free for every child</span></header>
+<script src="auth.js?v=44"></script></head>
+<body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free to start for every child</small></span></a><span class="freeBadge" data-i18n="free">Free to start for every child</span></header>
 <main>
 <section class="card authBar authFirst" id="authBar" aria-label="Account"><div class="authFirstText"><strong data-i18n="authFirstTitle">Parents, start here</strong><span data-i18n="loginFirstNote">Teacher page is open for everyone. Parent setup, Lessons, Scan, Tests and Library open after parent signup/login.</span></div><div class="authBigRow"><a id="homeSignupBtn" class="authBigBtn authBigPrimary" href="signup.html" data-i18n="signup">Sign up</a><a id="homeSigninBtn" class="authBigBtn authBigSecondary" href="login.html" data-i18n="login">Sign in</a></div></section>
 <nav class="quickNav" aria-label="Pages"><a href="index.html" aria-current="page" class="active" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests &amp; recap</a><a href="library.html" data-i18n="libraryPage">Library</a></nav>
 
 <section class="card hero" id="learn">
-<div class="heroHead"><div><p class="eyebrow" data-i18n="free">Free for every child</p><h1 data-i18n="teacherPage">Teacher</h1></div><span class="heroBadge" data-i18n="whiteboard">Whiteboard</span></div>
+<div class="heroHead"><div><p class="eyebrow" data-i18n="free">Free to start for every child</p><h1 data-i18n="teacherPage">Teacher</h1></div><span class="heroBadge" data-i18n="whiteboard">Whiteboard</span></div>
 
 <div class="lessonStage">
 <figure id="teacherFace" class="teacherFace" data-gender="" aria-live="polite">
@@ -99,7 +99,14 @@
 <div class="row"><button id="listenBtn" class="btnSecondary" type="button" data-i18n="micAsk">🎤 Ask by voice</button>
 <button id="answerBtn" class="btnAccent" type="button" data-i18n="answer">Answer</button>
 <button id="speakBtn" class="btnSecondary" type="button" data-i18n="speak">Speak question</button></div>
-<p id="answer" role="status"></p><p id="voiceNote" role="status"></p></div><section class="card pageMenu"><h2 data-i18n="choosePage">Choose a page</h2><p data-i18n="pageNote">One easy page for each job. Pick where you want to go.</p><p data-i18n="loginFirstNote">Teacher page is open for everyone. Parent setup, Lessons, Scan, Tests and Library open after parent signup/login.</p><div class="pageCards">
+<p id="answer" role="status"></p><p id="voiceNote" role="status"></p></div><section class="card" aria-label="Subjects"><h2 data-i18n="subjects">Subjects</h2>
+<div class="subjectPicker">
+<label><span data-i18n="className">Class</span><select id="subjectClass"></select></label>
+<label><span data-i18n="chooseGroup">Choose your group</span><select id="subjectGroup"></select></label>
+</div>
+<div class="subjectTiles" id="subjectTiles"></div>
+<p class="comingSoonNote" id="subjectNote" role="status"></p></section>
+<section class="card pageMenu"><h2 data-i18n="choosePage">Choose a page</h2><p data-i18n="pageNote">One easy page for each job. Pick where you want to go.</p><p data-i18n="loginFirstNote">Teacher page is open for everyone. Parent setup, Lessons, Scan, Tests and Library open after parent signup/login.</p><div class="pageCards">
 <a class="pageCard pcParent" href="parent.html"><strong data-i18n="parentSetup">Parent setup</strong><span data-i18n="parentNote">Only parents add children. Data stays in this phone/browser. No server memory.</span></a>
 <a class="pageCard pcLessons" href="lessons.html"><strong data-i18n="lessons">Student lessons</strong><span data-i18n="ask">Ask the teacher</span></a>
 <a class="pageCard pcScan" href="scan.html"><strong data-i18n="scan">Scan to learn</strong><span data-i18n="scanNote">Scan becomes a lightweight compressed WebP. The original photo is not stored.</span></a>
@@ -111,4 +118,4 @@
 <section class="card bottomLogoutCard" id="bottomLogoutSection" aria-label="Account" hidden><button class="logoutBtn bottomLogoutBtn" type="button" data-i18n="logout" hidden>Logout</button></section>
 </main><footer data-i18n="footer">Prototype only: local login is not verified identity. Real AI engine, verified curriculum and voice recognition are not connected yet.</footer>
 <nav class="bottomNav" aria-label="Pages"><a href="index.html" aria-current="page" class="active" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><button class="logoutBtn bottomNavLogout" type="button" data-i18n="logout" hidden>Logout</button></nav>
-<script defer src="app.js?v=41"></script></body></html>
+<script defer src="subjects.js?v=44"></script><script defer src="rag.js?v=44"></script><script defer src="app.js?v=44"></script></body></html>

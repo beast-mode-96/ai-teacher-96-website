@@ -5,10 +5,10 @@ const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
 const blocked = ["adult","porn","sexual","gambling","betting","nude","naked","erotic","xxx","فحش","عریاں","جوا"];
 const I18N = {
-  "en-US": { dir: "ltr", free: "Free for every child", teacherPage:"Teacher", lessons:"Student lessons", lessonsNote:"Choose a topic. Start lesson opens the Teacher page.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Parents, start here", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"Parents login here. Teacher page is open for everyone; Parent setup, Lessons, Scan, Tests and Library open after login. Account stays in this phone/browser only.", signupNote:"Parents sign up free. No fees, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"Teacher page is open for everyone. Parent setup, Lessons, Scan, Tests and Library open after parent signup/login.", welcome:"Welcome", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 8 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
+  "en-US": { dir: "ltr", free: "Free to start for every child", teacherPage:"Teacher", lessons:"Student lessons", lessonsNote:"Choose a topic. Start lesson opens the Teacher page.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Parents, start here", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"Parents login here. Teacher page is open for everyone; Parent setup, Lessons, Scan, Tests and Library open after login. Account stays in this phone/browser only.", signupNote:"Parents sign up free to start. No payment needed to start, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"Teacher page is open for everyone. Parent setup, Lessons, Scan, Tests and Library open after parent signup/login.", welcome:"Welcome", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 8 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
     parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.",
     parentName: "Parent name", childName: "Child name", className: "Class", childGender: "Child gender",
-    male: "Male", female: "Female", subjects: "Subjects", maths: "Maths", science: "Science",
+    male: "Male", female: "Female", subjects: "Subjects", chooseGroup: "Choose your group", comingSoon: "Lessons coming soon", lessonsWord: "lessons", classWord: "Class", maths: "Maths", science: "Science",
     english: "English", urdu: "Urdu", computer: "Computer", social: "Social Studies", islamiat: "Islamiat", addChild: "Add child", student: "Student",
     selectStudent: "Select student", language: "Language", ask: "Ask the teacher",
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
@@ -18,9 +18,7 @@ const I18N = {
     pageImage: "Page image", installApp: "Install app",
     installIos: "On iPhone Safari: tap Share, then Add to Home Screen.",
     installDesktop: "In Chrome/Edge: open the browser menu and choose Install app. On Android Chrome: menu, then Install app / Add to Home screen.",
-    installed: "App installed.",
-    value10: "No money from anyone: free for parents, students and schools. No fees, no ads.",
-    freeNote: "Free for parents, students and schools. No fees, no ads, no paid API or server cost passed to users. Free tiers only; warning before any free limit.", weeklyRecap: "Weekly recap & tests",
+    installed: "App installed.", weeklyRecap: "Weekly recap & tests",
     recapNote: "Each child has a separate weekly recap. One parent must be present at test time and enter or speak the account phrase, so the child cannot cheat. Evaluation test every 2 weeks.",
     showRecap: "Show weekly recap", parentTest: "Parent weekly test", evalTest: "2-week evaluation test",
     topicsLearned: "Topics learned this week", weakAreas: "Weak / not covered yet", nextStep: "Next", lessonsWeek: "Lessons this week",
@@ -41,10 +39,10 @@ const I18N = {
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?", bigListen: "▶ Listen and learn", micAsk: "🎤 Ask by voice", easyNote: "Easy: press the big button. The teacher will speak.", urduRecorded: "Urdu recorded voice is playing.",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
-  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔ سبق شروع کرنے سے استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"والدین، یہاں سے شروع کریں", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"والدین یہاں لاگ ان کریں۔ استاد والا صفحہ سب کے لیے کھلا ہے؛ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری لاگ ان کے بعد کھلیں گے۔ اکاؤنٹ صرف اسی فون/براؤزر میں رہتا ہے۔", signupNote:"والدین مفت سائن اپ کریں۔ کوئی فیس نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"استاد والا صفحہ سب کے لیے کھلا ہے۔ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری والدین کے سائن اپ/لاگ ان کے بعد کھلیں گے۔", welcome:"خوش آمدید", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
+  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے شروع میں مفت", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔ سبق شروع کرنے سے استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"والدین، یہاں سے شروع کریں", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"والدین یہاں لاگ ان کریں۔ استاد والا صفحہ سب کے لیے کھلا ہے؛ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری لاگ ان کے بعد کھلیں گے۔ اکاؤنٹ صرف اسی فون/براؤزر میں رہتا ہے۔", signupNote:"والدین شروع میں مفت سائن اپ کریں۔ شروع میں کوئی ادائیگی نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"استاد والا صفحہ سب کے لیے کھلا ہے۔ والدین کی ترتیب، اسباق، اسکین، ٹیسٹ اور لائبریری والدین کے سائن اپ/لاگ ان کے بعد کھلیں گے۔", welcome:"خوش آمدید", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔",
     parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
-    male: "لڑکا", female: "لڑکی", subjects: "مضامین", maths: "ریاضی", science: "سائنس",
+    male: "لڑکا", female: "لڑکی", subjects: "مضامین", chooseGroup: "اپنا گروپ چنیں", comingSoon: "اسباق جلد آ رہے ہیں", lessonsWord: "اسباق", classWord: "جماعت", maths: "ریاضی", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کریں", student: "طالب علم",
     selectStudent: "طالب علم منتخب کریں", language: "زبان", ask: "استاد سے پوچھیں",
     speak: "سوال بولیں", listen: "سنیں", answer: "جواب", whiteboard: "وائٹ بورڈ",
@@ -54,9 +52,7 @@ const I18N = {
     pageImage: "صفحے کی تصویر", installApp: "ایپ لگائیں",
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
-    installed: "ایپ لگ گئی۔",
-    value10: "کسی کا کوئی پیسہ نہیں لگے گا: والدین، طالب علموں اور اسکولوں کے لیے مفت۔ کوئی فیس نہیں، کوئی اشتہار نہیں۔",
-    freeNote: "والدین، طالب علموں اور اسکولوں کے لیے مفت۔ کوئی فیس نہیں، کوئی اشتہار نہیں، کوئی ادا شدہ API یا سرور خرچ صارفین پر نہیں ڈالا جائے گا۔ صرف مفت حدیں؛ کسی مفت حد سے پہلے انتباہ دیا جائے گا۔", weeklyRecap: "ہفتہ وار جائزہ اور ٹیسٹ",
+    installed: "ایپ لگ گئی۔", weeklyRecap: "ہفتہ وار جائزہ اور ٹیسٹ",
     recapNote: "ہر بچے کا الگ ہفتہ وار جائزہ ہے۔ بچے کے ہر ٹیسٹ کے وقت والدین میں سے کسی ایک کا ساتھ ہونا اور 96 تصدیق ضروری ہے تاکہ بچہ نقل نہ کرے۔ ہفتہ وار ٹیسٹ میں والدین کا پاس ہونا بھی ضروری ہے، تصدیق پروفائل میں شامل 96 اکاؤنٹ سے ہوگی۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
     showRecap: "ہفتہ وار جائزہ دکھائیں", parentTest: "والدین کا ہفتہ وار ٹیسٹ", evalTest: "2 ہفتے کا تشخیصی ٹیسٹ",
     topicsLearned: "اس ہفتے سیکھے گئے موضوعات", weakAreas: "کمزور / ابھی باقی", nextStep: "اگلا قدم", lessonsWeek: "اس ہفتے کے اسباق",
@@ -77,10 +73,10 @@ const I18N = {
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟", bigListen: "▶ سنیں اور سیکھیں", micAsk: "🎤 بول کر پوچھیں", easyNote: "آسان ہے: بڑا بٹن دبائیں، استاد اردو میں بولے گا۔ فون میں اردو آواز ہونا ضروری نہیں۔", urduRecorded: "اردو ریکارڈ شدہ آواز چل رہی ہے۔",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
-  "pa-PK": { dir: "rtl", free: "ہر بچے لئی مفت", teacherPage:"استاد", lessons:"طالب علم دے سبق", lessonsNote:"موضوع چنو۔ سبق شروع کرن نال استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کرو", allSubjects:"سارے مضمون", doneTopic:"ہو گیا", progressTopics:"مکمل موضوع", myClass:"میری جماعت", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"ماں پیو، ایتھوں شروع کرو", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"ماں پیو ایتھے لاگ ان کرن۔ استاد والا صفحہ سب لئی کھلا اے؛ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری لاگ ان توں بعد کھلن گے۔ اکاؤنٹ صرف ایسے فون/براؤزر وچ رہندا اے۔", signupNote:"ماں پیو مفت سائن اپ کرن۔ کوئی فیس نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"استاد والا صفحہ سب لئی کھلا اے۔ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری ماں پیو دے سائن اپ/لاگ ان توں بعد کھلن گے۔", welcome:"جی آیاں نوں", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
+  "pa-PK": { dir: "rtl", free: "ہر بچے لئی شروع وچ مفت", teacherPage:"استاد", lessons:"طالب علم دے سبق", lessonsNote:"موضوع چنو۔ سبق شروع کرن نال استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کرو", allSubjects:"سارے مضمون", doneTopic:"ہو گیا", progressTopics:"مکمل موضوع", myClass:"میری جماعت", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"ماں پیو، ایتھوں شروع کرو", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"ماں پیو ایتھے لاگ ان کرن۔ استاد والا صفحہ سب لئی کھلا اے؛ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری لاگ ان توں بعد کھلن گے۔ اکاؤنٹ صرف ایسے فون/براؤزر وچ رہندا اے۔", signupNote:"ماں پیو شروع وچ مفت سائن اپ کرن۔ شروع وچ کوئی ادائیگی نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"استاد والا صفحہ سب لئی کھلا اے۔ ماں پیو دی ترتیب، سبق، اسکین، ٹیسٹ تے لائبریری ماں پیو دے سائن اپ/لاگ ان توں بعد کھلن گے۔", welcome:"جی آیاں نوں", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔",
     parentName: "ماں پیو دا ناں", childName: "بچے دا ناں", className: "جماعت", childGender: "بچے دی جنس",
-    male: "منڈا", female: "کڑی", subjects: "مضمون", maths: "حساب", science: "سائنس",
+    male: "منڈا", female: "کڑی", subjects: "مضمون", chooseGroup: "اپنا گروپ چنو", comingSoon: "سبق جلدی آ رہے نیں", lessonsWord: "سبق", classWord: "جماعت", maths: "حساب", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کرو", student: "طالب علم",
     selectStudent: "طالب علم چنو", language: "زبان", ask: "استاد نوں پچھو",
     speak: "سوال بولو", listen: "سنو", answer: "جواب", whiteboard: "وائٹ بورڈ",
@@ -90,9 +86,7 @@ const I18N = {
     pageImage: "صفحے دی تصویر", installApp: "ایپ لگائیں",
     installIos: "آئی فون سفاری میں: شیئر دبائیں، پھر ہوم اسکرین پر شامل کریں۔",
     installDesktop: "کروم/ایج میں: براؤزر مینو کھول کر ایپ انسٹال کریں۔ اینڈرائیڈ کروم میں: مینو، پھر ایپ انسٹال / ہوم اسکرین پر شامل کریں۔",
-    installed: "ایپ لگ گئی۔",
-    value10: "کسے دا کوئی پیسہ نئیں لگے گا: ماں پیو، طالب علماں تے اسکولاں لئی مفت۔ کوئی فیس نئیں، کوئی اشتہار نئیں۔",
-    freeNote: "ماں پیو، طالب علماں تے اسکولاں لئی مفت۔ کوئی فیس نئیں، کوئی اشتہار نئیں، کوئی ادا شدہ API یا سرور خرچ صارفین تے نئیں پایا جائے گا۔ صرف مفت حداں؛ کسے مفت حد توں پہلاں خبردار کیتا جائے گا۔", weeklyRecap: "ہفتہ وار جائزہ تے ٹیسٹ",
+    installed: "ایپ لگ گئی۔", weeklyRecap: "ہفتہ وار جائزہ تے ٹیسٹ",
     recapNote: "ہر بچے دا الگ ہفتہ وار جائزہ اے۔ بچے دے ہر ٹیسٹ ویلے ماں پیو وچوں کسے اک دا نال ہونا تے 96 تصدیق ضروری اے تاں کہ بچہ نقل نہ کرے۔ ہفتہ وار ٹیسٹ وچ ماں پیو دا پاس ہونا وی ضروری اے، تصدیق پروفائل وچ شامل 96 اکاؤنٹ نال ہووے گی۔ ہر 2 ہفتے بعد تشخیصی ٹیسٹ۔",
     showRecap: "ہفتہ وار جائزہ وکھاؤ", parentTest: "ماں پیو دا ہفتہ وار ٹیسٹ", evalTest: "2 ہفتے دا تشخیصی ٹیسٹ",
     topicsLearned: "ایس ہفتے سکھے موضوع", weakAreas: "کمزور / ہالے باقی", nextStep: "اگلا قدم", lessonsWeek: "ایس ہفتے دے سبق",
@@ -2094,6 +2088,826 @@ const LESSONS = [
         "visual": "🌙",
         "source": "local-curriculum"
     }
+},
+{
+  "id": "gk-colours",
+  "className": "1",
+  "subject": "General Knowledge",
+  "chapter": "Around Us",
+  "page": "1",
+  "topic": "Colours around us",
+  "label": "Class 1 / General Knowledge / Colours around us",
+  "en": "Colours help us name things. The sky looks blue, grass is green, and a ripe mango is yellow.",
+  "ur": "رنگ چیزوں کو پہچاننے میں مدد دیتے ہیں۔ آسمان نیلا، گھاس ہری اور پکا آم پیلا ہوتا ہے۔",
+  "pa": "رنگ چیزاں پچھانن وچ مدد دیندے نیں۔ اسمان نیلا، گھاہ ہرا تے پکیا امب پیلا ہوندا اے۔",
+  "example": {
+    "en": "Example: point to something red, then something green.",
+    "ur": "مثال: پہلے کسی لال چیز کی طرف اشارہ کریں، پھر ہری چیز کی طرف۔",
+    "pa": "مثال: پہلاں کسے لال چیز ول اشارہ کرو، فیر ہری چیز ول۔"
+  },
+  "check": {
+    "en": "What colour is grass?",
+    "ur": "گھاس کا رنگ کیا ہوتا ہے؟",
+    "pa": "گھاہ دا رنگ کی ہوندا اے؟"
+  },
+  "keys": [
+    "colours around us",
+    "general knowledge"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Colours around us with the example, then try again.",
+    "ur": "مثال کے ساتھ Colours around us دوبارہ پڑھیں۔",
+    "pa": "مثال نال Colours around us دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Colours around us educational diagram",
+    "description": "Age-appropriate educational visual for Colours around us",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "nazra-respect",
+  "className": "2",
+  "subject": "Nazra Quran",
+  "chapter": "Respect",
+  "page": "1",
+  "topic": "Reading with respect",
+  "label": "Class 2 / Nazra Quran / Reading with respect",
+  "en": "We read the Quran with respect. We sit clean and calm, hold the book gently, and listen to our teacher or parent.",
+  "ur": "ہم قرآن احترام سے پڑھتے ہیں۔ ہم صاف اور پرسکون بیٹھتے ہیں، کتاب نرمی سے پکڑتے ہیں اور استاد یا والدین کی بات سنتے ہیں۔",
+  "pa": "اساں قرآن احترام نال پڑھدے آں۔ اساں صاف تے سکون نال بیٹھدے آں، کتاب نرمی نال پھڑدے آں تے استاد یا ماں پیو دی گل سندے آں۔",
+  "example": {
+    "en": "Example: before reading, wash hands and sit in a clean place.",
+    "ur": "مثال: پڑھنے سے پہلے ہاتھ دھوئیں اور صاف جگہ بیٹھیں۔",
+    "pa": "مثال: پڑھن توں پہلاں ہتھ دھوو تے صاف تھاں بیٹھو۔"
+  },
+  "check": {
+    "en": "How should we hold the book?",
+    "ur": "کتاب کیسے پکڑنی چاہیے؟",
+    "pa": "کتاب کویں پھڑنی چاہیدی اے؟"
+  },
+  "keys": [
+    "reading with respect",
+    "nazra quran"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Reading with respect with the example, then try again.",
+    "ur": "مثال کے ساتھ Reading with respect دوبارہ پڑھیں۔",
+    "pa": "مثال نال Reading with respect دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Reading with respect educational diagram",
+    "description": "Age-appropriate educational visual for Reading with respect",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "health-hands",
+  "className": "1",
+  "subject": "Health & Physical Education",
+  "chapter": "Clean Habits",
+  "page": "1",
+  "topic": "Wash your hands",
+  "label": "Class 1 / Health & Physical Education / Wash your hands",
+  "en": "Washing hands with soap keeps germs away. Wash before eating and after playing outside.",
+  "ur": "صابن سے ہاتھ دھونے سے جراثیم دور رہتے ہیں۔ کھانے سے پہلے اور باہر کھیلنے کے بعد ہاتھ دھوئیں۔",
+  "pa": "صابن نال ہتھ دھون نال جراثیم دور رہندے نیں۔ کھان توں پہلاں تے باہر کھیڈن مگروں ہتھ دھوو۔",
+  "example": {
+    "en": "Example: sing a short song while you wash, then dry your hands.",
+    "ur": "مثال: ہاتھ دھوتے ہوئے چھوٹا سا گیت گائیں، پھر ہاتھ خشک کریں۔",
+    "pa": "مثال: ہتھ دھوندیاں نکا جیا گیت گاؤ، فیر ہتھ سکاؤ۔"
+  },
+  "check": {
+    "en": "When should you wash your hands?",
+    "ur": "ہاتھ کب دھونے چاہئیں؟",
+    "pa": "ہتھ کدوں دھونے چاہیدے نیں؟"
+  },
+  "keys": [
+    "wash your hands",
+    "health & physical education"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Wash your hands with the example, then try again.",
+    "ur": "مثال کے ساتھ Wash your hands دوبارہ پڑھیں۔",
+    "pa": "مثال نال Wash your hands دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Wash your hands educational diagram",
+    "description": "Age-appropriate educational visual for Wash your hands",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "art-colours",
+  "className": "2",
+  "subject": "Art",
+  "chapter": "Colours",
+  "page": "1",
+  "topic": "Mixing colours",
+  "label": "Class 2 / Art / Mixing colours",
+  "en": "Red, blue and yellow are primary colours. Mixing blue and yellow makes green.",
+  "ur": "لال، نیلا اور پیلا بنیادی رنگ ہیں۔ نیلا اور پیلا ملانے سے ہرا رنگ بنتا ہے۔",
+  "pa": "لال، نیلا تے پیلا بنیادی رنگ نیں۔ نیلا تے پیلا ملان نال ہرا رنگ بندا اے۔",
+  "example": {
+    "en": "Example: paint a blue sky and yellow sun; where they mix, you may see green.",
+    "ur": "مثال: نیلا آسمان اور پیلا سورج بنائیں؛ جہاں رنگ ملیں وہاں ہرا نظر آ سکتا ہے۔",
+    "pa": "مثال: نیلا اسمان تے پیلا سورج بناؤ؛ جتھے رنگ ملن اوتھے ہرا وکھ سکدا اے۔"
+  },
+  "check": {
+    "en": "Blue and yellow mixed make which colour?",
+    "ur": "نیلا اور پیلا مل کر کون سا رنگ بناتے ہیں؟",
+    "pa": "نیلا تے پیلا مل کے کون جیا رنگ بناندے نیں؟"
+  },
+  "keys": [
+    "mixing colours",
+    "art"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Mixing colours with the example, then try again.",
+    "ur": "مثال کے ساتھ Mixing colours دوبارہ پڑھیں۔",
+    "pa": "مثال نال Mixing colours دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Mixing colours educational diagram",
+    "description": "Age-appropriate educational visual for Mixing colours",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "islamiat-salaam",
+  "className": "1",
+  "subject": "Islamiat",
+  "chapter": "Good Manners",
+  "page": "1",
+  "topic": "Saying Salaam",
+  "label": "Class 1 / Islamiat / Saying Salaam",
+  "en": "We greet others with Salaam and a smile. Kind words make hearts happy.",
+  "ur": "ہم دوسروں کو سلام اور مسکراہٹ سے ملتے ہیں۔ اچھے الفاظ دلوں کو خوش کرتے ہیں۔",
+  "pa": "اساں دوجیاں نوں سلام تے مسکراہٹ نال ملدے آں۔ چنگے لفظ دلاں نوں خوش کردے نیں۔",
+  "example": {
+    "en": "Example: say Salaam to your teacher when you enter class.",
+    "ur": "مثال: کلاس میں داخل ہوتے وقت استاد کو سلام کریں۔",
+    "pa": "مثال: کلاس وچ آندیاں استاد نوں سلام کرو۔"
+  },
+  "check": {
+    "en": "How do we greet others?",
+    "ur": "ہم دوسروں سے کیسے ملتے ہیں؟",
+    "pa": "اساں دوجیاں نوں کویں ملدے آں؟"
+  },
+  "keys": [
+    "saying salaam",
+    "islamiat"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Saying Salaam with the example, then try again.",
+    "ur": "مثال کے ساتھ Saying Salaam دوبارہ پڑھیں۔",
+    "pa": "مثال نال Saying Salaam دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Saying Salaam educational diagram",
+    "description": "Age-appropriate educational visual for Saying Salaam",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "nazra-letters",
+  "className": "4",
+  "subject": "Nazra Quran",
+  "chapter": "Reading",
+  "page": "1",
+  "topic": "Reading slowly and clearly",
+  "label": "Class 4 / Nazra Quran / Reading slowly and clearly",
+  "en": "In Nazra reading we read each word slowly and clearly. If a word is hard, we ask our teacher and try again.",
+  "ur": "ناظرہ پڑھنے میں ہم ہر لفظ آہستہ اور صاف پڑھتے ہیں۔ اگر کوئی لفظ مشکل ہو تو استاد سے پوچھ کر دوبارہ کوشش کرتے ہیں۔",
+  "pa": "ناظرہ پڑھن وچ اساں ہر لفظ ہولی تے صاف پڑھدے آں۔ جے کوئی لفظ اوکھا ہووے تے استاد کولوں پچھ کے فیر کوشش کردے آں۔",
+  "example": {
+    "en": "Example: read one line, stop, then read it again more clearly.",
+    "ur": "مثال: ایک سطر پڑھیں، رکیں، پھر اسے زیادہ صاف پڑھیں۔",
+    "pa": "مثال: اک سطر پڑھو، رکو، فیر اوہنوں ہور صاف پڑھو۔"
+  },
+  "check": {
+    "en": "What do we do if a word is hard?",
+    "ur": "اگر کوئی لفظ مشکل ہو تو کیا کرتے ہیں؟",
+    "pa": "جے کوئی لفظ اوکھا ہووے تے کی کردے آں؟"
+  },
+  "keys": [
+    "reading slowly and clearly",
+    "nazra quran"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Reading slowly and clearly with the example, then try again.",
+    "ur": "مثال کے ساتھ Reading slowly and clearly دوبارہ پڑھیں۔",
+    "pa": "مثال نال Reading slowly and clearly دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Reading slowly and clearly educational diagram",
+    "description": "Age-appropriate educational visual for Reading slowly and clearly",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "social-neighbourhood",
+  "className": "3",
+  "subject": "Social Studies",
+  "chapter": "My Community",
+  "page": "1",
+  "topic": "My neighbourhood",
+  "label": "Class 3 / Social Studies / My neighbourhood",
+  "en": "A neighbourhood is where we live with other families. We keep it clean and help our neighbours.",
+  "ur": "محلہ وہ جگہ ہے جہاں ہم دوسرے خاندانوں کے ساتھ رہتے ہیں۔ ہم اسے صاف رکھتے ہیں اور پڑوسیوں کی مدد کرتے ہیں۔",
+  "pa": "محلہ اوہ تھاں اے جتھے اساں دوجے ٹبراں نال رہندے آں۔ اساں اوہنوں صاف رکھدے آں تے گوانڈھیاں دی مدد کردے آں۔",
+  "example": {
+    "en": "Example: throw wrappers in a dustbin, not on the street.",
+    "ur": "مثال: ریپر گلی میں نہیں، کوڑے دان میں ڈالیں۔",
+    "pa": "مثال: ریپر گلی وچ نہیں، کوڑے دان وچ پاؤ۔"
+  },
+  "check": {
+    "en": "How can you keep your neighbourhood clean?",
+    "ur": "آپ اپنے محلے کو صاف کیسے رکھ سکتے ہیں؟",
+    "pa": "تسی اپنے محلے نوں صاف کویں رکھ سکدے او؟"
+  },
+  "keys": [
+    "my neighbourhood",
+    "social studies"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise My neighbourhood with the example, then try again.",
+    "ur": "مثال کے ساتھ My neighbourhood دوبارہ پڑھیں۔",
+    "pa": "مثال نال My neighbourhood دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "My neighbourhood educational diagram",
+    "description": "Age-appropriate educational visual for My neighbourhood",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "art-shapes",
+  "className": "4",
+  "subject": "Art",
+  "chapter": "Drawing",
+  "page": "1",
+  "topic": "Drawing with shapes",
+  "label": "Class 4 / Art / Drawing with shapes",
+  "en": "Circles, squares and triangles can make many drawings. A house can be a square with a triangle roof.",
+  "ur": "دائرے، مربع اور مثلث سے بہت سی تصویریں بن سکتی ہیں۔ گھر مربع اور مثلث والی چھت سے بن سکتا ہے۔",
+  "pa": "دائرے، مربع تے مثلث نال بہت ساریاں تصویراں بن سکدیاں نیں۔ گھر مربع تے مثلث والی چھت نال بن سکدا اے۔",
+  "example": {
+    "en": "Example: draw a sun with a circle and lines around it.",
+    "ur": "مثال: دائرے اور اس کے گرد لکیروں سے سورج بنائیں۔",
+    "pa": "مثال: دائرے تے اوہدے آلے دوالے لکیراں نال سورج بناؤ۔"
+  },
+  "check": {
+    "en": "Which shapes can make a house?",
+    "ur": "کون سی شکلیں گھر بنا سکتی ہیں؟",
+    "pa": "کون جئیاں شکلاں گھر بنا سکدیاں نیں؟"
+  },
+  "keys": [
+    "drawing with shapes",
+    "art"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Drawing with shapes with the example, then try again.",
+    "ur": "مثال کے ساتھ Drawing with shapes دوبارہ پڑھیں۔",
+    "pa": "مثال نال Drawing with shapes دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Drawing with shapes educational diagram",
+    "description": "Age-appropriate educational visual for Drawing with shapes",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "health-food",
+  "className": "5",
+  "subject": "Health & Physical Education",
+  "chapter": "Healthy Food",
+  "page": "1",
+  "topic": "Balanced food",
+  "label": "Class 5 / Health & Physical Education / Balanced food",
+  "en": "Balanced food gives energy and helps us grow. Eat grains, vegetables, fruit, milk and protein foods.",
+  "ur": "متوازن خوراک توانائی دیتی ہے اور بڑھنے میں مدد کرتی ہے۔ اناج، سبزیاں، پھل، دودھ اور پروٹین والی خوراک کھائیں۔",
+  "pa": "متوازن خوراک طاقت دیندی اے تے ودھن وچ مدد کردی اے۔ اناج، سبزیاں، پھل، دودھ تے پروٹین والی خوراک کھاؤ۔",
+  "example": {
+    "en": "Example: roti, dal, salad and a glass of milk make a balanced meal.",
+    "ur": "مثال: روٹی، دال، سلاد اور ایک گلاس دودھ متوازن کھانا ہے۔",
+    "pa": "مثال: روٹی، دال، سلاد تے اک گلاس دودھ متوازن کھانا اے۔"
+  },
+  "check": {
+    "en": "Name two foods in a balanced meal.",
+    "ur": "متوازن کھانے کی دو چیزیں بتائیں۔",
+    "pa": "متوازن کھانے دیاں دو چیزاں دسو۔"
+  },
+  "keys": [
+    "balanced food",
+    "health & physical education"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Balanced food with the example, then try again.",
+    "ur": "مثال کے ساتھ Balanced food دوبارہ پڑھیں۔",
+    "pa": "مثال نال Balanced food دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Balanced food educational diagram",
+    "description": "Age-appropriate educational visual for Balanced food",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "regional-punjabi",
+  "className": "5",
+  "subject": "Regional Language",
+  "chapter": "Punjabi",
+  "page": "1",
+  "topic": "Punjabi greetings",
+  "label": "Class 5 / Regional Language / Punjabi greetings",
+  "en": "Regional languages are part of our home and culture. In Punjabi-speaking homes, Salaam is common and elders are respected.",
+  "ur": "علاقائی زبانیں ہمارے گھر اور ثقافت کا حصہ ہیں۔ پنجابی بولنے والے گھروں میں سلام عام ہے اور بڑوں کا احترام کیا جاتا ہے۔",
+  "pa": "علاقائی بولیاں ساڈے گھر تے ثقافت دا حصہ نیں۔ پنجابی بولن والے گھراں وچ سلام عام اے تے وڈیاں دا احترام کیتا جاندا اے۔",
+  "example": {
+    "en": "Example: ask your parents which words your family uses at home.",
+    "ur": "مثال: والدین سے پوچھیں کہ آپ کے گھر میں کون سے الفاظ بولے جاتے ہیں۔",
+    "pa": "مثال: ماں پیو کولوں پچھو کہ تہاڈے گھر وچ کون جئے لفظ بولے جاندے نیں۔"
+  },
+  "check": {
+    "en": "Why are regional languages important?",
+    "ur": "علاقائی زبانیں کیوں اہم ہیں؟",
+    "pa": "علاقائی بولیاں کیوں اہم نیں؟"
+  },
+  "keys": [
+    "punjabi greetings",
+    "regional language"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Punjabi greetings with the example, then try again.",
+    "ur": "مثال کے ساتھ Punjabi greetings دوبارہ پڑھیں۔",
+    "pa": "مثال نال Punjabi greetings دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Punjabi greetings educational diagram",
+    "description": "Age-appropriate educational visual for Punjabi greetings",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "history-indus",
+  "className": "6",
+  "subject": "History",
+  "chapter": "Early Civilisations",
+  "page": "1",
+  "topic": "Indus Valley",
+  "label": "Class 6 / History / Indus Valley",
+  "en": "Long ago, people built cities near the Indus River. They made baked bricks, drains and planned streets.",
+  "ur": "بہت پہلے لوگوں نے دریائے سندھ کے قریب شہر بنائے۔ انہوں نے پکی اینٹیں، نالیاں اور منصوبہ بند گلیاں بنائیں۔",
+  "pa": "بہت پہلاں لوکاں نے دریائے سندھ دے نیڑے شہر بنائے۔ اوہناں نے پکیاں اٹاں، نالیاں تے منصوبہ بند گلیاں بنائیاں۔",
+  "example": {
+    "en": "Example: Mohenjo-daro is a famous old city in Sindh.",
+    "ur": "مثال: موئن جو دڑو سندھ کا مشہور قدیم شہر ہے۔",
+    "pa": "مثال: موئن جو دڑو سندھ دا مشہور پرانا شہر اے۔"
+  },
+  "check": {
+    "en": "Near which river were these cities built?",
+    "ur": "یہ شہر کس دریا کے قریب بنے تھے؟",
+    "pa": "ایہ شہر کس دریا دے نیڑے بنے سن؟"
+  },
+  "keys": [
+    "indus valley",
+    "history"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Indus Valley with the example, then try again.",
+    "ur": "مثال کے ساتھ Indus Valley دوبارہ پڑھیں۔",
+    "pa": "مثال نال Indus Valley دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Indus Valley educational diagram",
+    "description": "Age-appropriate educational visual for Indus Valley",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "geography-directions",
+  "className": "6",
+  "subject": "Geography",
+  "chapter": "Maps",
+  "page": "1",
+  "topic": "Directions on a map",
+  "label": "Class 6 / Geography / Directions on a map",
+  "en": "Maps use directions: north, south, east and west. The sun rises in the east and sets in the west.",
+  "ur": "نقشوں میں سمتیں استعمال ہوتی ہیں: شمال، جنوب، مشرق اور مغرب۔ سورج مشرق سے نکلتا اور مغرب میں ڈوبتا ہے۔",
+  "pa": "نقشیاں وچ سمتاں ورتیاں جاندیاں نیں: شمال، جنوب، مشرق تے مغرب۔ سورج مشرق توں نکلدا تے مغرب وچ ڈبدا اے۔",
+  "example": {
+    "en": "Example: if north is up on a map, east is on the right side.",
+    "ur": "مثال: اگر نقشے میں شمال اوپر ہو تو مشرق دائیں طرف ہوتا ہے۔",
+    "pa": "مثال: جے نقشے وچ شمال اتے ہووے تے مشرق سجے پاسے ہوندا اے۔"
+  },
+  "check": {
+    "en": "Where does the sun rise?",
+    "ur": "سورج کہاں سے نکلتا ہے؟",
+    "pa": "سورج کتھوں نکلدا اے؟"
+  },
+  "keys": [
+    "directions on a map",
+    "geography"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Directions on a map with the example, then try again.",
+    "ur": "مثال کے ساتھ Directions on a map دوبارہ پڑھیں۔",
+    "pa": "مثال نال Directions on a map دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Directions on a map educational diagram",
+    "description": "Age-appropriate educational visual for Directions on a map",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "translation-meaning",
+  "className": "7",
+  "subject": "Translation of Quran",
+  "chapter": "Understanding",
+  "page": "1",
+  "topic": "Understanding meaning",
+  "label": "Class 7 / Translation of Quran / Understanding meaning",
+  "en": "Translation helps us understand meaning. We learn with a teacher or parent, slowly, and think about good actions.",
+  "ur": "ترجمہ معنی سمجھنے میں مدد دیتا ہے۔ ہم استاد یا والدین کے ساتھ آہستہ سیکھتے ہیں اور اچھے عمل پر غور کرتے ہیں۔",
+  "pa": "ترجمہ معنی سمجھن وچ مدد دیندا اے۔ اساں استاد یا ماں پیو نال ہولی سکھدے آں تے چنگے عمل بارے سوچدے آں۔",
+  "example": {
+    "en": "Example: after learning a meaning, choose one kind action for the day.",
+    "ur": "مثال: معنی سیکھنے کے بعد دن کے لیے ایک اچھا عمل چنیں۔",
+    "pa": "مثال: معنی سکھن مگروں دن لئی اک چنگا عمل چنو۔"
+  },
+  "check": {
+    "en": "Who should we learn translation with?",
+    "ur": "ترجمہ کس کے ساتھ سیکھنا چاہیے؟",
+    "pa": "ترجمہ کس نال سکھنا چاہیدا اے؟"
+  },
+  "keys": [
+    "understanding meaning",
+    "translation of quran"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Understanding meaning with the example, then try again.",
+    "ur": "مثال کے ساتھ Understanding meaning دوبارہ پڑھیں۔",
+    "pa": "مثال نال Understanding meaning دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Understanding meaning educational diagram",
+    "description": "Age-appropriate educational visual for Understanding meaning",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "islamiat-honesty",
+  "className": "6",
+  "subject": "Islamiat",
+  "chapter": "Character",
+  "page": "1",
+  "topic": "Honesty",
+  "label": "Class 6 / Islamiat / Honesty",
+  "en": "Honesty means telling the truth and keeping promises. An honest student does his own work.",
+  "ur": "ایمانداری کا مطلب سچ بولنا اور وعدہ پورا کرنا ہے۔ ایماندار طالب علم اپنا کام خود کرتا ہے۔",
+  "pa": "ایمانداری دا مطلب سچ بولنا تے وعدہ پورا کرنا اے۔ ایماندار طالب علم اپنا کم آپ کردا اے۔",
+  "example": {
+    "en": "Example: if you break something by mistake, tell the truth kindly.",
+    "ur": "مثال: اگر غلطی سے کوئی چیز ٹوٹ جائے تو نرمی سے سچ بتائیں۔",
+    "pa": "مثال: جے غلطی نال کوئی چیز ٹٹ جائے تے نرمی نال سچ دسو۔"
+  },
+  "check": {
+    "en": "What does honesty mean?",
+    "ur": "ایمانداری کا کیا مطلب ہے؟",
+    "pa": "ایمانداری دا کی مطلب اے؟"
+  },
+  "keys": [
+    "honesty",
+    "islamiat"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Honesty with the example, then try again.",
+    "ur": "مثال کے ساتھ Honesty دوبارہ پڑھیں۔",
+    "pa": "مثال نال Honesty دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Honesty educational diagram",
+    "description": "Age-appropriate educational visual for Honesty",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "arabic-greetings",
+  "className": "6",
+  "subject": "Arabic",
+  "chapter": "Greetings",
+  "page": "1",
+  "topic": "Arabic greetings",
+  "label": "Class 6 / Arabic / Arabic greetings",
+  "en": "Arabic is learned in many schools. A common greeting is As-salamu alaykum, meaning peace be upon you.",
+  "ur": "عربی بہت سے اسکولوں میں پڑھائی جاتی ہے۔ عام سلام السلام علیکم ہے، جس کا مطلب ہے آپ پر سلامتی ہو۔",
+  "pa": "عربی بہت سارے اسکولاں وچ پڑھائی جاندی اے۔ عام سلام السلام علیکم اے، جیہدا مطلب اے تہاڈے تے سلامتی ہووے۔",
+  "example": {
+    "en": "Example: reply with Wa alaykum as-salam.",
+    "ur": "مثال: جواب میں وعلیکم السلام کہیں۔",
+    "pa": "مثال: جواب وچ وعلیکم السلام کہو۔"
+  },
+  "check": {
+    "en": "What does As-salamu alaykum mean?",
+    "ur": "السلام علیکم کا کیا مطلب ہے؟",
+    "pa": "السلام علیکم دا کی مطلب اے؟"
+  },
+  "keys": [
+    "arabic greetings",
+    "arabic"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Arabic greetings with the example, then try again.",
+    "ur": "مثال کے ساتھ Arabic greetings دوبارہ پڑھیں۔",
+    "pa": "مثال نال Arabic greetings دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Arabic greetings educational diagram",
+    "description": "Age-appropriate educational visual for Arabic greetings",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "home-healthy",
+  "className": "7",
+  "subject": "Home Economics",
+  "chapter": "Healthy Home",
+  "page": "1",
+  "topic": "A healthy home",
+  "label": "Class 7 / Home Economics / A healthy home",
+  "en": "A healthy home is clean, airy and safe. We store food covered and keep sharp things away from small children.",
+  "ur": "صحت مند گھر صاف، ہوا دار اور محفوظ ہوتا ہے۔ کھانا ڈھک کر رکھتے ہیں اور تیز چیزیں چھوٹے بچوں سے دور رکھتے ہیں۔",
+  "pa": "صحت مند گھر صاف، ہوا دار تے محفوظ ہوندا اے۔ کھانا ڈھک کے رکھدے آں تے تیز چیزاں نکے بچیاں توں دور رکھدے آں۔",
+  "example": {
+    "en": "Example: open windows for fresh air when weather is good.",
+    "ur": "مثال: موسم اچھا ہو تو تازہ ہوا کے لیے کھڑکیاں کھولیں۔",
+    "pa": "مثال: موسم چنگا ہووے تے تازہ ہوا لئی کھڑکیاں کھولو۔"
+  },
+  "check": {
+    "en": "How should food be stored?",
+    "ur": "کھانا کیسے رکھنا چاہیے؟",
+    "pa": "کھانا کویں رکھنا چاہیدا اے؟"
+  },
+  "keys": [
+    "a healthy home",
+    "home economics"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise A healthy home with the example, then try again.",
+    "ur": "مثال کے ساتھ A healthy home دوبارہ پڑھیں۔",
+    "pa": "مثال نال A healthy home دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "A healthy home educational diagram",
+    "description": "Age-appropriate educational visual for A healthy home",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "tech-tools",
+  "className": "8",
+  "subject": "Introduction to Technologies",
+  "chapter": "Tools",
+  "page": "1",
+  "topic": "Safe use of tools",
+  "label": "Class 8 / Introduction to Technologies / Safe use of tools",
+  "en": "Tools help us work, but safety comes first. Use the right tool, keep hands dry, and ask an adult for help.",
+  "ur": "اوزار کام میں مدد دیتے ہیں، لیکن حفاظت پہلے ہے۔ صحیح اوزار استعمال کریں، ہاتھ خشک رکھیں اور بڑوں سے مدد لیں۔",
+  "pa": "اوزار کم وچ مدد دیندے نیں، پر حفاظت پہلاں اے۔ صحیح اوزار ورتو، ہتھ سکے رکھو تے وڈیاں کولوں مدد لو۔",
+  "example": {
+    "en": "Example: a screwdriver is for screws, not for opening tins.",
+    "ur": "مثال: اسکرو ڈرائیور پیچ کے لیے ہے، ڈبے کھولنے کے لیے نہیں۔",
+    "pa": "مثال: اسکرو ڈرائیور پیچ لئی اے، ڈبے کھولن لئی نہیں۔"
+  },
+  "check": {
+    "en": "What comes first when using tools?",
+    "ur": "اوزار استعمال کرتے وقت سب سے پہلے کیا ہے؟",
+    "pa": "اوزار ورتدیاں سب توں پہلاں کی اے؟"
+  },
+  "keys": [
+    "safe use of tools",
+    "introduction to technologies"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Safe use of tools with the example, then try again.",
+    "ur": "مثال کے ساتھ Safe use of tools دوبارہ پڑھیں۔",
+    "pa": "مثال نال Safe use of tools دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Safe use of tools educational diagram",
+    "description": "Age-appropriate educational visual for Safe use of tools",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "agriculture-soil",
+  "className": "7",
+  "subject": "Agriculture",
+  "chapter": "Soil",
+  "page": "1",
+  "topic": "Soil and plants",
+  "label": "Class 7 / Agriculture / Soil and plants",
+  "en": "Plants need soil, water, sunlight and air. Good soil holds water and food for roots.",
+  "ur": "پودوں کو مٹی، پانی، دھوپ اور ہوا چاہیے۔ اچھی مٹی جڑوں کے لیے پانی اور خوراک رکھتی ہے۔",
+  "pa": "پودیاں نوں مٹی، پانی، دھپ تے ہوا چاہیدی اے۔ چنگی مٹی جڑاں لئی پانی تے خوراک رکھدی اے۔",
+  "example": {
+    "en": "Example: farmers add compost to make soil richer.",
+    "ur": "مثال: کسان مٹی کو بہتر بنانے کے لیے کھاد ملاتے ہیں۔",
+    "pa": "مثال: کسان مٹی نوں بہتر بنان لئی کھاد ملاندے نیں۔"
+  },
+  "check": {
+    "en": "What four things do plants need?",
+    "ur": "پودوں کو کون سی چار چیزیں چاہئیں؟",
+    "pa": "پودیاں نوں کون جئیاں چار چیزاں چاہیدیاں نیں؟"
+  },
+  "keys": [
+    "soil and plants",
+    "agriculture"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Soil and plants with the example, then try again.",
+    "ur": "مثال کے ساتھ Soil and plants دوبارہ پڑھیں۔",
+    "pa": "مثال نال Soil and plants دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Soil and plants educational diagram",
+    "description": "Age-appropriate educational visual for Soil and plants",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "health-exercise",
+  "className": "8",
+  "subject": "Health & Physical Education",
+  "chapter": "Fitness",
+  "page": "1",
+  "topic": "Daily exercise",
+  "label": "Class 8 / Health & Physical Education / Daily exercise",
+  "en": "Daily exercise keeps heart, muscles and mind strong. Play, walk and stretch safely every day.",
+  "ur": "روزانہ ورزش دل، پٹھوں اور ذہن کو مضبوط رکھتی ہے۔ ہر روز محفوظ طریقے سے کھیلیں، چلیں اور اسٹریچ کریں۔",
+  "pa": "روزانہ ورزش دل، پٹھیاں تے ذہن نوں مضبوط رکھدی اے۔ ہر روز محفوظ طریقے نال کھیڈو، ٹرو تے اسٹریچ کرو۔",
+  "example": {
+    "en": "Example: a brisk walk after school is good exercise.",
+    "ur": "مثال: اسکول کے بعد تیز چلنا اچھی ورزش ہے۔",
+    "pa": "مثال: اسکول مگروں تیز ٹرنا چنگی ورزش اے۔"
+  },
+  "check": {
+    "en": "Why is daily exercise good?",
+    "ur": "روزانہ ورزش کیوں اچھی ہے؟",
+    "pa": "روزانہ ورزش کیوں چنگی اے؟"
+  },
+  "keys": [
+    "daily exercise",
+    "health & physical education"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Daily exercise with the example, then try again.",
+    "ur": "مثال کے ساتھ Daily exercise دوبارہ پڑھیں۔",
+    "pa": "مثال نال Daily exercise دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Daily exercise educational diagram",
+    "description": "Age-appropriate educational visual for Daily exercise",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
+},
+{
+  "id": "art-pattern",
+  "className": "6",
+  "subject": "Art",
+  "chapter": "Pattern",
+  "page": "1",
+  "topic": "Patterns in art",
+  "label": "Class 6 / Art / Patterns in art",
+  "en": "A pattern repeats shapes or colours. Patterns are seen in cloth, tiles and building designs.",
+  "ur": "پیٹرن شکلوں یا رنگوں کو دہراتا ہے۔ پیٹرن کپڑے، ٹائلوں اور عمارتوں کے ڈیزائن میں نظر آتے ہیں۔",
+  "pa": "پیٹرن شکلاں یا رنگاں نوں دہراندا اے۔ پیٹرن کپڑے، ٹائلاں تے عمارتاں دے ڈیزائن وچ وکھدے نیں۔",
+  "example": {
+    "en": "Example: circle, square, circle, square is a pattern.",
+    "ur": "مثال: دائرہ، مربع، دائرہ، مربع ایک پیٹرن ہے۔",
+    "pa": "مثال: دائرہ، مربع، دائرہ، مربع اک پیٹرن اے۔"
+  },
+  "check": {
+    "en": "What is a pattern?",
+    "ur": "پیٹرن کیا ہوتا ہے؟",
+    "pa": "پیٹرن کی ہوندا اے؟"
+  },
+  "keys": [
+    "patterns in art",
+    "art"
+  ],
+  "answerKeys": [],
+  "weakNext": {
+    "en": "Revise Patterns in art with the example, then try again.",
+    "ur": "مثال کے ساتھ Patterns in art دوبارہ پڑھیں۔",
+    "pa": "مثال نال Patterns in art دوبارہ پڑھو۔"
+  },
+  "media": {
+    "kind": "diagram",
+    "educational": true,
+    "ageAppropriate": true,
+    "title": "Patterns in art educational diagram",
+    "description": "Age-appropriate educational visual for Patterns in art",
+    "visual": "📘",
+    "source": "local-curriculum"
+  }
 }
 ];
 let allChildren = [];
@@ -2104,6 +2918,84 @@ let children = []; refreshChildren();
 const STUDENT_KEY="aiTeacher96.selectedStudent.v1";
 function lang() { const el=$("language"); if (el && el.value) return el.value; try { return localStorage.getItem(LANG_KEY) || "en-US"; } catch(e){ return "en-US"; } }
 function t() { return I18N[lang()] || I18N["en-US"]; }
+
+// Pakistani subjects from the generated registry (subjects.js, from
+// react-native/src/subjects.ts). No hand-copied subject list here.
+function subjectLang(){ const l=lang(); return l.startsWith("ur")?"ur":l.startsWith("pa")?"pa":"en"; }
+function registrySubjects(){ return window.AT96_SUBJECTS || []; }
+function subjectById(id){ return registrySubjects().find(x=>x.id===id); }
+function offeringIds(cls, group){
+  const o=(window.AT96_SUBJECT_OFFERINGS||{})[String(cls)]||{};
+  return o[group||"none"]||o.none||[];
+}
+function groupsForClassWeb(cls){
+  const o=(window.AT96_SUBJECT_OFFERINGS||{})[String(cls)]||{};
+  return Object.keys(o).filter(k=>k!=="none");
+}
+function lessonSubjectIdWeb(l){
+  if(l.subject==="Science" && Number(l.className)>=9) return "chemistry";
+  const s=registrySubjects().find(x=>x.en===l.subject || (x.aliases||[]).includes(l.subject.toLowerCase()));
+  return s?s.id:l.subject.toLowerCase();
+}
+function fillGroupSelect(sel, cls, keep){
+  if(!sel) return; const dict=t(), lg=subjectLang();
+  sel.innerHTML="";
+  const first=document.createElement("option"); first.value="";
+  first.textContent=dict.chooseGroup||"Choose your group"; sel.appendChild(first);
+  groupsForClassWeb(cls).forEach(g=>{
+    const o=document.createElement("option"); o.value=g;
+    o.textContent=((window.AT96_GROUP_LABELS||{})[g]||{})[lg]||g; sel.appendChild(o); });
+  sel.value=keep&&groupsForClassWeb(cls).includes(keep)?keep:"";
+  sel.disabled=groupsForClassWeb(cls).length===0;
+}
+function renderSubjectTiles(){
+  const tiles=$("subjectTiles"); if(!tiles) return;
+  const clsSel=$("subjectClass"), grpSel=$("subjectGroup"), dict=t(), lg=subjectLang();
+  if(clsSel && !clsSel.options.length){
+    for(let c=1;c<=12;c++){ const o=document.createElement("option");
+      o.value=c; o.textContent=(dict.classWord||"Class")+" "+c; clsSel.appendChild(o); }
+    clsSel.value="5";
+    clsSel.addEventListener("change",()=>{ fillGroupSelect(grpSel,clsSel.value,""); renderSubjectTiles(); });
+    if(grpSel) grpSel.addEventListener("change",renderSubjectTiles);
+    fillGroupSelect(grpSel,clsSel.value,"");
+  }
+  const cls=Number(clsSel?clsSel.value:5), group=grpSel?grpSel.value:"";
+  tiles.innerHTML="";
+  offeringIds(cls,group).forEach(id=>{
+    const sub=subjectById(id); if(!sub) return;
+    const n=LESSONS.filter(l=>Number(l.className)===cls && lessonSubjectIdWeb(l)===id).length;
+    const b=document.createElement("button"); b.type="button"; b.className="subjectTile";
+    b.style.background=sub.color;
+    const strong=document.createElement("strong"); strong.textContent=sub[lg]||sub.en;
+    const span=document.createElement("span");
+    span.textContent=n? n+" "+(dict.lessonsWord||"lessons") : (dict.comingSoon||"Lessons coming soon");
+    b.append(strong,span);
+    b.addEventListener("click",()=>{
+      try{localStorage.setItem("aiTeacher96.subjectFilter.v1",id);
+          localStorage.setItem("aiTeacher96.subjectClass.v1",String(cls));}catch(e){}
+      location.href="lessons.html"; });
+    tiles.appendChild(b); });
+  const note=$("subjectNote");
+  if(note) note.textContent=groupsForClassWeb(cls).length && !group
+    ? (dict.chooseGroup||"Choose your group") : "";
+}
+function renderParentSubjects(){
+  const box=$("subjectChecks"); if(!box) return;
+  const clsEl=$("className"), grpSel=$("childGroup"), lg=subjectLang();
+  const cls=Number(String(clsEl?clsEl.value:"").replace(/[^0-9]/g,""))||5;
+  if(grpSel && grpSel.dataset.cls!==String(cls)){
+    fillGroupSelect(grpSel,cls,grpSel.value); grpSel.dataset.cls=String(cls); }
+  const checked=new Set([...box.querySelectorAll(".subject:checked")].map(x=>x.value));
+  box.innerHTML="";
+  offeringIds(cls,grpSel?grpSel.value:"").forEach(id=>{
+    const sub=subjectById(id); if(!sub) return;
+    const label=document.createElement("label");
+    const input=document.createElement("input");
+    input.type="checkbox"; input.className="subject"; input.value=id;
+    if(checked.has(id)) input.checked=true;
+    const span=document.createElement("span"); span.textContent=sub[lg]||sub.en;
+    label.append(input,span); box.appendChild(label); });
+}
 function applyLanguage() {
   const dict = t();
   document.documentElement.lang = lang().slice(0, 2);
@@ -2114,7 +3006,7 @@ function applyLanguage() {
   });
   if ($("question")) $("question").placeholder = dict.askPlaceholder;
   try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
-  renderStudents(); showTeacher(); renderAuthBar(); renderLessons(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
+  renderStudents(); showTeacher(); renderAuthBar(); renderLessons(); renderSubjectTiles(); renderParentSubjects(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
 }
 function save() { const u=accountUsername(); children.forEach(c=>{ if(u && !c.owner) c.owner=u; });
   const others=allChildren.filter(c=>c.owner && u && c.owner!==u); allChildren=others.concat(children);
@@ -2168,11 +3060,14 @@ function talkForEstimatedTime(text) {
   const ms = Math.min(30000, Math.max(1200, String(text || "").length * 75));
   talkTimer = setTimeout(() => setTalking(false), ms);
 }
+on("className","change", renderParentSubjects);
+on("className","input", renderParentSubjects);
+on("childGroup","change", renderParentSubjects);
 on("addChild","click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
   const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
     className: $("className").value.trim(), gender: $("childGender").value,
-    teacherGender: $("teacherGender").value, subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString(), accountPhrase: makePhrase($("parentName").value.trim() + "|" + $("childName").value.trim() + "|" + $("className").value.trim()) };
+    teacherGender: $("teacherGender").value, group: ($("childGroup")||{}).value || "", subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString(), accountPhrase: makePhrase($("parentName").value.trim() + "|" + $("childName").value.trim() + "|" + $("className").value.trim()) };
   const classNo = Number(String(child.className).replace(/[^0-9]/g,""));
   if (!child.parent || !child.name || !child.className || !child.gender || !subjects.length) {
     $("setupMsg").textContent = t().required; return;
@@ -2189,8 +3084,14 @@ on("addChild","click", () => {
   children.push(child); save(); showTeacher();
   $("setupMsg").textContent = t().saved;
 });
-on("deleteChildBtn","click", () => { const c=selectedChild(); if(!c){$("setupMsg").textContent=t().pickStudentFirst;return;}
-  if(!window.confirm(t().deleteChild+": "+c.name+"?")) return;
+// MSR 96 background fingerprint approval: never a gate (Sultan rule).
+async function msr96Approve(action){try{if(window.AT96MSR96)await window.AT96MSR96.requestApproval(action);}catch(e){}}
+on("addFingerprintBtn","click", async () => {
+  const r = window.AT96MSR96 ? await window.AT96MSR96.enrolFingerprint(accountUsername()) : {ok:false};
+  $("setupMsg").textContent = r.ok ? "Fingerprint added (96)" : "Fingerprint not available on this device";
+});
+on("deleteChildBtn","click", async () => { const c=selectedChild(); if(!c){$("setupMsg").textContent=t().pickStudentFirst;return;}
+  if(!window.confirm(t().deleteChild+": "+c.name+"?")) return; await msr96Approve("delete-child");
   children=children.filter(x=>x!==c); try{localStorage.removeItem(STUDENT_KEY);}catch(e){} save(); showTeacher(); showPhrase();
   $("setupMsg").textContent=t().saved; });
 function safetyNorm(text){return String(text||"").toLowerCase().replace(/0/g,"o").replace(/1/g,"i").replace(/3/g,"e").replace(/4/g,"a").replace(/5/g,"s").replace(/7/g,"t").replace(/@/g,"a").replace(/\$/g,"s").replace(/[^a-z\u0600-\u06FF]/g,"");}
@@ -2292,6 +3193,7 @@ function speak(text, recordedKey) {
   if (speechSynthesis.getVoices().length) trySpeak();
   else { speechSynthesis.onvoiceschanged = trySpeak; setTimeout(trySpeak, 600); }
 }
+let ragIndex = null;
 function lessonFor(question) {
   const q = String(question || "").toLowerCase();
   let best = null, bestLen = 0;
@@ -2302,7 +3204,14 @@ function lessonFor(question) {
       : q.includes(key);
     if (hit && key.length > bestLen) { best = l; bestLen = key.length; }
   }
-  return best;
+  if (best) return best;
+  // On-device keyword RAG over the 44 saved chunks (rag.js): closest
+  // saved lesson only, nothing generated, nothing leaves the phone.
+  if (window.AT96Rag) {
+    if (!ragIndex) ragIndex = window.AT96Rag.buildIndex(LESSONS);
+    return window.AT96Rag.best(ragIndex, question);
+  }
+  return null;
 }
 function mediaAllowed(media) {
   // Educational photos/videos only, adult content strictly filtered.
@@ -2882,18 +3791,26 @@ function renderLessons() {
     const pt = document.createElement("span"); pt.className = "pathText";
     pt.textContent = c ? "⭐ " + doneCount + "/" + LESSONS.length : dict.pickStudentFirst;
     path.appendChild(pt); }
-  const subjects = [...new Set(LESSONS.map(l => l.subject))];
+  const browseCls = c ? Number(String(c.className).replace(/[^0-9]/g,""))||5
+    : Number(localStorage.getItem("aiTeacher96.subjectClass.v1"))||5;
+  if (!lessonSubjectFilter) {
+    try { lessonSubjectFilter = localStorage.getItem("aiTeacher96.subjectFilter.v1") || ""; } catch(e) {}
+  }
+  const pillIds = offeringIds(browseCls, c ? c.group : "");
   const pills = $("subjectPills");
   if (pills) { pills.innerHTML = "";
-    ["", ...subjects].forEach(sub => {
+    ["", ...pillIds].forEach(sub => {
       const b = document.createElement("button"); b.type = "button";
       b.className = "subjectPill" + (lessonSubjectFilter === sub ? " active" : "");
-      b.textContent = sub || dict.allSubjects;
-      b.addEventListener("click", () => { lessonSubjectFilter = sub; renderLessons(); });
+      const def = sub ? subjectById(sub) : null;
+      b.textContent = def ? (def[subjectLang()]||def.en) : dict.allSubjects;
+      b.addEventListener("click", () => { lessonSubjectFilter = sub;
+        try{localStorage.setItem("aiTeacher96.subjectFilter.v1",sub);}catch(e){}
+        renderLessons(); });
       pills.appendChild(b); }); }
   grid.innerHTML = "";
   const childClass = c ? String(c.className).replace(/[^0-9]/g, "") : "";
-  LESSONS.filter(l => !lessonSubjectFilter || l.subject === lessonSubjectFilter)
+  LESSONS.filter(l => !lessonSubjectFilter || lessonSubjectIdWeb(l) === lessonSubjectFilter)
     .forEach(l => {
       const card = document.createElement("article");
       card.className = "lessonCard" + (childClass && l.className === childClass ? " myClass" : "") + (done.has(l.topic) ? " done" : "");
@@ -2912,6 +3829,14 @@ function renderLessons() {
           "Teach me " + (l.keys[0] || l.topic)); } catch(e) {}
         location.href = "index.html"; });
       card.append(icon, h, meta, btn); grid.appendChild(card); });
+  if (!grid.children.length) {
+    const card = document.createElement("article"); card.className = "lessonCard";
+    const h = document.createElement("h3");
+    const def = lessonSubjectFilter ? subjectById(lessonSubjectFilter) : null;
+    h.textContent = def ? (def[subjectLang()]||def.en) : dict.allSubjects;
+    const meta = document.createElement("p");
+    meta.textContent = dict.comingSoon || "Lessons coming soon";
+    card.append(h, meta); grid.appendChild(card); }
 }
 
 // Weekly recap per child, parent weekly test gate, 2-week evaluation.
@@ -3049,7 +3974,7 @@ on("phraseSpeakBtn","click", () => {
   r.onerror = () => { $("testMsg").textContent = t().listenMissing; };
   try { r.start(); } catch(e){}
 });
-on("enrolVoiceBtn","click", () => {
+on("enrolVoiceBtn","click", async () => { await msr96Approve("enrol-voice");
   const c = selectedChild();
   if (!c) { $("setupMsg").textContent = t().pickStudentFirst; return; }
   const R = window.SpeechRecognition || window.webkitSpeechRecognition;
@@ -3217,7 +4142,7 @@ if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
 
 // Audit fix: encrypted export + delete account/data (local only).
 on("exportDataBtn","click", async () => {
-  const pw = window.prompt(t().exportData); if (!pw || pw.length < 8) return;
+  const pw = window.prompt(t().exportData); if (!pw || pw.length < 8) return; await msr96Approve("export-data");
   try {
     const payload = JSON.stringify({exportedAt:new Date().toISOString(),account:window.AT96Auth.currentAccount(),children});
     const enc = await window.AT96Auth.encryptText(pw, payload);
@@ -3228,8 +4153,8 @@ on("exportDataBtn","click", async () => {
     $("setupMsg").textContent=t().dataExported;
   } catch(e){ $("setupMsg").textContent=t().authStorageFailed; }
 });
-on("deleteAccountBtn","click", () => {
-  if (!window.confirm(t().deleteAccount+"?")) return;
+on("deleteAccountBtn","click", async () => {
+  if (!window.confirm(t().deleteAccount+"?")) return; await msr96Approve("delete-account");
   const u=accountUsername();
   allChildren=allChildren.filter(c=>c.owner && c.owner!==u); children=[];
   try{localStorage.setItem(KEY,JSON.stringify(allChildren));localStorage.removeItem(STUDENT_KEY);}catch(e){}

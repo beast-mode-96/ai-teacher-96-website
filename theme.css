@@ -289,3 +289,16 @@ footer{text-align:center;padding:1.2rem 1rem 2rem;color:var(--muted);font-weight
   #answer:not(:empty),p[role="status"]:not(:empty){animation:none}
   .teacherFace.talking .mouth{transform:scaleY(1)}
 }
+
+/* Pakistani subjects (2026-12-23): class/group picker + subject tiles,
+   matching the app home layout. One theme, every page. */
+.subjectPicker{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:.6rem 0 1rem}
+@media(max-width:560px){.subjectPicker{grid-template-columns:1fr}}
+.subjectTiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:.8rem}
+.subjectTile{display:grid;gap:.25rem;align-content:center;min-height:88px;text-align:start;
+  border:0;border-radius:var(--radius);padding:1rem;color:#fff;cursor:pointer;
+  font:inherit;box-shadow:var(--shadow)}
+.subjectTile strong{font-size:1.1rem;line-height:1.3}
+.subjectTile span{color:#e0e7ff;font-size:.9rem;font-weight:700}
+.subjectTile:hover,.subjectTile:focus-visible{outline:3px solid var(--cyan)}
+.comingSoonNote{color:var(--muted);font-weight:700}
