@@ -30,7 +30,7 @@ test("quota + export/delete handled",()=>{
 test("android asset parity (when present)",()=>{
   const assets=path.join(root,"..","android-app/app/src/main/assets");
   if(!fs.existsSync(assets)) return;
-  for(const f of [...pages,"app.js","auth.js","theme.css","sw.js","manifest.webmanifest"])
+  for(const f of [...pages,"app.js","auth.js","rag.js","subjects.js","msr96.js","theme.css","sw.js","manifest.webmanifest"])
     assert.equal(fs.readFileSync(path.join(root,f),"utf8"),
       fs.readFileSync(path.join(assets,f),"utf8"),"parity "+f); });
 test("bottom logout on Teacher + protected pages, logged-in only",()=>{
@@ -97,12 +97,65 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
-  assert.match(app,/audio-ur\.js\?v=40/);
+  assert.match(app,/audio-ur\.js\?v=47/);
   assert.equal((app.match(/bigListen:/g)||[]).length,3);
   const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
   const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
   const lessons=[...app.matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(lessons.length,44);
-  for(const id of lessons) assert.ok(data[id]&&data[id].startsWith("data:audio/ogg"),"urdu audio "+id);
+  assert.equal(lessons.length,94);
+  // Recorded Urdu covers the first 44 lessons; the 50 starters use
+  // the honest voice-missing note until recorded (never fake Urdu).
+  const recorded=lessons.filter(id=>data[id]&&data[id].startsWith("data:audio/ogg"));
+  assert.equal(recorded.length,44,"recorded urdu lessons");
   assert.equal(Object.keys(data).filter(k=>k.startsWith("phrase-")).length,9);
   assert.equal(Object.keys(data).length,53); });
+
+test("SEO + cache v47 + PWA shell complete on all 8 pages",()=>{
+  for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
+    assert.match(html,/rel="canonical"/,pg+" canonical");
+    assert.match(html,/property="og:title"/,pg+" og");
+    assert.match(html,/name="twitter:card"/,pg+" twitter");
+    assert.match(html,/theme\.css\?v=47/,pg+" theme v47");
+    assert.doesNotMatch(html,/\?v=(?!47\b)\d+/,pg+" stale cache version");
+    assert.doesNotMatch(html,/<style|\sstyle=/,pg+" one theme.css only");
+    if(pg!=="index.html") assert.match(html,/name="robots" content="noindex/,pg+" noindex");
+  }
+  const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
+  assert.match(sw,/ai-teacher96-v47/);
+  for(const f of ["rag.js?v=47","subjects.js?v=47","msr96.js?v=47","app.js?v=47","theme.css?v=47"])
+    assert.ok(sw.includes('"'+f+'"'),"sw caches "+f);
+  assert.ok(fs.existsSync(path.join(root,"robots.txt")),"robots.txt");
+  assert.ok(fs.existsSync(path.join(root,"sitemap.xml")),"sitemap.xml");
+  const man=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8"));
+  assert.match(man.description,/free to start/i);
+});
+test("parent checkboxes from registry, teacher gender no default",()=>{
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(app,/function renderParentSubjects/);
+  assert.match(app,/input\.type="checkbox"/);
+  assert.match(app,/offeringIds\(cls/);
+  const parent=fs.readFileSync(path.join(root,"parent.html"),"utf8");
+  assert.match(parent,/id="subjectChecks"/);
+  assert.match(parent,/<select id="teacherGender"><option value=""/);
+  assert.doesNotMatch(parent.match(/<select id="teacherGender">[\s\S]*?<\/select>/)[0],/selected/);
+  const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
+  assert.match(idx,/<select id="teacherGenderChange"><option value=""/);
+  // Parent-key route stays zero on the website.
+  assert.doesNotMatch(app,/api[-_ ]?key|parent[-_ ]?key/i);
+});
+
+test("parent trust 3 languages + coming-soon tile disabled",()=>{
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.equal((app.match(/parentTrust:/g)||[]).length,3);
+  assert.equal((app.match(/parentTrustTitle:/g)||[]).length,3);
+  assert.match(app,/b\.disabled=true/);
+  assert.match(app,/subjectTileSoon/);
+  const parent=fs.readFileSync(path.join(root,"parent.html"),"utf8");
+  assert.match(parent,/data-i18n="parentTrust"/);
+  const theme=fs.readFileSync(path.join(root,"theme.css"),"utf8");
+  assert.match(theme,/\.subjectTileSoon/); });
+
+test("signup: create 96 account route exists, one login only",()=>{
+  const s=fs.readFileSync(path.join(root,"signup.html"),"utf8");
+  assert.match(s,/id="create96AccountBtn"[^>]*href="https:\/\/msr4096\.com\/signup\.html"/);
+  assert.match(s,/id="go96SigninBtn"[^>]*href="login\.html"/); });
