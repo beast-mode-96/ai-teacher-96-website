@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=76/, page);
+    assert.match(html, /books\.js\?v=77/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=76/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=77/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -104,7 +104,7 @@ test("book page shows: CSP frame-src, Drive preview, big open button, readable s
   assert.ok(idx.indexOf('id="bookPageLink"') < idx.indexOf('id="bookPageFrame"'), "open button above frame");
   assert.match(theme, /\.bookPage \.sourceLine[^}]*color:#172554/, "source line dark readable");
   assert.match(theme, /\.libraryColumn \.lessonCard p\{color:#fff\}/, "library text not faded");
-  assert.ok(idx.indexOf('class="librarySideBySide bookSideBySide"') < idx.indexOf('aria-label="Parent scanned book page"'));
+  assert.ok(idx.indexOf('class="librarySideBySide bookSideBySide"') < idx.indexOf('aria-label="Parent scanned book"'));
 });
 
 test("adjustable panels: drag divider, collapse/expand, saved choice", () => {
@@ -133,4 +133,23 @@ test("class mention with every book in selection and list", () => {
   assert.equal(classN, 238); assert.equal(ecce, 2); assert.equal(notStated, 18);
   assert.ok((app.match(/classLabel\(/g) || []).length >= 4,
     "dropdown, library list, curricula list, government match all show class");
+});
+
+test("Verified button beside book selection, details below on tap, no Book page wording", () => {
+  const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
+  assert.doesNotMatch(idx, />Book page</, "Book page heading removed");
+  assert.doesNotMatch(idx, /Book page shows/, "details wording removed from view");
+  assert.match(idx, /class="bookSelectRow"[\s\S]*id="bookSourceSelect"[\s\S]*id="verifiedBtn"[^>]*>✓ Verified<\/button>/, "Verified beside selection");
+  assert.ok(idx.indexOf('id="verifiedBtn"') < idx.indexOf('id="verifiedDetails"'), "details below button");
+  assert.match(idx, /id="verifiedDetails" class="verifiedDetails" hidden/, "details hidden until tap");
+  assert.match(idx, /id="bookSourceLine"/, "source details inside message");
+  assert.match(idx, /id="verifiedMsg"/, "details message present");
+  assert.match(app, /verifiedBtn/, "button wired");
+  assert.match(app, /aria-expanded/, "tap state announced");
+  assert.match(app, /vBox\.hidden = !open/, "tap toggles details");
+  assert.match(theme, /\.bookSelectRow\{display:grid;grid-template-columns:minmax\(0,1fr\)/, "selection and button side by side");
+  assert.match(theme, /\.verifiedBtn\{min-height:48px/, "equal height button");
+  assert.match(theme, /\.bookOpenBtn\{display:flex;[^}]*min-height:48px/, "open button equal height");
 });

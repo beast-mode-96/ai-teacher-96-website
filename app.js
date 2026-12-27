@@ -1775,9 +1775,18 @@ function initBookPage() {
   sel.innerHTML = "";
   sources.forEach(s => { const o = document.createElement("option");
     o.value = s.id; o.textContent = s.boardName + " - " + AT96_BOOKS.classLabel(s) + " - " + s.book; sel.appendChild(o); });
+  const vBtn = $("verifiedBtn"), vBox = $("verifiedDetails");
+  if (vBtn && vBox) vBtn.addEventListener("click", () => {
+    const open = vBox.hidden; vBox.hidden = !open;
+    vBtn.setAttribute("aria-expanded", String(open)); });
   const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
     if (!s) return;
     if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
+    if ($("verifiedMsg")) $("verifiedMsg").textContent =
+      "Verified means this book link is from the official government or publisher source. " +
+      "Licence: " + s.licence + ". Chapter, Lesson, Page and Paragraph are checked in the " +
+      "official book; verified lessons are 0 yet, so no invented lesson is taught. " +
+      "If the official site blocks the frame, press the Open button.";
     if ($("bookPageFrame")) $("bookPageFrame").src =
       s.url.replace(/^(https:\/\/drive\.google\.com\/file\/d\/[\w-]+)\/view.*$/, "$1/preview");
     const a = $("bookPageLink"); if (a) a.href = s.url; };

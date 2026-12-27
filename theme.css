@@ -677,3 +677,14 @@ footer{color:#e6f6ff}
 
 /* Sultan 2026-12-27: Full view and Side by side buttons removed;
    Official only | Parent only equal, small view default. */
+
+/* Sultan 2026-12-27: Verified button beside book selection;
+   details message below it on tap. No Book page wording. */
+.bookSelectRow{display:grid;grid-template-columns:minmax(0,1fr) minmax(104px,auto);gap:.45rem;align-items:end;width:100%}
+.bookSelectRow label{display:grid;gap:.3rem;font-weight:800;color:#073b6e;min-width:0;font-size:.82rem}
+.bookSelectRow select{width:100%;min-height:48px}
+.verifiedBtn{min-height:48px;height:48px;padding:.5rem .7rem;border-radius:12px;border:2px solid #15803d;background:#15803d;color:#fff;font-weight:900;font-size:.92rem;white-space:nowrap;cursor:pointer}
+.verifiedBtn[aria-expanded="true"]{background:#fff;color:#15803d}
+.verifiedDetails{margin-top:.45rem}
+.verifiedMsg{margin:.4rem 0 0;color:#172554;background:#ecfdf5;border:2px solid #34d399;border-radius:12px;padding:.5rem .6rem;font-size:.82rem;line-height:1.45;font-weight:700}
+.bookOpenBtn{display:flex;align-items:center;justify-content:center;min-height:48px}
