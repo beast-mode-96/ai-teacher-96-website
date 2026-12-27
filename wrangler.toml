@@ -1,7 +1,5 @@
 name = "ai-teacher-96"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-27"
-
-# Qwen brain on Workers AI free allocation. No API key, no parent key.
-[ai]
-binding = "AI"
+# Qwen brain disabled 2026-12-27: old preparation/cache deleted.
+# It returns only after verified book data exists to prepare from.

@@ -32,19 +32,11 @@ test("source line: verified book entry shows exact fields", () => {
     publisher: "P", book: "B" } }), /not verified yet/);
 });
 
-test("audit: 214 + 60 lessons, verified complete 0, missing 274", () => {
+test("audit: invented lessons deleted, verified 0", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  const ids = [...app.matchAll(/"id": "([^"]+)",\s*\n\s*"keys":/g)]
-    .map((m) => ({ id: m[1], topic: m[1] }));
-  global.window = {};
-  delete require.cache[require.resolve(path.join(root, "curricula.js"))];
-  require(path.join(root, "curricula.js"));
-  const curr = global.window.AT96_CURRICULA
-    .flatMap((c) => c.lessons.map((l) => ({ id: l.id, topic: l.topic })));
-  assert.equal(ids.length, 214);
-  assert.equal(curr.length, 60);
-  assert.deepEqual(src.audit([...ids, ...curr]),
-    { total: 274, verifiedComplete: 0, missing: 274 });
+  assert.match(app, /const LESSONS = \[\];/);
+  assert.deepEqual(src.audit([]),
+    { total: 0, verifiedComplete: 0, missing: 0 });
 });
 
 test("website wires source line, no fake page, no Qwen rewording", () => {
@@ -55,9 +47,9 @@ test("website wires source line, no fake page, no Qwen rewording", () => {
   assert.doesNotMatch(app, /await brainExplain/);
   for (const page of ["index.html", "lessons.html", "tests.html"])
     assert.match(fs.readFileSync(path.join(root, page), "utf8"),
-      /source-line\.js\?v=63/);
+      /source-line\.js\?v=64/);
   assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
-    /source-line\.js\?v=63/);
+    /source-line\.js\?v=64/);
 });
 
 test("library browse order Board Syllabus Publisher Book Chapter Lesson Page Paragraph", () => {
@@ -66,10 +58,10 @@ test("library browse order Board Syllabus Publisher Book Chapter Lesson Page Par
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(lib, /id="libraryClass"/);
   assert.match(lib, /id="libraryBoard"/);
-  for (const b of ["pakistan", "oxford", "american", "ib", "cambridge", "british"])
+  for (const b of ["punjab", "federal", "sindh", "kp", "balochistan", "ajk", "oxford", "american", "ib", "cambridge", "british"])
     assert.ok(lib.includes('value="' + b + '"'), b);
   assert.match(app, /Board → Syllabus → Publisher → Book → Chapter → Lesson → Page → Paragraph/);
   assert.match(app, /function renderLibrary/);
-  assert.match(app, /AT96_SOURCE\.sourceLine\(\{ \.\.\.e\.lesson, boardName: e\.boardName \}\)/);
-  assert.match(app, /"Paragraph: " \+ e\.wording/);
+  assert.match(app, /AT96_BOOKS\.sourceLine\(s\)/);
+  assert.match(app, /No verified book entry yet/);
 });

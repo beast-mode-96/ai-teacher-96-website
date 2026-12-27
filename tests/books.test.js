@@ -1,0 +1,37 @@
+"use strict";
+const test = require("node:test"), assert = require("node:assert");
+const fs = require("fs"), path = require("path");
+const root = path.join(__dirname, "..");
+const books = require(path.join(root, "books.js"));
+
+test("verified only: no unverified entry live, verified lessons 0", () => {
+  assert.equal(books.SOURCES.length, 0);
+  assert.equal(books.verifiedLessons, 0);
+  assert.equal(books.isVerified({ boardName: "Punjab" }), false);
+  assert.equal(books.isVerified({ boardName: "B", syllabus: "S",
+    publisher: "P", book: "Bk", chapter: "C", lesson: "L", page: "9",
+    paragraph: "2", licence: "written permission",
+    wording: "book-unchanged", offlineVerified: true }), true);
+  const line = books.sourceLine({ boardName: "B", syllabus: "S",
+    publisher: "P", book: "Bk", chapter: "C", lesson: "L", page: "9",
+    paragraph: "2" });
+  assert.match(line, /Board: B \| Syllabus: S \| Publisher: P \| Book: Bk \| Chapter: C \| Lesson: L \| Page: 9 \| Paragraph: 2/);
+});
+
+test("invented data deleted from live website", () => {
+  for (const f of ["prepared.js", "curricula.js", "routine72.js",
+    "audio-ur.js", "functions/api/brain.js"])
+    assert.equal(fs.existsSync(path.join(root, f)), false, f + " deleted");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /const LESSONS = \[\];/);
+  assert.match(app, /const QUIZ = \[\];/);
+  assert.doesNotMatch(app, /AT96_PREPARED|AT96_CURRICULA/);
+  for (const page of ["index.html", "lessons.html", "library.html",
+    "tests.html", "parent.html"]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
+    assert.match(html, /books\.js\?v=64/, page);
+  }
+  assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
+    /prepared\.js|curricula\.js|routine72\.js/);
+});

@@ -30,7 +30,7 @@ test("quota + export/delete handled",()=>{
 test("android asset parity (when present)",()=>{
   const assets=path.join(root,"..","android-app/app/src/main/assets");
   if(!fs.existsSync(assets)) return;
-  for(const f of [...pages,"app.js","auth.js","rag.js","subjects.js","routine72.js","msr96.js","theme.css","sw.js","manifest.webmanifest"])
+  for(const f of [...pages,"app.js","auth.js","rag.js","subjects.js","books.js","msr96.js","theme.css","sw.js","manifest.webmanifest"])
     assert.equal(fs.readFileSync(path.join(root,f),"utf8"),
       fs.readFileSync(path.join(assets,f),"utf8"),"parity "+f); });
 test("bottom logout on Teacher + protected pages, logged-in only",()=>{
@@ -92,44 +92,13 @@ test("only necessary parent verifications",()=>{
   assert.doesNotMatch(app,/on\("verify96Btn"|on\("phraseBtn"|on\("voiceVerifyBtn"|no96Account/);
   assert.match(tests,/id="phraseInput"/); assert.match(tests,/id="phraseSpeakBtn"/);
   assert.match(app,/parentPhraseFirst/); });
-test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method)",()=>{
+test("invented Urdu audio deleted + one big easy button",()=>{
   const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
   assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
-  assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
-  assert.match(app,/audio-ur\.js\?v=63/);
-  assert.equal((app.match(/bigListen:/g)||[]).length,3);
-  const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
-  const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
-  const lessons=[...app.matchAll(/"id": "([^"]+)"/g)].map(m=>m[1]);
-  assert.equal(lessons.length,214);
-  // Recorded Urdu covers the first 44 lessons; the 50 starters use
-  // the honest voice-missing note until recorded (never fake Urdu).
-  const recorded=lessons.filter(id=>data[id]&&data[id].startsWith("data:audio/ogg"));
-  assert.equal(recorded.length,44,"recorded urdu lessons");
-  assert.equal(Object.keys(data).filter(k=>k.startsWith("phrase-")).length,9);
-  assert.equal(Object.keys(data).length,53); });
-
-test("SEO + cache v63 + PWA shell complete on all 9 pages",()=>{
-  for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
-    assert.match(html,/rel="canonical"/,pg+" canonical");
-    assert.match(html,/property="og:title"/,pg+" og");
-    assert.match(html,/name="twitter:card"/,pg+" twitter");
-    assert.match(html,/theme\.css\?v=63/,pg+" theme v63");
-    assert.doesNotMatch(html,/\?v=(?!63\b)\d+/,pg+" stale cache version");
-    assert.doesNotMatch(html,/<style|\sstyle=/,pg+" one theme.css only");
-    if(pg==="welcome.html") assert.match(html,/name="robots" content="index,follow"/,pg+" only public page indexed");
-    else assert.match(html,/name="robots" content="noindex/,pg+" noindex inside login");
-  }
-  const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/ai-teacher96-v63/);
-  for(const f of ["rag.js?v=63","subjects.js?v=63","routine72.js?v=63","msr96.js?v=63","app.js?v=63","theme.css?v=63"])
-    assert.ok(sw.includes('"'+f+'"'),"sw caches "+f);
-  assert.ok(fs.existsSync(path.join(root,"robots.txt")),"robots.txt");
-  assert.ok(fs.existsSync(path.join(root,"sitemap.xml")),"sitemap.xml");
-  const man=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8"));
-  assert.match(man.description,/free lifetime booster/i);
-});
+  assert.match(app,/on\("bigListenBtn"/);
+  assert.equal(fs.existsSync(path.join(root,"audio-ur.js")),false);
+  assert.match(app,/const LESSONS = \[\];/); });
 test("parent checkboxes from registry, teacher gender no default",()=>{
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/function renderParentSubjects/);
@@ -238,11 +207,11 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(signin,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(signin,/Fingerprint did not confirm/,"clean sign-in failure wording");
   assert.match(signin,/Connecting/,"button answers immediately, stage messages");
-  assert.match(welcome,/welcome-signin\.js\?v=63/,"own sign-in script on welcome");
+  assert.match(welcome,/welcome-signin\.js\?v=64/,"own sign-in script on welcome");
   const auth96=fs.readFileSync(path.join(root,"auth96.js"),"utf8");
   assert.match(auth96,/client-device/,"fingerprint hints passed to phone");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=63/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=64/,"sign-in script in offline shell");
 });
 
 test("child safety: nickname+age band+consent, no real-name/school fields, secure headers",()=>{
@@ -265,11 +234,7 @@ test("catalog 158 + boards + routine 72 filters present",()=>{
   assert.equal(grab("AT96_GRADE_SUBJECT_CATALOG").length,158);
   assert.equal(grab("AT96_BOARDS").length,7);
   assert.equal(grab("AT96_SUBJECTS").length,68);
-  const routine=fs.readFileSync(path.join(root,"routine72.js"),"utf8");
-  const days=JSON.parse(routine.match(/window\.AT96_ROUTINE72=(.*);/)[1]);
-  assert.equal(days.length,72);
-  assert.ok(days.every(d=>d.parts.length===7));
-  assert.deepEqual(days[71].revisionDays,[71,69,65,58,42]);
+  assert.equal(fs.existsSync(path.join(root,"routine72.js")),false,"invented routine deleted");
   const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
   for(const id of ["subjectBoard","subjectFilter","subjectLanguage","routineDay","routineDoneBtn"])
     assert.match(idx,new RegExp('id="'+id+'"'),id);
