@@ -517,3 +517,34 @@ p[role="status"]:not(:empty){background:#07548c;border-inline-start-color:var(--
 .progressPath .step.done{background:#4ade80;color:#062a4d}
 .progressPath .step.now{background:linear-gradient(145deg,#ffd93b,#ffb347);color:#062a4d}
 footer{color:#e6f6ff}
+
+/* Buttons bar fill (Sultan, 2026-12-27 15:40 Dubai): every button bar
+   fills its full width, buttons equal and justified, no empty space
+   left in the bar. Flex grow stretches the last row to the edge on
+   phone, tablet, laptop and PC. One theme only. */
+.row,.authBigRow,.quickNav,.subjectPills,.subjects,.pageCards,
+.subjectTiles,.lessonGrid{display:flex;flex-wrap:wrap;width:100%}
+.row>*{flex:1 1 150px;min-width:0}
+.authBigRow>*{flex:1 1 180px;min-width:0}
+.quickNav{overflow:visible}
+.quickNav a{flex:1 1 130px;min-width:0;width:auto;text-align:center}
+.subjectPills>*{flex:1 1 120px;min-width:0}
+.subjectPill{width:auto;text-align:center}
+.subjects>*{flex:1 1 140px;min-width:0}
+.pageCards>*{flex:1 1 220px;min-width:0}
+.subjectTiles>*{flex:1 1 150px;min-width:0}
+.lessonGrid>*{flex:1 1 240px;min-width:0}
+.installSmallBtn{width:100%}
+.authSwitch>*{width:100%}
+.bottomNav{inset-inline:0;bottom:0;width:100%;border-radius:22px 22px 0 0;
+  padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+@media(max-width:560px){
+  .row>*{flex-basis:130px}
+  .pageCards>*,.lessonGrid>*,.subjectTiles>*{flex-basis:100%}
+  .authBigRow>*{flex-basis:100%}
+}
+@media(min-width:900px){
+  .quickNav{display:flex}
+  .authBigRow{max-width:none}
+}
+@media(max-width:899px){.quickNav{display:none}}
