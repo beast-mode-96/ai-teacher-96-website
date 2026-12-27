@@ -17,14 +17,14 @@ test("prepared pack: 10 passes, every lesson activity+test ready, English first"
   assert.equal(meta.subjects, 68);
   assert.equal(meta.routineDays, 72);
   assert.equal(meta.passes, 10);
-  assert.equal(meta.syllabusReads, 2140);
-  assert.equal(meta.activities, 214);
-  assert.equal(meta.testQuestions, 642);
+  assert.equal(meta.syllabusReads, 2740);
+  assert.equal(meta.activities, 274);
+  assert.equal(meta.testQuestions, 822);
   assert.equal(meta.sourceLang, "en");
   assert.deepEqual(meta.adoptLangs, ["ur", "pa"]);
   assert.deepEqual(meta.reviseDays, [1, 3, 7, 14, 30]);
   const ids = Object.keys(packs);
-  assert.equal(ids.length, 214);
+  assert.equal(ids.length, 274);
   for (const id of ids) {
     const p = packs[id];
     assert.match(p.citation, /Class \d+ \//);
@@ -110,13 +110,43 @@ test("one reusable teacher video + reaction map, no new video per answer", () =>
   assert.match(app, /setReaction\("thinking"\)/);
   assert.match(app, /setReaction\("listening"\)/);
   assert.match(app, /passed \? "happy" : "encourage"/);
-  assert.match(app, /teacher-" \+ face\.dataset\.gender \+ "\.webm"/);
+  assert.match(app, /loadTeacherVideo\(face\.dataset\.gender\)/);
+  assert.match(app, /AT96_TEACHER_VIDEO/);
   const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
   assert.match(idx, /id="teacherVideo"[^>]*muted loop playsinline/);
   assert.match(idx, /data-reaction="rest"/);
+  global.window = {};
+  require(path.join(root, "teacher-video.js"));
   for (const g of ["female", "male"]) {
-    const f = path.join(root, `teacher-${g}.webm`);
-    assert.ok(fs.existsSync(f), f);
-    assert.ok(fs.statSync(f).size < 300000, "lightweight " + g);
+    const buf = Buffer.from(global.window.AT96_TEACHER_VIDEO[g], "base64");
+    assert.ok(buf.length < 300000, "lightweight " + g);
+    assert.equal(buf.subarray(0, 4).toString("hex"), "1a45dfa3", "webm magic " + g);
   }
+});
+
+test("private curricula Class 1-12 original English, verify labels", () => {
+  global.window = {};
+  require(path.join(root, "curricula.js"));
+  const curricula = global.window.AT96_CURRICULA;
+  assert.deepEqual(curricula.map(c => c.id),
+    ["oxford", "american", "ib", "cambridge", "british"]);
+  for (const c of curricula) {
+    assert.equal(c.areas.length, 7, c.id);
+    assert.equal(c.lessons.length, 12, c.id);
+    assert.match(c.verify, /Verify with your school/);
+    c.lessons.forEach((l, i) => {
+      assert.equal(l.className, String(i + 1));
+      assert.ok(l.en && l.example.en && l.check.en && l.activity.en);
+      assert.equal(l.test.length, 3);
+    });
+  }
+  const { meta } = loadPrepared();
+  assert.equal(meta.curriculaLessons, 60);
+  assert.equal(meta.curricula.length, 5);
+  const lessons = fs.readFileSync(path.join(root, "lessons.html"), "utf8");
+  assert.match(lessons, /id="curriculumSelect"/);
+  assert.match(lessons, /curricula\.js\?v=60/);
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /function renderCurricula/);
+  assert.match(app, /AT96_CURRICULA/);
 });

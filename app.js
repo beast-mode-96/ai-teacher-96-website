@@ -9581,8 +9581,8 @@ function showTeacher() {
   if (face) {
     face.dataset.gender = teach ? teach.gender : "";
     const v = $("teacherVideo");
-    if (v) { if (teach) { const src = "teacher-" + teach.gender + ".webm";
-      if (!v.src.endsWith(src)) v.src = src; } else { v.pause(); v.removeAttribute("src"); } }
+    if (v) { if (teach) loadTeacherVideo(teach.gender);
+      else { v.pause(); v.removeAttribute("src"); v.dataset.gender = ""; } }
     $("teacherFaceLabel").textContent = teach ? teach.label : t().chooseTeacher;
     if (!face.classList.contains("talking")) $("teacherTalkState").textContent = t().teacherSilent;
   }
@@ -9605,6 +9605,24 @@ function showTeacher() {
   });
 })();
 let talkTimer = null;
+let teacherVideoLoading = "";
+function loadTeacherVideo(gender) {
+  const v = $("teacherVideo"); if (!v || v.dataset.gender === gender) return;
+  const apply = () => {
+    const b64 = window.AT96_TEACHER_VIDEO && window.AT96_TEACHER_VIDEO[gender];
+    if (!b64) return;
+    const bin = atob(b64), bytes = new Uint8Array(bin.length);
+    for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
+    v.src = URL.createObjectURL(new Blob([bytes], { type: "video/webm" }));
+    v.dataset.gender = gender;
+  };
+  if (window.AT96_TEACHER_VIDEO) { apply(); return; }
+  if (teacherVideoLoading === gender) return;
+  teacherVideoLoading = gender;
+  const sc = document.createElement("script");
+  sc.src = "teacher-video.js?v=60"; sc.onload = apply;
+  document.head.appendChild(sc);
+}
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
   speaking:"teacherTalking", happy:"reactHappy", encourage:"reactEncourage",
   gentleCorrect:"reactGentle", question:"reactQuestion", rest:"reactRest" };
@@ -9616,8 +9634,7 @@ function setReaction(state) {
     t()[REACTION_LABEL[state]] || t().teacherSilent;
   const v = $("teacherVideo");
   if (v && face.dataset.gender) {
-    const src = "teacher-" + face.dataset.gender + ".webm";
-    if (!v.src.endsWith(src)) { v.src = src; }
+    loadTeacherVideo(face.dataset.gender);
     v.playbackRate = state === "thinking" || state === "listening" ? 0.55
       : state === "happy" ? 1.35 : 1;
     if (state === "rest") v.pause(); else v.play().catch(() => {});
@@ -9808,7 +9825,27 @@ function lessonFor(question) {
   // saved lesson only, nothing generated, nothing leaves the phone.
   if (window.AT96Rag) {
     if (!ragIndex) ragIndex = window.AT96Rag.buildIndex(LESSONS);
-    return window.AT96Rag.best(ragIndex, question);
+    const hit = window.AT96Rag.best(ragIndex, question);
+    if (hit) return hit;
+  }
+  // Private curricula (Oxford/American/IB/Cambridge/British), English
+  // prepared material; Urdu/Punjabi model adopts it later.
+  if (window.AT96_CURRICULA) {
+    const q = String(question || "").toLowerCase();
+    for (const c of window.AT96_CURRICULA) for (const l of c.lessons) {
+      if (q.includes(l.topic.toLowerCase()) ||
+          l.keys.some(k => k.length > 3 && q.includes(k))) {
+        return { id: l.id, topic: l.topic, subject: l.subject, chapter: c.name,
+          page: "Class " + l.className, label: l.label, className: l.className,
+          en: l.en, ur: l.en, pa: l.en,
+          example: { en: l.example.en, ur: l.example.en, pa: l.example.en },
+          check: { en: l.check.en, ur: l.check.en, pa: l.check.en },
+          weakNext: { en: "Revise " + l.topic + " with the example, then try again.",
+            ur: "Revise " + l.topic + " with the example, then try again.",
+            pa: "Revise " + l.topic + " with the example, then try again." },
+          media: null };
+      }
+    }
   }
   return null;
 }
@@ -10467,8 +10504,32 @@ function renderLessons() {
     const meta = document.createElement("p");
     meta.textContent = dict.comingSoon || "Lessons coming soon";
     card.append(h, meta); grid.appendChild(card); }
+  renderCurricula();
 }
 
+function renderCurricula() {
+  const grid = $("curriculaGrid"); if (!grid || !window.AT96_CURRICULA) return;
+  const sel = $("curriculumSelect");
+  const chosen = sel ? sel.value : "";
+  grid.textContent = "";
+  window.AT96_CURRICULA.filter(c => !chosen || c.id === chosen).forEach(c => {
+    c.lessons.forEach(l => {
+      const card = document.createElement("article"); card.className = "lessonCard";
+      const h = document.createElement("h3"); h.textContent = l.topic;
+      const meta = document.createElement("p");
+      meta.textContent = l.label + " · " + c.verify;
+      const body = document.createElement("p"); body.textContent = l.en + " " + l.example.en;
+      const act = document.createElement("p"); act.textContent = "Activity: " + l.activity.en;
+      const btn = document.createElement("button"); btn.type = "button";
+      btn.className = "btnAccent startLessonBtn"; btn.textContent = t().startLesson;
+      btn.addEventListener("click", () => {
+        try { localStorage.setItem("aiTeacher96.pendingLesson.v1", "Teach me " + l.topic); } catch(e) {}
+        location.href = "index.html"; });
+      card.append(h, meta, body, act, btn); grid.appendChild(card);
+    });
+  });
+}
+on("curriculumSelect", "change", renderCurricula);
 // Weekly recap per child, parent weekly test gate, 2-week evaluation.
 // All records stay local. 96 verification is an honest placeholder:
 // real 96 wiring is pending and no pass is ever faked.
