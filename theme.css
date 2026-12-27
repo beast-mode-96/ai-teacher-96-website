@@ -997,3 +997,9 @@ input,select,textarea{background:#06213f;border-color:var(--line);color:#fff}
 .trustList li:nth-child(2),.trustList li:nth-child(3){border-inline-start-color:var(--gold)}
 .lessonIcon,.lessonCard.myClass .lessonIcon{background:#fff7d6}
 .splitBar button{background:#06213f;color:var(--soft)}
+
+/* Sultan 2026-12-27: ek khali box book scan portion mein show ho
+   raha tha — empty parent source line strip. Empty scan lines and
+   empty scan page never show a box. */
+#parentScanLine:empty,#parentGovLine:empty,.parentScanPage:empty,
+#teachScannedMsg:empty{display:none}

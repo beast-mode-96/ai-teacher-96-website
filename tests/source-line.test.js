@@ -47,9 +47,9 @@ test("website wires source line, no fake page, no Qwen rewording", () => {
   assert.doesNotMatch(app, /await brainExplain/);
   for (const page of ["index.html", "lessons.html", "tests.html"])
     assert.match(fs.readFileSync(path.join(root, page), "utf8"),
-      /source-line\.js\?v=94/);
+      /source-line\.js\?v=95/);
   assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
-    /source-line\.js\?v=94/);
+    /source-line\.js\?v=95/);
 });
 
 test("library browse order Board Syllabus Publisher Book Chapter Lesson Page Paragraph", () => {

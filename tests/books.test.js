@@ -60,7 +60,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=94/, page);
+    assert.match(html, /books\.js\?v=95/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -81,7 +81,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=94/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=95/, "parent scan source line on library");
   assert.match(lib, /Not verified/);
   assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -337,7 +337,11 @@ test("PDF view not blank: viewer for direct PDF, Drive preview, blocked sites Op
   assert.match(theme2, /#bookPageFrame\{flex:1 1 auto;height:auto/, "PDF fills space");
   assert.match(theme2, /--bg:#08294d/, "calm navy base, not dull/confusing");
   assert.match(theme2, /\.quickNav a\.active[^}]*background:var\(--gold\)/, "gold active only");
-  assert.match(app, /firstShow/, "default book can show in frame");
+  assert.match(app, /sel\.value = sources\[0\]\.id/, "first book shows first");
+  assert.doesNotMatch(app, /firstShow/, "no jump past first book");
+  assert.equal(books.sortedClassWise()[0].id, "sindh-213", "Sindhi Primer first");
+  assert.equal(books.sortedClassWise()[0].book, "Sindhi Primer");
+  assert.match(theme2, /#parentScanLine:empty[^}]*display:none/, "no empty scan box");
   assert.match(headers, /frame-src[^;]*docs\.google\.com/, "_headers viewer allowed");
   assert.ok(idx.includes("docs.google.com"), "index CSP viewer allowed");
   assert.match(idx, /id="bookPageFrame"[^>]*loading="eager"/, "frame not lazy");

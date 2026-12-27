@@ -1496,7 +1496,13 @@ function renderParentScanView() {
   const can = window.AT96_PARENT_SCAN && AT96_PARENT_SCAN.canTeach(prepared);
   if ($("teachScannedBtn")) $("teachScannedBtn").disabled = !can;
   if ($("nextParaBtn")) $("nextParaBtn").disabled = !can;
-  if (!can) return;
+  if (!can) {
+    // Sultan 2026-12-27: no empty box in the book scan portion.
+    if ($("parentScanLine")) $("parentScanLine").textContent = "";
+    if ($("parentGovLine")) $("parentGovLine").textContent = "";
+    box.textContent = "";
+    return;
+  }
   $("parentScanLine").textContent =
     AT96_PARENT_SCAN.sourceLine(prepared.source);
   $("parentGovLine").textContent = "Government chapter: " +
@@ -1889,13 +1895,11 @@ function initBookPage() {
         const un = s.status === "unverified";
         vBtn.textContent = un ? "Unverified" : "\u2713 Verified";
         vBtn.classList.toggle("unverifiedBtn", un); } }; } };
-  // Default to the first book that can show in the frame (Drive
-  // preview / PDF), so the PDF view is never blank on open. The
-  // class-wise dropdown order itself is unchanged.
-  const firstShow = sources.find(x =>
-    /drive\.google\.com\/file\/d\//.test(x.url) ||
-    /\.pdf($|\?)/i.test(x.url));
-  if (firstShow) sel.value = firstShow.id;
+  // Sultan 2026-12-27: first book must show first. Class-wise
+  // first is Sindhi Primer (Sindh ECCE); default selection is
+  // sources[0], never a jump to a later Class 9 book. Sindh
+  // blocks framing, so its area shows Tap Open book, not blank.
+  if (sources[0]) sel.value = sources[0].id;
   sel.addEventListener("change", show); show();
 }
 function renderLibrary() {
