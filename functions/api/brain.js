@@ -7,7 +7,7 @@
 // the lesson itself, never generated. Out-of-syllabus questions never
 // reach this endpoint (no lesson = no call), and any failure here makes
 // the website fall back to the saved lesson text.
-export const MODEL = "@cf/qwen/qwen3-30b-a3b-fp8";
+export const MODEL = "@cf/qwen/qwen3.8-27b";
 const LANGS = {
   en: "simple English",
   ur: "simple Urdu in Urdu script",
@@ -117,9 +117,12 @@ export async function onRequestPost(context) {
       messages: buildMessages(body),
       max_tokens: 220,
       temperature: 0.2,
+      reasoning_effort: "low",
     });
+    const choice = result && result.choices && result.choices[0];
     const answer = cleanAnswer(
-      (result && (result.response || result.result)) || "");
+      (result && (result.response || result.result)) ||
+      (choice && choice.message && choice.message.content) || "");
     if (!answer) return json({ error: "empty_answer" }, 502);
     return json({ answer: answer, model: MODEL, source: "syllabus" });
   } catch (e) {
