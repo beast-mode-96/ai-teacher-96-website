@@ -99,3 +99,24 @@ test("3D Zara style teacher: parent chooses, no default, lightweight", () => {
   // No external asset/library for the teacher.
   assert.doesNotMatch(idx, /<(script|img)[^>]+src="https?:\/\//);
 });
+
+test("one reusable teacher video + reaction map, no new video per answer", () => {
+  const { meta } = loadPrepared();
+  assert.deepEqual(Object.keys(meta.reactions).sort(),
+    ["encourage","gentleCorrect","happy","listening","question","rest","speaking","thinking"]);
+  for (const r of Object.values(meta.reactions)) assert.ok(r.when && r.line);
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /function setReaction/);
+  assert.match(app, /setReaction\("thinking"\)/);
+  assert.match(app, /setReaction\("listening"\)/);
+  assert.match(app, /passed \? "happy" : "encourage"/);
+  assert.match(app, /teacher-" \+ face\.dataset\.gender \+ "\.webm"/);
+  const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  assert.match(idx, /id="teacherVideo"[^>]*muted loop playsinline/);
+  assert.match(idx, /data-reaction="rest"/);
+  for (const g of ["female", "male"]) {
+    const f = path.join(root, `teacher-${g}.webm`);
+    assert.ok(fs.existsSync(f), f);
+    assert.ok(fs.statSync(f).size < 300000, "lightweight " + g);
+  }
+});

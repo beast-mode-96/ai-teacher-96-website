@@ -61,7 +61,7 @@ test("Teacher buttons wired + recap guard (Sultan button check)",()=>{
   for(const id of ["speakBtn","listenBtn","answerBtn","clearBoard","studentSelect","language","teacherGenderChange","installApp"])
     assert.match(app,new RegExp('on\\("'+id+'"'),"unwired "+id);
   assert.match(app,/if \(!\$\("recapBox"\) \|\| !\$\("testMsg"\)\) return;/);
-  assert.equal((app.match(/listening:/g)||[]).length,3); });
+  assert.equal((app.match(/listening:/g)||[]).length,4); });
 
 test("Student lessons different from Teacher page",()=>{
   const les=fs.readFileSync(path.join(root,"lessons.html"),"utf8");

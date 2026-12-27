@@ -43,7 +43,7 @@ const I18N = {
     assignedFor: "assigned for", teacherRule: "No default teacher. Parents choose male or female teacher for each child and can change anytime.", chooseTeacher: "Choose teacher", chooseTeacherRequired: "Parent must choose male or female teacher.",
     teacherGender: "Teacher", parentTeacherSetting: "Parent setting: teacher for selected student",
     teacherChangeNote: "No default. Parents choose the teacher and can change anytime.", teacherChanged: "Teacher changed and saved on this device.",
-    willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.", teacherTalking: "Teacher is speaking", teacherSilent: "Teacher is silent", talkingFaceNote: "Animated teacher face: mouth moves with the voice, stops when silent. No heavy video.",
+    willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.", teacherTalking: "Teacher is speaking", reactListening: "Teacher is listening", reactThinking: "Teacher is thinking", reactHappy: "Well done!", reactEncourage: "Good try, you can do it", reactGentle: "Almost there, let us fix it together", reactQuestion: "Now you try", reactRest: "Teacher is resting", teacherSilent: "Teacher is silent", talkingFaceNote: "Animated teacher face: mouth moves with the voice, stops when silent. No heavy video.",
     required: "Parent, child, class and at least one subject are required.", deleteChild:"Delete selected child", duplicateChild:"This child is already added.", invalidClass:"Class must be 1 to 12.", answerAll:"Answer every question first.", parentPhraseFirst:"Parent: write or speak the account phrase first, then start the test.", fileTooBig:"Photo is too large or not an image. Choose a smaller image.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.", tellParent: "Please tell your parent or a trusted grown-up about this right away.",
     voiceMissing: "Voice for this language is not installed on this phone. Text is shown; install the language voice in phone settings to hear it.", voiceGenderFallback: "This phone has no matching male/female voice for this language, so pitch is adjusted instead. Install a matching voice in phone settings for a real male/female teacher voice.",
@@ -77,7 +77,7 @@ const I18N = {
     assignedFor: "کے لیے مقرر ہے", teacherRule: "کوئی پہلے سے مقرر استاد نہیں ہے۔ والدین ہر بچے کے لیے مرد یا خاتون استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", chooseTeacher: "استاد منتخب کریں", chooseTeacherRequired: "والدین کو مرد یا خاتون استاد منتخب کرنا ضروری ہے۔",
     teacherGender: "استاد", parentTeacherSetting: "والدین کی ترتیب: منتخب طالب علم کا استاد",
     teacherChangeNote: "کوئی پہلے سے مقرر نہیں ہے۔ والدین استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
-    willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔", teacherTalking: "استاد بول رہے ہیں", teacherSilent: "استاد خاموش ہیں", talkingFaceNote: "متحرک استاد کا چہرہ: آواز کے ساتھ منہ ہلتا ہے، خاموشی پر رک جاتا ہے۔ بھاری ویڈیو نہیں ہے۔",
+    willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔", teacherTalking: "استاد بول رہے ہیں", reactListening: "استاد سن رہے ہیں", reactThinking: "استاد سوچ رہے ہیں", reactHappy: "شاباش!", reactEncourage: "اچھی کوشش، آپ کر سکتے ہیں", reactGentle: "قریب پہنچ گئے، مل کر درست کرتے ہیں", reactQuestion: "اب آپ کوشش کریں", reactRest: "استاد آرام کر رہے ہیں", teacherSilent: "استاد خاموش ہیں", talkingFaceNote: "متحرک استاد کا چہرہ: آواز کے ساتھ منہ ہلتا ہے، خاموشی پر رک جاتا ہے۔ بھاری ویڈیو نہیں ہے۔",
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔", deleteChild:"منتخب بچہ حذف کریں", duplicateChild:"یہ بچہ پہلے سے شامل ہے۔", invalidClass:"جماعت 1 سے 12 تک ہو۔", answerAll:"پہلے ہر سوال کا جواب دیں۔", parentPhraseFirst:"والد/والدہ: پہلے اکاؤنٹ فقرہ لکھیں یا بولیں، پھر ٹیسٹ شروع کریں۔", fileTooBig:"تصویر بہت بڑی ہے یا تصویر نہیں ہے۔ چھوٹی تصویر منتخب کریں۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔", tellParent: "براہ کرم یہ بات فوراً اپنے والدین یا کسی بڑے کو بتاؤ۔",
     voiceMissing: "اس سوال کی ریکارڈ شدہ آواز نہیں ہے۔ متن پڑھیں، یا سبق منتخب کر کے بڑا بٹن دبائیں، استاد اردو میں بولے گا۔", voiceGenderFallback: "اس فون میں اس زبان کی ملتی جلتی مرد/عورت آواز نہیں ہے، اس لیے آواز کا اتار چڑھاؤ بدلا گیا ہے۔ اصل مرد/عورت استاد آواز کے لیے فون سیٹنگز میں ملتی آواز انسٹال کریں۔",
@@ -111,7 +111,7 @@ const I18N = {
     assignedFor: "لئی مقرر اے", teacherRule: "کوئی پہلاں توں مقرر استاد نئیں اے۔ ماں پیو ہر بچے لئی مرد یا خاتون استاد خود چنن تے کدے وی بدل سکدے نیں۔", chooseTeacher: "استاد چنو", chooseTeacherRequired: "ماں پیو نوں مرد یا خاتون استاد چننا ضروری اے۔",
     teacherGender: "استاد", parentTeacherSetting: "ماں پیو دی ترتیب: چنے طالب علم دا استاد",
     teacherChangeNote: "کوئی پہلاں توں مقرر نئیں اے۔ ماں پیو استاد خود چنن تے کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
-    willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔", teacherTalking: "استاد بول رہے نیں", teacherSilent: "استاد خاموش نیں", talkingFaceNote: "متحرک استاد دا چہرہ: آواز نال منہ ہلدا اے، خاموشی تے رک جاندا اے۔ بھاری ویڈیو نئیں اے۔",
+    willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔", teacherTalking: "استاد بول رہے نیں", reactListening: "استاد سن رہے نیں", reactThinking: "استاد سوچ رہے نیں", reactHappy: "شاباش!", reactEncourage: "چنگی کوشش، تسیں کر سکدے او", reactGentle: "نیڑے پہنچ گئے، رل کے ٹھیک کرنے آں", reactQuestion: "ہن تسیں کوشش کرو", reactRest: "استاد آرام کر رہے نیں", teacherSilent: "استاد خاموش نیں", talkingFaceNote: "متحرک استاد دا چہرہ: آواز نال منہ ہلدا اے، خاموشی تے رک جاندا اے۔ بھاری ویڈیو نئیں اے۔",
     required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔", deleteChild:"چنیا بچہ مٹاؤ", duplicateChild:"ایہہ بچہ پہلاں توں شامل اے۔", invalidClass:"جماعت 1 توں 12 تک ہووے۔", answerAll:"پہلاں ہر سوال دا جواب دیو۔", parentPhraseFirst:"ماں پیو: پہلاں اکاؤنٹ فقرہ لکھو یا بولو، فیر ٹیسٹ شروع کرو۔", fileTooBig:"تصویر بہت وڈی اے یا تصویر نئیں اے۔ چھوٹی تصویر چنو۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔", tellParent: "مہربانی کر کے ایہ گل فوراً اپنے ماں پیو یا کسے وڈے نوں دسو۔",
     voiceMissing: "ایس زبان دی آواز ایس فون وچ انسٹال نئیں اے۔ متن وکھایا گیا اے؛ سنن لئی فون سیٹنگز وچ زبان دی آواز انسٹال کرو۔", voiceGenderFallback: "ایس فون وچ ایس زبان دی ملدی مرد/عورت آواز نئیں اے، ایس لئی آواز دا اتار چڑھاؤ بدلیا گیا اے۔ اصل مرد/عورت استاد آواز لئی فون سیٹنگز وچ ملدی آواز انسٹال کرو۔",
@@ -9580,6 +9580,9 @@ function showTeacher() {
   const face = $("teacherFace");
   if (face) {
     face.dataset.gender = teach ? teach.gender : "";
+    const v = $("teacherVideo");
+    if (v) { if (teach) { const src = "teacher-" + teach.gender + ".webm";
+      if (!v.src.endsWith(src)) v.src = src; } else { v.pause(); v.removeAttribute("src"); } }
     $("teacherFaceLabel").textContent = teach ? teach.label : t().chooseTeacher;
     if (!face.classList.contains("talking")) $("teacherTalkState").textContent = t().teacherSilent;
   }
@@ -9602,10 +9605,28 @@ function showTeacher() {
   });
 })();
 let talkTimer = null;
+const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
+  speaking:"teacherTalking", happy:"reactHappy", encourage:"reactEncourage",
+  gentleCorrect:"reactGentle", question:"reactQuestion", rest:"reactRest" };
+// One reusable video loop per gender; only the reaction changes.
+function setReaction(state) {
+  const face = $("teacherFace"); if (!face || !REACTION_LABEL[state]) return;
+  face.dataset.reaction = state;
+  if ($("teacherTalkState")) $("teacherTalkState").textContent =
+    t()[REACTION_LABEL[state]] || t().teacherSilent;
+  const v = $("teacherVideo");
+  if (v && face.dataset.gender) {
+    const src = "teacher-" + face.dataset.gender + ".webm";
+    if (!v.src.endsWith(src)) { v.src = src; }
+    v.playbackRate = state === "thinking" || state === "listening" ? 0.55
+      : state === "happy" ? 1.35 : 1;
+    if (state === "rest") v.pause(); else v.play().catch(() => {});
+  }
+}
 function setTalking(on) {
   const face = $("teacherFace"); if (!face) return;
   face.classList.toggle("talking", !!on);
-  if ($("teacherTalkState")) $("teacherTalkState").textContent = on ? t().teacherTalking : t().teacherSilent;
+  setReaction(on ? "speaking" : "question");
 }
 function talkForEstimatedTime(text) {
   // Android bridge has no end callback: estimate from text length so the
@@ -9827,15 +9848,15 @@ async function answerQuestion() {
   if(askTimes.length>=10){$("answer").textContent=t().blockedMsg;return;} askTimes.push(now);
   const q = $("question").value.trim();
   const verdict = safetyVerdict(q);
-  if (!verdict.allowed) { $("answer").textContent = t().blockedMsg +
+  if (!verdict.allowed) { setReaction("gentleCorrect"); $("answer").textContent = t().blockedMsg +
     (verdict.tellParent ? " " + t().tellParent : ""); return; }
   const lesson = lessonFor(q);
   const code = lang().startsWith("ur") ? "ur" : lang().startsWith("pa") ? "pa" : "en";
   const visual = lesson && mediaAllowed(lesson.media)
     ? " " + lesson.media.visual + " " + lesson.media.title + "." : "";
-  if (!lesson) { $("answer").textContent = q ? t().notInSyllabus : t().whatLearn;
+  if (!lesson) { setReaction("question"); $("answer").textContent = q ? t().notInSyllabus : t().whatLearn;
     drawBoard("AI Teacher 96"); return; }
-  $("answer").textContent = t().thinking;
+  setReaction("thinking"); $("answer").textContent = t().thinking;
   const explained = await brainExplain(q, lesson, code);
   const pack = window.AT96_PREPARED && window.AT96_PREPARED.packs[lesson.id];
   const activity = pack && pack.activity[code]
@@ -9871,7 +9892,7 @@ on("bigListenBtn","click", () => {
 on("listenBtn","click", () => {
   const r = localRecognizer();
   if (!r) { $("answer").textContent = t().listenMissing; return; }
-  r.lang = lang();
+  r.lang = lang(); setReaction("listening");
   if ($("voiceNote")) $("voiceNote").textContent = t().listening;
   r.onresult = e => { $("question").value = e.results[0][0].transcript;
     if ($("voiceNote")) $("voiceNote").textContent = "";
@@ -10556,6 +10577,7 @@ function submitQuiz() {
     if (!Array.isArray(c.parentTests)) c.parentTests = [];
     c.parentTests.push({ date: new Date().toISOString(), score, total, testPassed: passed, parentPresentPhrase: true, status: passed ? "passed-parent-present" : "test-failed" });
     save();
+    setReaction(passed ? "happy" : "encourage");
     $("testMsg").textContent = t().testScore + ": " + score + "/" + total + ". " + (passed ? t().parentPassPending : t().testFailed);
   } else {
     if (!Array.isArray(c.evaluations)) c.evaluations = [];
