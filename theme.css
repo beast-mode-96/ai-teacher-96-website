@@ -1003,3 +1003,13 @@ input,select,textarea{background:#06213f;border-color:var(--line);color:#fff}
    empty scan page never show a box. */
 #parentScanLine:empty,#parentGovLine:empty,.parentScanPage:empty,
 #teachScannedMsg:empty{display:none}
+
+/* One-time offline book setup (Sultan 2026-12-27): Download and
+   Save offline equal buttons fill the row, status clear, phone too. */
+.offlineRow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;margin-top:.5rem}
+.offlineBtn{flex:1 1 120px;min-height:52px;display:flex;align-items:center;
+  justify-content:center;text-align:center;padding:.6rem .8rem;border-radius:12px;
+  background:var(--gold);color:#06213f;font-weight:800;cursor:pointer;
+  text-decoration:none;border:2px solid var(--gold)}
+.offlineStatus{flex:1 1 100%;color:var(--muted);font-weight:700}
+.offlineSetup{border-top-color:var(--gold)}

@@ -513,7 +513,10 @@ on("addChild","click", () => {
     $("setupMsg").textContent = t().duplicateChild; return;
   }
   children.push(child); save(); showTeacher();
-  $("setupMsg").textContent = t().saved;
+  $("setupMsg").textContent = t().saved + " Offline books setup below.";
+  renderOfflineSetup();
+  const ob = $("offlineSetup");
+  if (ob) ob.scrollIntoView({ behavior: "smooth", block: "start" });
 });
 // MSR 96 background fingerprint approval: never a gate (Sultan rule).
 async function msr96Approve(action){try{if(window.AT96MSR96)await window.AT96MSR96.requestApproval(action);}catch(e){}}
@@ -1667,6 +1670,8 @@ function renderCurricula() {
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       a.textContent = "Open book";
       card.appendChild(a);
+      if (window.AT96_OFFLINE_BOOKS && AT96_OFFLINE_BOOKS.isFreeOfficial(s))
+        card.appendChild(offlineControls(s, renderLibrary));
     }
     grid.appendChild(card);
   });
@@ -1789,7 +1794,7 @@ function submitQuiz() {
 on("recapBtn","click", showRecap);
 on("parentTestBtn","click", () => startQuiz("parent"));
 on("evalBtn","click", () => startQuiz("eval"));
-on("studentSelect","change", () => { showRecap(); showPhrase(); renderRoutine(); renderStorage(); showEstimate(); });
+on("studentSelect","change", () => { showRecap(); showPhrase(); renderRoutine(); renderStorage(); showEstimate(); renderOfflineSetup(); });
 on("phraseSpeakBtn","click", () => {
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }
@@ -1833,6 +1838,72 @@ function moreLine(text){ const p=document.createElement("p"); p.textContent=text
 function libraryEntries() {
   // Class wise (Sultan 2026-12-27): ECCE, Class 1-12, not stated.
   return window.AT96_BOOKS ? window.AT96_BOOKS.sortedClassWise() : [];
+}
+
+// One-time offline book setup (Sultan 2026-12-27): login, add
+// student, download only that class free official books from the
+// official page, save each PDF once on this device, then teacher
+// opens saved books offline with no book data use. Books are never
+// hosted/copied on our website; unverified books never download.
+let offlineSavedSet = null, offlineBlobUrl = "";
+function ensureOfflineSaved(done) {
+  if (offlineSavedSet || !window.AT96_OFFLINE_BOOKS) { done(); return; }
+  AT96_OFFLINE_BOOKS.listSaved().then(rows => {
+    offlineSavedSet = new Set(rows.map(r => r.id)); done();
+  }).catch(() => { offlineSavedSet = new Set(); done(); });
+}
+function offlineControls(book, onSaved) {
+  const row = document.createElement("div"); row.className = "row offlineRow";
+  const dl = document.createElement("a");
+  dl.href = book.url; dl.target = "_blank"; dl.rel = "noopener noreferrer";
+  dl.className = "offlineBtn"; dl.textContent = "Download";
+  const label = document.createElement("label"); label.className = "offlineBtn";
+  label.textContent = "Save offline";
+  const input = document.createElement("input");
+  input.type = "file"; input.accept = "application/pdf,.pdf"; input.hidden = true;
+  input.setAttribute("aria-label", "Save offline: " + book.book);
+  const status = document.createElement("span"); status.className = "offlineStatus";
+  const paint = () => { status.textContent =
+    offlineSavedSet && offlineSavedSet.has(book.id) ? "Saved offline" : "Not saved"; };
+  paint();
+  input.addEventListener("change", async () => {
+    const file = input.files && input.files[0]; if (!file) return;
+    status.textContent = "Saving...";
+    const r = await AT96_OFFLINE_BOOKS.saveBookFile(book, file);
+    if (r.ok) { if (!offlineSavedSet) offlineSavedSet = new Set();
+      offlineSavedSet.add(book.id); paint(); if (onSaved) onSaved(); }
+    else status.textContent = r.message || "Save failed";
+    input.value = "";
+  });
+  label.appendChild(input); row.append(dl, label, status); return row;
+}
+function renderOfflineSetup() {
+  const box = $("offlineSetupBox"); if (!box) return;
+  const msg = $("offlineSetupMsg");
+  const child = selectedChild();
+  if (!child) { box.textContent = ""; if (msg) msg.textContent = "Add student first."; return; }
+  if (!window.AT96_BOOKS || !window.AT96_OFFLINE_BOOKS) return;
+  ensureOfflineSaved(() => {
+    const classNo = Number(String(child.className).replace(/[^0-9]/g, ""));
+    const books = AT96_OFFLINE_BOOKS.setupBooks(
+      AT96_BOOKS.sortedClassWise(), classNo);
+    const prog = AT96_OFFLINE_BOOKS.progress(books, [...offlineSavedSet]);
+    if (msg) msg.textContent = child.name + " — Class " + classNo +
+      " · " + prog.done + "/" + prog.total + " saved offline" +
+      (prog.complete ? " · Offline ready" : " · Download, then Save offline");
+    box.textContent = "";
+    books.forEach(book => {
+      const card = document.createElement("article"); card.className = "lessonCard";
+      const title = document.createElement("h3");
+      title.textContent = book.book + " — " + AT96_BOOKS.classLabel(book);
+      const line = document.createElement("p");
+      line.textContent = book.boardName + " | " + book.publisher;
+      card.append(title, line, offlineControls(book, renderOfflineSetup));
+      box.appendChild(card);
+    });
+    if (!books.length) { const p = document.createElement("p");
+      p.textContent = "No free official book yet."; box.appendChild(p); }
+  });
 }
 function initBookPage() {
   const sel = $("bookSourceSelect");
@@ -1891,6 +1962,17 @@ function initBookPage() {
         note.hidden = false; note.textContent = "Tap Open book."; }
     }
     const a = $("bookPageLink"); if (a) { a.href = s.url;
+      a.textContent = "Open this book";
+      if (window.AT96_OFFLINE_BOOKS) AT96_OFFLINE_BOOKS.getSaved(s.id)
+        .then(saved => {
+          if (!saved || !saved.blob || sel.value !== s.id) return;
+          if (offlineBlobUrl) URL.revokeObjectURL(offlineBlobUrl);
+          offlineBlobUrl = URL.createObjectURL(saved.blob);
+          a.href = offlineBlobUrl; a.textContent = "Open offline book";
+          const f = $("bookPageFrame"), n = $("bookFrameNote");
+          if (f) { f.hidden = false; f.src = offlineBlobUrl; }
+          if (n) n.hidden = true;
+        }).catch(() => {});
       a.onclick = () => { if (vBtn) {
         const un = s.status === "unverified";
         vBtn.textContent = un ? "Unverified" : "\u2713 Verified";
@@ -1904,6 +1986,8 @@ function initBookPage() {
 }
 function renderLibrary() {
   const box = $("libraryBox"); if (!box) return;
+  if (!offlineSavedSet && window.AT96_OFFLINE_BOOKS) {
+    ensureOfflineSaved(renderLibrary); }
   const clsSel = $("libraryClass"), boardSel = $("libraryBoard");
   if (clsSel && clsSel.options.length === 1 && window.AT96_BOOKS) {
     const counts = AT96_BOOKS.classCounts();
@@ -2071,6 +2155,7 @@ on("libraryBtn","click", renderLibrary);
 on("libraryClass","change", renderLibrary);
 on("libraryBoard","change", renderLibrary);
 if ($("libraryBox")) { renderLibrary(); renderParentScannedLibrary(); } initBookPage();
+renderOfflineSetup();
 on("reportBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   const r=recapFor(c); const evals=Array.isArray(c.evaluations)?c.evaluations:[];
