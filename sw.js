@@ -1,6 +1,6 @@
 "use strict";
-const CACHE_NAME="ai-teacher96-v97";
-const CACHE_FILES=["./","index.html","parent.html","lessons.html","scan.html","tests.html","library.html","welcome.html","login.html","signup.html","auth.js?v=97","auth96.js?v=97","msr96.js?v=97","theme.css?v=97","welcome-signin.js?v=97","source-line.js?v=97","books.js?v=97","parent-scan.js?v=97","parent-key.js?v=97","parent-drive.js?v=97","offline-books.js?v=97","app.js?v=97","subjects.js?v=97","rag.js?v=97","teacher-video.js?v=97","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const CACHE_NAME="ai-teacher96-v98";
+const CACHE_FILES=["./","index.html","parent.html","lessons.html","scan.html","tests.html","library.html","welcome.html","login.html","signup.html","auth.js?v=98","auth96.js?v=98","msr96.js?v=98","theme.css?v=98","welcome-signin.js?v=98","source-line.js?v=98","books.js?v=98","parent-scan.js?v=98","parent-key.js?v=98","parent-drive.js?v=98","offline-books.js?v=98","app.js?v=98","subjects.js?v=98","rag.js?v=98","teacher-video.js?v=98","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 const STATIC=/\.(?:html|css|js|png|webmanifest)$/;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CACHE_FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(n=>Promise.all(n.filter(x=>x!==CACHE_NAME).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

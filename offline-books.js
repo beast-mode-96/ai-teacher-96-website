@@ -1,11 +1,14 @@
 // AI Teacher 96 one-time offline book setup (Sultan 2026-12-27).
-// Free official books are downloaded by the parent from the official
-// board/publisher page (free for education, not for sale), then the
-// parent saves that same file here once. The file stays on this
-// device (IndexedDB) for offline teaching. We never host, copy or
-// resell book files on our website or server, and no book wording is
-// copied. Only the student's own class books are set up, never all
-// 429 books. Google Drive copy uses the parent Drive flow and needs
+// All 429 library books can be saved offline by the parent: free
+// official books (Punjab PECTAA + Sindh STBB, free for education,
+// not for sale) are downloaded from the official board page; the
+// other 286 entries link to publisher shop/sample pages where no
+// free book file exists, so the parent saves their own purchased or
+// scanned PDF once. The file stays on this device (IndexedDB) and,
+// on request, in the parent's own Google Drive. We never host, copy or
+// resell book files on our website or server, and no book wording
+// is copied. Setup shows only the student's own class books; the
+// library shows Save offline on every book. Google Drive copy needs
 // the Google client ID setup first; device offline works now.
 (function (root) {
   "use strict";
@@ -88,10 +91,10 @@
       .then(function () { return { ok: true }; })
       .catch(function () { return { ok: false }; });
   }
-  // One-time setup list: only this student's class, only free
-  // government official books (Punjab PECTAA + Sindh STBB, free for
-  // education, not for sale). Unverified, commercial publisher and
-  // syllabus-sample entries are never downloaded.
+  // One-time setup list: only this student's class, all library
+  // books of that class. Free government official books download
+  // from the official page; every other book is saved offline from
+  // the parent's own purchased/scanned PDF, never copied by us.
   var FREE_BOARDS = { punjab: 1, sindh: 1 };
   function isFreeOfficial(book) {
     return !!book && book.status !== "unverified" && !!FREE_BOARDS[book.board];
@@ -122,10 +125,19 @@
   function setupBooks(books, classNo, subject) {
     var cls = Number(classNo);
     return (books || []).filter(function (b) {
-      return isFreeOfficial(b) && Number(b.className) === cls &&
+      return Number(b.className) === cls &&
         (!subject || subjectOf(b) === subject);
     });
   }
+  // What the official link actually gives: a free book download, a
+  // free syllabus/sample PDF, or a publisher shop page (no file).
+  function downloadKind(book) {
+    if (isFreeOfficial(book)) return "free-book";
+    if (/\.pdf(\?|$)/i.test(String((book && book.url) || "")))
+      return "free-pdf";
+    return "official-page";
+  }
+  function canSaveOffline(book) { return !!book && !!book.id; }
   function progress(books, savedIds) {
     var saved = {};
     (savedIds || []).forEach(function (id) { saved[id] = 1; });
@@ -136,7 +148,8 @@
   var api = { saveBookFile: saveBookFile, getSaved: getSaved,
     listSaved: listSaved, removeSaved: removeSaved,
     setupBooks: setupBooks, progress: progress, isPdf: isPdf,
-    isFreeOfficial: isFreeOfficial, SUBJECTS: SUBJECTS,
+    isFreeOfficial: isFreeOfficial, downloadKind: downloadKind,
+    canSaveOffline: canSaveOffline, SUBJECTS: SUBJECTS,
     subjectOf: subjectOf };
   root.AT96_OFFLINE_BOOKS = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

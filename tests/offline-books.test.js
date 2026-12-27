@@ -5,22 +5,28 @@ const root = path.join(__dirname, "..");
 const books = require(path.join(root, "books.js"));
 const offline = require(path.join(root, "offline-books.js"));
 
-test("one-time offline setup: only student class free official books", () => {
+test("one-time offline setup: all student class books, free download only official", () => {
   // Punjab PECTAA 69 + Sindh STBB 74 = 143 free official books.
   const free = books.BOOKS.filter(b => offline.isFreeOfficial(b));
   assert.equal(free.length, 143);
   assert.equal(free.filter(b => b.board === "punjab").length, 69);
   assert.equal(free.filter(b => b.board === "sindh").length, 74);
-  // Class setup counts, never all 429, never unverified/commercial.
-  assert.equal(offline.setupBooks(books.BOOKS, 5).length, 17);
-  assert.equal(offline.setupBooks(books.BOOKS, 9).length, 75);
-  assert.equal(offline.setupBooks(books.BOOKS, 1).length, 0);
+  // Class setup counts: every library book of the class can be
+  // saved offline by the parent (429 total across library).
+  assert.equal(offline.setupBooks(books.BOOKS, 5).length, 29);
+  assert.equal(offline.setupBooks(books.BOOKS, 9).length, 91);
+  assert.equal(offline.setupBooks(books.BOOKS, 1).length, 25);
+  assert.equal(books.BOOKS.filter(b => offline.canSaveOffline(b)).length, 429);
+  // Download kinds: 143 free books, 32 syllabus/sample PDF entries,
+  // 254 publisher shop pages with no book file to download.
+  const kinds = {};
+  for (const b of books.BOOKS) {
+    const k = offline.downloadKind(b); kinds[k] = (kinds[k] || 0) + 1; }
+  assert.deepEqual(kinds,
+    { "free-book": 143, "free-pdf": 32, "official-page": 254 });
   for (let c = 1; c <= 12; c++)
-    for (const b of offline.setupBooks(books.BOOKS, c)) {
-      assert.ok(["punjab", "sindh"].includes(b.board), b.book);
-      assert.notEqual(b.status, "unverified", b.book);
+    for (const b of offline.setupBooks(books.BOOKS, c))
       assert.equal(Number(b.className), c, b.book);
-    }
   assert.deepEqual(offline.progress([{ id: "a" }, { id: "b" }], ["a"]),
     { done: 1, total: 2, complete: false });
   assert.equal(offline.isPdf({ name: "book.pdf", type: "" }), true);
@@ -37,14 +43,14 @@ test("offline setup wired: parent, library, teacher, shell, no hosting", () => {
   assert.match(parent, /id="offlineSetupBox"/);
   assert.match(parent, /Offline books/);
   for (const html of [parent, library, index])
-    assert.match(html, /offline-books\.js\?v=97/);
-  assert.match(sw, /ai-teacher96-v97/);
-  assert.match(sw, /offline-books\.js\?v=97/);
+    assert.match(html, /offline-books\.js\?v=98/);
+  assert.match(sw, /ai-teacher96-v98/);
+  assert.match(sw, /offline-books\.js\?v=98/);
   assert.match(app, /function renderOfflineSetup/);
   assert.match(app, /Offline books setup below/);
   assert.match(app, /Save offline/);
   assert.match(app, /Open offline book/);
-  assert.match(app, /isFreeOfficial\(s\)/);
+  assert.match(app, /canSaveOffline\(s\)/);
   assert.match(mod, /indexedDB/);
   assert.match(mod, /never host, copy or/);
   assert.doesNotMatch(mod, /fetch\(/);
@@ -57,7 +63,7 @@ test("429 books subject setup + Drive show", () => {
     const sub = offline.subjectOf(b); counts[sub] = (counts[sub] || 0) + 1; }
   assert.equal(Object.values(counts).reduce((a, c) => a + c, 0), 429);
   assert.equal(counts.Maths, 43); assert.equal(counts.English, 41);
-  assert.equal(offline.setupBooks(books.BOOKS, 5, "Maths").length, 3);
+  assert.equal(offline.setupBooks(books.BOOKS, 5, "Maths").length, 4);
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const parent = fs.readFileSync(path.join(root, "parent.html"), "utf8");
   const library = fs.readFileSync(path.join(root, "library.html"), "utf8");

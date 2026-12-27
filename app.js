@@ -1670,7 +1670,7 @@ function renderCurricula() {
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
       a.textContent = "Open book";
       card.appendChild(a);
-      if (window.AT96_OFFLINE_BOOKS && AT96_OFFLINE_BOOKS.isFreeOfficial(s))
+      if (window.AT96_OFFLINE_BOOKS && AT96_OFFLINE_BOOKS.canSaveOffline(s))
         card.appendChild(offlineControls(s, renderLibrary));
     }
     grid.appendChild(card);
@@ -1841,10 +1841,11 @@ function libraryEntries() {
 }
 
 // One-time offline book setup (Sultan 2026-12-27): login, add
-// student, download only that class free official books from the
-// official page, save each PDF once on this device, then teacher
+// student, then save that class books once on this device: free
+// official books download from the official page, other books are
+// saved from the parent own purchased/scanned PDF. Teacher then
 // opens saved books offline with no book data use. Books are never
-// hosted/copied on our website; unverified books never download.
+// hosted/copied on our website or Drive.
 let offlineSavedSet = null, offlineBlobUrl = "";
 function ensureOfflineSaved(done) {
   if (offlineSavedSet || !window.AT96_OFFLINE_BOOKS) { done(); return; }
@@ -1856,7 +1857,9 @@ function offlineControls(book, onSaved) {
   const row = document.createElement("div"); row.className = "row offlineRow";
   const dl = document.createElement("a");
   dl.href = book.url; dl.target = "_blank"; dl.rel = "noopener noreferrer";
-  dl.className = "offlineBtn"; dl.textContent = "Download";
+  dl.className = "offlineBtn";
+  dl.textContent = AT96_OFFLINE_BOOKS.downloadKind(book) === "official-page"
+    ? "Official page" : "Download";
   const label = document.createElement("label"); label.className = "offlineBtn";
   label.textContent = "Save offline";
   const input = document.createElement("input");
@@ -1909,7 +1912,8 @@ function renderOfflineSetup() {
     const prog = AT96_OFFLINE_BOOKS.progress(books, [...offlineSavedSet]);
     if (msg) msg.textContent = child.name + " — Class " + classNo +
       " · " + prog.done + "/" + prog.total + " saved offline" +
-      (prog.complete ? " · Offline ready" : " · Download, then Save offline");
+      (prog.complete ? " · Offline ready"
+        : " · Download or add your PDF, then Save offline");
     box.textContent = "";
     books.forEach(book => {
       const card = document.createElement("article"); card.className = "lessonCard";
@@ -1922,7 +1926,7 @@ function renderOfflineSetup() {
       box.appendChild(card);
     });
     if (!books.length) { const p = document.createElement("p");
-      p.textContent = "No free official book yet."; box.appendChild(p); }
+      p.textContent = "No book for this class yet."; box.appendChild(p); }
   });
 }
 
