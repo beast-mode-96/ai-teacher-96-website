@@ -879,3 +879,49 @@ body:has(.welcomeMain){
   .welcomeMain input{min-height:52px}
 }
 @media(min-width:701px){.welcomeMain{padding-bottom:24px}footer{padding-bottom:28px}}
+
+/* Sultan 2026-12-27 19:07: welcome still showed large empty blue
+   space below footer and weak background on mobile. Cause: the old
+   body bottom-nav padding (96px) still applied on welcome, and the
+   background dots were too faint behind opaque cards. Fix: no body
+   padding on welcome, compact footer, strong visible educational
+   background (sunrise, rays, stars, green hills, ABC/123 strip).
+   CSS only, no image asset, lightweight. */
+html:has(.welcomeMain){background:#073b6e}
+body:has(.welcomeMain){
+  padding-bottom:0;min-height:100dvh;
+  background:
+    radial-gradient(circle at 88% 4%,#fff3b0 0 34px,#ffd93b 35px 62px,rgba(255,179,71,.55) 63px 110px,rgba(255,179,71,0) 175px),
+    radial-gradient(circle at 8% 16%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 22% 30%,#ffd93b 0 3px,transparent 4px),
+    radial-gradient(circle at 94% 38%,#fff 0 3px,transparent 4px),
+    radial-gradient(circle at 6% 52%,#ffd93b 0 3px,transparent 4px),
+    radial-gradient(circle at 96% 64%,#fff 0 3px,transparent 4px),
+    radial-gradient(ellipse 130% 34% at 18% 108%,#15803d 0 58%,transparent 59%),
+    radial-gradient(ellipse 130% 34% at 88% 112%,#0f766e 0 58%,transparent 59%),
+    repeating-conic-gradient(from 200deg at 88% 4%,rgba(255,217,59,.16) 0 7deg,transparent 7deg 18deg),
+    linear-gradient(180deg,#1593d6 0,#0d74b8 38%,#0a5c94 72%,#073b6e 100%);
+  background-attachment:fixed}
+body:has(.welcomeMain) .welcomeMain{padding-bottom:12px;margin-bottom:0}
+body:has(.welcomeMain) footer{
+  margin:0;padding:10px 16px calc(14px + env(safe-area-inset-bottom));
+  background:rgba(6,42,77,.88);border-top:3px solid #ffd93b;color:#fff}
+body:has(.welcomeMain) footer::before{
+  content:"★  A B C  ★  1 2 3  ★";
+  display:block;margin:0 auto 6px;color:#ffd93b;
+  font-weight:900;font-size:1.05rem;letter-spacing:.18em}
+.welcomeMain .card{background:linear-gradient(160deg,rgba(13,110,168,.96),rgba(10,90,138,.96))}
+.welcomeMain .gateHero{
+  background:
+    radial-gradient(circle at 92% 0,#ffd93b 0 44px,rgba(255,217,59,.45) 45px 86px,transparent 130px),
+    linear-gradient(150deg,#1593d6,#0d7ab8 45%,#0f766e 118%)}
+.welcomeMain .gateHero::after{
+  content:"A B C  ★  1 2 3";inset-inline-start:auto;inset-inline-end:16px;
+  bottom:10px;width:auto;height:auto;background:none;box-shadow:none;
+  color:rgba(255,217,59,.95);font-weight:900;font-size:.95rem;
+  letter-spacing:.14em}
+@media(max-width:700px){
+  body:has(.welcomeMain){padding-bottom:0}
+  body:has(.welcomeMain) main.welcomeMain{padding-bottom:12px}
+  body:has(.welcomeMain) footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
+}

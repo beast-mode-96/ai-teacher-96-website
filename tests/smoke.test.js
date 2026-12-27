@@ -208,11 +208,11 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(signin,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(signin,/Fingerprint did not confirm/,"clean sign-in failure wording");
   assert.match(signin,/Connecting/,"button answers immediately, stage messages");
-  assert.match(welcome,/welcome-signin\.js\?v=91/,"own sign-in script on welcome");
+  assert.match(welcome,/welcome-signin\.js\?v=92/,"own sign-in script on welcome");
   const auth96=fs.readFileSync(path.join(root,"auth96.js"),"utf8");
   assert.match(auth96,/client-device/,"fingerprint hints passed to phone");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=91/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=92/,"sign-in script in offline shell");
 });
 
 test("child safety: nickname+age band+consent, no real-name/school fields, secure headers",()=>{
