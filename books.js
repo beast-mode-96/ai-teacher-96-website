@@ -6,15 +6,11 @@
 // or in the PDF. No book wording is copied here. A lesson goes live
 // only after that check plus licence/permission for unchanged
 // wording. Verified lessons: 0. No unverified lesson is live.
-// Punjab: Class 9 books from the official PECTAA Books and
-// Publications page (each link opened and recorded 2026-12-27).
-// 13 further titles on that page have no link recorded yet
-// (rate limit / duplicate index) and are NOT listed. Punjab
-// Class 1-8 and 10-12 books are not listed yet.
-// Sindh: official STBB eBooks per-book pages; portal states 196+
-// textbooks, only the books below are listed, rest missing.
-// Federal (FBISE/NBF) and AJK/Gilgit-Baltistan: 0 per-book official
-// links verified yet, nothing invented.
+// Update 2026-12-27 baqi boards check: Punjab 72 Class 9, Sindh 74,
+// private official syllabus/sample links 18 (not full textbooks),
+// total 164. Federal/AJK-Gilgit/KP/Balochistan strictly verified 0.
+// Sindh check stopped on STBB 429; at least 122 not listed yet.
+// Punjab Class 1-8 and 10-12: 0 per-book official links found yet.
 (function (root) {
   "use strict";
   var BOOKS = [
@@ -765,13 +761,1072 @@
     "book": "Biology IX",
     "url": "https://ebooks.stbb.edu.pk/book.php?id=119",
     "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
-  }
+  },
+{
+  "id": "punjab-9-46",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB Chemistry (UM) 2023-24",
+  "url": "https://drive.google.com/file/d/1nGnK-KRG8_PQpqanTORfv5qYrb-osxu-/view?usp=drive_link",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-47",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB Physics (EM) 2023-24",
+  "url": "https://drive.google.com/file/d/1z4U1eg79ArFl2PbHB0TpErB4YGSICPbp/view?usp=drive_link",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-48",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB physics (UM) 2023-24",
+  "url": "https://drive.google.com/file/d/1cMY08hSQfVRaeSNPJ5Htc4_WgGwNbL_b/view?usp=drive_link",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-49",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Bio Tech 9 UM",
+  "url": "https://drive.google.com/file/d/18hKlhb7UJUDtIsn5Q_tNgz321h93PDN9/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-50",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Bio Tech 9 EM",
+  "url": "https://drive.google.com/file/d/1I9F9tqWqaGBndZSR3DzyaBtsG1ImpU5l/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-51",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "General Science Tech 9",
+  "url": "https://drive.google.com/file/d/1y-R2gAB30M3D9dOPfNiITyVs_HZHFYmN/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-52",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Agriculture Science (Tech) 9 UM",
+  "url": "https://drive.google.com/file/d/1JhPqFvbXYYFklaMIFge9vWNk5ADCuclV/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-53",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Communication Skills Tech 9",
+  "url": "https://drive.google.com/file/d/1Zvc7OuZLU7K3NJlBAsItESw6QCwLTZs-/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-54",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Fashion Design 9 Tech 2025",
+  "url": "https://drive.google.com/file/d/1FBo8CD6rbbFDKJLzYSggRycinmZOTRgS/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-55",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "ICT 9 TECH",
+  "url": "https://drive.google.com/file/d/1VC3YVN_XfwM8O1TGnUUcXqVXbDFeKbkM/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-56",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Health Sciences 9 Tech",
+  "url": "https://drive.google.com/file/d/1WCBIfuzuY3Un3ZLTl9A58RWElBcx1RFG/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-57",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Physics 9 Tech EM",
+  "url": "https://drive.google.com/file/d/1xYy8pSLJ_izsnvaI72PczXvpeMJ9rZnI/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-58",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Math (EM)",
+  "url": "https://drive.google.com/file/d/1qJF9YsdVpOKk-HzRUwftZZzINLmVkJv3/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-59",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Math (UM)",
+  "url": "https://drive.google.com/file/d/16fvRipI6vSaoEBPTq8jMrYReKkmYb8g5/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-60",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Christanity (27.08.2026)",
+  "url": "https://drive.google.com/file/d/1XxgeUphI_i48YmKl4nrRoGZ5g85Gf1Pm/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-61",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Chemistry 9 (UM) 03.09.26",
+  "url": "https://drive.google.com/file/d/1sbP5nnysHqXB-T3qVb55chS93LdqqBoN/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-62",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Biology 9 (UM) 03.09.26",
+  "url": "https://drive.google.com/file/d/1LxUO75kyWQQWZZPTpg9oGYetAgYAjql3/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-63",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Physics 9 (UM)",
+  "url": "https://drive.google.com/file/d/17UbTKUKdiVeK-_AZRFXgqnzBfwjtq92p/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-64",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Physics 9 (EM)",
+  "url": "https://drive.google.com/file/d/1Afzgg1sukw1-qBOj61VnMGs6-b1x82ae/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-65",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Computer and Entrepreneur 9 (2026-27)",
+  "url": "https://drive.google.com/file/d/1C8pGmjCU0swY_N4fhpeVcx_-0oRrEss3/view?usp=drive_link",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-66",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "Computer Science 9 Tech",
+  "url": "https://drive.google.com/file/d/1mtrXz_gox74c9WkCMb3BqJBQasxrnNji/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-67",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB (ICT) -9",
+  "url": "https://drive.google.com/file/d/1KfiJvtOAoMK8wm0yrRzzCjr5VWlR25eg/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-68",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB Agriculture Science -9",
+  "url": "https://drive.google.com/file/d/1HI8NskD_3ZO_GTc9d2eR1CXTcDCS-sWS/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-69",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB Agriculture Science-9 (UM)",
+  "url": "https://drive.google.com/file/d/1-wdQchPy73ktBKe5QkMWh--guUZpA6Vi/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-70",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB Health Sciences -9",
+  "url": "https://drive.google.com/file/d/1jp3wURZdt_j7HZi3lwO-DQll85guX26d/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-71",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB Biology -9",
+  "url": "https://drive.google.com/file/d/1WM07t1BCgxuJ7QjkvQ0rjX6GobczNo-f/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "punjab-9-72",
+  "board": "punjab",
+  "boardName": "Punjab",
+  "syllabus": "Class 9 official textbook",
+  "className": 9,
+  "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
+  "book": "PNB Communication Skills and Personal Grooming 9",
+  "url": "https://drive.google.com/file/d/19dCZte1mLM79G2vMCHKeJF1JDmDX1bQU/view?usp=sharing",
+  "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-213",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "ECCE official textbook, Sindhi medium",
+  "className": 0,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Sindhi Primer",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=213",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-14",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "ECCE official textbook, Urdu medium",
+  "className": 0,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Urdu Qaida",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=14",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-104",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 2 official textbook, English medium",
+  "className": 2,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "General Knowledge II",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=104",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-135",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 2 official textbook, Urdu medium",
+  "className": 2,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "General Knowledge II",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=135",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-140",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 2 official textbook, English medium",
+  "className": 2,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "My English II",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=140",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-86",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 2 official textbook, English medium",
+  "className": 2,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Math II",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=86",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-281",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 2 official textbook, Urdu medium",
+  "className": 2,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Riazi II Urdu",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=281",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-16",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 2 official textbook, Urdu medium",
+  "className": 2,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Urdu Reader II",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=16",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-236",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, Urdu medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Asan Urdu III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=236",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-113",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, English medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "General Knowledge III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=113",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-112",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, Urdu medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "General Knowledge III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=112",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-256",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, English medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Islamiyat III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=256",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-257",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, Urdu medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Ismaiyat III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=257",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-85",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, English medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Math III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=85",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-244",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, Urdu medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Mazhabi taleemat III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=244",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-141",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, English medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "My English III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=141",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-209",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, Urdu medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Riazi III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=209",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-17",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 3 official textbook, Urdu medium",
+  "className": 3,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Urdu Reader III",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=17",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-312",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Urdu medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Asan Sindhi IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=312",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-237",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Urdu medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Asan Urdu IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=237",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-258",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, English medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Islamiyat IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=258",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-128",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Urdu medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Mashrati Uloom IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=128",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-87",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, English medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Math IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=87",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-242",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Urdu medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Mazhabi taleemat IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=242",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-246",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Sindhi medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Mazhabi taleemat IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=246",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-142",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, English medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "My English IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=142",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-269",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Urdu medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Riazi Urdu IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=269",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-84",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, English medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Science IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=84",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-101",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Urdu medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Science IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=101",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-103",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Sindhi medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Science IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=103",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-90",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Sindhi medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Sindhi Reader IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=90",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-107",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Sindhi medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Smajhi Abhiyas IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=107",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-124",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, English medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Social Studies IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=124",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-18",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 4 official textbook, Urdu medium",
+  "className": 4,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Urdu Reader IV",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=18",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-65",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Sindhi medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Asaan Sindhi V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=65",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-10",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Urdu medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Asan Urdu V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=10",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-259",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, English medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Islamiyat V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=259",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-129",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Urdu medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Mashrati Uloom V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=129",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-95",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, English medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Math V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=95",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-243",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Urdu medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Mazhabi taleemat V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=243",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-245",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Sindhi medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Mazhabi taleemat V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=245",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-144",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, English medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "My English V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=144",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-210",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Urdu medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Riazi V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=210",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-83",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, English medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Science V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=83",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-102",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Urdu medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Science V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=102",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-120",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Sindhi medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Science V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=120",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-91",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Sindhi medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Sindhi Reader V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=91",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-108",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Sindhi medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Smajhi Abhiyas V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=108",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-80",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, English medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Social Studies V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=80",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-19",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 5 official textbook, Urdu medium",
+  "className": 5,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Urdu Reader V",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=19",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "sindh-288",
+  "board": "sindh",
+  "boardName": "Sindh",
+  "syllabus": "Class 6 official textbook, Urdu medium",
+  "className": 6,
+  "publisher": "Sindh Textbook Board (STBB), Jamshoro",
+  "book": "Computer Ki Taleem - VI",
+  "url": "https://ebooks.stbb.edu.pk/book.php?id=288",
+  "licence": "Official free digital library for students; republication permission not stated - verification link only, no wording copied"
+},
+{
+  "id": "oxford-official-1",
+  "board": "oxford",
+  "boardName": "Oxford",
+  "syllabus": "Oxford International Curriculum subject overview/sample, not full textbook",
+  "className": 0,
+  "publisher": "Oxford University Press",
+  "book": "Computing Subject Overview",
+  "url": "https://fdslive.oup.com/www.oup.com/oxed/international/internationalcurriculum/OUP_OIC_Computing-subject-overview.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "oxford-official-2",
+  "board": "oxford",
+  "boardName": "Oxford",
+  "syllabus": "Oxford International Curriculum subject overview/sample, not full textbook",
+  "className": 0,
+  "publisher": "Oxford University Press",
+  "book": "English Subject Overview",
+  "url": "https://fdslive.oup.com/www.oup.com/oxed/international/internationalcurriculum/OUP_OIC_English-subject-overview.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "oxford-official-3",
+  "board": "oxford",
+  "boardName": "Oxford",
+  "syllabus": "Oxford International Curriculum subject overview/sample, not full textbook",
+  "className": 0,
+  "publisher": "Oxford University Press",
+  "book": "Maths Subject Overview",
+  "url": "https://fdslive.oup.com/www.oup.com/oxed/international/internationalcurriculum/OUP_OIC_Maths-subject-overview.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "oxford-official-4",
+  "board": "oxford",
+  "boardName": "Oxford",
+  "syllabus": "Cambridge IGCSE & O Level publisher look-inside sample, not full textbook",
+  "className": 0,
+  "publisher": "Oxford University Press",
+  "book": "Complete Accounting for Cambridge IGCSE & O Level — Second Edition",
+  "url": "https://fdslive.oup.com/www.oup.com/oxed/look-inside/9780198425236.pdf?region=uk",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "american-official-5",
+  "board": "american",
+  "boardName": "American",
+  "syllabus": "Common Core standards, not textbook",
+  "className": 0,
+  "publisher": "Common Core State Standards Initiative",
+  "book": "Common Core State Standards for Mathematics",
+  "url": "https://www.thecorestandards.org/assets/CCSSI_Math%20Standards.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "american-official-6",
+  "board": "american",
+  "boardName": "American",
+  "syllabus": "AP course and exam description, not textbook",
+  "className": 0,
+  "publisher": "College Board",
+  "book": "AP English Language and Composition Course and Exam Description",
+  "url": "https://apcentral.collegeboard.org/media/pdf/ap-english-language-and-composition-course-and-exam-description.pdf?plcstate=ia&",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "ib-official-7",
+  "board": "ib",
+  "boardName": "IB",
+  "syllabus": "IB Diploma Programme subject brief, not full guide/textbook",
+  "className": 0,
+  "publisher": "International Baccalaureate Organization",
+  "book": "Diploma Programme Subject Brief — Individuals and societies: Philosophy — SL and HL",
+  "url": "https://ibo.org/globalassets/new-structure/university-admission/pdfs/dp-philosophy-brief-sl-hl-en.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "ib-official-8",
+  "board": "ib",
+  "boardName": "IB",
+  "syllabus": "IB Diploma Programme subject brief, not full guide/textbook",
+  "className": 0,
+  "publisher": "International Baccalaureate Organization",
+  "book": "Diploma Programme Subject Brief — Individuals and Societies: Psychology",
+  "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/dp_psychology_subjectbrief_en.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "ib-official-9",
+  "board": "ib",
+  "boardName": "IB",
+  "syllabus": "IB Diploma Programme subject brief, not full guide/textbook",
+  "className": 0,
+  "publisher": "International Baccalaureate Organization",
+  "book": "Diploma Programme Subject Brief — Studies in language and literature/individuals and societies: Language and culture",
+  "url": "https://www.ibo.org/globalassets/new-structure/university-admission/pdfs/language-and-culture-subject-brief-en.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "ib-official-10",
+  "board": "ib",
+  "boardName": "IB",
+  "syllabus": "IB school-based syllabus guide, not textbook",
+  "className": 0,
+  "publisher": "International Baccalaureate Organization",
+  "book": "World arts and cultures guide — School-based syllabus",
+  "url": "https://xmltwo.ibo.org/publications/EAD/2021_EN/SBS/SBS_WorldArtsCultures_2019_EN.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "cambridge-official-11",
+  "board": "cambridge",
+  "boardName": "Cambridge",
+  "syllabus": "Cambridge IGCSE official syllabus, not textbook",
+  "className": 0,
+  "publisher": "Cambridge University Press & Assessment",
+  "book": "Cambridge IGCSE 0454 Enterprise syllabus for exams in 2029",
+  "url": "https://www.cambridgeinternational.org/Images/764253-2029-syllabus.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "cambridge-official-12",
+  "board": "cambridge",
+  "boardName": "Cambridge",
+  "syllabus": "Cambridge IGCSE official syllabus, not textbook",
+  "className": 0,
+  "publisher": "Cambridge University Press & Assessment",
+  "book": "Cambridge IGCSE 0472 English (as an Additional Language) syllabus for exams in 2029",
+  "url": "https://www.cambridgeinternational.org/Images/764286-2029-2030-syllabus.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "cambridge-official-13",
+  "board": "cambridge",
+  "boardName": "Cambridge",
+  "syllabus": "Cambridge IGCSE official syllabus, not textbook",
+  "className": 0,
+  "publisher": "Cambridge University Press & Assessment",
+  "book": "Cambridge IGCSE 0971 Chemistry syllabus for exams in 2029",
+  "url": "https://www.cambridgeinternational.org/Images/764365-2029-syllabus.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "cambridge-official-14",
+  "board": "cambridge",
+  "boardName": "Cambridge",
+  "syllabus": "Publisher excerpt/sample, not full coursebook",
+  "className": 0,
+  "publisher": "Cambridge University Press & Assessment",
+  "book": "Cambridge IGCSE™ International Mathematics Coursebook with Digital Version (2 Years' Access)",
+  "url": "https://assets.cambridge.org/97810093/77676/excerpt/9781009377676_excerpt.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "cambridge-official-15",
+  "board": "cambridge",
+  "boardName": "Cambridge",
+  "syllabus": "Publisher excerpt/sample, not full coursebook",
+  "className": 0,
+  "publisher": "Cambridge University Press",
+  "book": "Cambridge IGCSE® and O Level Additional Mathematics Coursebook",
+  "url": "https://assets.cambridge.org/97811084/11660/excerpt/9781108411660_excerpt.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "british-official-16",
+  "board": "british",
+  "boardName": "British",
+  "syllabus": "Pearson Edexcel GCSE specification, not textbook",
+  "className": 0,
+  "publisher": "Pearson Education Limited / Pearson Edexcel",
+  "book": "GCSE (9-1) History Specification Issue 6",
+  "url": "https://qualifications.pearson.com/content/dam/pdf/GCSE/History/2016/specification-and-sample-assessments/gcse-9-1-history-specification.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "british-official-17",
+  "board": "british",
+  "boardName": "British",
+  "syllabus": "Pearson Edexcel International GCSE specification, not textbook",
+  "className": 0,
+  "publisher": "Pearson Education Limited / Pearson Edexcel",
+  "book": "International GCSE Economics Specification",
+  "url": "https://qualifications.pearson.com/content/dam/pdf/International GCSE/Economics/2017/Specification and SAMS/international-gcse-spec-9781446942789.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+},
+{
+  "id": "british-official-18",
+  "board": "british",
+  "boardName": "British",
+  "syllabus": "England National Curriculum framework, not textbook",
+  "className": 0,
+  "publisher": "UK Government / Department for Education",
+  "book": "National curriculum in England: framework for key stages 1 to 4",
+  "url": "https://assets.publishing.service.gov.uk/media/6b09c2fedd1c746a6c9dc0ae/National_curriculum_in_England_-_framework_for_key_stages_1_to_4.pdf",
+  "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
+}
 ];
   var MISSING_SOURCES = ["Federal (FBISE / National Book Foundation) - 0 per-book official links verified yet",
     "AJK / Gilgit-Baltistan (National Book Foundation) - 0 per-book official links verified yet",
-    "Khyber Pakhtunkhwa (KPTBB)", "Balochistan (BTBB)", "Oxford",
-    "American", "IB", "Cambridge", "British"];
-  var COUNTS = {"punjabBooks": 45, "sindhBooks": 23, "totalBooks": 68, "federalBooks": 0, "ajkGilgitBooks": 0, "punjabMissingTitlesOnOfficialPage": 13, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 173"};
+    "Khyber Pakhtunkhwa (KPTBB) - 0 official textbook PDF links verified",
+    "Balochistan (BTBB) - official catalogue needs live-browser check, 0 strictly verified yet",
+    "Oxford / American / IB / Cambridge / British - official syllabus/sample links only, 0 full textbooks",
+    "Punjab Class 1-8 and 10-12 - 0 per-book official links found yet",
+    "Sindh - at least 122 books not listed yet (STBB rate limit stopped check)"];
+  var COUNTS = {"punjabBooks": 72, "sindhBooks": 74, "privateOfficialSyllabusSampleLinks": 18, "totalBooks": 164, "federalBooks": 0, "ajkGilgitBooks": 0, "kpBooks": 0, "balochistanBooks": 0, "punjabMissingTitlesOnOfficialPage": 1, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 122"};
   var SOURCES = []; // verified lessons only; none yet
   function sourceLine(s) {
     return "Board: " + s.boardName +

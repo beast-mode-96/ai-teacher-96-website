@@ -8,13 +8,14 @@ test("verified only: no unverified entry live, verified lessons 0", () => {
   assert.equal(books.SOURCES.length, 0);
   // Books-wise: every book its own separate official PDF link,
   // never a whole-website link (Sultan 2026-12-27).
-  assert.equal(books.BOOKS.length, 68);
-  assert.equal(books.COUNTS.punjabBooks, 45);
-  assert.equal(books.COUNTS.sindhBooks, 23);
+  assert.equal(books.BOOKS.length, 164);
+  assert.equal(books.COUNTS.punjabBooks, 72);
+  assert.equal(books.COUNTS.sindhBooks, 74);
+  assert.equal(books.COUNTS.privateOfficialSyllabusSampleLinks, 18);
   assert.equal(books.COUNTS.federalBooks, 0);
   assert.equal(books.COUNTS.ajkGilgitBooks, 0);
   assert.ok(books.BOOKS.every(s => /^https:\/\//.test(s.url)));
-  assert.equal(new Set(books.BOOKS.map(s => s.url)).size, 68);
+  assert.equal(new Set(books.BOOKS.map(s => s.url)).size, 164);
   for (const whole of ["https://pectaa.edu.pk/books-and-publications/",
     "https://www.nbf.org.pk/online-books", "https://ebooks.stbb.edu.pk/"])
     assert.ok(!books.BOOKS.some(s => s.url === whole), whole);
@@ -22,7 +23,7 @@ test("verified only: no unverified entry live, verified lessons 0", () => {
     .every(s => s.className === 9));
   assert.ok(books.BOOKS.every(s => s.boardName && s.syllabus &&
     s.publisher && s.book && s.licence));
-  assert.equal(books.MISSING_SOURCES.length, 9);
+  assert.equal(books.MISSING_SOURCES.length, 7);
   assert.equal(books.verifiedLessons, 0);
   assert.equal(books.isVerified({ boardName: "Punjab" }), false);
   assert.equal(books.isVerified({ boardName: "B", syllabus: "S",
@@ -47,7 +48,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=67/, page);
+    assert.match(html, /books\.js\?v=68/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
