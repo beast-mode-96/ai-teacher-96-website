@@ -50,7 +50,7 @@ test("verified only: no unverified entry live, verified lessons 0", () => {
 
 test("invented data deleted from live website", () => {
   for (const f of ["prepared.js", "curricula.js", "routine72.js",
-    "audio-ur.js", "functions/api/brain.js"])
+    "audio-ur.js"])
     assert.equal(fs.existsSync(path.join(root, f)), false, f + " deleted");
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.match(app, /const LESSONS = \[\];/);

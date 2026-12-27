@@ -1,5 +1,8 @@
 name = "ai-teacher-96"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-27"
-# Qwen brain disabled 2026-12-27: old preparation/cache deleted.
-# It returns only after verified book data exists to prepare from.
+# Four-model brain (Qwen+DeepSeek+Gemma+Mistral) Sultan approved 2026-12-27.
+# Models only classify/check; book wording unchanged.
+
+[ai]
+binding = "AI"
