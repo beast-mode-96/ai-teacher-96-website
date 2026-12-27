@@ -730,3 +730,7 @@ footer{color:#e6f6ff}
 @media(min-width:700px) and (max-width:899px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:440px;max-height:440px}}
 @media(min-width:900px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:470px;max-height:470px}}
 @media(min-width:1280px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:490px;max-height:490px}}
+
+/* Sultan approved auto scroll highlight: current paragraph clear. */
+.parentScanPage .teachCurrentPara{background:#fde68a;outline:3px solid #f59e0b;border-radius:10px;padding:.5rem;font-weight:800}
+.spokenCaption{scroll-margin-top:76px}

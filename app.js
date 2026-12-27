@@ -582,9 +582,28 @@ async function playRecordedUrdu(key){
     return true;
   }catch(e){ setTalking(false); return false; }
 }
+// Sultan approved 2026-12-27 auto scroll: when the teacher speaks,
+// the caption and the current paragraph scroll into view by
+// themselves, highlighted. Official PDF frame is cross-origin:
+// browser security does not let us scroll inside it (honest limit
+// shown in the Verified message); caption + parent panel scroll.
+function autoScrollTo(el, box) {
+  if (!el) return;
+  const smooth = !(window.matchMedia &&
+    window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  const behavior = smooth ? "smooth" : "auto";
+  if (box && box.contains(el)) {
+    box.scrollTo({ top: Math.max(0, el.offsetTop - box.offsetTop - 8),
+      behavior });
+  }
+  el.scrollIntoView({ behavior, block: "nearest" });
+}
 function setSpokenWords(text) {
   const el = $("spokenWords");
-  if (el && String(text || "").trim()) el.textContent = String(text).trim();
+  if (el && String(text || "").trim()) {
+    el.textContent = String(text).trim();
+    autoScrollTo(el.closest(".spokenCaption") || el);
+  }
 }
 function speak(text, recordedKey) {
   setSpokenWords(text);
@@ -1461,6 +1480,7 @@ function renderParentScanView() {
   prepared.paragraphs.forEach((para, idx) => {
     const p = document.createElement("p");
     p.textContent = para; // wording unchanged from parent's book
+    p.dataset.paraIndex = String(idx);
     if (idx === teachParaIndex) p.className = "teachCurrentPara";
     box.appendChild(p);
   });
@@ -1475,6 +1495,10 @@ function teachScannedParagraph() {
   const para = prepared.paragraphs[teachParaIndex];
   renderParentScanView();
   drawBoard(prepared.source.lesson || prepared.source.chapter || "Book");
+  // Auto scroll to the highlighted chapter paragraph being taught.
+  const box = $("parentScanPage");
+  const current = box && box.querySelector(".teachCurrentPara");
+  autoScrollTo(current, box);
   speak(para); // caption below teacher shows the exact words
   if (msg) msg.textContent = "Paragraph " + (teachParaIndex + 1) + "/" +
     prepared.paragraphs.length + " — wording unchanged from parent's book. Parent-provided, not verified.";
@@ -1786,7 +1810,9 @@ function initBookPage() {
       "Verified means this book link is from the official government or publisher source. " +
       "Licence: " + s.licence + ". Chapter, Lesson, Page and Paragraph are checked in the " +
       "official book; verified lessons are 0 yet, so no invented lesson is taught. " +
-      "If the official site blocks the frame, press the Open button.";
+      "Auto-scroll follows the caption and the parent scanned paragraph. " +
+      "The official PDF frame cannot be scrolled by us (browser security); " +
+      "scroll it yourself or press the Open button.";
     if ($("bookPageFrame")) $("bookPageFrame").src =
       s.url.replace(/^(https:\/\/drive\.google\.com\/file\/d\/[\w-]+)\/view.*$/, "$1/preview");
     const a = $("bookPageLink"); if (a) a.href = s.url; };

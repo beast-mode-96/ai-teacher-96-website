@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=80/, page);
+    assert.match(html, /books\.js\?v=81/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=80/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=81/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -172,6 +172,16 @@ test("Verified button beside book selection, details below on tap, no Book page 
     "empty parent boxes hidden");
   assert.match(theme, /\.bookSideBySide \.row button\{height:52px;min-height:52px;border-radius:12px;display:flex/,
     "teach buttons equal height, text centred");
+  // Sultan approved auto scroll while the teacher speaks.
+  assert.match(app, /function autoScrollTo\(el, box\)/, "auto scroll helper");
+  assert.match(app, /autoScrollTo\(el\.closest\("\.spokenCaption"\)/,
+    "caption auto scrolls when teacher speaks");
+  assert.match(app, /querySelector\("\.teachCurrentPara"\)[\s\S]*autoScrollTo\(current, box\)/,
+    "highlighted paragraph auto scrolls in parent panel");
+  assert.match(app, /official PDF frame cannot be scrolled by us \(browser security\)/,
+    "official frame limit honest");
+  assert.match(theme, /\.teachCurrentPara\{background:#fde68a;outline:3px solid #f59e0b/,
+    "current paragraph highlighted");
 });
 
 test("side by side equal fixed size responsive phone tablet laptop PC", () => {
