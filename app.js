@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=64"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=66"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -582,7 +582,12 @@ async function playRecordedUrdu(key){
     return true;
   }catch(e){ setTalking(false); return false; }
 }
+function setSpokenWords(text) {
+  const el = $("spokenWords");
+  if (el && String(text || "").trim()) el.textContent = String(text).trim();
+}
 function speak(text, recordedKey) {
+  setSpokenWords(text);
   if(lang().startsWith("ur") && recordedKey){
     playRecordedUrdu(recordedKey).then(ok=>{
       if(!ok && $("voiceNote")) $("voiceNote").textContent=t().voiceMissing; });
@@ -1311,7 +1316,7 @@ function renderCurricula() {
   const sel = $("curriculumSelect");
   const chosen = sel ? sel.value : "";
   grid.textContent = "";
-  window.AT96_BOOKS.SOURCES.filter(s => !chosen || s.board === chosen)
+  window.AT96_BOOKS.VERIFICATION_SOURCES.filter(s => !chosen || s.board === chosen)
   .forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
     const h = document.createElement("h3"); h.textContent = s.boardName;
@@ -1322,7 +1327,7 @@ function renderCurricula() {
     if (s.url) {
       const a = document.createElement("a");
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = "Parent: open official book";
+      a.textContent = "Parent: open official PDF library for verification";
       card.appendChild(a);
     }
     grid.appendChild(card);
@@ -1488,7 +1493,21 @@ function moreLine(text){ const p=document.createElement("p"); p.textContent=text
 // shows the one-line source and the wording unchanged. No invented
 // publisher/book/page: unverified fields say "not verified yet".
 function libraryEntries() {
-  return (window.AT96_BOOKS ? window.AT96_BOOKS.SOURCES : []).slice();
+  return (window.AT96_BOOKS ? window.AT96_BOOKS.VERIFICATION_SOURCES : []).slice();
+}
+function initBookPage() {
+  const sel = $("bookSourceSelect");
+  if (!sel || !window.AT96_BOOKS) return;
+  const sources = window.AT96_BOOKS.VERIFICATION_SOURCES;
+  sel.innerHTML = "";
+  sources.forEach(s => { const o = document.createElement("option");
+    o.value = s.id; o.textContent = s.boardName + " - " + s.publisher; sel.appendChild(o); });
+  const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
+    if (!s) return;
+    if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
+    if ($("bookPageFrame")) $("bookPageFrame").src = s.url;
+    const a = $("bookPageLink"); if (a) a.href = s.url; };
+  sel.addEventListener("change", show); show();
 }
 function renderLibrary() {
   const box = $("libraryBox"); if (!box) return;
@@ -1512,22 +1531,22 @@ function renderLibrary() {
     const line = document.createElement("p");
     line.textContent = AT96_BOOKS.sourceLine(s);
     const lic = document.createElement("p");
-    lic.textContent = "Licence: " + s.licence + ".";
+    lic.textContent = "Licence: " + s.licence + ". Books found: " + s.booksFound + ".";
     card.append(title, line, lic);
     if (s.url) {
       const a = document.createElement("a");
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = "Parent: open official book";
+      a.textContent = "Parent: open official PDF library for verification";
       card.appendChild(a);
     }
     box.appendChild(card);
   });
-  if (!entries.length) moreLine("No verified book entry yet. An entry appears only after a person checks Board, Syllabus, Publisher, Book, Chapter, Lesson, Page and Paragraph in the real book.");
+  if (!entries.length) moreLine("No official PDF source for this board yet. A lesson appears only after a person checks Board, Syllabus, Publisher, Book, Chapter, Lesson, Page and Paragraph in the real book.");
 }
 on("libraryBtn","click", renderLibrary);
 on("libraryClass","change", renderLibrary);
 on("libraryBoard","change", renderLibrary);
-if ($("libraryBox")) renderLibrary();
+if ($("libraryBox")) renderLibrary(); initBookPage();
 on("reportBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   const r=recapFor(c); const evals=Array.isArray(c.evaluations)?c.evaluations:[];

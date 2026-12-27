@@ -6,6 +6,11 @@ const books = require(path.join(root, "books.js"));
 
 test("verified only: no unverified entry live, verified lessons 0", () => {
   assert.equal(books.SOURCES.length, 0);
+  assert.equal(books.VERIFICATION_SOURCES.length, 4);
+  assert.deepEqual(books.VERIFICATION_SOURCES.map(s => s.board),
+    ["punjab", "federal", "sindh", "ajk"]);
+  assert.ok(books.VERIFICATION_SOURCES.every(s => /^https:\/\//.test(s.url)));
+  assert.equal(books.MISSING_SOURCES.length, 7);
   assert.equal(books.verifiedLessons, 0);
   assert.equal(books.isVerified({ boardName: "Punjab" }), false);
   assert.equal(books.isVerified({ boardName: "B", syllabus: "S",
@@ -15,7 +20,7 @@ test("verified only: no unverified entry live, verified lessons 0", () => {
   const line = books.sourceLine({ boardName: "B", syllabus: "S",
     publisher: "P", book: "Bk", chapter: "C", lesson: "L", page: "9",
     paragraph: "2" });
-  assert.match(line, /Board: B \| Syllabus: S \| Publisher: P \| Book: Bk \| Chapter: C \| Lesson: L \| Page: 9 \| Paragraph: 2/);
+  assert.match(line, /Board: B \| Syllabus: S \| Publisher: P \| Book: Bk \| Chapter: verify in official PDF/);
 });
 
 test("invented data deleted from live website", () => {
@@ -30,8 +35,17 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=64/, page);
+    assert.match(html, /books\.js\?v=66/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
+});
+test("teacher design: spoken words below stage, full book page below", () => {
+  const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.ok(html.indexOf('class="lessonStage"') < html.indexOf('id="spokenWords"'));
+  assert.ok(html.indexOf('id="spokenWords"') < html.indexOf('id="bookPageFrame"'));
+  assert.match(html, /Teacher is reading \/ explaining/);
+  assert.match(app, /setSpokenWords\(text\)/);
+  assert.match(app, /initBookPage/);
 });

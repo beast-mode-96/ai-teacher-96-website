@@ -578,3 +578,18 @@ footer{color:#e6f6ff}
   .authBigRow{max-width:none}
 }
 @media(max-width:899px){.quickNav{display:none}}
+
+/* Sultan 2026-12-27: teacher+whiteboard top, spoken words below,
+   full book page below that. */
+.spokenCaption{margin-top:1rem;background:#fff7d6;color:#172554;border:3px solid #ffd93b;border-radius:18px;padding:.9rem 1rem;text-align:center}
+.spokenCaption strong{display:block;font-size:.95rem;letter-spacing:.02em}
+.spokenCaption p{margin:.35rem 0 0;font-size:clamp(1.25rem,4vw,2rem);font-weight:800;line-height:1.45;overflow-wrap:anywhere}
+.bookPage{margin-top:1rem;background:#ffffff;color:#172554;border-radius:18px;padding:1rem}
+.bookPageHead{display:flex;flex-wrap:wrap;gap:.8rem;align-items:end;justify-content:space-between}
+.bookPageHead h2{margin:0;color:#073b6e}
+.bookPageHead label{display:grid;gap:.3rem;font-weight:800;color:#073b6e;flex:1 1 260px}
+.bookPageHead select{width:100%}
+.bookPage .sourceLine{font-weight:700;line-height:1.6;overflow-wrap:anywhere}
+#bookPageFrame{width:100%;height:min(120vh,1100px);min-height:560px;border:2px solid #0a5c94;border-radius:14px;background:#f8fafc}
+.bookPageNote{font-weight:700}
+@media(max-width:700px){#bookPageFrame{height:82vh;min-height:480px}.spokenCaption{padding:.8rem}}
