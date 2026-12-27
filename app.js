@@ -1853,7 +1853,14 @@ function initBookPage() {
   const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
     if (!s) return;
     if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
-    if ($("verifiedMsg")) $("verifiedMsg").textContent = "Verified lessons: 0.";
+    // Sultan 2026-12-27: button changes Verified/Unverified only
+    // when the book link/selection is pressed (show runs on press).
+    const unverified = s.status === "unverified";
+    if (vBtn) { vBtn.textContent = unverified ? "Unverified" : "\u2713 Verified";
+      vBtn.classList.toggle("unverifiedBtn", unverified);
+      vBtn.setAttribute("aria-label", unverified ? "Unverified book" : "Verified link"); }
+    if ($("verifiedMsg")) $("verifiedMsg").textContent = unverified
+      ? "Unverified. Verified lessons: 0." : "Verified lessons: 0.";
     const frame = $("bookPageFrame");
     if (frame) {
       // Android Chrome shows a blank/grey icon for a direct PDF in an
@@ -1884,7 +1891,11 @@ function initBookPage() {
           String(Number(frame.dataset.loadToken || 0) + 1);
         note.hidden = false; note.textContent = "Tap Open book."; }
     }
-    const a = $("bookPageLink"); if (a) a.href = s.url; };
+    const a = $("bookPageLink"); if (a) { a.href = s.url;
+      a.onclick = () => { if (vBtn) {
+        const un = s.status === "unverified";
+        vBtn.textContent = un ? "Unverified" : "\u2713 Verified";
+        vBtn.classList.toggle("unverifiedBtn", un); } }; } };
   // Default to the first book that can show in the frame (Drive
   // preview / PDF), so the PDF view is never blank on open. The
   // class-wise dropdown order itself is unchanged.
@@ -1926,7 +1937,13 @@ function renderLibrary() {
     line.textContent = AT96_BOOKS.sourceLine(s);
     const lic = document.createElement("p");
     lic.textContent = "Licence: " + s.licence + ".";
-    card.append(title, line, lic);
+    const statusBtn = document.createElement("button");
+    statusBtn.type = "button";
+    statusBtn.className = "statusBtn" +
+      (s.status === "unverified" ? " unverifiedBtn" : " verifiedBtn");
+    statusBtn.textContent = s.status === "unverified" ? "Unverified" : "\u2713 Verified";
+    statusBtn.setAttribute("aria-label", statusBtn.textContent + ": " + s.book);
+    card.append(title, statusBtn, line, lic);
     if (s.url) {
       const a = document.createElement("a");
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
