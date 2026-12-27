@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://msr4096.com https://www.googleapis.com https://accounts.google.com; worker-src 'self'; frame-src https://pectaa.edu.pk https://www.nbf.org.pk https://ebooks.stbb.edu.pk https://drive.google.com https://fdslive.oup.com https://www.thecorestandards.org https://apcentral.collegeboard.org https://ibo.org https://www.ibo.org https://xmltwo.ibo.org https://www.cambridgeinternational.org https://assets.cambridge.org https://qualifications.pearson.com https://assets.publishing.service.gov.uk; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://msr4096.com https://www.googleapis.com https://accounts.google.com; worker-src 'self'; frame-src https://pectaa.edu.pk https://www.nbf.org.pk https://ebooks.stbb.edu.pk https://drive.google.com https://fdslive.oup.com https://www.thecorestandards.org https://apcentral.collegeboard.org https://ibo.org https://www.ibo.org https://xmltwo.ibo.org https://www.cambridgeinternational.org https://assets.cambridge.org https://qualifications.pearson.com https://assets.publishing.service.gov.uk https://pctb.punjab.gov.pk https://paramountbooks.com.pk https://cantabpublisher.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Teacher 96 — Teacher</title>
@@ -22,9 +22,9 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=71">
+<link rel="stylesheet" href="theme.css?v=72">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="auth.js?v=71"></script></head>
+<script src="auth.js?v=72"></script></head>
 <body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free lifetime booster for every child</small></span></a><span class="freeBadge" data-i18n="free">Free lifetime booster for every child</span></header>
 <main>
 <section class="card authBar authFirst" id="authBar" aria-label="Account"><div class="authFirstText"><strong data-i18n="authFirstTitle">Parents, start here</strong><span data-i18n="loginFirstNote">An adult signs in first, then your child can learn with the Teacher.</span></div><div class="authBigRow"><a id="homeSignupBtn" class="authBigBtn authBigPrimary" href="welcome.html#createAccount" data-i18n="signup">Sign up</a><a id="homeSigninBtn" class="authBigBtn authBigSecondary" href="welcome.html#loginCard" data-i18n="login">Sign in</a></div></section>
@@ -107,12 +107,14 @@
 <div class="spokenCaption" aria-label="Words the teacher is reading or explaining">
 <strong>Teacher is reading / explaining</strong>
 <p id="spokenWords" role="status" aria-live="polite">The words the teacher reads or explains will show here.</p></div>
+<div class="librarySideBySide bookSideBySide">
 <section class="bookPage" aria-label="Full book page">
 <div class="bookPageHead"><h2>Book page</h2>
 <label><span>Book (separate official PDF link)</span><select id="bookSourceSelect"></select></label></div>
 <p id="bookSourceLine" class="sourceLine"></p>
+<a id="bookPageLink" class="bookOpenBtn" href="https://pectaa.edu.pk/books-and-publications/" target="_blank" rel="noopener">Open this book — official PDF</a>
 <iframe id="bookPageFrame" title="Official book PDF for verification" loading="lazy"></iframe>
-<p class="bookPageNote">Full official book page opens above. If the official site blocks the frame, use this link: <a id="bookPageLink" href="https://pectaa.edu.pk/books-and-publications/" target="_blank" rel="noopener">Parent: open this book PDF for verification</a></p>
+<p class="bookPageNote">Book page shows above. If the official site blocks the frame, press the big Open button.</p>
 </section>
 <section class="bookPage" aria-label="Parent scanned book page">
 <div class="bookPageHead"><h2>Parent scanned book</h2>
@@ -123,7 +125,7 @@
 <div class="row"><button id="teachScannedBtn" type="button" disabled>Teach from scanned book</button>
 <button id="nextParaBtn" class="btnSecondary" type="button" disabled>Next paragraph</button></div>
 <p id="teachScannedMsg" role="status"></p>
-</section></section>
+</section></div></section>
 <section class="toolbarCard teacherSelects" aria-label="Student and language"><label><span data-i18n="selectStudent">Select student</span><select id="studentSelect"></select></label><label><span data-i18n="language">Language</span><select id="language"><option value="en-US">English</option><option value="ur-PK">اردو</option><option value="pa-PK">پنجابی شاہ مکھی</option></select></label></section>
 <div class="askPanel">
 <label><span data-i18n="parentTeacherSetting">Parent setting: teacher for selected student</span><select id="teacherGenderChange"><option value="" data-i18n="chooseTeacher">Choose teacher</option><option value="male" data-i18n="maleTeacher">Male teacher</option><option value="female" data-i18n="femaleTeacher">Female teacher</option></select></label>
@@ -161,4 +163,4 @@
 <section class="card bottomLogoutCard" id="bottomLogoutSection" aria-label="Account" hidden><button class="logoutBtn bottomLogoutBtn" type="button" data-i18n="logout" hidden>Logout</button></section>
 </main><footer data-i18n="footer">AI Teacher 96 — a free lifetime booster. An adult signs in first; children learn safely, education only.</footer>
 <nav class="bottomNav" aria-label="Pages"><a href="index.html" aria-current="page" class="active" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><button class="logoutBtn bottomNavLogout" type="button" data-i18n="logout" hidden>Logout</button></nav>
-<script defer src="subjects.js?v=71"></script><script defer src="rag.js?v=71"></script><script defer src="source-line.js?v=71"></script><script defer src="books.js?v=71"></script><script defer src="parent-scan.js?v=71"></script><script defer src="parent-key.js?v=71"></script><script defer src="parent-drive.js?v=71"></script><script defer src="app.js?v=71"></script></body></html>
+<script defer src="subjects.js?v=72"></script><script defer src="rag.js?v=72"></script><script defer src="source-line.js?v=72"></script><script defer src="books.js?v=72"></script><script defer src="parent-scan.js?v=72"></script><script defer src="parent-key.js?v=72"></script><script defer src="parent-drive.js?v=72"></script><script defer src="app.js?v=72"></script></body></html>

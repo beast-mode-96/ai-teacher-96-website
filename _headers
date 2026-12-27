@@ -1,6 +1,6 @@
 /*
   Strict-Transport-Security: max-age=31536000; includeSubDomains
-  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://msr4096.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
+  Content-Security-Policy: default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://msr4096.com; worker-src 'self'; frame-src https://pectaa.edu.pk https://pctb.punjab.gov.pk https://www.nbf.org.pk https://ebooks.stbb.edu.pk https://drive.google.com https://fdslive.oup.com https://www.thecorestandards.org https://apcentral.collegeboard.org https://ibo.org https://www.ibo.org https://xmltwo.ibo.org https://www.cambridgeinternational.org https://assets.cambridge.org https://qualifications.pearson.com https://assets.publishing.service.gov.uk https://paramountbooks.com.pk https://cantabpublisher.com; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'
   X-Content-Type-Options: nosniff
   Referrer-Policy: no-referrer
   X-Frame-Options: DENY

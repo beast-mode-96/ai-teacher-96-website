@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=71"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=72"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1778,7 +1778,8 @@ function initBookPage() {
   const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
     if (!s) return;
     if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
-    if ($("bookPageFrame")) $("bookPageFrame").src = s.url;
+    if ($("bookPageFrame")) $("bookPageFrame").src =
+      s.url.replace(/^(https:\/\/drive\.google\.com\/file\/d\/[\w-]+)\/view.*$/, "$1/preview");
     const a = $("bookPageLink"); if (a) a.href = s.url; };
   sel.addEventListener("change", show); show();
 }

@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=71/, page);
+    assert.match(html, /books\.js\?v=72/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -72,19 +72,37 @@ test("teacher design: spoken words below stage, full book page below", () => {
   assert.match(app, /setSpokenWords\(text\)/);
   assert.match(app, /initBookPage/);
 });
-test("library side by side: official beside parent scanned, phone stacked", () => {
+test("library side by side: official beside parent scanned, phone too", () => {
   const lib = fs.readFileSync(path.join(root, "library.html"), "utf8");
   const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=71/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=72/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
-  assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:1fr;/, "phone stacked");
-  assert.match(theme, /@media\(min-width:700px\)\{\.librarySideBySide\{grid-template-columns:1fr 1fr/, "tablet/laptop/PC side by side");
+  assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:1fr 1fr;/, "side by side phone too");
+  assert.match(theme, /\.bookSideBySide/, "teacher book beside parent scan");
   assert.match(app, /function renderParentScannedLibrary/);
   assert.match(app, /parent-provided, not verified/);
   assert.match(app, /renderParentScannedLibrary\(\); \} initBookPage/);
+});
+
+test("book page shows: CSP frame-src, Drive preview, big open button, readable source line", () => {
+  const headers = fs.readFileSync(path.join(root, "_headers"), "utf8");
+  const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  for (const h of ["drive.google.com","ebooks.stbb.edu.pk","cantabpublisher.com","paramountbooks.com.pk","pctb.punjab.gov.pk"]) {
+    assert.match(headers, new RegExp("frame-src[^;]*" + h.replace(/\./g, "\\.")), "_headers frame-src " + h);
+    assert.ok(idx.includes(h), "index CSP " + h);
+  }
+  assert.match(app, /drive\\.google\\.com/, "drive preview transform");
+  assert.match(app, /\/preview/, "frame uses Drive preview, open button keeps original");
+  assert.match(idx, /id="bookPageLink" class="bookOpenBtn"/, "big clear open button");
+  assert.ok(idx.indexOf('id="bookPageLink"') < idx.indexOf('id="bookPageFrame"'), "open button above frame");
+  assert.match(theme, /\.bookPage \.sourceLine[^}]*color:#172554/, "source line dark readable");
+  assert.match(theme, /\.libraryColumn \.lessonCard p\{color:#fff\}/, "library text not faded");
+  assert.ok(idx.indexOf('class="librarySideBySide bookSideBySide"') < idx.indexOf('aria-label="Parent scanned book page"'));
 });
