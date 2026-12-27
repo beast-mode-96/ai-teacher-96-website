@@ -68,6 +68,25 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
     // Only our own learning pages; never an outside address.
     return PROTECTED_PAGES.indexOf(next) !== -1 ? next : "index.html";
   }
+  /* 96 sign-in (device + fingerprint) only works on our own address:
+     the fingerprint is registered for msr4096.com, so a browser
+     refuses it on any other site name (Sultan report 2026-12-27,
+     github.io address). The old address therefore sends every page
+     to teacher.msr4096.com, keeping only a safe ?next= page. */
+  function canonicalRedirect(hostname, pathname, search) {
+    if (String(hostname || "") !== "beast-mode-96.github.io") return null;
+    var path = String(pathname || "");
+    if (path.indexOf("/ai-teacher-96-website") !== 0) return null;
+    var page = path.split("/").pop() || "welcome.html";
+    if (PUBLIC_PAGES.concat(LEGACY_PAGES, PROTECTED_PAGES).indexOf(page) === -1)
+      page = "welcome.html";
+    var next = null;
+    try { next = new root.URLSearchParams(search || "").get("next"); }
+    catch (e) { next = null; }
+    var keep = PROTECTED_PAGES.indexOf(next) !== -1
+      ? "?next=" + encodeURIComponent(next) : "";
+    return "https://teacher.msr4096.com/" + page + keep;
+  }
   function csprng(bytes) {
     if (!root.crypto || !root.crypto.getRandomValues) throw new Error("secure-random-unavailable");
     var buf = new Uint8Array(bytes); root.crypto.getRandomValues(buf); return buf;
@@ -228,6 +247,7 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
     publicPages: PUBLIC_PAGES, legacyPages: LEGACY_PAGES, protectedPages: PROTECTED_PAGES,
     getAccount: getAccount, getSession: getSession, isLoggedIn: isLoggedIn,
     currentPage: currentPage, pageAccess: pageAccess, safeNext: safeNext,
+    canonicalRedirect: canonicalRedirect,
     validateSignup: validateSignup, signup: signup, login: login, signIn96: signIn96,
     logout: logout, deleteAccount: deleteAccount, currentAccount: currentAccount,
     makePhrase: makePhrase, touchSession: touchSession, lockSession: lockSession, encryptText: encryptText, decryptText: decryptText,
@@ -251,6 +271,9 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
       root.document.addEventListener(ev, touchSession, { passive: true }); });
   }
   if (root.location && typeof root.location.replace === "function") {
+    var canonical = canonicalRedirect(root.location.hostname,
+      root.location.pathname, root.location.search);
+    if (canonical) { root.location.replace(canonical); return; }
     var asked = null;
     try { asked = new root.URLSearchParams(root.location.search || "").get("next"); }
     catch (e) { asked = null; }

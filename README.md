@@ -21,6 +21,9 @@ AI teaching engine, verified curriculum, student voice recognition
 and parent-phone pairing are not built yet.
 
 ## Pages
+- Live address: https://teacher.msr4096.com/welcome.html
+  (96 fingerprint sign-in only works on our own msr4096.com
+  address; the old github.io address sends parents here).
 - `welcome.html` is the only public page. `index.html` Teacher,
   `parent.html` Parent setup, `lessons.html` Student lessons,
   `scan.html` Scan books, `tests.html` Tests & recap and

@@ -97,7 +97,7 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
-  assert.match(app,/audio-ur\.js\?v=49/);
+  assert.match(app,/audio-ur\.js\?v=50/);
   assert.equal((app.match(/bigListen:/g)||[]).length,3);
   const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
   const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
@@ -110,20 +110,20 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.equal(Object.keys(data).filter(k=>k.startsWith("phrase-")).length,9);
   assert.equal(Object.keys(data).length,53); });
 
-test("SEO + cache v49 + PWA shell complete on all 9 pages",()=>{
+test("SEO + cache v50 + PWA shell complete on all 9 pages",()=>{
   for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
     assert.match(html,/rel="canonical"/,pg+" canonical");
     assert.match(html,/property="og:title"/,pg+" og");
     assert.match(html,/name="twitter:card"/,pg+" twitter");
-    assert.match(html,/theme\.css\?v=49/,pg+" theme v49");
-    assert.doesNotMatch(html,/\?v=(?!49\b)\d+/,pg+" stale cache version");
+    assert.match(html,/theme\.css\?v=50/,pg+" theme v50");
+    assert.doesNotMatch(html,/\?v=(?!50\b)\d+/,pg+" stale cache version");
     assert.doesNotMatch(html,/<style|\sstyle=/,pg+" one theme.css only");
     if(pg==="welcome.html") assert.match(html,/name="robots" content="index,follow"/,pg+" only public page indexed");
     else assert.match(html,/name="robots" content="noindex/,pg+" noindex inside login");
   }
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/ai-teacher96-v49/);
-  for(const f of ["rag.js?v=49","subjects.js?v=49","msr96.js?v=49","app.js?v=49","theme.css?v=49"])
+  assert.match(sw,/ai-teacher96-v50/);
+  for(const f of ["rag.js?v=50","subjects.js?v=50","msr96.js?v=50","app.js?v=50","theme.css?v=50"])
     assert.ok(sw.includes('"'+f+'"'),"sw caches "+f);
   assert.ok(fs.existsSync(path.join(root,"robots.txt")),"robots.txt");
   assert.ok(fs.existsSync(path.join(root,"sitemap.xml")),"sitemap.xml");
@@ -206,4 +206,25 @@ test("adult login mandatory: only welcome public, everything inside after login"
   const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
   assert.match(sitemap,/welcome\.html/);
   assert.doesNotMatch(sitemap,/(?:index|parent|lessons|scan|tests|library|login|signup)\.html/,"sitemap welcome only");
+});
+
+test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
+  const auth=require(path.join(root,"auth.js"));
+  assert.equal(auth.canonicalRedirect("beast-mode-96.github.io","/ai-teacher-96-website/welcome.html",""),
+    "https://teacher.msr4096.com/welcome.html");
+  assert.equal(auth.canonicalRedirect("beast-mode-96.github.io","/ai-teacher-96-website/lessons.html",""),
+    "https://teacher.msr4096.com/lessons.html");
+  assert.equal(auth.canonicalRedirect("beast-mode-96.github.io","/ai-teacher-96-website/welcome.html","?next=lessons.html"),
+    "https://teacher.msr4096.com/welcome.html?next=lessons.html");
+  assert.equal(auth.canonicalRedirect("beast-mode-96.github.io","/ai-teacher-96-website/welcome.html","?next=https://example.com"),
+    "https://teacher.msr4096.com/welcome.html");
+  assert.equal(auth.canonicalRedirect("teacher.msr4096.com","/welcome.html",""),null);
+  assert.equal(auth.canonicalRedirect("localhost","/welcome.html",""),null);
+  const welcome=fs.readFileSync(path.join(root,"welcome.html"),"utf8");
+  assert.match(welcome,/canonical" href="https:\/\/teacher\.msr4096\.com\/welcome\.html"/);
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(app,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
+  assert.match(app,/Fingerprint did not confirm/,"clean sign-in failure wording");
+  const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
+  assert.match(sw,/auth96\.js\?v=50/,"sign-in script in offline shell");
 });

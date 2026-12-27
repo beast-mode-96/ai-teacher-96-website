@@ -4396,7 +4396,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=49";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=50";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;
@@ -5355,15 +5355,42 @@ function nextAfterAuth() {
 }
 on("login96Form", "submit", async ev => {
   ev.preventDefault();
+  const btn = $("login96Btn"), msg = $("login96Msg");
+  // Fingerprint sign-in only works on our own address; on any other
+  // address send the parent to the right one instead of failing.
+  if (location.hostname && !/(^|\.)msr4096\.com$/.test(location.hostname)) {
+    msg.textContent = "Opening the right address for 96 sign-in\u2026";
+    location.href = "https://teacher.msr4096.com/welcome.html" +
+      (new URLSearchParams(location.search).get("next")
+        ? "?next=" + encodeURIComponent(
+            window.AT96Auth.safeNext(
+              new URLSearchParams(location.search).get("next")))
+        : "");
+    return;
+  }
+  if (btn) btn.disabled = true;
+  msg.textContent = "Confirm it is you with your fingerprint\u2026";
   try {
     const client = window.Auth96.createClient({ app: "ai-teacher-96",
       username: $("login96Username").value, storage: localStorage });
     const res = await client.signIn();
     const r = window.AT96Auth.signIn96(res.username);
     if (r.ok) location.href = nextAfterAuth();
-    else $("login96Msg").textContent = authStatusText(r.status);
-  } catch (e) { $("login96Msg").textContent =
-    "That did not confirm. Nothing was changed."; }
+    else { msg.textContent = authStatusText(r.status);
+      if (btn) btn.disabled = false; }
+  } catch (e) {
+    if (btn) btn.disabled = false;
+    const code = e && e.code;
+    msg.textContent =
+      code === "bad_username" ? "Check your 96 username and try again." :
+      code === "unreachable" ? "You are offline. Connect and try again." :
+      code === "no_device_confirmation" ?
+        "This phone cannot confirm with fingerprint here. " +
+        "Use the account on this phone below, or create your free 96 account." :
+      code === "confirmation_cancelled" ?
+        "Fingerprint did not confirm. Tap Sign in with 96 and try again." :
+      "That did not confirm. Check your username, then try again.";
+  }
 });
 on("loginForm", "submit", async ev => {
   ev.preventDefault();
