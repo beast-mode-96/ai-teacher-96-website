@@ -925,3 +925,29 @@ body:has(.welcomeMain) footer::before{
   body:has(.welcomeMain) main.welcomeMain{padding-bottom:12px}
   body:has(.welcomeMain) footer{padding-bottom:calc(14px + env(safe-area-inset-bottom))}
 }
+
+/* Sultan 2026-12-27 20:18: footer fit at foot, responsive, no
+   empty space below. Cause: body was not a full-height flex
+   column, so footer stopped after content and empty background
+   showed below it on short screens. Fix: sticky footer on every
+   page and every machine; main grows, footer sits at the foot. */
+html{min-height:100%}
+body{display:flex;flex-direction:column;min-height:100svh;min-height:100dvh}
+.topbar{flex:none}
+main{flex:1 0 auto;width:100%;align-content:start}
+footer{flex:none;width:100%;max-width:none;margin-top:auto;margin-inline:0;
+  padding:16px 16px calc(16px + env(safe-area-inset-bottom))}
+body:has(.welcomeMain) footer{margin-top:auto}
+@media(max-width:899px){
+  body{padding-bottom:0}
+  body:has(.bottomNav) main{padding-bottom:20px}
+  /* Footer box reaches the foot; its lower padding is the clear
+     space the fixed bottom nav floats over, so footer text is
+     never hidden and no empty background shows below the footer. */
+  body:has(.bottomNav) footer{
+    padding-bottom:calc(150px + env(safe-area-inset-bottom))}
+}
+@media(min-width:900px){
+  body{padding-bottom:0}
+  footer{padding-bottom:calc(20px + env(safe-area-inset-bottom))}
+}
