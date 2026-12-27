@@ -767,3 +767,43 @@ footer{color:#e6f6ff}
   .bottomNav a{min-height:52px}
   .bottomNav .bottomNavLogout{min-height:46px;margin-top:4px}
 }
+
+/* Deep/Google pass 2026-12-27: 3-word labels, one action screen,
+   big buttons, lightweight, security invisible, RTL logical
+   properties with dir/lang set by app. */
+:where(button,input,select,textarea){min-block-size:56px}
+:where(.splitBar button,.bookOpenBtn,.verifiedBtn){min-block-size:56px}
+.bookSelectRow select{block-size:56px}
+.bookSelectRow .verifiedBtn{block-size:56px}
+.bigListenBtn{min-block-size:84px;font-size:1.6rem}
+.askPanel{border:3px solid #ffd93b;padding-inline:1rem}
+.card,.libraryColumn,.bookPage{padding-inline:1rem}
+label>span{text-align:start}
+.bottomNav{inset-inline:0}
+.spokenCaption{margin-inline:auto}
+
+/* Website builder rules 2026-12-27: 4/8 spacing scale, alignment,
+   mobile first, 44px+ touch buttons, typography, contrast,
+   hierarchy. One theme, logical properties for RTL. */
+:root{--s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;
+  --touch-min:48px}
+main{gap:var(--s4);padding-inline:var(--s4)}
+.card{padding:var(--s4)}
+.card>h1{font-size:1.75rem;line-height:1.2;letter-spacing:0}
+.card>h2{font-size:1.375rem;line-height:1.25}
+.card h3{font-size:1.125rem;line-height:1.3}
+body{font-size:16px}
+p,label,button,input,select{line-height:1.45}
+:where(button,a,input,select,textarea){min-block-size:var(--touch-min)}
+.bottomNav a{min-block-size:52px}
+.row{gap:var(--s2)}
+.splitBar{gap:var(--s2);margin-block:var(--s2)}
+.librarySideBySide{gap:var(--s1)}
+.bookSelectRow{gap:var(--s2)}
+.verifiedBox{padding:var(--s2)}
+.spokenCaption{padding:var(--s3);margin-block-start:var(--s3)}
+.spokenCaption p{font-size:1.25rem}
+label>span{margin-block-end:var(--s1);font-weight:800}
+@media(min-width:700px){main{gap:var(--s5);padding-inline:var(--s5)}
+  .card{padding:var(--s5)}}
+@media(min-width:900px){.card>h1{font-size:2rem}}

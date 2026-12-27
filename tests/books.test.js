@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=87/, page);
+    assert.match(html, /books\.js\?v=88/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -68,7 +68,7 @@ test("teacher design: spoken words below stage, full book page below", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.ok(html.indexOf('class="lessonStage"') < html.indexOf('id="spokenWords"'));
   assert.ok(html.indexOf('id="spokenWords"') < html.indexOf('id="bookPageFrame"'));
-  assert.match(html, /Words will show here/);
+  assert.match(html, /Words appear here/);
   assert.match(app, /setSpokenWords\(text\)/);
   assert.match(app, /initBookPage/);
 });
@@ -79,8 +79,8 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=87/, "parent scan source line on library");
-  assert.match(lib, /Parent books · Not verified/);
+  assert.match(lib, /parent-scan\.js\?v=88/, "parent scan source line on library");
+  assert.match(lib, /Not verified/);
   assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
   assert.match(theme, /\.bookSideBySide/, "teacher book beside parent scan");
@@ -178,7 +178,7 @@ test("Verified button beside book selection, details below on tap, no Book page 
     "caption auto scrolls when teacher speaks");
   assert.match(app, /querySelector\("\.teachCurrentPara"\)[\s\S]*autoScrollTo\(current, box\)/,
     "highlighted paragraph auto scrolls in parent panel");
-  assert.match(app, /Preview blocked here\. Tap Open this book\./,
+  assert.match(app, /Tap Open book\./,
     "official frame limit honest");
   assert.match(theme, /\.teachCurrentPara\{background:#fde68a;outline:3px solid #f59e0b/,
     "current paragraph highlighted");
@@ -243,7 +243,7 @@ test("books list class wise: ECCE, Class 1-12, not stated, dropdown groups, filt
   assert.match(app, /AT96_BOOKS\.classKey\(s\) === cls/, "class filter incl ECCE and not stated");
   assert.match(app, /classGroupHead/, "library list group heading per class");
   assert.match(lib, /All classes/);
-  assert.match(lib, /Class wise\. Verified lessons: 0\./);
+  assert.match(lib, /Verified lessons: 0/);
   assert.match(theme, /\.classGroupHead\{[^}]*background:#fde68a;color:#172554/);
 });
 
@@ -300,7 +300,7 @@ test("Urdu RTL fix + short labels only (Sultan screenshot 2026-12-27)", () => {
   // Caption in chosen language, short.
   assert.match(app, /الفاظ یہاں آئیں گے/);
   // Non-embeddable official pages: no blank frame icon.
-  assert.match(app, /Preview blocked here\. Tap Open this book\./);
+  assert.match(app, /Tap Open book\./);
   assert.match(app, /drive\[0\] \+ "\/preview"/);
   // No fazool long wording on any page.
   for (const pg of ["index.html","parent.html","lessons.html","scan.html",

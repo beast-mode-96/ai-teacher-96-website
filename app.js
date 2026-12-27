@@ -17,38 +17,38 @@ function localRecognizer() {
 const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
 const I18N = {
-  "en-US": { dir: "ltr", free: "Free for every child", teacherPage:"Teacher", lessons:"Student lessons", lessonsNote:"Choose a topic.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"Choose a page.", login:"Sign in", authFirstTitle:"Adult login", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"Adult signs in first.", signupNote:"Free. No ads. Data stays on this phone.", loginFirstNote:"Adult signs in first.", welcome:"Welcome", gateTitle:"Safe teacher", gateNote:"English, Urdu, Punjabi Shahmukhi.", trustVoice:"Voice stays on this phone", trustSyllabus:"Answer from syllabus", trustSafe:"Education only", localAccount:"Account on this phone?", authFillAll:"Fill all fields.", authUsernameInvalid:"Username: 3-30 characters.", authPasswordShort:"Password: 8+ characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"Username exists. Login.", authAccountExists:"Account exists. Login.", authWrongLogin:"Wrong username or password.", authStorageFailed:"Could not save account.", parentSetup: "Parent setup",
-    parentNote: "Parents only. Data stays on this phone.", parentTrustTitle: "For parents", parentTrust: "Free. No ads. Nickname only. Data stays on this phone.",
+  "en-US": { dir: "ltr", free: "Free for children", teacherPage:"Teacher", lessons:"Lessons", lessonsNote:"Choose a topic.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests", libraryPage:"Library", choosePage:"Choose a page", pageNote:"Choose a page.", login:"Sign in", authFirstTitle:"Adult login", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"Adult login first", signupNote:"Free. No ads. Data stays here", loginFirstNote:"Adult login first", welcome:"Welcome", gateTitle:"Safe teacher", gateNote:"3 languages", trustVoice:"Voice stays on this phone", trustSyllabus:"Answer from syllabus", trustSafe:"Education only", localAccount:"Account on this phone?", authFillAll:"Fill all fields.", authUsernameInvalid:"Username: 3-30 characters.", authPasswordShort:"Password: 8+ characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"Username exists. Login.", authAccountExists:"Account exists. Login.", authWrongLogin:"Wrong username or password.", authStorageFailed:"Could not save account.", parentSetup: "Parent",
+    parentNote: "Data stays here", parentTrustTitle: "For parents", parentTrust: "Free. No ads.",
     childNickname: "Child nickname", ageBand: "Age band", parentConsent: "I am the parent/guardian. I allow this profile.", consentRequired: "Tick consent first.", className: "Class", childGender: "Child gender",
-    male: "Male", female: "Female", subjects: "Subjects", chooseGroup: "Choose your group", boardWord: "Board", activityWord: "Try this activity", routineTitle: "72-Day Mind Routine", routineNote: "72 days. 5 days a week. Recall first.", routineDay: "Day", routineProgress: "Progress", routineDone: "Mark day done", routineRevision: "Recall first, then check", routineMinutes: "minutes", routineAgeNote: "Younger children say or draw; older children write and explain.", monthlyTitle: "Monthly progress check", monthlyNote: "Parent only. Progress check, not diagnosis.", monthlyConsent: "I agree to save this check.", monthlyMemory: "Remembering earlier days", monthlyUnderstanding: "Explaining in own words", monthlyConfidence: "Trying new activities", monthlyEase: "With ease", monthlyHint: "With a hint", monthlyPractice: "Needs more practice", monthlySave: "Save + next plan", monthlyPlan: "Next month plan sheet", monthlyFocus: "Gentle focus", monthlyContinue: "5 days a week. Recall first.", monthlyNeedConsent: "Please tick parent consent first.", allBoards: "All boards", subjectWord: "Subject", boardVerify: "verify with board", catalogNote: "class-subject entries", boardNote: "Verify with your board.", comingSoon: "Lessons coming soon", lessonsWord: "lessons", classWord: "Class", maths: "Maths", science: "Science",
+    male: "Male", female: "Female", subjects: "Subjects", chooseGroup: "Choose your group", boardWord: "Board", activityWord: "Try this activity", routineTitle: "72-Day Mind Routine", routineNote: "72-day routine", routineDay: "Day", routineProgress: "Progress", routineDone: "Mark day done", routineRevision: "Recall first, then check", routineMinutes: "minutes", routineAgeNote: "Younger children say or draw; older children write and explain.", monthlyTitle: "Monthly progress check", monthlyNote: "Parent only. Progress check, not diagnosis.", monthlyConsent: "I agree to save this check.", monthlyMemory: "Remembering earlier days", monthlyUnderstanding: "Explaining in own words", monthlyConfidence: "Trying new activities", monthlyEase: "With ease", monthlyHint: "With a hint", monthlyPractice: "Needs more practice", monthlySave: "Save + next plan", monthlyPlan: "Next month plan sheet", monthlyFocus: "Gentle focus", monthlyContinue: "5 days a week. Recall first.", monthlyNeedConsent: "Please tick parent consent first.", allBoards: "All boards", subjectWord: "Subject", boardVerify: "verify with board", catalogNote: "class-subject entries", boardNote: "Verify with your board.", comingSoon: "Lessons coming soon", lessonsWord: "lessons", classWord: "Class", maths: "Maths", science: "Science",
     english: "English", urdu: "Urdu", computer: "Computer", social: "Social Studies", islamiat: "Islamiat", addChild: "Add child", student: "Student",
     selectStudent: "Select student", language: "Language", ask: "Ask the teacher",
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
-    clearBoard: "Clear whiteboard", scan: "Scan to learn",
-    scanNote: "Scan saved as WebP.", scanClass:"Class",scanSubject:"Subject",scanChapter:"Chapter",scanPage:"Page",scanText:"Extracted text",
-    scanMode:"Storage mode", modeTextFirst:"Text first", modeTextOnly:"Text only", modeWebpAll:"WebP every page", scanDiagram:"Diagram page", neededChapters:"Needed chapters", planClasses:"Children / different classes", planBooks:"Books per class", planPages:"Pages per book", perClassWord:"per class", textSaved:"Text saved.", textNeeded:"Type the page text, or tick diagram.", archivePrompt:"Archive or delete this book?", chapterSkipped:"Chapter not in needed list, page skipped.", scanBookTitle:"Book title", batchPages:"Pages to scan", estimateBtn:"Estimate size", storageMeter:"Book storage", deleteBook:"Delete book", pagesWord:"pages", totalWord:"Total library", childWord:"Selected child", limitWord:"limit", storageWarn:"Storage near limit.", storageBlocked:"Storage full. Delete a book.", duplicatePage:"Page already saved.", labelsRequired:"Write class, subject, page.", estimateText:"Estimate", perPageWord:"per page", maxWord:"maximum", remainingWord:"remaining", noBooks:"No scanned books yet.", bookDeleted:"Book deleted. Space freed", sharedNote:"Data stays on this phone.", pageTooBig:"Page too big. Not saved.", scanHelp:"Scan help", scanHelpNote:"Camera, gallery, read aloud, or type.", guideCamera:"Guide camera", hearGuide:"Hear scan help", galleryPhoto:"Gallery photo", readAloud:"Read page aloud", typeText:"Type page text", schoolLibrary:"School library", schoolLibraryNote:"School library: not connected yet.", autoCapture:"Auto capture when page is steady", capturePage:"Capture page", stopCamera:"Stop camera", enhanceNote:"Clean photo", cameraReady:"Page in box. Hold still.", cameraFail:"Camera failed. Use gallery or type.", captured:"Captured. Saving.", guideSpoken:"Page flat, good light, hold still.", readAloudDone:"Written. Check it.", schoolLibraryPending:"School library: not connected yet.", 
+    clearBoard: "Clear whiteboard", scan: "Scan",
+    scanNote: "Saved as WebP", scanClass:"Class",scanSubject:"Subject",scanChapter:"Chapter",scanPage:"Page",scanText:"Extracted text",
+    scanMode:"Storage mode", modeTextFirst:"Text first", modeTextOnly:"Text only", modeWebpAll:"WebP every page", scanDiagram:"Diagram page", neededChapters:"Needed chapters", planClasses:"Classes", planBooks:"Books per class", planPages:"Pages per book", perClassWord:"per class", textSaved:"Text saved.", textNeeded:"Type the page text, or tick diagram.", archivePrompt:"Archive or delete this book?", chapterSkipped:"Chapter not in needed list, page skipped.", scanBookTitle:"Book title", batchPages:"Pages to scan", estimateBtn:"Estimate size", storageMeter:"Book storage", deleteBook:"Delete book", pagesWord:"pages", totalWord:"Total library", childWord:"Selected child", limitWord:"limit", storageWarn:"Storage near limit.", storageBlocked:"Storage full. Delete a book.", duplicatePage:"Page already saved.", labelsRequired:"Write class, subject, page.", estimateText:"Estimate", perPageWord:"per page", maxWord:"maximum", remainingWord:"remaining", noBooks:"No scanned books yet.", bookDeleted:"Book deleted. Space freed", sharedNote:"Data stays here", pageTooBig:"Page too big. Not saved.", scanHelp:"Scan help", scanHelpNote:"Camera / gallery / type", guideCamera:"Guide camera", hearGuide:"Hear scan help", galleryPhoto:"Gallery photo", readAloud:"Read page aloud", typeText:"Type page text", schoolLibrary:"School library", schoolLibraryNote:"School library pending", autoCapture:"Auto capture", capturePage:"Capture page", stopCamera:"Stop camera", enhanceNote:"Clean photo", cameraReady:"Page in box. Hold still.", cameraFail:"Camera failed. Use gallery or type.", captured:"Captured. Saving.", guideSpoken:"Page flat, good light, hold still.", readAloudDone:"Written. Check it.", schoolLibraryPending:"School library pending", 
     pageImage: "Page image", installApp: "Install app",
     installIos: "On iPhone Safari: tap Share, then Add to Home Screen.",
     installDesktop: "Browser menu → Install app.",
-    installed: "App installed.", weeklyRecap: "Weekly recap & tests",
-    recapNote: "Parent must be present.",
+    installed: "App installed.", weeklyRecap: "Weekly tests",
+    recapNote: "Parent present",
     showRecap: "Show weekly recap", parentTest: "Parent weekly test", evalTest: "2-week evaluation test",
     topicsLearned: "Topics learned this week", weakAreas: "Weak / not covered yet", nextStep: "Next", lessonsWeek: "Lessons this week",
     noRecap: "No lessons recorded this week yet.", evalDue: "Next evaluation due", submitTest: "Submit test",
     testScore: "Score", parentPassPending: "96 verification pending.",
     testFailed: "Not passed. Try again.",
-    evalSaved: "Saved.", pickStudentFirst: "Select student first.", phraseCheck: "Account phrase", accountPhrase: "Account phrase", phraseOriginal: "Phrase matched.", phraseWrong: "Phrase did not match.", speakPhrase: "Speak phrase", phraseHeard: "Heard", voiceEnrolNote: "Parent only. No audio stored.", enrolVoice: "Repeat phrase", voiceEnrolled: "Voice enrolled.",
-    moreTools:"Library", moreNote:"Reports stay on this device.", showLibrary:"Show library", progressReport:"Progress report", startExam:"Start exam", pairPhone:"Parent-phone pairing code", schoolName:"School name", schoolBook:"School book title", schoolSubmit:"Submit school book", libraryPending:"Pending approval.", pairingNote:"Pairing code: 5 minutes.", voicePhraseOnly:"Phrase matched. No audio stored.", voiceNotEnrolled:"Child voice not enrolled yet.", examNote:"Parent must be present.", reportNote:"Progress report", exportData:"Export data", deleteAccount:"Delete account", dataExported:"Export downloaded. Keep password safe.", accountDeleted:"Account deleted.", footer: "AI Teacher 96 — Education only.",
+    evalSaved: "Saved.", pickStudentFirst: "Select student first.", phraseCheck: "Account phrase", accountPhrase: "Account phrase", phraseOriginal: "Phrase matched.", phraseWrong: "Phrase did not match.", speakPhrase: "Speak phrase", phraseHeard: "Heard", voiceEnrolNote: "No audio stored", enrolVoice: "Repeat phrase", voiceEnrolled: "Voice enrolled.",
+    moreTools:"Library", moreNote:"Reports stay here", showLibrary:"Show library", progressReport:"Progress report", startExam:"Start exam", pairPhone:"Parent-phone pairing code", schoolName:"School name", schoolBook:"School book title", schoolSubmit:"Submit school book", libraryPending:"Pending approval.", pairingNote:"Pairing code: 5 minutes.", voicePhraseOnly:"Phrase matched. No audio stored.", voiceNotEnrolled:"Child voice not enrolled yet.", examNote:"Parent present", reportNote:"Progress report", exportData:"Export data", deleteAccount:"Delete account", dataExported:"Export downloaded. Keep password safe.", accountDeleted:"Account deleted.", footer: "AI Teacher 96 — Education only.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
-    assignedFor: "assigned for", teacherRule: "Male teacher default. Change anytime.", chooseTeacher: "Choose teacher", chooseTeacherRequired: "Male teacher default.",
+    assignedFor: "assigned for", teacherRule: "Male teacher default", chooseTeacher: "Choose teacher", chooseTeacherRequired: "Male teacher default.",
     teacherGender: "Teacher", parentTeacherSetting: "Teacher",
-    teacherChangeNote: "Male teacher default. Change anytime.", teacherChanged: "Teacher changed and saved on this device.",
+    teacherChangeNote: "Male teacher default", teacherChanged: "Teacher changed and saved on this device.",
     willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.", teacherTalking: "Teacher is speaking", reactListening: "Teacher is listening", reactThinking: "Teacher is thinking", reactHappy: "Well done!", reactEncourage: "Good try, you can do it", reactGentle: "Almost there, let us fix it together", reactQuestion: "Now you try", reactRest: "Teacher is resting", teacherSilent: "Teacher is silent", talkingFaceNote: "Teacher face",
     required: "Parent, child, class and at least one subject are required.", deleteChild:"Delete selected child", duplicateChild:"This child is already added.", invalidClass:"Class must be 1 to 12.", answerAll:"Answer every question first.", parentPhraseFirst:"Parent: write or speak the account phrase first, then start the test.", fileTooBig:"Photo is too large or not an image. Choose a smaller image.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.", tellParent: "Please tell your parent or a trusted grown-up about this right away.",
     voiceMissing: "Voice not installed. Text shown.", voiceGenderFallback: "No matching voice. Pitch adjusted.",
     listenMissing: "Voice recognition is not available in this browser.", listening: "Listening… speak now.",
-    askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?", notInSyllabus: "This is not in your syllabus yet. Please ask about a lesson from your class.", thinking: "Teacher is thinking...", bigListen: "▶ Listen and learn", micAsk: "🎤 Ask by voice", easyNote: "Press the big button.", urduRecorded: "Urdu recorded voice is playing.",
+    askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?", notInSyllabus: "This is not in your syllabus yet. Please ask about a lesson from your class.", thinking: "Teacher is thinking...", bigListen: "▶ Listen & learn", micAsk: "🎤 Ask aloud", easyNote: "Press big button", urduRecorded: "Urdu recorded voice is playing.",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
   "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے مفت", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"صفحہ منتخب کریں۔", login:"سائن ان", authFirstTitle:"بڑے کا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"پہلے بڑا سائن ان کرے۔", signupNote:"مفت۔ اشتہار نہیں۔ ڈیٹا اسی فون پر۔", loginFirstNote:"پہلے بڑا سائن ان کرے۔", welcome:"خوش آمدید", gateTitle:"محفوظ استاد", gateNote:"انگریزی، اردو، پنجابی شاہ مکھی۔", trustVoice:"آواز اسی فون پر", trustSyllabus:"جواب نصاب سے", trustSafe:"صرف تعلیم", localAccount:"اس فون پر اکاؤنٹ ہے؟", authFillAll:"سب خانے بھریں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف۔", authPasswordShort:"پاس ورڈ: 8+ حروف۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"صارف نام موجود ہے۔ لاگ ان کریں۔", authAccountExists:"اکاؤنٹ موجود ہے۔ لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔", authStorageFailed:"اکاؤنٹ محفوظ نہیں ہوا۔", parentSetup: "والدین کی ترتیب",
@@ -365,7 +365,7 @@ function applyLanguage() {
   const capP = $("spokenWords");
   const cap = lang().startsWith("ur") ? ["استاد","الفاظ یہاں آئیں گے۔"]
     : lang().startsWith("pa") ? ["استاد","لفظ ایتھے آون گے۔"]
-    : ["Teacher","Words will show here."];
+    : ["Teacher","Words appear here"];
   if (capT) capT.textContent = cap[0];
   if (capP && (!capP.dataset.spoken)) capP.textContent = cap[1];
   try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
@@ -461,7 +461,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=87"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=88"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1383,7 +1383,7 @@ on("scanExportBtn", "click", () => {
 });
 on("scanDeleteBtn", "click", () => {
   const msg = $("driveSyncMsg");
-  if (!window.confirm("Delete scanned book from this phone? Parent Google Drive copy stays until parent deletes it there.")) return;
+  if (!window.confirm("Delete book? Parent Google Drive copy stays until parent deletes it there.")) return;
   try { localStorage.removeItem(PREPARED_KEY); } catch (e) {}
   if (msg) msg.textContent = "Deleted from this phone. Parent can delete the Google Drive copy in their own Drive.";
   renderParentScanView();
@@ -1555,7 +1555,7 @@ function applyTeacherSelection(g) {
 on("teacherGender","change", () => applyTeacherSelection($("teacherGender").value));
 on("teacherGenderChange","change", () => applyTeacherSelection($("teacherGenderChange").value));
 
-// Student lessons page is NOT a copy of Teacher (Sultan 2026-12-20):
+// Lessons page is NOT a copy of Teacher (Sultan 2026-12-20):
 // curriculum topics by class/subject, progress, Start lesson opens
 // Teacher page with that topic. Teacher page alone has talking
 // teacher, whiteboard and ask/speak/listen.
@@ -1837,7 +1837,7 @@ function initBookPage() {
   const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
     if (!s) return;
     if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
-    if ($("verifiedMsg")) $("verifiedMsg").textContent = "Official source. Licence: " + s.licence + ". Verified lessons: 0.";
+    if ($("verifiedMsg")) $("verifiedMsg").textContent = "Verified lessons: 0.";
     const frame = $("bookPageFrame");
     if (frame) {
       const drive = s.url.match(/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+/);
@@ -1849,7 +1849,7 @@ function initBookPage() {
       if (embed) { frame.hidden = false; note.hidden = true;
         if (frame.src !== embed) frame.src = embed; }
       else { frame.hidden = true; frame.removeAttribute("src");
-        note.hidden = false; note.textContent = "Preview blocked here. Tap Open this book."; }
+        note.hidden = false; note.textContent = "Tap Open book."; }
     }
     const a = $("bookPageLink"); if (a) a.href = s.url; };
   sel.addEventListener("change", show); show();
@@ -1950,7 +1950,7 @@ function renderParentScannedLibrary() {
   });
   if (!prepared && !scanned.length) {
     const p = document.createElement("p");
-    p.textContent = "No parent book yet.";
+    p.textContent = "No parent book";
     box.appendChild(p);
   }
 }
@@ -2103,7 +2103,7 @@ function nextAfterAuth() {
   const next = new URLSearchParams(location.search).get("next");
   return window.AT96Auth ? window.AT96Auth.safeNext(next) : "index.html";
 }
-// Sign in with 96 handler lives in welcome-signin.js (own small
+// 96 sign in handler lives in welcome-signin.js (own small
 // script, loaded before app.js) so the button always answers.
 on("loginForm", "submit", async ev => {
   ev.preventDefault();
@@ -2129,7 +2129,7 @@ try {
   if (savedLang && I18N[savedLang] && $("language")) $("language").value = savedLang;
 } catch (e) {}
 applyLanguage();
-// Start lesson from Student lessons opens Teacher with topic ready.
+// Start lesson from Lessons opens Teacher with topic ready.
 try { const pending = localStorage.getItem("aiTeacher96.pendingLesson.v1");
   if (pending && $("question") && $("answerBtn")) {
     localStorage.removeItem("aiTeacher96.pendingLesson.v1");

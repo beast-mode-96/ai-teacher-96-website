@@ -87,7 +87,7 @@ test("one login, Drive mandatory, key/backup/custodian sealed", () => {
   assert.match(drv, /encryptJson/);
   assert.match(drv, /decryptJson/);
   const scanHtml = fs.readFileSync(path.join(root, "scan.html"), "utf8");
-  assert.match(scanHtml, /One login\. Drive link required\./);
+  assert.match(scanHtml, /One login only/);
   assert.match(scanHtml, /keyImportInput/);
 });
 
@@ -101,6 +101,6 @@ test("recovery same email key, Simple pattern, fingerprint", () => {
   assert.match(drv, /email-mismatch/);
   assert.match(drv, /userinfo\.email/);
   const scanHtml = fs.readFileSync(path.join(root, "scan.html"), "utf8");
-  assert.match(scanHtml, /Recovery — same email/);
+  assert.match(scanHtml, /Same Gmail recovery/);
   assert.match(scanHtml, /recoveryEmail/);
 });
