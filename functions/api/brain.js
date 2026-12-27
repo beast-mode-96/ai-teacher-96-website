@@ -137,7 +137,7 @@ export async function onRequestPost(context) {
   try {
     const result = await env.AI.run(MODEL, {
       messages: prepare ? buildPrepareMessages(body) : buildMessages(body),
-      max_tokens: prepare ? 160 : 220,
+      max_tokens: prepare ? 340 : 220,
       temperature: 0.2,
       reasoning_effort: "low",
     });

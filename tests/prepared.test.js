@@ -78,7 +78,7 @@ test("Qwen prepare mode: chunk only, safety, English notes, capped", async () =>
   const data = await res.json();
   assert.match(data.note, /fractions/);
   assert.equal(data.source, "syllabus-prepare");
-  assert.equal(seen.input.max_tokens, 160);
+  assert.equal(seen.input.max_tokens, 340);
 });
 
 test("3D Zara style teacher: parent chooses, no default, lightweight", () => {
