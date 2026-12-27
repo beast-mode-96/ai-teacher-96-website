@@ -96,10 +96,34 @@
   function isFreeOfficial(book) {
     return !!book && book.status !== "unverified" && !!FREE_BOARDS[book.board];
   }
-  function setupBooks(books, classNo) {
+  // Subject from the book title only (no invented subject data).
+  var SUBJECTS = ["English", "Urdu", "Sindhi", "Maths", "Science",
+    "Biology", "Chemistry", "Physics", "Computer", "Islamiyat",
+    "Social Studies", "General Knowledge", "Arabic",
+    "Pakistan Studies", "Other"];
+  function subjectOf(book) {
+    var t = String((book && book.book) || "").toLowerCase();
+    if (/biology/.test(t)) return "Biology";
+    if (/chemistry/.test(t)) return "Chemistry";
+    if (/physics/.test(t)) return "Physics";
+    if (/computer/.test(t)) return "Computer";
+    if (/pakistan studies/.test(t)) return "Pakistan Studies";
+    if (/social|mashrati|smajhi|samaji/.test(t)) return "Social Studies";
+    if (/general knowledge|g\.k/.test(t)) return "General Knowledge";
+    if (/islamiyat|islamiat|mazhabi|tarjuma|quran|religious/.test(t)) return "Islamiyat";
+    if (/arabic/.test(t)) return "Arabic";
+    if (/math|riazi|riyazi/.test(t)) return "Maths";
+    if (/science/.test(t)) return "Science";
+    if (/english/.test(t)) return "English";
+    if (/sindhi|asaan sindhi|asan sindhi/.test(t)) return "Sindhi";
+    if (/urdu|qaida/.test(t)) return "Urdu";
+    return "Other";
+  }
+  function setupBooks(books, classNo, subject) {
     var cls = Number(classNo);
     return (books || []).filter(function (b) {
-      return isFreeOfficial(b) && Number(b.className) === cls;
+      return isFreeOfficial(b) && Number(b.className) === cls &&
+        (!subject || subjectOf(b) === subject);
     });
   }
   function progress(books, savedIds) {
@@ -112,7 +136,8 @@
   var api = { saveBookFile: saveBookFile, getSaved: getSaved,
     listSaved: listSaved, removeSaved: removeSaved,
     setupBooks: setupBooks, progress: progress, isPdf: isPdf,
-    isFreeOfficial: isFreeOfficial };
+    isFreeOfficial: isFreeOfficial, SUBJECTS: SUBJECTS,
+    subjectOf: subjectOf };
   root.AT96_OFFLINE_BOOKS = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);

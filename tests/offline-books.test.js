@@ -37,9 +37,9 @@ test("offline setup wired: parent, library, teacher, shell, no hosting", () => {
   assert.match(parent, /id="offlineSetupBox"/);
   assert.match(parent, /Offline books/);
   for (const html of [parent, library, index])
-    assert.match(html, /offline-books\.js\?v=96/);
-  assert.match(sw, /ai-teacher96-v96/);
-  assert.match(sw, /offline-books\.js\?v=96/);
+    assert.match(html, /offline-books\.js\?v=97/);
+  assert.match(sw, /ai-teacher96-v97/);
+  assert.match(sw, /offline-books\.js\?v=97/);
   assert.match(app, /function renderOfflineSetup/);
   assert.match(app, /Offline books setup below/);
   assert.match(app, /Save offline/);
@@ -49,4 +49,26 @@ test("offline setup wired: parent, library, teacher, shell, no hosting", () => {
   assert.match(mod, /never host, copy or/);
   assert.doesNotMatch(mod, /fetch\(/);
   assert.match(index, /frame-src blob:/);
+});
+
+test("429 books subject setup + Drive show", () => {
+  const counts = {};
+  for (const b of books.BOOKS) {
+    const sub = offline.subjectOf(b); counts[sub] = (counts[sub] || 0) + 1; }
+  assert.equal(Object.values(counts).reduce((a, c) => a + c, 0), 429);
+  assert.equal(counts.Maths, 43); assert.equal(counts.English, 41);
+  assert.equal(offline.setupBooks(books.BOOKS, 5, "Maths").length, 3);
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const parent = fs.readFileSync(path.join(root, "parent.html"), "utf8");
+  const library = fs.readFileSync(path.join(root, "library.html"), "utf8");
+  const drive = fs.readFileSync(path.join(root, "parent-drive.js"), "utf8");
+  assert.match(parent, /id="offlineSubject"/);
+  assert.match(parent, /Connect Google Drive/);
+  assert.match(parent, /id="driveBooksBox"/);
+  assert.match(library, /id="librarySubject"/);
+  assert.match(app, /Save to Drive/);
+  assert.match(app, /connectDriveBooks/);
+  assert.match(drive, /uploadBookFile/);
+  assert.match(drive, /listBookFiles/);
+  assert.match(drive, /Offline books/);
 });

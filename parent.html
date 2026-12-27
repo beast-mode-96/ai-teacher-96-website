@@ -1,6 +1,6 @@
 <!doctype html>
 <html lang="en" dir="ltr"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://msr4096.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.google.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self' https://msr4096.com https://www.googleapis.com https://accounts.google.com; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Teacher 96 — Parent</title>
@@ -22,9 +22,9 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=96">
+<link rel="stylesheet" href="theme.css?v=97">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="auth.js?v=96"></script></head>
+<script src="auth.js?v=97"></script></head>
 <body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free for children</small></span></a><span class="freeBadge" data-i18n="free">Free for children</span></header>
 <main>
 <section class="card authBar" id="authBar" aria-label="Account"></section>
@@ -60,8 +60,12 @@
 <div class="row"><button id="exportDataBtn" class="btnSecondary" type="button" data-i18n="exportData">Export data</button><button id="deleteAccountBtn" class="btnSecondary" type="button" data-i18n="deleteAccount">Delete account</button></div><div class="row"><button id="addFingerprintBtn" class="btnSecondary" type="button">Add fingerprint (96)</button></div><div class="row"><button id="deleteChildBtn" class="btnSecondary" type="button" data-i18n="deleteChild">Delete selected child</button><button id="enrolVoiceBtn" class="btnSecondary" type="button" data-i18n="enrolVoice">Repeat phrase</button></div></section>
 <section class="card offlineSetup" id="offlineSetup" aria-label="Offline books"><h2>Offline books</h2>
 <p id="offlineSetupMsg" role="status">Add student first.</p>
+<div class="row"><label>Subject <select id="offlineSubject"><option value="">All subjects</option></select></label>
+<button id="driveConnectBtn" type="button">Connect Google Drive</button></div>
+<p id="driveBooksMsg" role="status"></p>
+<div id="driveBooksBox" aria-live="polite"></div>
 <div id="offlineSetupBox" aria-live="polite"></div></section>
 <section class="card bottomLogoutCard" id="bottomLogoutSection" aria-label="Account" hidden><button class="logoutBtn bottomLogoutBtn" type="button" data-i18n="logout" hidden>Logout</button></section>
 </main><footer data-i18n="footer">AI Teacher 96 — Education only.</footer>
 <nav class="bottomNav" aria-label="Pages"><a href="index.html" data-i18n="teacherPage">Teacher</a><a href="parent.html" aria-current="page" class="active" data-i18n="parentSetup">Parent</a><a href="lessons.html" data-i18n="lessons">Lessons</a><a href="scan.html" data-i18n="scan">Scan</a><a href="tests.html" data-i18n="testsPage">Tests</a><a href="library.html" data-i18n="libraryPage">Library</a><button class="logoutBtn bottomNavLogout" type="button" data-i18n="logout" hidden>Logout</button></nav>
-<script defer src="msr96.js?v=96"></script><script defer src="subjects.js?v=96"></script><script defer src="rag.js?v=96"></script><script defer src="source-line.js?v=96"></script><script defer src="books.js?v=96"></script><script defer src="offline-books.js?v=96"></script><script defer src="app.js?v=96"></script></body></html>
+<script defer src="msr96.js?v=97"></script><script defer src="subjects.js?v=97"></script><script defer src="rag.js?v=97"></script><script defer src="source-line.js?v=97"></script><script defer src="books.js?v=97"></script><script defer src="https://accounts.google.com/gsi/client"></script><script defer src="parent-key.js?v=97"></script><script defer src="parent-drive.js?v=97"></script><script defer src="offline-books.js?v=97"></script><script defer src="app.js?v=97"></script></body></html>

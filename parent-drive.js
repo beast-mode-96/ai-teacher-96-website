@@ -198,9 +198,52 @@
       }).catch(function (e) { return { ok: false,
         message: "Recovery failed (" + e.message + ")." }; });
   }
+  // Offline book PDF copy in parent own Drive: AI Teacher 96 /
+  // Offline books / Class N. Parent file only, never our server.
+  function uploadBookFile(book, blob) {
+    if (!CONFIG.clientId) return Promise.resolve({ ok: false,
+      status: "setup-needed",
+      message: "Google Drive setup needed first. Saved offline on this device." });
+    if (!token) return Promise.resolve({ ok: false, status: "not-connected",
+      message: "Connect Google Drive first. Saved offline on this device." });
+    var cls = "Class " + (book && book.className != null ? book.className : "");
+    var path = ["AI Teacher 96", "Offline books", cls];
+    var chain = Promise.resolve("");
+    path.forEach(function (name) {
+      chain = chain.then(function (parentId) {
+        return findOrCreateFolder(name, parentId); });
+    });
+    return chain.then(function (folderId) {
+      var boundary = "at96book" + Date.now();
+      var head = "--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
+        JSON.stringify({ name: (book.book || "Book") + ".pdf",
+          parents: [folderId] }) + "\r\n--" + boundary +
+        "\r\nContent-Type: application/pdf\r\n\r\n";
+      var body = new Blob([head, blob, "\r\n--" + boundary + "--"],
+        { type: "multipart/related; boundary=" + boundary });
+      return api("upload/drive/v3/files?uploadType=multipart",
+        { method: "POST", body: body });
+    }).then(function (f) { return { ok: true, status: "synced",
+      fileId: f.id, message: "Saved in parent Google Drive: " +
+        path.join(" / ") }; })
+      .catch(function (e) { return { ok: false, status: "sync-failed",
+        message: "Google Drive save failed (" + e.message +
+          "). Saved offline on this device." }; });
+  }
+  function listBookFiles() {
+    if (!token) return Promise.resolve({ ok: false, status: "not-connected",
+      message: "Connect Google Drive to show Drive books.", files: [] });
+    var q = "mimeType='application/pdf' and trashed=false";
+    return api("drive/v3/files?q=" + encodeURIComponent(q) +
+      "&orderBy=modifiedTime desc&pageSize=50&fields=files(id,name,modifiedTime)")
+      .then(function (r) { return { ok: true, files: r.files || [] }; })
+      .catch(function (e) { return { ok: false, status: "list-failed",
+        message: "Drive books could not load (" + e.message + ").", files: [] }; });
+  }
   var apiOut = { CONFIG: CONFIG, folderPath: folderPath, fileName: fileName,
     payload: payload, exportJson: exportJson, connect: connect, sync: sync,
     pullLatest: pullLatest, deviceLimit: "unlimited", isLinked: isLinked, linkedEmail: linkedEmail, uploadCustodianKey: uploadCustodianKey, recoverKeySameEmail: recoverKeySameEmail,
+    uploadBookFile: uploadBookFile, listBookFiles: listBookFiles,
     isConnected: function () { return !!token; } };
   root.AT96_PARENT_DRIVE = apiOut;
   if (typeof module !== "undefined" && module.exports) module.exports = apiOut;

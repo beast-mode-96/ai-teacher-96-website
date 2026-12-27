@@ -1875,7 +1875,20 @@ function offlineControls(book, onSaved) {
     else status.textContent = r.message || "Save failed";
     input.value = "";
   });
-  label.appendChild(input); row.append(dl, label, status); return row;
+  const driveBtn = document.createElement("button");
+  driveBtn.type = "button"; driveBtn.className = "offlineBtn";
+  driveBtn.textContent = "Save to Drive";
+  driveBtn.addEventListener("click", async () => {
+    if (!window.AT96_PARENT_DRIVE) {
+      status.textContent = "Google Drive setup needed first."; return; }
+    const saved = await AT96_OFFLINE_BOOKS.getSaved(book.id);
+    if (!saved || !saved.blob) {
+      status.textContent = "Save offline first, then Save to Drive."; return; }
+    status.textContent = "Saving to Drive...";
+    const r = await AT96_PARENT_DRIVE.uploadBookFile(book, saved.blob);
+    status.textContent = r.message || (r.ok ? "Saved in Drive." : "Drive save failed");
+  });
+  label.appendChild(input); row.append(dl, label, driveBtn, status); return row;
 }
 function renderOfflineSetup() {
   const box = $("offlineSetupBox"); if (!box) return;
@@ -1883,10 +1896,16 @@ function renderOfflineSetup() {
   const child = selectedChild();
   if (!child) { box.textContent = ""; if (msg) msg.textContent = "Add student first."; return; }
   if (!window.AT96_BOOKS || !window.AT96_OFFLINE_BOOKS) return;
+  const subjSel = $("offlineSubject");
+  if (subjSel && subjSel.options.length === 1)
+    AT96_OFFLINE_BOOKS.SUBJECTS.forEach(sub => {
+      const o = document.createElement("option");
+      o.value = sub; o.textContent = sub; subjSel.appendChild(o); });
   ensureOfflineSaved(() => {
     const classNo = Number(String(child.className).replace(/[^0-9]/g, ""));
     const books = AT96_OFFLINE_BOOKS.setupBooks(
-      AT96_BOOKS.sortedClassWise(), classNo);
+      AT96_BOOKS.sortedClassWise(), classNo,
+      subjSel ? subjSel.value : "");
     const prog = AT96_OFFLINE_BOOKS.progress(books, [...offlineSavedSet]);
     if (msg) msg.textContent = child.name + " — Class " + classNo +
       " · " + prog.done + "/" + prog.total + " saved offline" +
@@ -1897,13 +1916,30 @@ function renderOfflineSetup() {
       const title = document.createElement("h3");
       title.textContent = book.book + " — " + AT96_BOOKS.classLabel(book);
       const line = document.createElement("p");
-      line.textContent = book.boardName + " | " + book.publisher;
+      line.textContent = AT96_OFFLINE_BOOKS.subjectOf(book) + " | " +
+        book.boardName + " | " + book.publisher;
       card.append(title, line, offlineControls(book, renderOfflineSetup));
       box.appendChild(card);
     });
     if (!books.length) { const p = document.createElement("p");
       p.textContent = "No free official book yet."; box.appendChild(p); }
   });
+}
+
+async function connectDriveBooks() {
+  const msg = $("driveBooksMsg"), box = $("driveBooksBox");
+  if (!window.AT96_PARENT_DRIVE) {
+    if (msg) msg.textContent = "Google Drive setup needed first."; return; }
+  const c = await AT96_PARENT_DRIVE.connect();
+  if (!c.ok) { if (msg) msg.textContent = c.message ||
+    "Google Drive not connected."; return; }
+  const r = await AT96_PARENT_DRIVE.listBookFiles();
+  if (msg) msg.textContent = r.ok
+    ? r.files.length + " book(s) in parent Google Drive."
+    : (r.message || "Drive books could not load.");
+  if (box) { box.textContent = "";
+    r.files.forEach(f => { const p = document.createElement("p");
+      p.textContent = f.name; box.appendChild(p); }); }
 }
 function initBookPage() {
   const sel = $("bookSourceSelect");
@@ -1996,9 +2032,20 @@ function renderLibrary() {
       o.value = g.key;
       o.textContent = g.label + " (" + (counts[g.key] || 0) + ")";
       clsSel.appendChild(o); }); }
+  const subjSel = $("librarySubject");
+  if (subjSel && subjSel.options.length === 1 && window.AT96_OFFLINE_BOOKS)
+    AT96_OFFLINE_BOOKS.SUBJECTS.forEach(sub => {
+      const o = document.createElement("option");
+      const n = libraryEntries().filter(x =>
+        AT96_OFFLINE_BOOKS.subjectOf(x) === sub).length;
+      o.value = sub; o.textContent = sub + " (" + n + ")";
+      subjSel.appendChild(o); });
   const cls = clsSel ? clsSel.value : "", board = boardSel ? boardSel.value : "";
+  const subj = subjSel ? subjSel.value : "";
   const entries = libraryEntries().filter(s =>
-    (!cls || AT96_BOOKS.classKey(s) === cls) && (!board || s.board === board));
+    (!cls || AT96_BOOKS.classKey(s) === cls) && (!board || s.board === board) &&
+    (!subj || (window.AT96_OFFLINE_BOOKS &&
+      AT96_OFFLINE_BOOKS.subjectOf(s) === subj)));
   box.textContent = "";
   const head = document.createElement("h3");
   head.textContent = entries.length + " books · Verified lessons: 0";
@@ -2017,7 +2064,9 @@ function renderLibrary() {
     const line = document.createElement("p");
     line.textContent = AT96_BOOKS.sourceLine(s);
     const lic = document.createElement("p");
-    lic.textContent = "Licence: " + s.licence + ".";
+    lic.textContent = (window.AT96_OFFLINE_BOOKS
+      ? "Subject: " + AT96_OFFLINE_BOOKS.subjectOf(s) + " | " : "") +
+      "Licence: " + s.licence + ".";
     const statusBtn = document.createElement("button");
     statusBtn.type = "button";
     statusBtn.className = "statusBtn" +
@@ -2154,6 +2203,9 @@ initAdjustableSplit();
 on("libraryBtn","click", renderLibrary);
 on("libraryClass","change", renderLibrary);
 on("libraryBoard","change", renderLibrary);
+on("librarySubject","change", renderLibrary);
+on("offlineSubject","change", renderOfflineSetup);
+on("driveConnectBtn","click", connectDriveBooks);
 if ($("libraryBox")) { renderLibrary(); renderParentScannedLibrary(); } initBookPage();
 renderOfflineSetup();
 on("reportBtn","click", () => {
