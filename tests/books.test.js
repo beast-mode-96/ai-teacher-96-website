@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=77/, page);
+    assert.match(html, /books\.js\?v=78/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=77/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=78/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -114,7 +114,7 @@ test("adjustable panels: drag divider, collapse/expand, saved choice", () => {
   assert.match(app, /splitDivider/); assert.match(app, /pointerdown/);
   assert.match(app, /Official only/); assert.match(app, /Parent only/);
   assert.match(app, /aiTeacher96\.split\.v1/, "choice saved on device");
-  assert.match(app, /Math\.max\(20, Math\.min\(80/, "clamped, neither side crushed");
+  assert.match(app, /split = 50; \/\/ equal fixed size/, "equal fixed, neither side bigger");
   assert.match(theme, /\.splitDivider\{touch-action:none;cursor:col-resize/);
   assert.match(theme, /\.splitFirstOnly/); assert.match(theme, /\.splitSecondOnly/);
   assert.match(theme, /\.splitBar button\{flex:1;min-height:52px/, "phone-friendly buttons fill bar");
@@ -152,4 +152,17 @@ test("Verified button beside book selection, details below on tap, no Book page 
   assert.match(theme, /\.bookSelectRow\{display:grid;grid-template-columns:minmax\(0,1fr\)/, "selection and button side by side");
   assert.match(theme, /\.verifiedBtn\{min-height:48px/, "equal height button");
   assert.match(theme, /\.bookOpenBtn\{display:flex;[^}]*min-height:48px/, "open button equal height");
+});
+
+test("side by side equal fixed size responsive phone tablet laptop PC", () => {
+  const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(theme, /\.librarySideBySide\{grid-template-columns:minmax\(0,1fr\) 8px minmax\(0,1fr\);align-items:stretch\}/, "equal width both panels");
+  assert.match(theme, />\.bookPage,\.librarySideBySide>\.libraryColumn\{height:480px;max-height:480px;overflow:auto/, "equal fixed height");
+  assert.match(theme, /@media\(max-width:700px\)\{\.librarySideBySide>\.bookPage[^}]*height:440px/, "phone equal");
+  assert.match(theme, /@media\(min-width:700px\) and \(max-width:899px\)\{\.librarySideBySide>\.bookPage[^}]*height:500px/, "tablet equal");
+  assert.match(theme, /@media\(min-width:900px\)\{\.librarySideBySide>\.bookPage[^}]*height:540px/, "laptop equal");
+  assert.match(theme, /@media\(min-width:1280px\)\{\.librarySideBySide>\.bookPage[^}]*height:560px/, "PC equal");
+  assert.match(app, /Equal size panels/, "divider says equal");
+  assert.doesNotMatch(app, /Math\.max\(20, Math\.min\(80/, "no uneven drag size");
 });

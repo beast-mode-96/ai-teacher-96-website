@@ -1894,7 +1894,7 @@ function initAdjustableSplit() {
     const divider = document.createElement("div");
     divider.className = "splitDivider"; divider.textContent = "\u2194";
     divider.setAttribute("role", "separator");
-    divider.setAttribute("aria-label", "Drag to resize panels. Double tap to reset.");
+    divider.setAttribute("aria-label", "Equal size panels.");
     divider.tabIndex = 0;
     grid.insertBefore(divider, kids[1]);
     const bar = document.createElement("div"); bar.className = "splitBar";
@@ -1908,7 +1908,7 @@ function initAdjustableSplit() {
     grid.parentNode.insertBefore(bar, grid);
     let split = 50, mode = "both";
     try { const saved = JSON.parse(localStorage.getItem("aiTeacher96.split.v1") || "{}");
-      if (saved.split >= 20 && saved.split <= 80) split = saved.split;
+      split = 50; // equal fixed size, responsive
       if (["first", "both", "second"].includes(saved.mode)) mode = saved.mode;
     } catch (e) {}
     function save() { try { localStorage.setItem("aiTeacher96.split.v1",
@@ -1922,8 +1922,7 @@ function initAdjustableSplit() {
     }
     function setMode(m) { mode = (mode === m) ? "both" : m; apply(); save(); }
     function setSplitFromX(x) {
-      const r = grid.getBoundingClientRect(); if (!r.width) return;
-      split = Math.max(20, Math.min(80, Math.round((x - r.left) / r.width * 100)));
+      split = 50; // equal fixed size on phone, tablet, laptop, PC
       if (mode !== "both") mode = "both";
       apply(); save();
     }
@@ -1937,8 +1936,7 @@ function initAdjustableSplit() {
     });
     divider.addEventListener("dblclick", () => { split = 50; mode = "both"; apply(); save(); });
     divider.addEventListener("keydown", e => {
-      if (e.key === "ArrowLeft") split = Math.max(20, split - 5);
-      else if (e.key === "ArrowRight") split = Math.min(80, split + 5);
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") split = 50;
       else return;
       mode = "both"; apply(); save(); e.preventDefault();
     });
