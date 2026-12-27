@@ -10,7 +10,7 @@
 // private official syllabus/sample links 18 (not full textbooks).
 // Sultan approved 2026-12-27: +94 government/official verified
 // publisher entries with a separate per-book official link
-// (Paramount 7, Cantab 87 incl. 26 FBISE Class 10-12), total 258.
+// (Paramount 7, Cantab 87 incl. 26 FBISE Class 10-12), total 258; link check 2026-12-27 removed 3 dead Punjab 404 links, total 255.
 // Skipped from the 149+280 lists: 335 (shared category/catalogue
 // links, non-HTTPS link, or summary-only rows with no per-book
 // official link in the list). No wording copied.
@@ -116,28 +116,6 @@
     "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
     "book": "General Math (UM) 2020",
     "url": "https://drive.google.com/file/d/1DvhLz3Z_FusF9Wyv2EeItrXSucBLpoCp/view?usp=sharing",
-    "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
-  },
-  {
-    "id": "punjab-9-10",
-    "board": "punjab",
-    "boardName": "Punjab",
-    "syllabus": "Class 9 official textbook",
-    "className": 9,
-    "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
-    "book": "Math (Sc) EM 2020",
-    "url": "https://pctb.punjab.gov.pk/system/files/2019-G09-Mathematics-EM_0.pdf",
-    "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
-  },
-  {
-    "id": "punjab-9-11",
-    "board": "punjab",
-    "boardName": "Punjab",
-    "syllabus": "Class 9 official textbook",
-    "className": 9,
-    "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
-    "book": "Math (Sc) UM 2020",
-    "url": "https://pctb.punjab.gov.pk/system/files/2019-G09-Math-UM_0.pdf",
     "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
   },
   {
@@ -468,17 +446,6 @@
     "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
     "book": "Chemistry Tech 9 UM",
     "url": "https://drive.google.com/file/d/1W4H3cekH01iGPuFrpypdAnfsUTic-NRe/view?usp=sharing",
-    "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
-  },
-  {
-    "id": "punjab-9-42",
-    "board": "punjab",
-    "boardName": "Punjab",
-    "syllabus": "Class 9 official textbook",
-    "className": 9,
-    "publisher": "PECTAA (Punjab Education, Curriculum, Training and Assessment Authority)",
-    "book": "Computer Tech 9 UM",
-    "url": "https://pctb.punjab.gov.pk/system/files/COMPUTER%20Tech%209%20UM%20SHORT%20Version_Compressed%20final.pdf",
     "licence": "Official e-book free for students; republication permission not stated - verification link only, no wording copied"
   },
   {
@@ -1809,7 +1776,7 @@
   "className": 0,
   "publisher": "Pearson Education Limited / Pearson Edexcel",
   "book": "International GCSE Economics Specification",
-  "url": "https://qualifications.pearson.com/content/dam/pdf/International GCSE/Economics/2017/Specification and SAMS/international-gcse-spec-9781446942789.pdf",
+  "url": "https://qualifications.pearson.com/content/dam/pdf/International%20GCSE/Economics/2017/Specification%20and%20SAMS/international-gcse-spec-9781446942789.pdf",
   "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
 },
 {
@@ -2866,7 +2833,7 @@
     "Oxford / American / IB / Cambridge / British - official syllabus/sample links only, 0 full textbooks",
     "Punjab Class 1-8 and 10-12 - 0 per-book official links found yet",
     "Sindh - at least 122 books not listed yet (STBB rate limit stopped check)"];
-  var COUNTS = {"punjabBooks": 72, "sindhBooks": 74, "privateOfficialSyllabusSampleLinks": 18, "publisherOfficialPerBookLinksAdded": 94, "paramountBooks": 7, "cantabBooks": 87, "totalBooks": 258, "federalBooks": 26, "ajkGilgitBooks": 0, "kpBooks": 0, "balochistanBooks": 0, "punjabMissingTitlesOnOfficialPage": 1, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 122"};
+  var COUNTS = {"punjabBooks": 69, "sindhBooks": 74, "privateOfficialSyllabusSampleLinks": 18, "publisherOfficialPerBookLinksAdded": 94, "paramountBooks": 7, "cantabBooks": 87, "totalBooks": 255, "federalBooks": 26, "ajkGilgitBooks": 0, "kpBooks": 0, "balochistanBooks": 0, "punjabMissingTitlesOnOfficialPage": 1, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 122"};
   var SOURCES = []; // verified lessons only; none yet
   function sourceLine(s) {
     return "Board: " + s.boardName +

@@ -8,18 +8,18 @@ test("verified only: no unverified entry live, verified lessons 0", () => {
   assert.equal(books.SOURCES.length, 0);
   // Books-wise: every book its own separate official PDF link,
   // never a whole-website link (Sultan 2026-12-27).
-  assert.equal(books.BOOKS.length, 258);
-  assert.equal(books.COUNTS.punjabBooks, 72);
+  assert.equal(books.BOOKS.length, 255);
+  assert.equal(books.COUNTS.punjabBooks, 69);
   assert.equal(books.COUNTS.sindhBooks, 74);
   assert.equal(books.COUNTS.privateOfficialSyllabusSampleLinks, 18);
   assert.equal(books.COUNTS.federalBooks, 26);
   assert.equal(books.COUNTS.publisherOfficialPerBookLinksAdded, 94);
   assert.equal(books.COUNTS.paramountBooks, 7);
   assert.equal(books.COUNTS.cantabBooks, 87);
-  assert.equal(books.COUNTS.totalBooks, 258);
+  assert.equal(books.COUNTS.totalBooks, 255);
   assert.equal(books.COUNTS.ajkGilgitBooks, 0);
   assert.ok(books.BOOKS.every(s => /^https:\/\//.test(s.url)));
-  assert.equal(new Set(books.BOOKS.map(s => s.url)).size, 258);
+  assert.equal(new Set(books.BOOKS.map(s => s.url)).size, 255);
   for (const whole of ["https://pectaa.edu.pk/books-and-publications/",
     "https://www.nbf.org.pk/online-books", "https://ebooks.stbb.edu.pk/"])
     assert.ok(!books.BOOKS.some(s => s.url === whole), whole);
@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=89/, page);
+    assert.match(html, /books\.js\?v=90/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=89/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=90/, "parent scan source line on library");
   assert.match(lib, /Not verified/);
   assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -130,7 +130,7 @@ test("class mention with every book in selection and list", () => {
     else if (label.startsWith("ECCE")) ecce++;
     else notStated++;
   }
-  assert.equal(classN, 238); assert.equal(ecce, 2); assert.equal(notStated, 18);
+  assert.equal(classN, 235); assert.equal(ecce, 2); assert.equal(notStated, 18);
   assert.ok((app.match(/classLabel\(/g) || []).length >= 4,
     "dropdown, library list, curricula list, government match all show class");
 });
@@ -214,11 +214,11 @@ test("side by side equal fixed size responsive phone tablet laptop PC", () => {
 
 test("books list class wise: ECCE, Class 1-12, not stated, dropdown groups, filter", () => {
   const sorted = books.sortedClassWise();
-  assert.equal(sorted.length, 258);
+  assert.equal(sorted.length, 255);
   assert.deepEqual(books.CLASS_GROUPS.map(g => g.key),
     ["ecce","1","2","3","4","5","6","7","8","9","10","11","12","not-stated"]);
   assert.deepEqual(books.classCounts(),
-    {"1":9,"2":17,"3":23,"4":25,"5":26,"6":13,"7":12,"8":8,"9":78,
+    {"1":9,"2":17,"3":23,"4":25,"5":26,"6":13,"7":12,"8":8,"9":75,
      "10":10,"11":8,"12":9,ecce:2,"not-stated":18});
   for (let i = 1; i < sorted.length; i++)
     assert.ok(books.classRank(sorted[i]) >= books.classRank(sorted[i-1]),
@@ -227,7 +227,7 @@ test("books list class wise: ECCE, Class 1-12, not stated, dropdown groups, filt
   assert.equal(books.classKey(sorted[sorted.length-1]), "not-stated");
   // Inside a class: Board, then Publisher, then Book A-Z.
   const c9 = sorted.filter(s => books.classKey(s) === "9");
-  assert.equal(c9.length, 78);
+  assert.equal(c9.length, 75);
   assert.deepEqual(c9, c9.slice().sort(books.compareClassWise));
   // Source order unchanged on every entry.
   for (const s of sorted)
@@ -295,6 +295,12 @@ test("Urdu RTL fix + short labels only (Sultan screenshot 2026-12-27)", () => {
   // Book select full width readable; Verified aligned beside label.
   assert.match(theme, /\.bookSelectRow select\{grid-row:2;grid-column:1\/-1/);
   assert.match(theme, /\.bookSelectRow \.verifiedBtn\{grid-row:1;grid-column:2/);
+  // Sultan 2026-12-27 overlap: final rule puts select column 1 and
+  // Verified column 2 in the same row, select never full-width under it.
+  const finalRow = theme.slice(theme.lastIndexOf("Verified / book selection overlap fix"));
+  assert.match(finalRow, /\.bookSelectRow select\{grid-row:1;grid-column:1;/);
+  assert.match(finalRow, /\.bookSelectRow \.verifiedBtn\{grid-row:1;grid-column:2;/);
+  assert.doesNotMatch(finalRow, /grid-column:1\/-1/);
   // Bottom nav + logout never overlap page content on phone.
   assert.match(theme, /main\{padding-bottom:230px\}/);
   // Caption in chosen language, short.
@@ -329,7 +335,7 @@ test("PDF view not blank: viewer for direct PDF, Drive preview, blocked sites Op
   assert.match(idx, /id="bookPageFrame"[^>]*loading="eager"/, "frame not lazy");
   const drive = books.BOOKS.filter(s => /drive\.google\.com\/file\/d\//.test(s.url));
   const pdf = books.BOOKS.filter(s => /\.pdf($|\?)/i.test(s.url));
-  assert.equal(drive.length, 69); assert.equal(pdf.length, 21);
-  assert.equal(drive.length + pdf.length, 90, "90 show in frame");
-  assert.equal(books.BOOKS.length - 90, 168, "168 blocked/other: Open book");
+  assert.equal(drive.length, 69); assert.equal(pdf.length, 18);
+  assert.equal(drive.length + pdf.length, 87, "87 show in frame");
+  assert.equal(books.BOOKS.length - 87, 168, "168 blocked/other: Open book");
 });

@@ -607,8 +607,12 @@ async function playRecordedUrdu(key){
 // themselves, highlighted. Official PDF frame is cross-origin:
 // browser security does not let us scroll inside it (honest limit
 // shown in the Verified message); caption + parent panel scroll.
+function autoScrollOn() {
+  try { return localStorage.getItem("at96AutoScroll") !== "off"; }
+  catch (e) { return true; }
+}
 function autoScrollTo(el, box) {
-  if (!el) return;
+  if (!el || !autoScrollOn()) return;
   const smooth = !(window.matchMedia &&
     window.matchMedia("(prefers-reduced-motion: reduce)").matches);
   const behavior = smooth ? "smooth" : "auto";
@@ -1554,6 +1558,15 @@ function applyTeacherSelection(g) {
 }
 on("teacherGender","change", () => applyTeacherSelection($("teacherGender").value));
 on("teacherGenderChange","change", () => applyTeacherSelection($("teacherGenderChange").value));
+// Auto scroll setting (Sultan 2026-12-27): teacher bolne par
+// caption + chapter paragraph khud scroll, parent Off kar sakta hai.
+if ($("autoScrollSetting")) {
+  $("autoScrollSetting").value = autoScrollOn() ? "on" : "off";
+  on("autoScrollSetting", "change", () => {
+    try { localStorage.setItem("at96AutoScroll",
+      $("autoScrollSetting").value === "off" ? "off" : "on"); } catch (e) {}
+  });
+}
 
 // Lessons page is NOT a copy of Teacher (Sultan 2026-12-20):
 // curriculum topics by class/subject, progress, Start lesson opens
