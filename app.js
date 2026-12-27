@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=75"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=76"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1273,8 +1273,8 @@ on("govMatchBtn", "click", () => {
   sel.appendChild(first);
   matches.forEach(m => { const o = document.createElement("option");
     o.value = m.book.id;
-    o.textContent = m.book.boardName + " | " + m.book.syllabus + " | " +
-      m.book.book; sel.appendChild(o); });
+    o.textContent = m.book.boardName + " | " + AT96_BOOKS.classLabel(m.book) +
+      " | " + m.book.syllabus + " | " + m.book.book; sel.appendChild(o); });
   if (msg) msg.textContent = matches.length
     ? matches.length + " government chapter match(es) found. Parent, choose and confirm the right one."
     : "No matching government chapter in the official library yet. Nothing invented; teacher will not teach this scan until a match is confirmed.";
@@ -1592,7 +1592,7 @@ function renderCurricula() {
   window.AT96_BOOKS.BOOKS.filter(s => !chosen || s.board === chosen)
   .forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
-    const h = document.createElement("h3"); h.textContent = s.book;
+    const h = document.createElement("h3"); h.textContent = s.book + " — " + AT96_BOOKS.classLabel(s);
     const meta = document.createElement("p");
     meta.textContent = AT96_BOOKS.sourceLine(s);
     const lic = document.createElement("p"); lic.textContent = s.licence;
@@ -1774,7 +1774,7 @@ function initBookPage() {
   const sources = window.AT96_BOOKS.BOOKS;
   sel.innerHTML = "";
   sources.forEach(s => { const o = document.createElement("option");
-    o.value = s.id; o.textContent = s.boardName + " - " + s.book; sel.appendChild(o); });
+    o.value = s.id; o.textContent = s.boardName + " - " + AT96_BOOKS.classLabel(s) + " - " + s.book; sel.appendChild(o); });
   const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
     if (!s) return;
     if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
@@ -1801,7 +1801,7 @@ function renderLibrary() {
   entries.forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
     const title = document.createElement("h3");
-    title.textContent = s.book;
+    title.textContent = s.book + " — " + AT96_BOOKS.classLabel(s);
     const line = document.createElement("p");
     line.textContent = AT96_BOOKS.sourceLine(s);
     const lic = document.createElement("p");
@@ -1889,21 +1889,13 @@ function initAdjustableSplit() {
     divider.tabIndex = 0;
     grid.insertBefore(divider, kids[1]);
     const bar = document.createElement("div"); bar.className = "splitBar";
-    const modes = [["first", "\u25c0 Official only"], ["both", "Side by side"],
+    const modes = [["first", "\u25c0 Official only"],
       ["second", "Parent only \u25b6"]];
     const btns = modes.map(([mode, label]) => {
       const b = document.createElement("button"); b.type = "button";
       b.textContent = label; b.dataset.mode = mode;
       b.addEventListener("click", () => setMode(mode)); bar.appendChild(b);
       return b; });
-    const fullBtn = document.createElement("button"); fullBtn.type = "button";
-    fullBtn.textContent = "Full view";
-    fullBtn.setAttribute("aria-pressed", "false");
-    fullBtn.addEventListener("click", () => {
-      const on = document.body.classList.toggle("verifyFull");
-      fullBtn.textContent = on ? "Small view" : "Full view";
-      fullBtn.setAttribute("aria-pressed", String(on)); });
-    bar.appendChild(fullBtn);
     grid.parentNode.insertBefore(bar, grid);
     let split = 50, mode = "both";
     try { const saved = JSON.parse(localStorage.getItem("aiTeacher96.split.v1") || "{}");
@@ -1919,7 +1911,7 @@ function initAdjustableSplit() {
       btns.forEach(b => b.setAttribute("aria-pressed",
         String(b.dataset.mode === mode)));
     }
-    function setMode(m) { mode = m; apply(); save(); }
+    function setMode(m) { mode = (mode === m) ? "both" : m; apply(); save(); }
     function setSplitFromX(x) {
       const r = grid.getBoundingClientRect(); if (!r.width) return;
       split = Math.max(20, Math.min(80, Math.round((x - r.left) / r.width * 100)));

@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=75/, page);
+    assert.match(html, /books\.js\?v=76/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=75/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=76/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -118,4 +118,19 @@ test("adjustable panels: drag divider, collapse/expand, saved choice", () => {
   assert.match(theme, /\.splitDivider\{touch-action:none;cursor:col-resize/);
   assert.match(theme, /\.splitFirstOnly/); assert.match(theme, /\.splitSecondOnly/);
   assert.match(theme, /\.splitBar button\{flex:1;min-height:52px/, "phone-friendly buttons fill bar");
+});
+
+test("class mention with every book in selection and list", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  let classN = 0, ecce = 0, notStated = 0;
+  for (const s of books.BOOKS) {
+    const label = books.classLabel(s);
+    assert.match(label, /^(Class \d+|Class not stated|ECCE)/, s.book);
+    if (/^Class \d+$/.test(label)) { classN++; assert.equal(label, "Class " + s.className); }
+    else if (label.startsWith("ECCE")) ecce++;
+    else notStated++;
+  }
+  assert.equal(classN, 238); assert.equal(ecce, 2); assert.equal(notStated, 18);
+  assert.ok((app.match(/classLabel\(/g) || []).length >= 4,
+    "dropdown, library list, curricula list, government match all show class");
 });

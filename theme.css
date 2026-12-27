@@ -632,7 +632,7 @@ footer{color:#e6f6ff}
 /* Sultan 2026-12-27 chota view: compact verification only — show
    the teacher is not teaching wrong, without two huge screens.
    Official beside parent scanned, small preview, Open full button,
-   adjustable collapse stays. Full view toggle restores large. */
+   adjustable collapse stays. Small view is the only view. */
 .verifyNote{margin:.55rem 0 .2rem;background:#ecfdf5;color:#065f46;border:2px solid #34d399;border-radius:12px;padding:.45rem .6rem;font-weight:900;font-size:.92rem;text-align:center}
 .spokenCaption{margin-top:.55rem;padding:.45rem .6rem;border-width:2px;border-radius:12px}
 .spokenCaption strong{font-size:.82rem}
@@ -662,14 +662,10 @@ footer{color:#e6f6ff}
   #libraryBox,#parentScannedBox{max-height:380px}
   .verifyNote{font-size:.85rem}
 }
-body.verifyFull .bookSideBySide #bookPageFrame{height:62vh;min-height:380px}
-body.verifyFull .parentScanPage{max-height:none}
-body.verifyFull #libraryBox,body.verifyFull #parentScannedBox{max-height:none;overflow:visible}
-body.verifyFull .spokenCaption p{font-size:clamp(1.25rem,4vw,2rem)}
 
 /* Sultan 2026-12-27: buttons even out — equal size side by side,
    bar fill, names clear. */
-.splitBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.splitBar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 .splitBar button{width:100%;height:100%;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.86rem;line-height:1.15;overflow-wrap:anywhere}
 .bookSideBySide .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 .bookSideBySide .row>*{width:100%;min-height:48px}
@@ -678,3 +674,6 @@ body.verifyFull .spokenCaption p{font-size:clamp(1.25rem,4vw,2rem)}
 /* Sultan 2026-12-27: extra wording removed, center line thinner. */
 .librarySideBySide{grid-template-columns:minmax(0,var(--split,50%)) 8px minmax(0,1fr);gap:.25rem}
 .splitDivider{width:8px;min-height:48px;border-radius:4px;font-size:.65rem;opacity:.85}
+
+/* Sultan 2026-12-27: Full view and Side by side buttons removed;
+   Official only | Parent only equal, small view default. */

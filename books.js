@@ -2879,6 +2879,23 @@
       " | Paragraph: verify in official book" +
       " | Wording: not copied here - read unchanged in official book";
   }
+  // Sultan 2026-12-27: class mention with every book in selection.
+  // Numeric class from the verified entry; ECCE as stated; otherwise
+  // honest "Class not stated" with the level named in the syllabus
+  // field itself. No class is invented.
+  function classLabel(s) {
+    var n = Number(s && s.className);
+    if (n >= 1 && n <= 12) return "Class " + n;
+    var text = String((s && s.syllabus) || "") + " " + String((s && s.book) || "");
+    if (/ECCE/i.test(text)) return "ECCE (early years)";
+    var levels = ["IGCSE", "O Level", "GCSE", "Diploma Programme",
+      "Common Core", "key stages 1 to 4", "Oxford International Curriculum"];
+    for (var i = 0; i < levels.length; i++)
+      if (text.indexOf(levels[i]) !== -1)
+        return "Class not stated (" + levels[i] + ")";
+    if (/\bAP\b/.test(text)) return "Class not stated (AP)";
+    return "Class not stated";
+  }
   function isVerified(s) {
     if (!s) return false;
     var fields = ["boardName", "syllabus", "publisher", "book",
@@ -2889,7 +2906,7 @@
   }
   var api = { SOURCES: SOURCES.filter(isVerified), BOOKS: BOOKS,
     MISSING_SOURCES: MISSING_SOURCES, COUNTS: COUNTS,
-    sourceLine: sourceLine, isVerified: isVerified,
+    sourceLine: sourceLine, isVerified: isVerified, classLabel: classLabel,
     verifiedLessons: 0 };
   root.AT96_BOOKS = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
