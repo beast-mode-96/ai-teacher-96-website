@@ -30,10 +30,11 @@ async function ask(env, model, system, user) {
     max_tokens: 800,
     temperature: 0,
   });
-  const raw = out && (out.response !== undefined ? out.response : out.result);
+  const choice = out && out.choices && out.choices[0] && out.choices[0].message;
+  const raw = (choice && choice.content) ||
+    (out && (out.response !== undefined ? out.response : out.result));
   if (raw && typeof raw === "object") return JSON.stringify(raw);
-  const text = String(raw || "").trim();
-  return text || ("EMPTY:" + JSON.stringify(out).slice(0, 180));
+  return String(raw || "").trim();
 }
 export async function onRequestPost(context) {
   const { request, env } = context;
@@ -74,7 +75,7 @@ export async function onRequestPost(context) {
   settled.forEach((r, i) => {
     models[names[i]] = r.status === "fulfilled"
       ? { ok: true, reply: r.value.slice(0, 200) }
-      : { ok: false };
+      : { ok: false, error: String(r.reason && r.reason.message || r.reason).slice(0, 200) };
   });
   // Mistral fallback classification if Qwen or DeepSeek failed.
   if (!models.qwen.ok || !models.deepseek.ok) {
