@@ -1344,6 +1344,34 @@ on("scanDeleteBtn", "click", () => {
   if (msg) msg.textContent = "Deleted from this phone. Parent can delete the Google Drive copy in their own Drive.";
   renderParentScanView();
 });
+
+on("addDeviceBtn", "click", async () => {
+  const msg = $("driveSyncMsg");
+  if (!window.AT96_PARENT_DRIVE) return;
+  if (!AT96_PARENT_DRIVE.isConnected()) {
+    const c = await AT96_PARENT_DRIVE.connect();
+    if (!c.ok) { if (msg) msg.textContent = c.message; return; }
+  }
+  const r = await AT96_PARENT_DRIVE.pullLatest();
+  if (r.ok) { r.prepared.pendingSync = false;
+    try { localStorage.setItem(PREPARED_KEY, JSON.stringify(r.prepared)); }
+    catch (e) { if (msg) msg.textContent = t().storageBlocked; return; }
+    renderParentScanView(); }
+  if (msg) msg.textContent = r.message +
+    " Unlimited devices: add PC, laptop, tablet or phone the same way.";
+});
+on("scanImportInput", "change", async e => {
+  const msg = $("driveSyncMsg"), f = e.target.files[0]; if (!f) return;
+  try {
+    const data = JSON.parse(await f.text());
+    if (!data || data.kind !== "ai-teacher-96-parent-scan" || !data.prepared)
+      throw new Error("bad");
+    localStorage.setItem(PREPARED_KEY, JSON.stringify(data.prepared));
+    renderParentScanView();
+    if (msg) msg.textContent = "Book copy saved on this device for offline teaching.";
+  } catch (err) { if (msg) msg.textContent = "That file is not an AI Teacher scanned book copy."; }
+  e.target.value = "";
+});
 // Teacher page: parent scanned book view beside official PDF view.
 let teachParaIndex = 0;
 function loadPreparedScan() {

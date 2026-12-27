@@ -62,3 +62,14 @@ test("parent Drive: student/class folders, own storage, no our server", () => {
     idx.indexOf('id="parentScanPage"'));
   assert.match(idx, /Parent scanned book/);
 });
+
+test("unlimited devices: copy per device, no cap", () => {
+  assert.equal(drive.deviceLimit, "unlimited");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /addDeviceBtn/);
+  assert.match(app, /pullLatest/);
+  assert.match(app, /scanImportInput/);
+  const scanHtml = fs.readFileSync(path.join(root, "scan.html"), "utf8");
+  assert.match(scanHtml, /unlimited devices/);
+  assert.match(scanHtml, /PC, laptop, tablet and phone/);
+});

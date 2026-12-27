@@ -95,8 +95,41 @@
         message: "Google Drive sync failed (" + e.message +
           "). Saved offline on this phone; sync again when online." }; });
   }
+  // Unlimited devices (Sultan 2026-12-27): PC/laptop/tablet/phone,
+  // no device cap anywhere. Each added device downloads its own
+  // copy from parent Google Drive student/class folders and saves
+  // it locally for offline teaching; online it syncs back to the
+  // same parent Drive. Data copy per device, never our server.
+  function pullLatest() {
+    if (!token) return Promise.resolve({ ok: false, status: "not-connected",
+      message: "Connect parent Gmail/Google on this device first." });
+    var q = "name contains '.json' and trashed=false";
+    return api("drive/v3/files?q=" + encodeURIComponent(q) +
+      "&orderBy=modifiedTime desc&pageSize=20&fields=files(id,name,modifiedTime)")
+      .then(function (r) {
+        var files = (r.files || []).filter(function (f) {
+          return /Page .*\.json$/.test(f.name); });
+        if (!files.length) return { ok: false, status: "empty",
+          message: "No scanned book found in parent Google Drive yet." };
+        return fetch("https://www.googleapis.com/drive/v3/files/" +
+          files[0].id + "?alt=media",
+          { headers: { Authorization: "Bearer " + token } })
+          .then(function (res) { if (!res.ok) throw new Error("drive-" + res.status);
+            return res.json(); })
+          .then(function (data) {
+            if (!data || data.kind !== "ai-teacher-96-parent-scan" || !data.prepared)
+              return { ok: false, status: "bad-file",
+                message: "Drive file is not an AI Teacher scanned book." };
+            return { ok: true, status: "downloaded", prepared: data.prepared,
+              message: "Copy saved on this device from parent Google Drive: " +
+                (data.folderPath || []).join(" / ") };
+          });
+      }).catch(function (e) { return { ok: false, status: "pull-failed",
+        message: "Download from parent Google Drive failed (" + e.message + ")." }; });
+  }
   var apiOut = { CONFIG: CONFIG, folderPath: folderPath, fileName: fileName,
     payload: payload, exportJson: exportJson, connect: connect, sync: sync,
+    pullLatest: pullLatest, deviceLimit: "unlimited",
     isConnected: function () { return !!token; } };
   root.AT96_PARENT_DRIVE = apiOut;
   if (typeof module !== "undefined" && module.exports) module.exports = apiOut;
