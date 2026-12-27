@@ -807,3 +807,29 @@ label>span{margin-block-end:var(--s1);font-weight:800}
 @media(min-width:700px){main{gap:var(--s5);padding-inline:var(--s5)}
   .card{padding:var(--s5)}}
 @media(min-width:900px){.card>h1{font-size:2rem}}
+
+/* Sultan screenshot 2026-12-27 18:36 fix all: faded Tap Open
+   book (.card p soft colour beat .bookFrameNote), Book/Verified
+   overlap, dropdown cut, header see-through whiteboard behind,
+   tall empty panels, bottom nav overlap. */
+.topbar{background:#073b6e;z-index:60}
+.card p.bookFrameNote{color:#172554;background:#fde68a;opacity:1;
+  font-size:1rem}
+.bookSelectRow{grid-template-rows:48px 56px;align-items:center}
+.bookSelectRow .verifiedBtn{height:48px;min-height:48px;block-size:48px;
+  align-self:center}
+.bookSelectRow select{height:56px;block-size:56px;font-size:.78rem;
+  padding-inline:.45rem 1.4rem;text-overflow:ellipsis}
+@media(max-width:700px){
+  .librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{
+    height:360px;max-height:360px}
+  .bookSideBySide #bookPageFrame{height:150px;min-height:140px}
+  main{padding-bottom:270px}
+  footer{padding-bottom:270px}
+}
+.bottomNav{z-index:60;background:#07548c}
+
+.srOnly{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.bookSelectRow{grid-template-rows:56px}
+.bookSelectRow select{grid-row:1}
+.bookSelectRow .verifiedBtn{grid-row:1;height:56px;min-height:56px;block-size:56px}

@@ -461,7 +461,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=88"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=89"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1828,7 +1828,10 @@ function initBookPage() {
     const grp = document.createElement("optgroup");
     grp.label = g.label + " (" + counts[g.key] + " books)";
     inClass.forEach(s => { const o = document.createElement("option");
-      o.value = s.id; o.textContent = s.boardName + " - " + AT96_BOOKS.classLabel(s) + " - " + s.book; grp.appendChild(o); });
+      o.value = s.id;
+      const cls = AT96_BOOKS.classLabel(s).replace(" (early years)", "");
+      o.textContent = s.boardName + " - " + cls + " - " + s.book;
+      o.title = o.textContent; grp.appendChild(o); });
     sel.appendChild(grp); });
   const vBtn = $("verifiedBtn"), vBox = $("verifiedDetails");
   if (vBtn && vBox) vBtn.addEventListener("click", () => {
@@ -1840,18 +1843,42 @@ function initBookPage() {
     if ($("verifiedMsg")) $("verifiedMsg").textContent = "Verified lessons: 0.";
     const frame = $("bookPageFrame");
     if (frame) {
+      // Android Chrome shows a blank/grey icon for a direct PDF in an
+      // iframe, so direct PDFs go through the Google viewer (renders
+      // pages on phones); Drive files use Drive /preview. Sites that
+      // block framing (Sindh/Cantab/Paramount: SAMEORIGIN/DENY) get a
+      // clear Open book note, never a blank frame.
       const drive = s.url.match(/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+/);
       const embed = drive ? drive[0] + "/preview"
-        : /\.pdf($|\?)/i.test(s.url) ? s.url : "";
+        : /\.pdf($|\?)/i.test(s.url)
+          ? "https://docs.google.com/viewer?url=" +
+            encodeURIComponent(s.url) + "&embedded=true" : "";
       let note = $("bookFrameNote");
       if (!note) { note = document.createElement("p"); note.id = "bookFrameNote";
         note.className = "bookFrameNote"; frame.after(note); }
-      if (embed) { frame.hidden = false; note.hidden = true;
-        if (frame.src !== embed) frame.src = embed; }
+      if (embed) { frame.hidden = false;
+        note.hidden = false; note.textContent = "Loading book\u2026";
+        const token = (frame.dataset.loadToken =
+          String(Number(frame.dataset.loadToken || 0) + 1));
+        frame.onload = () => { if (frame.dataset.loadToken === token)
+          note.hidden = true; };
+        setTimeout(() => { if (frame.dataset.loadToken === token &&
+            !note.hidden) note.textContent = "Tap Open book."; }, 15000);
+        if (frame.src !== embed) frame.src = embed;
+        else note.hidden = true; }
       else { frame.hidden = true; frame.removeAttribute("src");
+        frame.dataset.loadToken =
+          String(Number(frame.dataset.loadToken || 0) + 1);
         note.hidden = false; note.textContent = "Tap Open book."; }
     }
     const a = $("bookPageLink"); if (a) a.href = s.url; };
+  // Default to the first book that can show in the frame (Drive
+  // preview / PDF), so the PDF view is never blank on open. The
+  // class-wise dropdown order itself is unchanged.
+  const firstShow = sources.find(x =>
+    /drive\.google\.com\/file\/d\//.test(x.url) ||
+    /\.pdf($|\?)/i.test(x.url));
+  if (firstShow) sel.value = firstShow.id;
   sel.addEventListener("change", show); show();
 }
 function renderLibrary() {
@@ -1950,7 +1977,7 @@ function renderParentScannedLibrary() {
   });
   if (!prepared && !scanned.length) {
     const p = document.createElement("p");
-    p.textContent = "No parent book";
+    p.textContent = "";
     box.appendChild(p);
   }
 }

@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=88/, page);
+    assert.match(html, /books\.js\?v=89/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=88/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=89/, "parent scan source line on library");
   assert.match(lib, /Not verified/);
   assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -204,7 +204,7 @@ test("side by side equal fixed size responsive phone tablet laptop PC", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.match(theme, /\.librarySideBySide\{grid-template-columns:minmax\(0,1fr\) 8px minmax\(0,1fr\);align-items:stretch\}/, "equal width both panels");
   assert.match(theme, />\.bookPage,\.librarySideBySide>\.libraryColumn\{height:420px;max-height:420px\}/, "equal fixed height");
-  assert.match(theme, /@media\(max-width:700px\)\{\s*\.librarySideBySide>\.bookPage[^}]*height:392px/, "phone equal");
+  assert.match(theme, /@media\(max-width:700px\)\{\s*\.librarySideBySide>\.bookPage[^}]*height:360px/, "phone equal");
   assert.match(theme, /@media\(min-width:700px\) and \(max-width:899px\)\{\.librarySideBySide>\.bookPage[^}]*height:440px/, "tablet equal");
   assert.match(theme, /@media\(min-width:900px\)\{\.librarySideBySide>\.bookPage[^}]*height:470px/, "laptop equal");
   assert.match(theme, /@media\(min-width:1280px\)\{\.librarySideBySide>\.bookPage[^}]*height:490px/, "PC equal");
@@ -313,4 +313,23 @@ test("Urdu RTL fix + short labels only (Sultan screenshot 2026-12-27)", () => {
       assert.ok(t.length <= 70, pg + " long wording: " + t);
     }
   }
+});
+
+test("PDF view not blank: viewer for direct PDF, Drive preview, blocked sites Open book", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const headers = fs.readFileSync(path.join(root, "_headers"), "utf8");
+  const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
+  // Android Chrome: direct PDF in iframe = blank/grey icon.
+  assert.match(app, /docs\.google\.com\/viewer\?url=/, "direct PDF via viewer");
+  assert.match(app, /encodeURIComponent\(s\.url\)/, "viewer url encoded");
+  assert.match(app, /Loading book/, "loading note, never silent blank");
+  assert.match(app, /firstShow/, "default book can show in frame");
+  assert.match(headers, /frame-src[^;]*docs\.google\.com/, "_headers viewer allowed");
+  assert.ok(idx.includes("docs.google.com"), "index CSP viewer allowed");
+  assert.match(idx, /id="bookPageFrame"[^>]*loading="eager"/, "frame not lazy");
+  const drive = books.BOOKS.filter(s => /drive\.google\.com\/file\/d\//.test(s.url));
+  const pdf = books.BOOKS.filter(s => /\.pdf($|\?)/i.test(s.url));
+  assert.equal(drive.length, 69); assert.equal(pdf.length, 21);
+  assert.equal(drive.length + pdf.length, 90, "90 show in frame");
+  assert.equal(books.BOOKS.length - 90, 168, "168 blocked/other: Open book");
 });
