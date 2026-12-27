@@ -400,13 +400,14 @@ img,svg,video,canvas{max-width:100%}
 [dir="rtl"]{text-align:start}
 
 /* Education colours for children (Sultan, 2026-12-27): calm blue base
-   for focus (60), teal/green harmony (30), sunny yellow + a little warm
-   coral highlight (10) so it stays attractive, never overstimulating.
+   for focus (60), teal/green harmony (30), soft yellow highlight (10) for mental calm, growth and discipline:
+   blue = focus/learn, green = growth/done/routine, soft yellow =
+   attention/reward, muted red = leave/danger only. No loud red/neon.
    One theme only; every text/background pair checked >= 4.5:1. */
 :root{--bg:#073b6e;--panel:#0c4a6e;--panel2:#0f5a7a;--line:#2e7fa8;
-  --ink:#fff;--muted:#bfe3ff;--soft:#dff3ff;--gold:#facc15;
-  --green:#15803d;--green-bright:#4ade80;--teal:#0f766e;
-  --coral:#c2410c;--sky:#0369a1;--shadow:0 14px 34px rgba(2,32,61,.42)}
+  --ink:#fff;--muted:#bfe3ff;--soft:#dff3ff;--gold:#fde68a;
+  --green:#15803d;--green-bright:#86efac;--teal:#0f766e;
+  --danger:#b91c1c;--sky:#0369a1;--shadow:0 14px 34px rgba(2,32,61,.42)}
 body{background:linear-gradient(180deg,#0a4a86 0,var(--bg) 360px)}
 .topbar{background:rgba(6,42,77,.97);border-bottom:3px solid var(--gold)}
 .brandMark{background:var(--gold);border:3px solid #fff;color:#062a4d}
@@ -415,18 +416,18 @@ body{background:linear-gradient(180deg,#0a4a86 0,var(--bg) 360px)}
 .card,.teacherSelects,.askPanel{background:var(--panel)}
 .hero,.gateHero{background:linear-gradient(150deg,#0a5a8a,#0c4a6e 62%,#0f766e 135%);
   border-top:6px solid var(--gold)}
-.hero::before{background:rgba(250,204,21,.16)}
+.hero::before{background:rgba(253,230,138,.14)}
 .eyebrow{color:#fde68a!important}
 .heroBadge{background:var(--gold);color:#062a4d}
 .card h3,legend{color:#fde68a}
 .trustList li{background:rgba(255,255,255,.08);border-inline-start-color:var(--green-bright)}
 .trustList li:nth-child(2){border-inline-start-color:var(--gold)}
-.trustList li:nth-child(3){border-inline-start-color:#fb923c}
+.trustList li:nth-child(3){border-inline-start-color:#7dd3fc}
 button{background:var(--sky);color:#fff}
 button:hover{filter:brightness(1.12)}
 .btnSecondary,.authBigSecondary{background:#062a4d;border-color:var(--line);color:var(--soft)}
 .btnAccent,.bigListenBtn,.authBigPrimary{background:var(--gold);color:#062a4d;
-  box-shadow:0 12px 28px rgba(250,204,21,.32)}
+  box-shadow:0 12px 28px rgba(253,230,138,.28)}
 .quickNav a{background:#062a4d;color:var(--soft)}
 .quickNav a.active,.subjectPill.active{background:var(--green);border-color:#fff;color:#fff}
 .bottomNav{background:#062a4d}
@@ -434,7 +435,7 @@ button:hover{filter:brightness(1.12)}
 .bottomNav a.active{background:var(--green);color:#fff;box-shadow:0 10px 24px rgba(21,128,61,.5)}
 input,select,textarea{background:#062a4d;border-color:var(--line);color:#fff}
 input::placeholder{color:#9fc7e8}
-input:focus,select:focus,textarea:focus{outline:3px solid rgba(250,204,21,.65);border-color:var(--gold)}
+input:focus,select:focus,textarea:focus{outline:3px solid rgba(253,230,138,.7);border-color:var(--gold)}
 button:focus-visible,a:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
 input[type="checkbox"]{accent-color:var(--green)}
 label:has(>input[type="checkbox"]),.subjects label{background:var(--panel2)}
@@ -442,11 +443,11 @@ label:has(>input[type="checkbox"]),.subjects label{background:var(--panel2)}
 .setup{border-color:var(--green-bright)}
 .scan{border-top-color:#38bdf8}
 .tests{border-top-color:var(--gold)}
-.library{border-top-color:#fb923c}
+.library{border-top-color:#7dd3fc}
 .pageCard{background:var(--panel2)}
 .pageCard:hover,.pageCard:focus-visible{border-color:var(--gold)}
 .pcParent{background:#14532d}.pcLessons{background:#0f766e}
-.pcScan{background:#075985}.pcTests{background:#713f12}.pcLibrary{background:#7c2d12}
+.pcScan{background:#075985}.pcTests{background:#365314}.pcLibrary{background:#155e75}
 .lessonCard{background:var(--panel2)}
 .lessonCard.myClass{border-color:var(--gold)}
 .lessonCard.done{border-color:var(--green-bright);background:#14532d}
@@ -456,9 +457,14 @@ label:has(>input[type="checkbox"]),.subjects label{background:var(--panel2)}
 .progressPath{background:rgba(255,255,255,.09)}
 .progressPath .step{background:#062a4d;border-color:var(--line)}
 .progressPath .step.done{background:var(--green-bright);color:#062a4d}
-.progressPath .step.now{background:var(--gold);color:#062a4d;box-shadow:0 0 0 4px rgba(250,204,21,.4)}
+.progressPath .step.now{background:var(--gold);color:#062a4d;box-shadow:0 0 0 4px rgba(253,230,138,.45)}
 #answer:not(:empty){background:#14532d;border-color:var(--green-bright);color:#f0fdf4}
 p[role="status"]:not(:empty){background:#062a4d;border-inline-start-color:var(--gold)}
 #recapBox p,#quizBox p,#moreBox p,#storageMeterBox p,#bookList p{background:var(--panel2)}
 progress{accent-color:var(--green-bright)}
 footer{color:var(--muted)}
+
+/* Discipline: same colour, same meaning on every page. */
+.bottomLogoutBtn,.bottomNav .bottomNavLogout{background:var(--danger);
+  box-shadow:0 10px 24px rgba(185,28,28,.32)}
+.bottomLogoutCard{border-top-color:var(--danger)}
