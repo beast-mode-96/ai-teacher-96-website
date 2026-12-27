@@ -1,6 +1,6 @@
 "use strict";
 const CACHE_NAME="ai-teacher96-v66";
-const CACHE_FILES=["./","index.html","parent.html","lessons.html","scan.html","tests.html","library.html","welcome.html","login.html","signup.html","auth.js?v=66","auth96.js?v=66","msr96.js?v=66","theme.css?v=66","welcome-signin.js?v=66","source-line.js?v=66","books.js?v=66","app.js?v=66","subjects.js?v=66","rag.js?v=66","teacher-video.js?v=66","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
+const CACHE_FILES=["./","index.html","parent.html","lessons.html","scan.html","tests.html","library.html","welcome.html","login.html","signup.html","auth.js?v=67","auth96.js?v=67","msr96.js?v=67","theme.css?v=67","welcome-signin.js?v=67","source-line.js?v=67","books.js?v=67","app.js?v=67","subjects.js?v=67","rag.js?v=67","teacher-video.js?v=67","manifest.webmanifest","icon-192.png","icon-512.png","apple-touch-icon.png"];
 const STATIC=/\.(?:html|css|js|png|webmanifest)$/;
 self.addEventListener("install",e=>{e.waitUntil(caches.open(CACHE_NAME).then(c=>c.addAll(CACHE_FILES)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(n=>Promise.all(n.filter(x=>x!==CACHE_NAME).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});

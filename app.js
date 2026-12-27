@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=66"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=67"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1316,10 +1316,10 @@ function renderCurricula() {
   const sel = $("curriculumSelect");
   const chosen = sel ? sel.value : "";
   grid.textContent = "";
-  window.AT96_BOOKS.VERIFICATION_SOURCES.filter(s => !chosen || s.board === chosen)
+  window.AT96_BOOKS.BOOKS.filter(s => !chosen || s.board === chosen)
   .forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
-    const h = document.createElement("h3"); h.textContent = s.boardName;
+    const h = document.createElement("h3"); h.textContent = s.book;
     const meta = document.createElement("p");
     meta.textContent = AT96_BOOKS.sourceLine(s);
     const lic = document.createElement("p"); lic.textContent = s.licence;
@@ -1327,7 +1327,7 @@ function renderCurricula() {
     if (s.url) {
       const a = document.createElement("a");
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = "Parent: open official PDF library for verification";
+      a.textContent = "Parent: open this book PDF for verification";
       card.appendChild(a);
     }
     grid.appendChild(card);
@@ -1493,15 +1493,15 @@ function moreLine(text){ const p=document.createElement("p"); p.textContent=text
 // shows the one-line source and the wording unchanged. No invented
 // publisher/book/page: unverified fields say "not verified yet".
 function libraryEntries() {
-  return (window.AT96_BOOKS ? window.AT96_BOOKS.VERIFICATION_SOURCES : []).slice();
+  return (window.AT96_BOOKS ? window.AT96_BOOKS.BOOKS : []).slice();
 }
 function initBookPage() {
   const sel = $("bookSourceSelect");
   if (!sel || !window.AT96_BOOKS) return;
-  const sources = window.AT96_BOOKS.VERIFICATION_SOURCES;
+  const sources = window.AT96_BOOKS.BOOKS;
   sel.innerHTML = "";
   sources.forEach(s => { const o = document.createElement("option");
-    o.value = s.id; o.textContent = s.boardName + " - " + s.publisher; sel.appendChild(o); });
+    o.value = s.id; o.textContent = s.boardName + " - " + s.book; sel.appendChild(o); });
   const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
     if (!s) return;
     if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
@@ -1518,30 +1518,30 @@ function renderLibrary() {
       o.value = String(i); o.textContent = "Class " + i; clsSel.appendChild(o); }
   const cls = clsSel ? Number(clsSel.value) : 0, board = boardSel ? boardSel.value : "";
   const entries = libraryEntries().filter(s =>
-    (!cls || (s.classes||[Number(s.className)]).includes(cls)) && (!board || s.board === board));
+    (!cls || Number(s.className) === cls) && (!board || s.board === board));
   box.textContent = "";
   const head = document.createElement("h3");
   head.textContent = "Board → Syllabus → Publisher → Book → Chapter → Lesson → Page → Paragraph (" +
-    entries.length + " official sources, 0 verified lessons yet)";
+    entries.length + " books with separate official PDF link, 0 verified lessons yet)";
   box.appendChild(head);
   entries.forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
     const title = document.createElement("h3");
-    title.textContent = "Board: " + s.boardName + " | Syllabus: " + s.syllabus;
+    title.textContent = s.book;
     const line = document.createElement("p");
     line.textContent = AT96_BOOKS.sourceLine(s);
     const lic = document.createElement("p");
-    lic.textContent = "Licence: " + s.licence + ". Books found: " + s.booksFound + ".";
+    lic.textContent = "Licence: " + s.licence + ".";
     card.append(title, line, lic);
     if (s.url) {
       const a = document.createElement("a");
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = "Parent: open official PDF library for verification";
+      a.textContent = "Parent: open this book PDF for verification";
       card.appendChild(a);
     }
     box.appendChild(card);
   });
-  if (!entries.length) moreLine("No official PDF source for this board yet. A lesson appears only after a person checks Board, Syllabus, Publisher, Book, Chapter, Lesson, Page and Paragraph in the real book.");
+  if (!entries.length) moreLine("No book-wise official PDF link verified for this board/class yet. A lesson appears only after a person checks Board, Syllabus, Publisher, Book, Chapter, Lesson, Page and Paragraph in the real book.");
 }
 on("libraryBtn","click", renderLibrary);
 on("libraryClass","change", renderLibrary);

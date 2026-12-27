@@ -47,9 +47,9 @@ test("website wires source line, no fake page, no Qwen rewording", () => {
   assert.doesNotMatch(app, /await brainExplain/);
   for (const page of ["index.html", "lessons.html", "tests.html"])
     assert.match(fs.readFileSync(path.join(root, page), "utf8"),
-      /source-line\.js\?v=66/);
+      /source-line\.js\?v=67/);
   assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
-    /source-line\.js\?v=66/);
+    /source-line\.js\?v=67/);
 });
 
 test("library browse order Board Syllabus Publisher Book Chapter Lesson Page Paragraph", () => {
@@ -63,5 +63,5 @@ test("library browse order Board Syllabus Publisher Book Chapter Lesson Page Par
   assert.match(app, /Board → Syllabus → Publisher → Book → Chapter → Lesson → Page → Paragraph/);
   assert.match(app, /function renderLibrary/);
   assert.match(app, /AT96_BOOKS\.sourceLine\(s\)/);
-  assert.match(app, /No official PDF source for this board yet/);
+  assert.match(app, /No book-wise official PDF link verified for this board\/class yet/);
 });
