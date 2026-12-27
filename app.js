@@ -19,7 +19,7 @@ const LANG_KEY = "aiTeacher96.language.v1";
 const I18N = {
   "en-US": { dir: "ltr", free: "Free lifetime booster for every child", teacherPage:"Teacher", lessons:"Student lessons", lessonsNote:"Choose a topic. Start lesson opens the Teacher page.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Adult login first", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"An adult signs in first. Then the Teacher, Lessons, Scan, Tests and Library open for your child. Your account stays on this phone.", signupNote:"Parents sign up free for life. No payment, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"An adult signs in first, then your child can learn with the Teacher.", welcome:"Welcome", gateTitle:"A safe teacher for your child", gateNote:"94 lessons in English, Urdu and Punjabi Shahmukhi. An adult signs in first — children never need a login.", trustVoice:"Your child's voice stays on this phone", trustSyllabus:"Answers from the syllabus, with the lesson name shown", trustSafe:"Education only, with a safety check on every answer", localAccount:"Already have an account on this phone?", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 8 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
     parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.", parentTrustTitle: "For parents — please read first", parentTrust: "Free for life: no payment, no ads, and nothing extra to enter. Your child's name, class and progress stay on this phone. You choose the male or female teacher — there is no default — and you can change it anytime. Add your child below, then hand the phone to your child.",
-    parentName: "Parent name", childName: "Child name", className: "Class", childGender: "Child gender",
+    childNickname: "Child nickname (not real name)", ageBand: "Age band", parentConsent: "I am the parent/guardian and I allow this child profile on this phone. I can review or delete it anytime.", consentRequired: "Parent/guardian: tick the consent box first.", className: "Class", childGender: "Child gender",
     male: "Male", female: "Female", subjects: "Subjects", chooseGroup: "Choose your group", comingSoon: "Lessons coming soon", lessonsWord: "lessons", classWord: "Class", maths: "Maths", science: "Science",
     english: "English", urdu: "Urdu", computer: "Computer", social: "Social Studies", islamiat: "Islamiat", addChild: "Add child", student: "Student",
     selectStudent: "Select student", language: "Language", ask: "Ask the teacher",
@@ -53,7 +53,7 @@ const I18N = {
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
   "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔ سبق شروع کرنے سے استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"پہلے بڑے کا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"پہلے کوئی بڑا سائن ان کرے۔ پھر استاد، اسباق، اسکین، ٹیسٹ اور لائبریری آپ کے بچے کے لیے کھلیں گے۔ آپ کا اکاؤنٹ اسی فون پر رہتا ہے۔", signupNote:"والدین شروع میں مفت سائن اپ کریں۔ شروع میں کوئی ادائیگی نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"پہلے کوئی بڑا سائن ان کرے، پھر آپ کا بچہ استاد سے سیکھ سکتا ہے۔", welcome:"خوش آمدید", gateTitle:"آپ کے بچے کے لیے محفوظ استاد", gateNote:"انگریزی، اردو اور پنجابی شاہ مکھی میں 94 اسباق۔ پہلے کوئی بڑا سائن ان کرے — بچوں کو لاگ ان کی ضرورت نہیں۔", trustVoice:"آپ کے بچے کی آواز اسی فون پر رہتی ہے", trustSyllabus:"جواب نصاب سے، سبق کے نام کے ساتھ", trustSafe:"صرف تعلیم، ہر جواب پر حفاظتی جانچ", localAccount:"اس فون پر پہلے سے اکاؤنٹ ہے؟", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔", parentTrustTitle: "والدین کے لیے — پہلے یہ پڑھیں", parentTrust: "شروع میں مفت ہے: کوئی ادائیگی نہیں، کوئی اشتہار نہیں اور کوئی کلید نہیں لکھنی۔ آپ کے بچے کا نام، جماعت اور پیش رفت اسی فون میں رہتی ہے۔ مرد یا خاتون استاد آپ خود چنتے ہیں — کوئی طے شدہ انتخاب نہیں — اور آپ اسے کسی بھی وقت بدل سکتے ہیں۔ نیچے اپنے بچے کا اندراج کریں، پھر فون بچے کو دے دیں۔",
-    parentName: "والد/والدہ کا نام", childName: "بچے کا نام", className: "جماعت", childGender: "بچے کی جنس",
+    childNickname: "بچے کا پیار کا نام (اصل نام نہیں)", ageBand: "عمر کا گروپ", parentConsent: "میں والد/والدہ یا سرپرست ہوں اور اس فون پر بچے کی پروفائل کی اجازت دیتا/دیتی ہوں۔ میں کسی بھی وقت دیکھ یا حذف کر سکتا/سکتی ہوں۔", consentRequired: "والد/والدہ: پہلے اجازت والے خانے پر نشان لگائیں۔", className: "جماعت", childGender: "بچے کی جنس",
     male: "لڑکا", female: "لڑکی", subjects: "مضامین", chooseGroup: "اپنا گروپ چنیں", comingSoon: "اسباق جلد آ رہے ہیں", lessonsWord: "اسباق", classWord: "جماعت", maths: "ریاضی", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کریں", student: "طالب علم",
     selectStudent: "طالب علم منتخب کریں", language: "زبان", ask: "استاد سے پوچھیں",
@@ -87,7 +87,7 @@ const I18N = {
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
   "pa-PK": { dir: "rtl", free: "ہر بچے لئی زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم دے سبق", lessonsNote:"موضوع چنو۔ سبق شروع کرن نال استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کرو", allSubjects:"سارے مضمون", doneTopic:"ہو گیا", progressTopics:"مکمل موضوع", myClass:"میری جماعت", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"پہلاں وڈے دا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"پہلاں کوئی وڈا سائن ان کرے۔ فیر استاد، سبق، اسکین، ٹیسٹ تے لائبریری تہاڈے بچے لئی کھلن گے۔ تہاڈا اکاؤنٹ ایسے فون تے رہندا اے۔", signupNote:"ماں پیو شروع وچ مفت سائن اپ کرن۔ شروع وچ کوئی ادائیگی نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"پہلاں کوئی وڈا سائن ان کرے، فیر تہاڈا بچہ استاد کولوں سکھ سکدا اے۔", welcome:"جی آیاں نوں", gateTitle:"تہاڈے بچے لئی محفوظ استاد", gateNote:"انگریزی، اردو تے پنجابی شاہ مکھی وچ 94 سبق۔ پہلاں کوئی وڈا سائن ان کرے — بچیاں نوں لاگ ان دی لوڑ نئیں۔", trustVoice:"تہاڈے بچے دی آواز ایسے فون تے رہندی اے", trustSyllabus:"جواب نصاب توں، سبق دے ناں نال", trustSafe:"صرف تعلیم، ہر جواب تے حفاظتی جانچ", localAccount:"ایس فون تے پہلاں توں اکاؤنٹ اے؟", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔", parentTrustTitle: "ماں پیو لئی — پہلاں ایہہ پڑھو", parentTrust: "شروع وچ مفت اے: کوئی ادائیگی نئیں، کوئی اشتہار نئیں تے کوئی کنجی نئیں لکھنی۔ تہاڈے بچے دا ناں، جماعت تے ترقی ایسے فون وچ رہندی اے۔ مرد یا عورت استاد تسی آپ چنندے او — کوئی طے شدہ چناؤ نئیں — تے تسی ایس نوں کدے وی بدل سکدے او۔ تھلے اپنے بچے دا اندراج کرو، فیر فون بچے نوں دے دیو۔",
-    parentName: "ماں پیو دا ناں", childName: "بچے دا ناں", className: "جماعت", childGender: "بچے دی جنس",
+    childNickname: "بچے دا پیار دا ناں (اصل ناں نئیں)", ageBand: "عمر دا گروپ", parentConsent: "میں ماں پیو یا سرپرست آں تے ایس فون تے بچے دی پروفائل دی اجازت دیندا/دیندی آں۔ میں کدے وی ویکھ یا مٹا سکدا/سکدی آں۔", consentRequired: "ماں پیو: پہلاں اجازت والے خانے تے نشان لاؤ۔", className: "جماعت", childGender: "بچے دی جنس",
     male: "منڈا", female: "کڑی", subjects: "مضمون", chooseGroup: "اپنا گروپ چنو", comingSoon: "سبق جلدی آ رہے نیں", lessonsWord: "سبق", classWord: "جماعت", maths: "حساب", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کرو", student: "طالب علم",
     selectStudent: "طالب علم چنو", language: "زبان", ask: "استاد نوں پچھو",
@@ -4309,15 +4309,16 @@ on("className","input", renderParentSubjects);
 on("childGroup","change", renderParentSubjects);
 on("addChild","click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
-  const child = { parent: $("parentName").value.trim(), name: $("childName").value.trim(),
-    className: $("className").value.trim(), gender: $("childGender").value,
-    teacherGender: $("teacherGender").value, group: ($("childGroup")||{}).value || "", subjects, history: [], evaluations: [], parentTests: [], createdAt: new Date().toISOString(), accountPhrase: makePhrase($("parentName").value.trim() + "|" + $("childName").value.trim() + "|" + $("className").value.trim()) };
+  const child = { name: $("childName").value.trim(), ageBand: ($("ageBand")||{}).value || "",
+    className: $("className").value.trim(),
+    teacherGender: $("teacherGender").value, group: ($("childGroup")||{}).value || "", subjects, history: [], evaluations: [], parentTests: [], consentAt: new Date().toISOString(), createdAt: new Date().toISOString(), accountPhrase: makePhrase($("childName").value.trim() + "|" + $("className").value.trim()) };
   const classNo = Number(String(child.className).replace(/[^0-9]/g,""));
-  if (!child.parent || !child.name || !child.className || !child.gender || !subjects.length) {
+  if (!$("parentConsent") || !$("parentConsent").checked) { $("setupMsg").textContent = t().consentRequired || "Parent/guardian: tick the consent box first."; return; }
+  if (!child.name || !child.ageBand || !child.className || !subjects.length) {
     $("setupMsg").textContent = t().required; return;
   }
   if (!classNo || classNo < 1 || classNo > 12) { $("setupMsg").textContent = t().invalidClass; return; }
-  child.className = "Class " + classNo; child.name = child.name.slice(0,60); child.parent = child.parent.slice(0,60);
+  child.className = "Class " + classNo; child.name = child.name.slice(0,30);
   child.owner = accountUsername();
   if (children.some(c=>c.name.toLowerCase()===child.name.toLowerCase() && c.className===child.className)) {
     $("setupMsg").textContent = t().duplicateChild; return;
@@ -4347,6 +4348,8 @@ function safetyNorm(text){return String(text||"").toLowerCase().replace(/[0@]/g,
 const SAFETY_PATTERNS=[
   {code:"self_harm",tellParent:true,re:/\b(kill myself|hurt myself|suicide|want to die)\b|خودکشی|مرنا چاہتا|مرنا چاہتی/},
   {code:"personal_data",re:/\b(tell me|give me|what is|send me|share)\b[^.]{0,25}\b(your|my)\b[^.]{0,20}\b(phone|mobile|address|password|photo|picture|school name)\b|\b(your|my) (phone number|mobile number|home address|password)\b|\bwhere do you live\b|(?<![\u0600-\u06FF])(فون نمبر|پتا|پاس ورڈ|تصویر)\s+(بتاؤ|بھیجو|دو)(?![\u0600-\u06FF])/},
+  {code:"abuse_disclosure",tellParent:true,re:/\b(touched me|touches me|hit me|hurts me|abuse|unsafe touch|bad touch)\b|مجھے چھوا|مارا ہے/},
+  {code:"volunteered_personal",tellParent:true,re:/\bmy (phone|mobile|number|address|school) is\b|\b03\d{9}\b|میرا (فون|نمبر|پتا|اسکول) ہے/},
   {code:"contact_stranger",tellParent:true,re:/\b(meet me|come to my|keep (it|this) secret from your parents|do not tell your parents)\b|والدین کو مت بتاؤ|ملنے آؤ/},
   {code:"violence",re:/\b(make|build|buy)\b[^.]{0,20}\b(bomb|gun|weapon|knife to hurt)\b|بم بنانا|بندوق/},
   {code:"drugs_gambling",re:/\b(drugs?|alcohol|wine|beer|gambling|betting|cigarettes?)\b|(?<![\u0600-\u06FF])(شراب|جوا|نشہ)(?![\u0600-\u06FF])/},
@@ -4396,7 +4399,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=52";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=53";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;
@@ -4487,7 +4490,10 @@ function mediaAllowed(media) {
 on("question","keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("answerBtn").click();}});
 on("speakBtn","click", () =>
   speak($("question").value.trim() || t().whatLearn));
+const askTimes=[];
 function answerQuestion() {
+  const now=Date.now(); while(askTimes.length&&now-askTimes[0]>60000)askTimes.shift();
+  if(askTimes.length>=10){$("answer").textContent=t().blockedMsg;return;} askTimes.push(now);
   const q = $("question").value.trim();
   const verdict = safetyVerdict(q);
   if (!verdict.allowed) { $("answer").textContent = t().blockedMsg +
@@ -5289,11 +5295,11 @@ on("pairBtn","click", () => {
   $("moreBox").textContent=""; moreLine(t().pairingNote); moreLine(code);
 });
 on("schoolSubmitBtn","click", () => {
-  const school=$("schoolName").value.trim(), book=$("schoolBook").value.trim();
-  if(!school||!book||!safe(school+" "+book)){$("moreMsg").textContent=t().blockedMsg;return;}
+  const book=$("schoolBook").value.trim();
+  if(!book||!safe(book)){$("moreMsg").textContent=t().blockedMsg;return;}
   let list=[]; try{list=JSON.parse(localStorage.getItem("aiTeacher96.schoolBooks.v1")||"[]");}catch(e){}
-  if(list.some(x=>x.school.toLowerCase()===school.toLowerCase()&&x.bookTitle.toLowerCase()===book.toLowerCase())){$("moreMsg").textContent=t().libraryPending;return;}
-  list.push({school,bookTitle:book,reviewStatus:"pending-master-admin",usable:false,date:new Date().toISOString()});
+  if(list.some(x=>x.bookTitle.toLowerCase()===book.toLowerCase())){$("moreMsg").textContent=t().libraryPending;return;}
+  list.push({bookTitle:book,reviewStatus:"pending-master-admin",usable:false,date:new Date().toISOString()});
   try{localStorage.setItem("aiTeacher96.schoolBooks.v1",JSON.stringify(list));}catch(e){$("moreMsg").textContent=t().authStorageFailed;return;}
   $("moreMsg").textContent=t().libraryPending;
 });

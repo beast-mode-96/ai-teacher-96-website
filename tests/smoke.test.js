@@ -97,7 +97,7 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
-  assert.match(app,/audio-ur\.js\?v=52/);
+  assert.match(app,/audio-ur\.js\?v=53/);
   assert.equal((app.match(/bigListen:/g)||[]).length,3);
   const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
   const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
@@ -110,20 +110,20 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.equal(Object.keys(data).filter(k=>k.startsWith("phrase-")).length,9);
   assert.equal(Object.keys(data).length,53); });
 
-test("SEO + cache v52 + PWA shell complete on all 9 pages",()=>{
+test("SEO + cache v53 + PWA shell complete on all 9 pages",()=>{
   for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
     assert.match(html,/rel="canonical"/,pg+" canonical");
     assert.match(html,/property="og:title"/,pg+" og");
     assert.match(html,/name="twitter:card"/,pg+" twitter");
-    assert.match(html,/theme\.css\?v=52/,pg+" theme v52");
-    assert.doesNotMatch(html,/\?v=(?!52\b)\d+/,pg+" stale cache version");
+    assert.match(html,/theme\.css\?v=53/,pg+" theme v53");
+    assert.doesNotMatch(html,/\?v=(?!53\b)\d+/,pg+" stale cache version");
     assert.doesNotMatch(html,/<style|\sstyle=/,pg+" one theme.css only");
     if(pg==="welcome.html") assert.match(html,/name="robots" content="index,follow"/,pg+" only public page indexed");
     else assert.match(html,/name="robots" content="noindex/,pg+" noindex inside login");
   }
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/ai-teacher96-v52/);
-  for(const f of ["rag.js?v=52","subjects.js?v=52","msr96.js?v=52","app.js?v=52","theme.css?v=52"])
+  assert.match(sw,/ai-teacher96-v53/);
+  for(const f of ["rag.js?v=53","subjects.js?v=53","msr96.js?v=53","app.js?v=53","theme.css?v=53"])
     assert.ok(sw.includes('"'+f+'"'),"sw caches "+f);
   assert.ok(fs.existsSync(path.join(root,"robots.txt")),"robots.txt");
   assert.ok(fs.existsSync(path.join(root,"sitemap.xml")),"sitemap.xml");
@@ -238,9 +238,23 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(signin,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(signin,/Fingerprint did not confirm/,"clean sign-in failure wording");
   assert.match(signin,/Connecting/,"button answers immediately, stage messages");
-  assert.match(welcome,/welcome-signin\.js\?v=52/,"own sign-in script on welcome");
+  assert.match(welcome,/welcome-signin\.js\?v=53/,"own sign-in script on welcome");
   const auth96=fs.readFileSync(path.join(root,"auth96.js"),"utf8");
   assert.match(auth96,/client-device/,"fingerprint hints passed to phone");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=52/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=53/,"sign-in script in offline shell");
+});
+
+test("child safety: nickname+age band+consent, no real-name/school fields, secure headers",()=>{
+  const parent=fs.readFileSync(path.join(root,"parent.html"),"utf8");
+  assert.match(parent,/id="parentConsent"/); assert.match(parent,/id="ageBand"/);
+  assert.match(parent,/nickname \(not real name\)/i);
+  assert.doesNotMatch(parent,/id="parentName"|id="childGender"/);
+  const lib=fs.readFileSync(path.join(root,"library.html"),"utf8");
+  assert.doesNotMatch(lib,/id="schoolName"/);
+  const h=fs.readFileSync(path.join(root,"_headers"),"utf8");
+  for(const x of ["Strict-Transport-Security","Content-Security-Policy","frame-ancestors 'none'","geolocation=()","payment=()"]) assert.ok(h.includes(x),x);
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.match(app,/abuse_disclosure/); assert.match(app,/volunteered_personal/);
+  assert.match(app,/askTimes\.length>=10/);
 });

@@ -394,3 +394,7 @@ footer{border-top:1px solid var(--line);margin-top:.5rem}
   .pageCards{grid-template-columns:repeat(3,1fr)}
 }
 img,svg,video,canvas{max-width:100%}
+
+.consentRow{display:flex;gap:.7rem;align-items:flex-start;min-height:56px;padding:.8rem 0}
+.consentRow input{width:28px;height:28px;flex:none}
+[dir="rtl"]{text-align:start}
