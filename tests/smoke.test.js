@@ -99,17 +99,18 @@ test("invented Urdu audio deleted + one big easy button",()=>{
   assert.match(app,/on\("bigListenBtn"/);
   assert.equal(fs.existsSync(path.join(root,"audio-ur.js")),false);
   assert.match(app,/const LESSONS = \[\];/); });
-test("parent checkboxes from registry, teacher gender no default",()=>{
+test("parent checkboxes from registry, male teacher by default",()=>{
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/function renderParentSubjects/);
   assert.match(app,/input\.type="checkbox"/);
   assert.match(app,/offeringIds\(cls/);
   const parent=fs.readFileSync(path.join(root,"parent.html"),"utf8");
   assert.match(parent,/id="subjectChecks"/);
-  assert.match(parent,/<select id="teacherGender"><option value=""/);
-  assert.doesNotMatch(parent.match(/<select id="teacherGender">[\s\S]*?<\/select>/)[0],/selected/);
+  assert.match(parent,/<select id="teacherGender"><option value="male" selected/);
+  assert.match(parent,/<option value="female" data-i18n="femaleTeacher">Female teacher<\/option>/);
   const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.match(idx,/<select id="teacherGenderChange"><option value=""/);
+  assert.match(idx,/<select id="teacherGenderChange"><option value="male" selected/);
+  assert.match(idx,/<option value="female" data-i18n="femaleTeacher">Female teacher<\/option>/);
   // Parent-key route stays zero on the website.
   assert.doesNotMatch(app,/api[-_ ]?key|parent[-_ ]?key/i);
 });
@@ -207,11 +208,11 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(signin,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(signin,/Fingerprint did not confirm/,"clean sign-in failure wording");
   assert.match(signin,/Connecting/,"button answers immediately, stage messages");
-  assert.match(welcome,/welcome-signin\.js\?v=84/,"own sign-in script on welcome");
+  assert.match(welcome,/welcome-signin\.js\?v=86/,"own sign-in script on welcome");
   const auth96=fs.readFileSync(path.join(root,"auth96.js"),"utf8");
   assert.match(auth96,/client-device/,"fingerprint hints passed to phone");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=84/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=86/,"sign-in script in offline shell");
 });
 
 test("child safety: nickname+age band+consent, no real-name/school fields, secure headers",()=>{

@@ -18,7 +18,7 @@ const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
 const I18N = {
   "en-US": { dir: "ltr", free: "Free lifetime booster for every child", teacherPage:"Teacher", lessons:"Student lessons", lessonsNote:"Choose a topic. Start lesson opens the Teacher page.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Adult login first", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"An adult signs in first. Then the Teacher, Lessons, Scan, Tests and Library open for your child. Your account stays on this phone.", signupNote:"Parents sign up free for life. No payment, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"An adult signs in first, then your child can learn with the Teacher.", welcome:"Welcome", gateTitle:"A safe teacher for your child", gateNote:"Official book sources in English, Urdu and Punjabi Shahmukhi. An adult signs in first — children never need a login.", trustVoice:"Your child's voice stays on this phone", trustSyllabus:"Answers from the syllabus, with the lesson name shown", trustSafe:"Education only, with a safety check on every answer", localAccount:"Already have an account on this phone?", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 8 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
-    parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.", parentTrustTitle: "For parents — please read first", parentTrust: "Free for life: no payment, no ads, and nothing extra to enter. Your child's name, class and progress stay on this phone. You choose the male or female teacher — there is no default — and you can change it anytime. Add your child below, then hand the phone to your child.",
+    parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.", parentTrustTitle: "For parents — please read first", parentTrust: "Free for life: no payment, no ads, and nothing extra to enter. Your child's name, class and progress stay on this phone. Male teacher is set by default; you can choose female teacher and change it anytime. Add your child below, then hand the phone to your child.",
     childNickname: "Child nickname (not real name)", ageBand: "Age band", parentConsent: "I am the parent/guardian and I allow this child profile on this phone. I can review or delete it anytime.", consentRequired: "Parent/guardian: tick the consent box first.", className: "Class", childGender: "Child gender",
     male: "Male", female: "Female", subjects: "Subjects", chooseGroup: "Choose your group", boardWord: "Board", activityWord: "Try this activity", routineTitle: "72-Day Mind Routine", routineNote: "72 learning days, 5 days a week with 2 rest days, 10-20 minutes by age. Every day something new: memory, puzzle, story, breathing, discipline, creativity and a question. Revision means recall first, then check - not reteaching. No scores, ranking or labels. Stop for the day if your child is frustrated or tired.", routineDay: "Day", routineProgress: "Progress", routineDone: "Mark day done", routineRevision: "Recall first, then check these earlier days", routineMinutes: "minutes", routineAgeNote: "Younger children say or draw; older children write and explain.", monthlyTitle: "Monthly Learning Progress Check", monthlyNote: "Parent only. This is a learning progress check, not a psychological diagnosis. No scores, ranking or labels. Records stay on this phone for the parent only. Urdu and English are both fair - use the language your child understands better. Stop if your child is frustrated.", monthlyConsent: "I am the parent or guardian and I agree to save this check on this phone.", monthlyMemory: "Remembering earlier days", monthlyUnderstanding: "Explaining in own words", monthlyConfidence: "Trying new activities", monthlyEase: "With ease", monthlyHint: "With a hint", monthlyPractice: "Needs more practice", monthlySave: "Save check and make next month plan", monthlyPlan: "Next month plan sheet", monthlyFocus: "Gentle focus", monthlyContinue: "Continue 5 days a week, 2 rest days, recall first then check. Stop when frustrated or tired.", monthlyNeedConsent: "Please tick parent consent first.", allBoards: "All boards", subjectWord: "Subject", boardVerify: "verify with board", catalogNote: "class-subject entries", boardNote: "Common subjects are shown for national boards. Where marked verify, confirm with your board or school.", comingSoon: "Lessons coming soon", lessonsWord: "lessons", classWord: "Class", maths: "Maths", science: "Science",
     english: "English", urdu: "Urdu", computer: "Computer", social: "Social Studies", islamiat: "Islamiat", addChild: "Add child", student: "Student",
@@ -40,9 +40,9 @@ const I18N = {
     evalSaved: "Evaluation saved on this device.", pickStudentFirst: "Select a student first.", phraseCheck: "Parent present: account phrase for the test", accountPhrase: "Account phrase", phraseOriginal: "Phrase matched: original account. Parent voice verification by 96 is still pending, not connected yet.", phraseWrong: "Phrase did not match: not the original account.", speakPhrase: "Parent: speak the phrase", phraseHeard: "Heard", voiceEnrolNote: "Child voice is added only here in parent profile settings, verified by repeating the phrase. No face/photo, no audio stored.", enrolVoice: "Child: repeat phrase to enrol voice", voiceEnrolled: "Child voice enrolled on this device. No audio stored.",
     moreTools:"Library, report, exam & pairing", moreNote:"Educational library is strictly filtered. Reports and exams stay on this device. Pairing and school library are honest prototypes, not connected yet.", showLibrary:"Show educational library", progressReport:"Progress report", startExam:"Start exam", pairPhone:"Parent-phone pairing code", schoolName:"School name", schoolBook:"School book title", schoolSubmit:"Submit school book for Master Admin approval", libraryPending:"Submitted. Pending Master Admin approval; not usable yet.", pairingNote:"Pairing code (5 minutes). Real peer connection is not connected yet; no server memory.", voicePhraseOnly:"Phrase matched. Speaker recognition is still pending; no audio stored, no face/photo.", voiceNotEnrolled:"Child voice is not enrolled yet. Enrol only in parent profile settings by repeating the phrase.", examNote:"Exam questions from labelled curriculum. One parent must be present.", reportNote:"Progress report (this device only)", exportData:"Export my data (encrypted)", deleteAccount:"Delete account and my data", dataExported:"Encrypted export downloaded. Keep its password safe; without it the file cannot be opened.", accountDeleted:"Account and your data on this device deleted.", footer: "AI Teacher 96 — a free lifetime booster. An adult signs in first; children learn safely, education only.",
     noStudent: "No student yet", maleTeacher: "Male teacher", femaleTeacher: "Female teacher",
-    assignedFor: "assigned for", teacherRule: "No default teacher. Parents choose male or female teacher for each child and can change anytime.", chooseTeacher: "Choose teacher", chooseTeacherRequired: "Parent must choose male or female teacher.",
+    assignedFor: "assigned for", teacherRule: "Male teacher is set by default. Parents can choose female teacher and can change anytime.", chooseTeacher: "Choose teacher", chooseTeacherRequired: "Male teacher is set by default.",
     teacherGender: "Teacher", parentTeacherSetting: "Parent setting: teacher for selected student",
-    teacherChangeNote: "No default. Parents choose the teacher and can change anytime.", teacherChanged: "Teacher changed and saved on this device.",
+    teacherChangeNote: "Male teacher is set by default. Parents can choose female teacher and can change anytime.", teacherChanged: "Teacher changed and saved on this device.",
     willAssignMale: "Male teacher will be assigned.", willAssignFemale: "Female teacher will be assigned.", teacherTalking: "Teacher is speaking", reactListening: "Teacher is listening", reactThinking: "Teacher is thinking", reactHappy: "Well done!", reactEncourage: "Good try, you can do it", reactGentle: "Almost there, let us fix it together", reactQuestion: "Now you try", reactRest: "Teacher is resting", teacherSilent: "Teacher is silent", talkingFaceNote: "Animated teacher face: mouth moves with the voice, stops when silent. No heavy video.",
     required: "Parent, child, class and at least one subject are required.", deleteChild:"Delete selected child", duplicateChild:"This child is already added.", invalidClass:"Class must be 1 to 12.", answerAll:"Answer every question first.", parentPhraseFirst:"Parent: write or speak the account phrase first, then start the test.", fileTooBig:"Photo is too large or not an image. Choose a smaller image.",
     saved: "Saved on this device only.", blockedMsg: "Blocked by the safety filter.", tellParent: "Please tell your parent or a trusted grown-up about this right away.",
@@ -52,7 +52,7 @@ const I18N = {
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
   "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔ سبق شروع کرنے سے استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"پہلے بڑے کا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"پہلے کوئی بڑا سائن ان کرے۔ پھر استاد، اسباق، اسکین، ٹیسٹ اور لائبریری آپ کے بچے کے لیے کھلیں گے۔ آپ کا اکاؤنٹ اسی فون پر رہتا ہے۔", signupNote:"والدین شروع میں مفت سائن اپ کریں۔ شروع میں کوئی ادائیگی نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"پہلے کوئی بڑا سائن ان کرے، پھر آپ کا بچہ استاد سے سیکھ سکتا ہے۔", welcome:"خوش آمدید", gateTitle:"آپ کے بچے کے لیے محفوظ استاد", gateNote:"انگریزی، اردو اور پنجابی شاہ مکھی میں Official book sources", trustVoice:"آپ کے بچے کی آواز اسی فون پر رہتی ہے", trustSyllabus:"جواب نصاب سے، سبق کے نام کے ساتھ", trustSafe:"صرف تعلیم، ہر جواب پر حفاظتی جانچ", localAccount:"اس فون پر پہلے سے اکاؤنٹ ہے؟", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
-    parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔", parentTrustTitle: "والدین کے لیے — پہلے یہ پڑھیں", parentTrust: "شروع میں مفت ہے: کوئی ادائیگی نہیں، کوئی اشتہار نہیں اور کوئی کلید نہیں لکھنی۔ آپ کے بچے کا نام، جماعت اور پیش رفت اسی فون میں رہتی ہے۔ مرد یا خاتون استاد آپ خود چنتے ہیں — کوئی طے شدہ انتخاب نہیں — اور آپ اسے کسی بھی وقت بدل سکتے ہیں۔ نیچے اپنے بچے کا اندراج کریں، پھر فون بچے کو دے دیں۔",
+    parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔", parentTrustTitle: "والدین کے لیے — پہلے یہ پڑھیں", parentTrust: "شروع میں مفت ہے: کوئی ادائیگی نہیں، کوئی اشتہار نہیں اور کوئی کلید نہیں لکھنی۔ آپ کے بچے کا نام، جماعت اور پیش رفت اسی فون میں رہتی ہے۔ مرد استاد پہلے سے مقرر ہے؛ آپ خاتون استاد منتخب کر سکتے ہیں اور کسی بھی وقت بدل سکتے ہیں۔ نیچے اپنے بچے کا اندراج کریں، پھر فون بچے کو دے دیں۔",
     childNickname: "بچے کا پیار کا نام (اصل نام نہیں)", ageBand: "عمر کا گروپ", parentConsent: "میں والد/والدہ یا سرپرست ہوں اور اس فون پر بچے کی پروفائل کی اجازت دیتا/دیتی ہوں۔ میں کسی بھی وقت دیکھ یا حذف کر سکتا/سکتی ہوں۔", consentRequired: "والد/والدہ: پہلے اجازت والے خانے پر نشان لگائیں۔", className: "جماعت", childGender: "بچے کی جنس",
     male: "لڑکا", female: "لڑکی", subjects: "مضامین", chooseGroup: "اپنا گروپ چنیں", boardWord: "بورڈ", activityWord: "یہ سرگرمی کریں", routineTitle: "72 دن ذہنی معمول", routineNote: "72 سیکھنے کے دن، ہفتے میں 5 دن اور 2 آرام کے دن، عمر کے مطابق 10 سے 20 منٹ۔ ہر دن کچھ نیا: یادداشت، پہیلی، کہانی، سانس، نظم و ضبط، تخلیق اور سوال۔ دہرائی کا مطلب پہلے خود یاد کرنا، پھر دیکھنا ہے۔ کوئی نمبر، درجہ یا لیبل نہیں۔ بچہ پریشان یا تھکا ہو تو اس دن رک جائیں۔", routineDay: "دن", routineProgress: "پیش رفت", routineDone: "دن مکمل نشان لگائیں", routineRevision: "پہلے خود یاد کریں، پھر یہ پرانے دن دیکھیں", routineMinutes: "منٹ", routineAgeNote: "چھوٹے بچے بولیں یا تصویر بنائیں؛ بڑے بچے لکھیں اور سمجھائیں۔", monthlyTitle: "ماہانہ سیکھنے کی پیش رفت جانچ", monthlyNote: "صرف والدین کے لیے۔ یہ سیکھنے کی پیش رفت جانچ ہے، نفسیاتی تشخیص نہیں۔ کوئی نمبر، درجہ یا لیبل نہیں۔ ریکارڈ صرف والدین کے لیے اسی فون پر رہتا ہے۔ اردو اور انگریزی دونوں درست ہیں، وہ زبان استعمال کریں جو بچہ بہتر سمجھتا ہے۔ بچہ پریشان ہو تو رک جائیں۔", monthlyConsent: "میں والدین یا سرپرست ہوں اور یہ جانچ اسی فون پر محفوظ کرنے پر راضی ہوں۔", monthlyMemory: "پرانے دن یاد کرنا", monthlyUnderstanding: "اپنے الفاظ میں سمجھانا", monthlyConfidence: "نئی سرگرمیاں آزمانا", monthlyEase: "آسانی سے", monthlyHint: "اشارے سے", monthlyPractice: "مزید مشق چاہیے", monthlySave: "جانچ محفوظ کریں اور اگلے مہینے کا منصوبہ بنائیں", monthlyPlan: "اگلے مہینے کا منصوبہ", monthlyFocus: "نرم توجہ", monthlyContinue: "ہفتے میں 5 دن جاری رکھیں، 2 آرام کے دن، پہلے یاد کریں پھر دیکھیں۔ پریشانی یا تھکن پر رک جائیں۔", monthlyNeedConsent: "پہلے والدین کی رضامندی پر نشان لگائیں۔", allBoards: "تمام بورڈ", subjectWord: "مضمون", boardVerify: "بورڈ سے تصدیق کریں", catalogNote: "جماعت-مضمون اندراج", boardNote: "قومی بورڈز کے عام مضامین دکھائے گئے ہیں۔ جہاں تصدیق لکھا ہے وہاں اپنے بورڈ یا اسکول سے تصدیق کریں۔", comingSoon: "اسباق جلد آ رہے ہیں", lessonsWord: "اسباق", classWord: "جماعت", maths: "ریاضی", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کریں", student: "طالب علم",
@@ -74,9 +74,9 @@ const I18N = {
     evalSaved: "تشخیص اسی آلے پر محفوظ ہو گئی۔", pickStudentFirst: "پہلے طالب علم منتخب کریں۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / والدین استاد ملاقات)", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ ہے۔ 96 سے والدین آواز تصدیق ابھی باقی ہے، منسلک نہیں ہے۔", phraseWrong: "فقرہ نہیں ملا: اصل اکاؤنٹ نہیں ہے۔", speakPhrase: "والدین: فقرہ بول کر دہرائیں", phraseHeard: "سنا گیا", voiceEnrolNote: "بچے کی آواز صرف یہاں والدین پروفائل سیٹنگز میں شامل ہوگی، فقرہ دہرا کر تصدیق ہوگی۔ چہرہ/تصویر نہیں، آواز محفوظ نہیں ہوتی۔", enrolVoice: "بچہ: فقرہ دہرا کر آواز شامل کریں", voiceEnrolled: "بچے کی آواز اسی آلے پر شامل ہو گئی۔ آواز محفوظ نہیں ہوئی۔",
     moreTools:"لائبریری، رپورٹ، امتحان اور جوڑنا", moreNote:"تعلیمی لائبریری سختی سے فلٹر ہے۔ رپورٹ اور امتحان اسی آلے پر رہتے ہیں۔ جوڑنا اور اسکول لائبریری ابھی نمونہ ہیں، منسلک نہیں۔", showLibrary:"تعلیمی لائبریری دکھائیں", progressReport:"پیش رفت رپورٹ", startExam:"امتحان شروع کریں", pairPhone:"والدین فون جوڑنے کا کوڈ", schoolName:"اسکول کا نام", schoolBook:"اسکول کتاب کا نام", schoolSubmit:"ماسٹر ایڈمن منظوری کے لیے اسکول کتاب بھیجیں", libraryPending:"بھیج دیا گیا۔ ماسٹر ایڈمن منظوری باقی ہے؛ ابھی قابل استعمال نہیں۔", pairingNote:"جوڑنے کا کوڈ (5 منٹ)۔ والدین اپنے فون پر اکاؤنٹ فقرے سے منظور کریں گے۔ اصل رابطہ ابھی منسلک نہیں؛ سرور میموری نہیں۔", voicePhraseOnly:"فقرہ مل گیا۔ آواز کی اصل پہچان ابھی باقی ہے؛ آواز محفوظ نہیں، چہرہ/تصویر نہیں۔", voiceNotEnrolled:"بچے کی آواز ابھی شامل نہیں۔ صرف والدین پروفائل سیٹنگز میں فقرہ دہرا کر شامل کریں۔", examNote:"امتحانی سوال نصاب سے ہیں۔ والدین میں سے ایک کا ساتھ ضروری ہے؛ 96 تصدیق باقی ہے، جھوٹا پاس نہیں لکھا جائے گا۔", reportNote:"پیش رفت رپورٹ (صرف اسی آلے پر)", exportData:"میرا ڈیٹا برآمد کریں (خفیہ)", deleteAccount:"اکاؤنٹ اور میرا ڈیٹا حذف کریں", dataExported:"خفیہ برآمد ڈاؤن لوڈ ہو گئی۔ اس کا پاس ورڈ محفوظ رکھیں۔", accountDeleted:"اکاؤنٹ اور اس آلے پر آپ کا ڈیٹا حذف ہو گیا۔", footer: "AI Teacher 96 — زندگی بھر مفت مدد۔ پہلے بڑا سائن ان کرے؛ بچے محفوظ طریقے سے سیکھیں، صرف تعلیم۔",
     noStudent: "ابھی کوئی طالب علم نہیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
-    assignedFor: "کے لیے مقرر ہے", teacherRule: "کوئی پہلے سے مقرر استاد نہیں ہے۔ والدین ہر بچے کے لیے مرد یا خاتون استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", chooseTeacher: "استاد منتخب کریں", chooseTeacherRequired: "والدین کو مرد یا خاتون استاد منتخب کرنا ضروری ہے۔",
+    assignedFor: "کے لیے مقرر ہے", teacherRule: "مرد استاد پہلے سے مقرر ہے۔ والدین خاتون استاد منتخب کر سکتے ہیں اور کبھی بھی بدل سکتے ہیں۔", chooseTeacher: "استاد منتخب کریں", chooseTeacherRequired: "مرد استاد پہلے سے مقرر ہے۔",
     teacherGender: "استاد", parentTeacherSetting: "والدین کی ترتیب: منتخب طالب علم کا استاد",
-    teacherChangeNote: "کوئی پہلے سے مقرر نہیں ہے۔ والدین استاد خود منتخب کریں اور کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
+    teacherChangeNote: "مرد استاد پہلے سے مقرر ہے۔ والدین خاتون استاد منتخب کر سکتے ہیں اور کبھی بھی بدل سکتے ہیں۔", teacherChanged: "استاد بدل گیا اور اسی آلے پر محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہوگا۔", willAssignFemale: "خاتون استاد مقرر ہوگی۔", teacherTalking: "استاد بول رہے ہیں", reactListening: "استاد سن رہے ہیں", reactThinking: "استاد سوچ رہے ہیں", reactHappy: "شاباش!", reactEncourage: "اچھی کوشش، آپ کر سکتے ہیں", reactGentle: "قریب پہنچ گئے، مل کر درست کرتے ہیں", reactQuestion: "اب آپ کوشش کریں", reactRest: "استاد آرام کر رہے ہیں", teacherSilent: "استاد خاموش ہیں", talkingFaceNote: "متحرک استاد کا چہرہ: آواز کے ساتھ منہ ہلتا ہے، خاموشی پر رک جاتا ہے۔ بھاری ویڈیو نہیں ہے۔",
     required: "والد/والدہ، بچہ، جماعت اور کم از کم ایک مضمون ضروری ہے۔", deleteChild:"منتخب بچہ حذف کریں", duplicateChild:"یہ بچہ پہلے سے شامل ہے۔", invalidClass:"جماعت 1 سے 12 تک ہو۔", answerAll:"پہلے ہر سوال کا جواب دیں۔", parentPhraseFirst:"والد/والدہ: پہلے اکاؤنٹ فقرہ لکھیں یا بولیں، پھر ٹیسٹ شروع کریں۔", fileTooBig:"تصویر بہت بڑی ہے یا تصویر نہیں ہے۔ چھوٹی تصویر منتخب کریں۔",
     saved: "صرف اسی آلے پر محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دیا۔", tellParent: "براہ کرم یہ بات فوراً اپنے والدین یا کسی بڑے کو بتاؤ۔",
@@ -86,7 +86,7 @@ const I18N = {
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
   "pa-PK": { dir: "rtl", free: "ہر بچے لئی زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم دے سبق", lessonsNote:"موضوع چنو۔ سبق شروع کرن نال استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کرو", allSubjects:"سارے مضمون", doneTopic:"ہو گیا", progressTopics:"مکمل موضوع", myClass:"میری جماعت", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"پہلاں وڈے دا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"پہلاں کوئی وڈا سائن ان کرے۔ فیر استاد، سبق، اسکین، ٹیسٹ تے لائبریری تہاڈے بچے لئی کھلن گے۔ تہاڈا اکاؤنٹ ایسے فون تے رہندا اے۔", signupNote:"ماں پیو شروع وچ مفت سائن اپ کرن۔ شروع وچ کوئی ادائیگی نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"پہلاں کوئی وڈا سائن ان کرے، فیر تہاڈا بچہ استاد کولوں سکھ سکدا اے۔", welcome:"جی آیاں نوں", gateTitle:"تہاڈے بچے لئی محفوظ استاد", gateNote:"انگریزی، اردو تے پنجابی شاہ مکھی وچ Official book sources", trustVoice:"تہاڈے بچے دی آواز ایسے فون تے رہندی اے", trustSyllabus:"جواب نصاب توں، سبق دے ناں نال", trustSafe:"صرف تعلیم، ہر جواب تے حفاظتی جانچ", localAccount:"ایس فون تے پہلاں توں اکاؤنٹ اے؟", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
-    parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔", parentTrustTitle: "ماں پیو لئی — پہلاں ایہہ پڑھو", parentTrust: "شروع وچ مفت اے: کوئی ادائیگی نئیں، کوئی اشتہار نئیں تے کوئی کنجی نئیں لکھنی۔ تہاڈے بچے دا ناں، جماعت تے ترقی ایسے فون وچ رہندی اے۔ مرد یا عورت استاد تسی آپ چنندے او — کوئی طے شدہ چناؤ نئیں — تے تسی ایس نوں کدے وی بدل سکدے او۔ تھلے اپنے بچے دا اندراج کرو، فیر فون بچے نوں دے دیو۔",
+    parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔", parentTrustTitle: "ماں پیو لئی — پہلاں ایہہ پڑھو", parentTrust: "شروع وچ مفت اے: کوئی ادائیگی نئیں، کوئی اشتہار نئیں تے کوئی کنجی نئیں لکھنی۔ تہاڈے بچے دا ناں، جماعت تے ترقی ایسے فون وچ رہندی اے۔ مرد استاد پہلاں توں مقرر اے؛ تسی خاتون استاد چن سکدے او تے کدے وی بدل سکدے او۔ تھلے اپنے بچے دا اندراج کرو، فیر فون بچے نوں دے دیو۔",
     childNickname: "بچے دا پیار دا ناں (اصل ناں نئیں)", ageBand: "عمر دا گروپ", parentConsent: "میں ماں پیو یا سرپرست آں تے ایس فون تے بچے دی پروفائل دی اجازت دیندا/دیندی آں۔ میں کدے وی ویکھ یا مٹا سکدا/سکدی آں۔", consentRequired: "ماں پیو: پہلاں اجازت والے خانے تے نشان لاؤ۔", className: "جماعت", childGender: "بچے دی جنس",
     male: "منڈا", female: "کڑی", subjects: "مضمون", chooseGroup: "اپنا گروپ چنو", boardWord: "بورڈ", activityWord: "ایہہ سرگرمی کرو", routineTitle: "72 دن ذہنی معمول", routineNote: "72 سکھن دے دن، ہفتے وچ 5 دن تے 2 آرام دے دن، عمر دے حساب نال 10 توں 20 منٹ۔ ہر دن کجھ نواں: یاد، پہیلی، کہانی، ساہ، نظم و ضبط، تخلیق تے سوال۔ دہرائی دا مطلب پہلاں آپ یاد کرنا، فیر ویکھنا اے۔ کوئی نمبر، درجہ یا لیبل نہیں۔ بچہ پریشان یا تھکا ہووے تے اوس دن رک جاؤ۔", routineDay: "دن", routineProgress: "ترقی", routineDone: "دن مکمل نشان لاؤ", routineRevision: "پہلاں آپ یاد کرو، فیر ایہہ پرانے دن ویکھو", routineMinutes: "منٹ", routineAgeNote: "چھوٹے بچے بولن یا تصویر بنان؛ وڈے بچے لکھن تے سمجھان۔", monthlyTitle: "مہینے وار سکھن دی ترقی جانچ", monthlyNote: "صرف ماں پیو لئی۔ ایہہ سکھن دی ترقی جانچ اے، نفسیاتی تشخیص نہیں۔ کوئی نمبر، درجہ یا لیبل نہیں۔ ریکارڈ صرف ماں پیو لئی ایسے فون اتے رہندا اے۔ اردو تے انگریزی دوویں ٹھیک نیں، اوہ زبان ورتو جہڑی بچہ ودھ سمجھدا اے۔ بچہ پریشان ہووے تے رک جاؤ۔", monthlyConsent: "میں ماں پیو یا سرپرست آں تے ایہہ جانچ ایسے فون اتے سنبھالن اتے راضی آں۔", monthlyMemory: "پرانے دن یاد کرنا", monthlyUnderstanding: "اپنے لفظاں وچ سمجھانا", monthlyConfidence: "نویاں سرگرمیاں آزمانا", monthlyEase: "سوکھ نال", monthlyHint: "اشارے نال", monthlyPractice: "ہور مشق چاہیدی اے", monthlySave: "جانچ سنبھالو تے اگلے مہینے دا منصوبہ بناؤ", monthlyPlan: "اگلے مہینے دا منصوبہ", monthlyFocus: "نرم دھیان", monthlyContinue: "ہفتے وچ 5 دن جاری رکھو، 2 آرام دے دن، پہلاں یاد کرو فیر ویکھو۔ پریشانی یا تھکن اتے رک جاؤ۔", monthlyNeedConsent: "پہلاں ماں پیو دی رضامندی اتے نشان لاؤ۔", allBoards: "سارے بورڈ", subjectWord: "مضمون", boardVerify: "بورڈ توں تصدیق کرو", catalogNote: "جماعت-مضمون اندراج", boardNote: "قومی بورڈاں دے عام مضمون وکھائے گئے نیں۔ جتھے تصدیق لکھیا اے اوتھے اپنے بورڈ یا اسکول توں تصدیق کرو۔", comingSoon: "سبق جلدی آ رہے نیں", lessonsWord: "سبق", classWord: "جماعت", maths: "حساب", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کرو", student: "طالب علم",
@@ -108,9 +108,9 @@ const I18N = {
     evalSaved: "تشخیص ایسے آلے تے محفوظ ہو گئی۔", pickStudentFirst: "پہلاں طالب علم چنو۔", phraseCheck: "اکاؤنٹ فقرہ (ٹیسٹ / ماں پیو استاد ملاقات)", accountPhrase: "اکاؤنٹ فقرہ", phraseOriginal: "فقرہ مل گیا: اصل اکاؤنٹ اے۔ 96 نال ماں پیو آواز تصدیق ہالے باقی اے، منسلک نئیں اے۔", phraseWrong: "فقرہ نئیں ملیا: اصل اکاؤنٹ نئیں اے۔", speakPhrase: "ماں پیو: فقرہ بول کے دہراؤ", phraseHeard: "سنیا گیا", voiceEnrolNote: "بچے دی آواز صرف ایتھے ماں پیو پروفائل سیٹنگز وچ شامل ہووے گی، فقرہ دہرا کے تصدیق ہووے گی۔ چہرہ/تصویر نئیں، آواز محفوظ نئیں ہوندی۔", enrolVoice: "بچہ: فقرہ دہرا کے آواز شامل کرو", voiceEnrolled: "بچے دی آواز ایسے آلے تے شامل ہو گئی۔ آواز محفوظ نئیں ہوئی۔",
     moreTools:"لائبریری، رپورٹ، امتحان تے جوڑنا", moreNote:"تعلیمی لائبریری سختی نال فلٹر اے۔ رپورٹ تے امتحان ایسے آلے تے رہندے نیں۔ جوڑنا تے اسکول لائبریری ہالے نمونہ نیں، منسلک نئیں۔", showLibrary:"تعلیمی لائبریری وکھاؤ", progressReport:"اگے ودھن دی رپورٹ", startExam:"امتحان شروع کرو", pairPhone:"ماں پیو فون جوڑن دا کوڈ", schoolName:"اسکول دا ناں", schoolBook:"اسکول کتاب دا ناں", schoolSubmit:"ماسٹر ایڈمن منظوری لئی اسکول کتاب بھیجو", libraryPending:"بھیج دتا گیا۔ ماسٹر ایڈمن منظوری باقی اے؛ ہالے قابل استعمال نئیں۔", pairingNote:"جوڑن دا کوڈ (5 منٹ)۔ ماں پیو اپنے فون تے اکاؤنٹ فقرے نال منظور کرن گے۔ اصل رابطہ ہالے منسلک نئیں؛ سرور میموری نئیں۔", voicePhraseOnly:"فقرہ مل گیا۔ آواز دی اصل پہچان ہالے باقی اے؛ آواز محفوظ نئیں، چہرہ/تصویر نئیں۔", voiceNotEnrolled:"بچے دی آواز ہالے شامل نئیں۔ صرف ماں پیو پروفائل سیٹنگز وچ فقرہ دہرا کے شامل کرو۔", examNote:"امتحانی سوال نصاب توں نیں۔ ماں پیو وچوں اک دا نال ضروری اے؛ 96 تصدیق باقی اے، جھوٹا پاس نئیں لکھیا جائے گا۔", reportNote:"اگے ودھن دی رپورٹ (صرف ایسے آلے تے)", exportData:"میرا ڈیٹا برآمد کرو (خفیہ)", deleteAccount:"اکاؤنٹ تے میرا ڈیٹا مٹاؤ", dataExported:"خفیہ برآمد ڈاؤن لوڈ ہو گئی۔ پاس ورڈ سنبھال کے رکھو۔", accountDeleted:"اکاؤنٹ تے ایس آلے تے تہاڈا ڈیٹا مٹ گیا۔", footer: "AI Teacher 96 — زندگی بھر مفت مدد۔ پہلاں وڈا سائن ان کرے؛ بچے محفوظ طریقے نال سکھن، صرف تعلیم۔",
     noStudent: "ہالے کوئی طالب علم نئیں", maleTeacher: "مرد استاد", femaleTeacher: "خاتون استاد",
-    assignedFor: "لئی مقرر اے", teacherRule: "کوئی پہلاں توں مقرر استاد نئیں اے۔ ماں پیو ہر بچے لئی مرد یا خاتون استاد خود چنن تے کدے وی بدل سکدے نیں۔", chooseTeacher: "استاد چنو", chooseTeacherRequired: "ماں پیو نوں مرد یا خاتون استاد چننا ضروری اے۔",
+    assignedFor: "لئی مقرر اے", teacherRule: "مرد استاد پہلاں توں مقرر اے۔ ماں پیو خاتون استاد چن سکدے نیں تے کدے وی بدل سکدے نیں۔", chooseTeacher: "استاد چنو", chooseTeacherRequired: "مرد استاد پہلاں توں مقرر اے۔",
     teacherGender: "استاد", parentTeacherSetting: "ماں پیو دی ترتیب: چنے طالب علم دا استاد",
-    teacherChangeNote: "کوئی پہلاں توں مقرر نئیں اے۔ ماں پیو استاد خود چنن تے کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
+    teacherChangeNote: "مرد استاد پہلاں توں مقرر اے۔ ماں پیو خاتون استاد چن سکدے نیں تے کدے وی بدل سکدے نیں۔", teacherChanged: "استاد بدل گیا تے ایسے آلے تے محفوظ ہو گیا۔",
     willAssignMale: "مرد استاد مقرر ہووے گا۔", willAssignFemale: "خاتون استاد مقرر ہووے گی۔", teacherTalking: "استاد بول رہے نیں", reactListening: "استاد سن رہے نیں", reactThinking: "استاد سوچ رہے نیں", reactHappy: "شاباش!", reactEncourage: "چنگی کوشش، تسیں کر سکدے او", reactGentle: "نیڑے پہنچ گئے، رل کے ٹھیک کرنے آں", reactQuestion: "ہن تسیں کوشش کرو", reactRest: "استاد آرام کر رہے نیں", teacherSilent: "استاد خاموش نیں", talkingFaceNote: "متحرک استاد دا چہرہ: آواز نال منہ ہلدا اے، خاموشی تے رک جاندا اے۔ بھاری ویڈیو نئیں اے۔",
     required: "ماں پیو، بچہ، جماعت تے گھٹ توں گھٹ اک مضمون ضروری اے۔", deleteChild:"چنیا بچہ مٹاؤ", duplicateChild:"ایہہ بچہ پہلاں توں شامل اے۔", invalidClass:"جماعت 1 توں 12 تک ہووے۔", answerAll:"پہلاں ہر سوال دا جواب دیو۔", parentPhraseFirst:"ماں پیو: پہلاں اکاؤنٹ فقرہ لکھو یا بولو، فیر ٹیسٹ شروع کرو۔", fileTooBig:"تصویر بہت وڈی اے یا تصویر نئیں اے۔ چھوٹی تصویر چنو۔",
     saved: "صرف ایسے آلے تے محفوظ ہو گیا۔", blockedMsg: "حفاظتی فلٹر نے روک دتا۔", tellParent: "مہربانی کر کے ایہ گل فوراً اپنے ماں پیو یا کسے وڈے نوں دسو۔",
@@ -368,13 +368,12 @@ function save() { const u=accountUsername(); children.forEach(c=>{ if(u && !c.ow
   try { localStorage.setItem(KEY, JSON.stringify(allChildren)); } catch(e){ const m=$("setupMsg")||$("voiceNote")||$("testMsg"); if(m) m.textContent=t().authStorageFailed; }
   renderStudents(); }
 function teacherFor(child) {
-  // No default: only the parent's explicit male/female choice counts.
-  // Child gender never decides the teacher (Sultan, 2026-12-20).
-  const chosen = child && (child.teacherGender === "male" || child.teacherGender === "female")
-    ? child.teacherGender : "";
-  if (chosen === "female") return { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.25, rate: 0.96 };
-  if (chosen === "male") return { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.75, rate: 0.92 };
-  return null;
+  // Sultan 2026-12-27: male teacher by default, overriding the old
+  // no-default rule. Female option remains: an explicit parent
+  // female choice is kept. Child gender never decides the teacher.
+  if (child && child.teacherGender === "female")
+    return { gender: "female", label: t().femaleTeacher, avatar: "👩‍🏫", pitch: 1.25, rate: 0.96 };
+  return { gender: "male", label: t().maleTeacher, avatar: "👨‍🏫", pitch: 0.75, rate: 0.92 };
 }
 function renderStudents() {
   const s = $("studentSelect"); if (!s) return; let keep = s.value; try { if(keep==="") keep=localStorage.getItem(STUDENT_KEY)||""; } catch(e){} s.textContent = "";
@@ -390,21 +389,22 @@ function renderStudents() {
 function selectedChild() { const s=$("studentSelect"); if (!s) return children[0] || null; return children[Number(s.value)] || null; }
 const TEACHER_CHOICE_KEY = "aiTeacher96.teacherChoice.v1";
 function previewTeacher() {
-  // Parent may choose female/male before adding a student; still no
-  // default: only an explicit parent choice shows a face.
+  // Male teacher by default (Sultan 2026-12-27); a saved explicit
+  // female choice is kept.
   try { const g = localStorage.getItem(TEACHER_CHOICE_KEY);
-    if (g === "female" || g === "male")
-      return teacherFor({ teacherGender: g }); } catch (e) {}
-  return null;
+    if (g === "female") return teacherFor({ teacherGender: g });
+  } catch (e) {}
+  return teacherFor(null);
 }
 function showTeacher() {
   const c = selectedChild();
-  const teach = teacherFor(c) || (!c ? previewTeacher() : null);
+  const teach = c ? teacherFor(c) : previewTeacher();
   if ($("teacherInfo")) $("teacherInfo").textContent = c && teach
     ? teach.avatar + " " + teach.label + " " + t().assignedFor + " " + c.name
     : c ? t().chooseTeacherRequired : t().teacherRule;
-  if ($("teacherGenderChange")) { $("teacherGenderChange").value = teach ? teach.gender : "";
-    $("teacherGenderChange").disabled = false; }
+  // Selection par change: both selects always show current teacher.
+  ["teacherGenderChange", "teacherGender"].forEach(id => {
+    if ($(id)) { $(id).value = teach.gender; $(id).disabled = false; } });
   const face = $("teacherFace");
   if (face) {
     face.dataset.gender = teach ? teach.gender : "";
@@ -416,8 +416,7 @@ function showTeacher() {
     if (!face.classList.contains("talking")) $("teacherTalkState").textContent = t().teacherSilent;
   }
 }
-// Lightweight 3D teacher (female / male, parent chooses,
-// no default): CSS depth + gentle pointer tilt, no library, no external
+// Lightweight 3D teacher (male by default, female option remains): CSS depth + gentle pointer tilt, no library, no external
 // asset, works phone/tablet/laptop/PC, reduced-motion respected.
 (function teacher3d(){
   const face=$("teacherFace"); if(!face) return;
@@ -454,7 +453,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=84"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=86"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -493,7 +492,7 @@ on("addChild","click", () => {
   const subjects = [...document.querySelectorAll(".subject:checked")].map(x => x.value);
   const child = { name: $("childName").value.trim(), ageBand: ($("ageBand")||{}).value || "",
     className: $("className").value.trim(),
-    teacherGender: $("teacherGender").value, group: ($("childGroup")||{}).value || "", subjects, history: [], evaluations: [], parentTests: [], consentAt: new Date().toISOString(), createdAt: new Date().toISOString(), accountPhrase: makePhrase($("childName").value.trim() + "|" + $("className").value.trim()) };
+    teacherGender: $("teacherGender").value === "female" ? "female" : "male", group: ($("childGroup")||{}).value || "", subjects, history: [], evaluations: [], parentTests: [], consentAt: new Date().toISOString(), createdAt: new Date().toISOString(), accountPhrase: makePhrase($("childName").value.trim() + "|" + $("className").value.trim()) };
   const classNo = Number(String(child.className).replace(/[^0-9]/g,""));
   if (!$("parentConsent") || !$("parentConsent").checked) { $("setupMsg").textContent = t().consentRequired || "Parent/guardian: tick the consent box first."; return; }
   if (!child.name || !child.ageBand || !child.className || !subjects.length) {
@@ -504,9 +503,6 @@ on("addChild","click", () => {
   child.owner = accountUsername();
   if (children.some(c=>c.name.toLowerCase()===child.name.toLowerCase() && c.className===child.className)) {
     $("setupMsg").textContent = t().duplicateChild; return;
-  }
-  if (child.teacherGender !== "male" && child.teacherGender !== "female") {
-    $("setupMsg").textContent = t().chooseTeacherRequired; return;
   }
   children.push(child); save(); showTeacher();
   $("setupMsg").textContent = t().saved;
@@ -630,7 +626,7 @@ function speak(text, recordedKey) {
   }
   if (!safe(text)) { if($("answer")) $("answer").textContent = t().blockedMsg; return; }
   if($("voiceNote")) $("voiceNote").textContent = "";
-  const teach = teacherFor(selectedChild()) || { gender: "", pitch: 1, rate: 0.95 };
+  const teach = selectedChild() ? teacherFor(selectedChild()) : previewTeacher();
   // Android WebView bridge (phone TTS) gets the teacher gender too, so the
   // native engine picks a male/female voice. Honest fallback via note if
   // the language voice is missing; English is never spoken as Urdu/Punjabi.
@@ -1529,29 +1525,27 @@ on("nextParaBtn", "click", () => {
 renderParentScanView();
 loadBooks();
 on("studentSelect","change", () => { try{localStorage.setItem(STUDENT_KEY,$("studentSelect").value);}catch(e){} showTeacher(); renderAuthBar(); renderLessons(); });
-// Child gender never sets the teacher: no default (Sultan, 2026-12-20).
-// The parent explicitly chooses male or female teacher per child.
-on("teacherGender","change", () => {
-  const g = $("teacherGender").value;
-  $("teacherInfo").textContent = g === "female" ? "👩‍🏫 " + t().willAssignFemale
-    : g === "male" ? "👨‍🏫 " + t().willAssignMale : t().chooseTeacherRequired;
-  const face = $("teacherFace");
-  if (face && !selectedChild()) {
-    face.dataset.gender = (g === "male" || g === "female") ? g : "";
-    $("teacherFaceLabel").textContent = g === "female" ? t().femaleTeacher
-      : g === "male" ? t().maleTeacher : t().chooseTeacher;
-  }
-});
-on("teacherGenderChange","change", () => {
-  const g = $("teacherGenderChange").value;
+// Male teacher by default (Sultan, 2026-12-27, overriding no-default).
+// Child gender never sets the teacher; female option remains.
+// Selection par change ho jaye (Sultan 2026-12-27): male by
+// default, parent selection female/male changes face, label,
+// video and voice at once, and is saved. With a student selected
+// it changes that student's teacher; without one it is the
+// preview/default for the next student.
+function applyTeacherSelection(g) {
   if (g !== "male" && g !== "female") return;
+  try { localStorage.setItem(TEACHER_CHOICE_KEY, g); } catch (e) {}
   const c = selectedChild();
-  if (!c) { try { localStorage.setItem(TEACHER_CHOICE_KEY, g); } catch (e) {}
-    showTeacher(); return; }
-  c.teacherGender = g;
-  save(); showTeacher();
-  if ($("setupMsg")) $("setupMsg").textContent = t().teacherChanged; else if ($("voiceNote")) $("voiceNote").textContent = t().teacherChanged;
-});
+  if (c) { c.teacherGender = g; save(); }
+  showTeacher();
+  if ($("teacherInfo")) $("teacherInfo").textContent =
+    g === "female" ? "\u{1F469}\u200D\u{1F3EB} " + t().willAssignFemale
+                   : "\u{1F468}\u200D\u{1F3EB} " + t().willAssignMale;
+  if ($("setupMsg")) $("setupMsg").textContent = t().teacherChanged;
+  else if ($("voiceNote")) $("voiceNote").textContent = t().teacherChanged;
+}
+on("teacherGender","change", () => applyTeacherSelection($("teacherGender").value));
+on("teacherGenderChange","change", () => applyTeacherSelection($("teacherGenderChange").value));
 
 // Student lessons page is NOT a copy of Teacher (Sultan 2026-12-20):
 // curriculum topics by class/subject, progress, Start lesson opens

@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=84/, page);
+    assert.match(html, /books\.js\?v=86/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=84/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=86/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -185,10 +185,10 @@ test("Verified button beside book selection, details below on tap, no Book page 
   // Sultan: teacher face must show after choose, female and male.
   assert.match(app, /function previewTeacher\(\)/,
     "parent can choose teacher before student exists");
-  assert.match(app, /teacherGenderChange"\)\.disabled = false/,
-    "choose dropdown never disabled");
+  assert.match(app, /\$\(id\)\.disabled = false/,
+    "choose dropdowns never disabled");
   assert.match(app, /localStorage\.setItem\(TEACHER_CHOICE_KEY, g\)/,
-    "explicit parent choice saved, no default");
+    "explicit parent choice saved");
   assert.match(app, /v\.oncanplay[\s\S]*videoReady[\s\S]*v\.play\(\)/,
     "video loop plays when ready");
   assert.match(theme, /\.teacherFace\.videoReady\[data-gender="female"\] \.teacherVideo/,
@@ -258,4 +258,31 @@ test("teacher selection wording: Female teacher and Male teacher only, no Zara s
     assert.match(html, /data-i18n="maleTeacher">Male teacher</, page);
     assert.doesNotMatch(html, /Zara/, page);
   }
+});
+
+test("male teacher by default, female option remains (Sultan override)", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /male teacher by default, overriding the old/);
+  assert.match(app, /if \(child && child\.teacherGender === "female"\)/);
+  assert.match(app, /return \{ gender: "male", label: t\(\)\.maleTeacher/);
+  assert.match(app, /return teacherFor\(null\);/, "preview defaults to male");
+  assert.doesNotMatch(app, /[Nn]o default/);
+  for (const page of ["index.html", "parent.html"]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.match(html, /<option value="male" selected data-i18n="maleTeacher">Male teacher<\/option>/, page);
+    assert.match(html, /<option value="female" data-i18n="femaleTeacher">Female teacher<\/option>/, page);
+    assert.doesNotMatch(html, /no default/i, page);
+  }
+});
+
+test("selection par change: female/male changes at once and saves", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /function applyTeacherSelection\(g\)/);
+  assert.match(app, /on\("teacherGender","change", \(\) => applyTeacherSelection/);
+  assert.match(app, /on\("teacherGenderChange","change", \(\) => applyTeacherSelection/);
+  assert.match(app, /localStorage\.setItem\(TEACHER_CHOICE_KEY, g\)/, "selection saved");
+  assert.match(app, /if \(c\) \{ c\.teacherGender = g; save\(\); \}/, "student teacher changes");
+  assert.match(app, /\["teacherGenderChange", "teacherGender"\]\.forEach/, "both selects synced");
+  assert.match(app, /selectedChild\(\) \? teacherFor\(selectedChild\(\)\) : previewTeacher\(\)/,
+    "voice follows selection");
 });
