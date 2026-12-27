@@ -674,3 +674,7 @@ body.verifyFull .spokenCaption p{font-size:clamp(1.25rem,4vw,2rem)}
 .bookSideBySide .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
 .bookSideBySide .row>*{width:100%;min-height:48px}
 @media(max-width:700px){.splitBar button{font-size:.78rem;min-height:46px;padding:.3rem .1rem}}
+
+/* Sultan 2026-12-27: extra wording removed, center line thinner. */
+.librarySideBySide{grid-template-columns:minmax(0,var(--split,50%)) 8px minmax(0,1fr);gap:.25rem}
+.splitDivider{width:8px;min-height:48px;border-radius:4px;font-size:.65rem;opacity:.85}

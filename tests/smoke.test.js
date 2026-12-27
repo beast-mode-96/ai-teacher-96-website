@@ -207,11 +207,11 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(signin,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(signin,/Fingerprint did not confirm/,"clean sign-in failure wording");
   assert.match(signin,/Connecting/,"button answers immediately, stage messages");
-  assert.match(welcome,/welcome-signin\.js\?v=74/,"own sign-in script on welcome");
+  assert.match(welcome,/welcome-signin\.js\?v=75/,"own sign-in script on welcome");
   const auth96=fs.readFileSync(path.join(root,"auth96.js"),"utf8");
   assert.match(auth96,/client-device/,"fingerprint hints passed to phone");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=74/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=75/,"sign-in script in offline shell");
 });
 
 test("child safety: nickname+age band+consent, no real-name/school fields, secure headers",()=>{
@@ -249,10 +249,10 @@ test("compact verification view: small preview, full toggle, source order",()=>{
   assert.match(css,/body\.verifyFull \.bookSideBySide #bookPageFrame\{height:62vh/);
   assert.match(css,/#libraryBox,#parentScannedBox\{max-height:430px;overflow:auto/);
   const idx=fs.readFileSync(path.join(root,"index.html"),"utf8");
-  assert.match(idx,/verifyNote">Check here: the teacher reads from this book/);
+  assert.doesNotMatch(idx,/verifyNote|Check here: the teacher reads/);
   assert.match(idx,/id="spokenWords"/); assert.match(idx,/Open this book/);
   const lib=fs.readFileSync(path.join(root,"library.html"),"utf8");
-  assert.match(lib,/Small view/);
+  assert.doesNotMatch(lib,/verifyNote|Small view — open/);
   assert.match(lib,/Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/Full view/); assert.match(app,/verifyFull/);
@@ -266,3 +266,9 @@ test("buttons even out: equal side by side bar fill clear names",()=>{
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   for(const n of ["Official only","Side by side","Parent only","Full view","Small view"])
     assert.ok(app.includes(n),n); });
+
+test("extra wording removed, center divider thinner",()=>{
+  const css=fs.readFileSync(path.join(root,"theme.css"),"utf8");
+  assert.match(css,/extra wording removed, center line thinner/);
+  assert.match(css,/grid-template-columns:minmax\(0,var\(--split,50%\)\) 8px minmax\(0,1fr\)/);
+  assert.match(css,/\.splitDivider\{width:8px/); });
