@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=72"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=73"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1876,6 +1876,67 @@ function renderParentScannedLibrary() {
     box.appendChild(p);
   }
 }
+// Adjustable side-by-side panels (Sultan 2026-12-27): drag the
+// divider to resize, collapse either side, choice saved on device.
+function initAdjustableSplit() {
+  document.querySelectorAll(".librarySideBySide").forEach(grid => {
+    if (grid.dataset.adjustable) return; grid.dataset.adjustable = "1";
+    const kids = [...grid.children]; if (kids.length < 2) return;
+    const divider = document.createElement("div");
+    divider.className = "splitDivider"; divider.textContent = "\u2194";
+    divider.setAttribute("role", "separator");
+    divider.setAttribute("aria-label", "Drag to resize panels. Double tap to reset.");
+    divider.tabIndex = 0;
+    grid.insertBefore(divider, kids[1]);
+    const bar = document.createElement("div"); bar.className = "splitBar";
+    const modes = [["first", "\u25c0 Official only"], ["both", "Side by side"],
+      ["second", "Parent only \u25b6"]];
+    const btns = modes.map(([mode, label]) => {
+      const b = document.createElement("button"); b.type = "button";
+      b.textContent = label; b.dataset.mode = mode;
+      b.addEventListener("click", () => setMode(mode)); bar.appendChild(b);
+      return b; });
+    grid.parentNode.insertBefore(bar, grid);
+    let split = 50, mode = "both";
+    try { const saved = JSON.parse(localStorage.getItem("aiTeacher96.split.v1") || "{}");
+      if (saved.split >= 20 && saved.split <= 80) split = saved.split;
+      if (["first", "both", "second"].includes(saved.mode)) mode = saved.mode;
+    } catch (e) {}
+    function save() { try { localStorage.setItem("aiTeacher96.split.v1",
+      JSON.stringify({ split, mode })); } catch (e) {} }
+    function apply() {
+      grid.style.setProperty("--split", split + "%");
+      grid.classList.toggle("splitFirstOnly", mode === "first");
+      grid.classList.toggle("splitSecondOnly", mode === "second");
+      btns.forEach(b => b.setAttribute("aria-pressed",
+        String(b.dataset.mode === mode)));
+    }
+    function setMode(m) { mode = m; apply(); save(); }
+    function setSplitFromX(x) {
+      const r = grid.getBoundingClientRect(); if (!r.width) return;
+      split = Math.max(20, Math.min(80, Math.round((x - r.left) / r.width * 100)));
+      if (mode !== "both") mode = "both";
+      apply(); save();
+    }
+    divider.addEventListener("pointerdown", e => {
+      divider.setPointerCapture(e.pointerId);
+      const move = ev => setSplitFromX(ev.clientX);
+      const up = () => { divider.removeEventListener("pointermove", move);
+        divider.removeEventListener("pointerup", up); };
+      divider.addEventListener("pointermove", move);
+      divider.addEventListener("pointerup", up);
+    });
+    divider.addEventListener("dblclick", () => { split = 50; mode = "both"; apply(); save(); });
+    divider.addEventListener("keydown", e => {
+      if (e.key === "ArrowLeft") split = Math.max(20, split - 5);
+      else if (e.key === "ArrowRight") split = Math.min(80, split + 5);
+      else return;
+      mode = "both"; apply(); save(); e.preventDefault();
+    });
+    apply();
+  });
+}
+initAdjustableSplit();
 on("libraryBtn","click", renderLibrary);
 on("libraryClass","change", renderLibrary);
 on("libraryBoard","change", renderLibrary);

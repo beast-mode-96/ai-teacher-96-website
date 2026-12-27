@@ -599,7 +599,7 @@ footer{color:#e6f6ff}
 /* Sultan 2026-12-27: library side by side — official books beside
    scanned books from parents. Phone stacked, tablet/laptop/PC two
    equal columns filling the bar width, no empty space. */
-.librarySideBySide{display:grid;grid-template-columns:1fr 1fr;gap:.7rem;width:100%;align-items:start}
+.librarySideBySide{display:grid;grid-template-columns:minmax(0,var(--split,50%)) 18px minmax(0,1fr);gap:.35rem;width:100%;align-items:start}
 .libraryColumn{min-width:0;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:1rem;overflow-wrap:anywhere}
 .libraryColumn h3{margin-top:0}
 .parentScannedColumn{border-color:#ffd93b}
@@ -616,3 +616,15 @@ footer{color:#e6f6ff}
 .bookSideBySide .bookPageHead h2{font-size:1.05rem}
 .bookSideBySide #bookPageFrame{height:62vh;min-height:380px}
 @media(max-width:700px){.libraryColumn{padding:.6rem}.bookSideBySide #bookPageFrame{height:58vh;min-height:340px}.bookOpenBtn{font-size:1rem;padding:.8rem .4rem}}
+
+/* Sultan 2026-12-27: adjustable side-by-side panels — drag divider,
+   collapse/expand either side, phone friendly. */
+.splitBar{display:flex;gap:.4rem;width:100%;margin:.6rem 0}
+.splitBar button{flex:1;min-height:52px;font-weight:900;border-radius:12px;border:2px solid #ffd93b;background:#073b6e;color:#fff;padding:.5rem .2rem}
+.splitBar button[aria-pressed="true"]{background:#ffd93b;color:#172554}
+.splitDivider{touch-action:none;cursor:col-resize;align-self:stretch;min-height:120px;border-radius:10px;background:#ffd93b;color:#172554;display:grid;place-items:center;font-weight:900;user-select:none;-webkit-user-select:none}
+.splitDivider:focus-visible{outline:3px solid #fff;outline-offset:2px}
+.librarySideBySide.splitFirstOnly{grid-template-columns:minmax(0,1fr)}
+.librarySideBySide.splitFirstOnly>*:nth-child(2),.librarySideBySide.splitFirstOnly>*:nth-child(3){display:none}
+.librarySideBySide.splitSecondOnly{grid-template-columns:minmax(0,1fr)}
+.librarySideBySide.splitSecondOnly>*:nth-child(1),.librarySideBySide.splitSecondOnly>*:nth-child(2){display:none}

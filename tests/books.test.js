@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=72/, page);
+    assert.match(html, /books\.js\?v=73/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,10 +79,10 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=72/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=73/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
-  assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:1fr 1fr;/, "side by side phone too");
+  assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
   assert.match(theme, /\.bookSideBySide/, "teacher book beside parent scan");
   assert.match(app, /function renderParentScannedLibrary/);
   assert.match(app, /parent-provided, not verified/);
@@ -105,4 +105,17 @@ test("book page shows: CSP frame-src, Drive preview, big open button, readable s
   assert.match(theme, /\.bookPage \.sourceLine[^}]*color:#172554/, "source line dark readable");
   assert.match(theme, /\.libraryColumn \.lessonCard p\{color:#fff\}/, "library text not faded");
   assert.ok(idx.indexOf('class="librarySideBySide bookSideBySide"') < idx.indexOf('aria-label="Parent scanned book page"'));
+});
+
+test("adjustable panels: drag divider, collapse/expand, saved choice", () => {
+  const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /function initAdjustableSplit/);
+  assert.match(app, /splitDivider/); assert.match(app, /pointerdown/);
+  assert.match(app, /Official only/); assert.match(app, /Parent only/);
+  assert.match(app, /aiTeacher96\.split\.v1/, "choice saved on device");
+  assert.match(app, /Math\.max\(20, Math\.min\(80/, "clamped, neither side crushed");
+  assert.match(theme, /\.splitDivider\{touch-action:none;cursor:col-resize/);
+  assert.match(theme, /\.splitFirstOnly/); assert.match(theme, /\.splitSecondOnly/);
+  assert.match(theme, /\.splitBar button\{flex:1;min-height:52px/, "phone-friendly buttons fill bar");
 });
