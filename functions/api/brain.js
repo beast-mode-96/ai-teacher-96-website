@@ -30,7 +30,9 @@ async function ask(env, model, system, user) {
     max_tokens: 120,
     temperature: 0,
   });
-  return String((out && (out.response || out.result)) || "").trim();
+  const raw = out && (out.response !== undefined ? out.response : out.result);
+  if (raw && typeof raw === "object") return JSON.stringify(raw);
+  return String(raw || "").trim();
 }
 export async function onRequestPost(context) {
   const { request, env } = context;
