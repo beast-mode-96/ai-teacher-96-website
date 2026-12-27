@@ -17,10 +17,10 @@ function localRecognizer() {
 const KEY = "aiTeacher96.children.v1";
 const LANG_KEY = "aiTeacher96.language.v1";
 const I18N = {
-  "en-US": { dir: "ltr", free: "Free lifetime booster for every child", teacherPage:"Teacher", lessons:"Student lessons", lessonsNote:"Choose a topic. Start lesson opens the Teacher page.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Adult login first", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"An adult signs in first. Then the Teacher, Lessons, Scan, Tests and Library open for your child. Your account stays on this phone.", signupNote:"Parents sign up free for life. No payment, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"An adult signs in first, then your child can learn with the Teacher.", welcome:"Welcome", gateTitle:"A safe teacher for your child", gateNote:"94 lessons in English, Urdu and Punjabi Shahmukhi. An adult signs in first — children never need a login.", trustVoice:"Your child's voice stays on this phone", trustSyllabus:"Answers from the syllabus, with the lesson name shown", trustSafe:"Education only, with a safety check on every answer", localAccount:"Already have an account on this phone?", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 8 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
+  "en-US": { dir: "ltr", free: "Free lifetime booster for every child", teacherPage:"Teacher", lessons:"Student lessons", lessonsNote:"Choose a topic. Start lesson opens the Teacher page.", startLesson:"Start lesson", allSubjects:"All subjects", doneTopic:"Done", progressTopics:"Topics done", myClass:"My class", testsPage:"Tests & recap", libraryPage:"Library", choosePage:"Choose a page", pageNote:"One easy page for each job. Pick where you want to go.", login:"Sign in", authFirstTitle:"Adult login first", signup:"Sign up", logout:"Logout", username:"Username", password:"Password", confirmPassword:"Confirm password", noAccount:"No account yet?", haveAccount:"Already have an account?", loginNote:"An adult signs in first. Then the Teacher, Lessons, Scan, Tests and Library open for your child. Your account stays on this phone.", signupNote:"Parents sign up free for life. No payment, no ads. Account and children data stay in this phone/browser only, no server memory.", loginFirstNote:"An adult signs in first, then your child can learn with the Teacher.", welcome:"Welcome", gateTitle:"A safe teacher for your child", gateNote:"214 lessons in English, Urdu and Punjabi Shahmukhi. An adult signs in first — children never need a login.", trustVoice:"Your child's voice stays on this phone", trustSyllabus:"Answers from the syllabus, with the lesson name shown", trustSafe:"Education only, with a safety check on every answer", localAccount:"Already have an account on this phone?", authFillAll:"Write name, username and password first.", authUsernameInvalid:"Username: 3-30 letters, numbers, dot, dash or underscore.", authPasswordShort:"Password must be at least 8 characters.", authPasswordMismatch:"Passwords do not match.", authUserExists:"This username already exists on this device. Login instead.", authAccountExists:"An account already exists on this device. Login with that account.", authWrongLogin:"Wrong username or password. If you have no account, sign up first.", authStorageFailed:"Could not save the account on this device.", parentSetup: "Parent setup",
     parentNote: "Only parents add children. Data stays in this phone/browser. No server memory.", parentTrustTitle: "For parents — please read first", parentTrust: "Free for life: no payment, no ads, and nothing extra to enter. Your child's name, class and progress stay on this phone. You choose the male or female teacher — there is no default — and you can change it anytime. Add your child below, then hand the phone to your child.",
     childNickname: "Child nickname (not real name)", ageBand: "Age band", parentConsent: "I am the parent/guardian and I allow this child profile on this phone. I can review or delete it anytime.", consentRequired: "Parent/guardian: tick the consent box first.", className: "Class", childGender: "Child gender",
-    male: "Male", female: "Female", subjects: "Subjects", chooseGroup: "Choose your group", comingSoon: "Lessons coming soon", lessonsWord: "lessons", classWord: "Class", maths: "Maths", science: "Science",
+    male: "Male", female: "Female", subjects: "Subjects", chooseGroup: "Choose your group", boardWord: "Board", routineTitle: "72-Day Mind Routine", routineNote: "72 learning days, 5 days a week with 2 rest days, 10-20 minutes by age. Every day something new: memory, puzzle, story, breathing, discipline, creativity and a question. Revision means recall first, then check - not reteaching. No scores, ranking or labels. Stop for the day if your child is frustrated or tired.", routineDay: "Day", routineProgress: "Progress", routineDone: "Mark day done", routineRevision: "Recall first, then check these earlier days", routineMinutes: "minutes", routineAgeNote: "Younger children say or draw; older children write and explain.", monthlyTitle: "Monthly Learning Progress Check", monthlyNote: "Parent only. This is a learning progress check, not a psychological diagnosis. No scores, ranking or labels. Records stay on this phone for the parent only. Urdu and English are both fair - use the language your child understands better. Stop if your child is frustrated.", monthlyConsent: "I am the parent or guardian and I agree to save this check on this phone.", monthlyMemory: "Remembering earlier days", monthlyUnderstanding: "Explaining in own words", monthlyConfidence: "Trying new activities", monthlyEase: "With ease", monthlyHint: "With a hint", monthlyPractice: "Needs more practice", monthlySave: "Save check and make next month plan", monthlyPlan: "Next month plan sheet", monthlyFocus: "Gentle focus", monthlyContinue: "Continue 5 days a week, 2 rest days, recall first then check. Stop when frustrated or tired.", monthlyNeedConsent: "Please tick parent consent first.", allBoards: "All boards", subjectWord: "Subject", boardVerify: "verify with board", catalogNote: "class-subject entries", boardNote: "Common subjects are shown for national boards. Where marked verify, confirm with your board or school.", comingSoon: "Lessons coming soon", lessonsWord: "lessons", classWord: "Class", maths: "Maths", science: "Science",
     english: "English", urdu: "Urdu", computer: "Computer", social: "Social Studies", islamiat: "Islamiat", addChild: "Add child", student: "Student",
     selectStudent: "Select student", language: "Language", ask: "Ask the teacher",
     speak: "Speak question", listen: "Listen", answer: "Answer", whiteboard: "Whiteboard",
@@ -51,10 +51,10 @@ const I18N = {
     askPlaceholder: "Teach me fractions", whatLearn: "What would you like to learn today?", bigListen: "▶ Listen and learn", micAsk: "🎤 Ask by voice", easyNote: "Easy: press the big button. The teacher will speak.", urduRecorded: "Urdu recorded voice is playing.",
     webpDone: "WebP scan saved on this device. Original photo was not stored.",
     scanFail: "Could not read that image.", checkQ: "Now you try:", ocrDone: "Free local OCR read the page on this device. Check the text, then it saves." },
-  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔ سبق شروع کرنے سے استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"پہلے بڑے کا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"پہلے کوئی بڑا سائن ان کرے۔ پھر استاد، اسباق، اسکین، ٹیسٹ اور لائبریری آپ کے بچے کے لیے کھلیں گے۔ آپ کا اکاؤنٹ اسی فون پر رہتا ہے۔", signupNote:"والدین شروع میں مفت سائن اپ کریں۔ شروع میں کوئی ادائیگی نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"پہلے کوئی بڑا سائن ان کرے، پھر آپ کا بچہ استاد سے سیکھ سکتا ہے۔", welcome:"خوش آمدید", gateTitle:"آپ کے بچے کے لیے محفوظ استاد", gateNote:"انگریزی، اردو اور پنجابی شاہ مکھی میں 94 اسباق۔ پہلے کوئی بڑا سائن ان کرے — بچوں کو لاگ ان کی ضرورت نہیں۔", trustVoice:"آپ کے بچے کی آواز اسی فون پر رہتی ہے", trustSyllabus:"جواب نصاب سے، سبق کے نام کے ساتھ", trustSafe:"صرف تعلیم، ہر جواب پر حفاظتی جانچ", localAccount:"اس فون پر پہلے سے اکاؤنٹ ہے؟", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
+  "ur-PK": { dir: "rtl", free: "ہر بچے کے لیے زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم کے اسباق", lessonsNote:"موضوع منتخب کریں۔ سبق شروع کرنے سے استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کریں", allSubjects:"تمام مضامین", doneTopic:"ہو گیا", progressTopics:"مکمل موضوعات", myClass:"میری جماعت", testsPage:"ٹیسٹ اور جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ منتخب کریں", pageNote:"ہر کام کے لیے ایک آسان صفحہ۔ منتخب کریں کہاں جانا ہے۔", login:"سائن ان", authFirstTitle:"پہلے بڑے کا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"صارف نام", password:"پاس ورڈ", confirmPassword:"پاس ورڈ دوبارہ لکھیں", noAccount:"ابھی اکاؤنٹ نہیں ہے؟", haveAccount:"پہلے سے اکاؤنٹ ہے؟", loginNote:"پہلے کوئی بڑا سائن ان کرے۔ پھر استاد، اسباق، اسکین، ٹیسٹ اور لائبریری آپ کے بچے کے لیے کھلیں گے۔ آپ کا اکاؤنٹ اسی فون پر رہتا ہے۔", signupNote:"والدین شروع میں مفت سائن اپ کریں۔ شروع میں کوئی ادائیگی نہیں، کوئی اشتہار نہیں۔ اکاؤنٹ اور بچوں کا ڈیٹا صرف اسی فون/براؤزر میں رہتا ہے، سرور میموری نہیں۔", loginFirstNote:"پہلے کوئی بڑا سائن ان کرے، پھر آپ کا بچہ استاد سے سیکھ سکتا ہے۔", welcome:"خوش آمدید", gateTitle:"آپ کے بچے کے لیے محفوظ استاد", gateNote:"انگریزی، اردو اور پنجابی شاہ مکھی میں 214 اسباق۔ پہلے کوئی بڑا سائن ان کرے — بچوں کو لاگ ان کی ضرورت نہیں۔", trustVoice:"آپ کے بچے کی آواز اسی فون پر رہتی ہے", trustSyllabus:"جواب نصاب سے، سبق کے نام کے ساتھ", trustSafe:"صرف تعلیم، ہر جواب پر حفاظتی جانچ", localAccount:"اس فون پر پہلے سے اکاؤنٹ ہے؟", authFillAll:"پہلے نام، صارف نام اور پاس ورڈ لکھیں۔", authUsernameInvalid:"صارف نام: 3 سے 30 حروف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ کم از کم 8 حروف کا ہو۔", authPasswordMismatch:"پاس ورڈ ایک جیسے نہیں ہیں۔", authUserExists:"یہ صارف نام اس آلے پر پہلے سے ہے۔ لاگ ان کریں۔", authAccountExists:"اس آلے پر پہلے سے اکاؤنٹ ہے۔ اسی اکاؤنٹ سے لاگ ان کریں۔", authWrongLogin:"صارف نام یا پاس ورڈ غلط ہے۔ اکاؤنٹ نہیں ہے تو پہلے سائن اپ کریں۔", authStorageFailed:"اکاؤنٹ اس آلے پر محفوظ نہیں ہو سکا۔", parentSetup: "والدین کی ترتیب",
     parentNote: "صرف والدین بچے شامل کرتے ہیں۔ ڈیٹا اسی فون/براؤزر میں رہتا ہے۔ سرور میموری نہیں ہے۔", parentTrustTitle: "والدین کے لیے — پہلے یہ پڑھیں", parentTrust: "شروع میں مفت ہے: کوئی ادائیگی نہیں، کوئی اشتہار نہیں اور کوئی کلید نہیں لکھنی۔ آپ کے بچے کا نام، جماعت اور پیش رفت اسی فون میں رہتی ہے۔ مرد یا خاتون استاد آپ خود چنتے ہیں — کوئی طے شدہ انتخاب نہیں — اور آپ اسے کسی بھی وقت بدل سکتے ہیں۔ نیچے اپنے بچے کا اندراج کریں، پھر فون بچے کو دے دیں۔",
     childNickname: "بچے کا پیار کا نام (اصل نام نہیں)", ageBand: "عمر کا گروپ", parentConsent: "میں والد/والدہ یا سرپرست ہوں اور اس فون پر بچے کی پروفائل کی اجازت دیتا/دیتی ہوں۔ میں کسی بھی وقت دیکھ یا حذف کر سکتا/سکتی ہوں۔", consentRequired: "والد/والدہ: پہلے اجازت والے خانے پر نشان لگائیں۔", className: "جماعت", childGender: "بچے کی جنس",
-    male: "لڑکا", female: "لڑکی", subjects: "مضامین", chooseGroup: "اپنا گروپ چنیں", comingSoon: "اسباق جلد آ رہے ہیں", lessonsWord: "اسباق", classWord: "جماعت", maths: "ریاضی", science: "سائنس",
+    male: "لڑکا", female: "لڑکی", subjects: "مضامین", chooseGroup: "اپنا گروپ چنیں", boardWord: "بورڈ", routineTitle: "72 دن ذہنی معمول", routineNote: "72 سیکھنے کے دن، ہفتے میں 5 دن اور 2 آرام کے دن، عمر کے مطابق 10 سے 20 منٹ۔ ہر دن کچھ نیا: یادداشت، پہیلی، کہانی، سانس، نظم و ضبط، تخلیق اور سوال۔ دہرائی کا مطلب پہلے خود یاد کرنا، پھر دیکھنا ہے۔ کوئی نمبر، درجہ یا لیبل نہیں۔ بچہ پریشان یا تھکا ہو تو اس دن رک جائیں۔", routineDay: "دن", routineProgress: "پیش رفت", routineDone: "دن مکمل نشان لگائیں", routineRevision: "پہلے خود یاد کریں، پھر یہ پرانے دن دیکھیں", routineMinutes: "منٹ", routineAgeNote: "چھوٹے بچے بولیں یا تصویر بنائیں؛ بڑے بچے لکھیں اور سمجھائیں۔", monthlyTitle: "ماہانہ سیکھنے کی پیش رفت جانچ", monthlyNote: "صرف والدین کے لیے۔ یہ سیکھنے کی پیش رفت جانچ ہے، نفسیاتی تشخیص نہیں۔ کوئی نمبر، درجہ یا لیبل نہیں۔ ریکارڈ صرف والدین کے لیے اسی فون پر رہتا ہے۔ اردو اور انگریزی دونوں درست ہیں، وہ زبان استعمال کریں جو بچہ بہتر سمجھتا ہے۔ بچہ پریشان ہو تو رک جائیں۔", monthlyConsent: "میں والدین یا سرپرست ہوں اور یہ جانچ اسی فون پر محفوظ کرنے پر راضی ہوں۔", monthlyMemory: "پرانے دن یاد کرنا", monthlyUnderstanding: "اپنے الفاظ میں سمجھانا", monthlyConfidence: "نئی سرگرمیاں آزمانا", monthlyEase: "آسانی سے", monthlyHint: "اشارے سے", monthlyPractice: "مزید مشق چاہیے", monthlySave: "جانچ محفوظ کریں اور اگلے مہینے کا منصوبہ بنائیں", monthlyPlan: "اگلے مہینے کا منصوبہ", monthlyFocus: "نرم توجہ", monthlyContinue: "ہفتے میں 5 دن جاری رکھیں، 2 آرام کے دن، پہلے یاد کریں پھر دیکھیں۔ پریشانی یا تھکن پر رک جائیں۔", monthlyNeedConsent: "پہلے والدین کی رضامندی پر نشان لگائیں۔", allBoards: "تمام بورڈ", subjectWord: "مضمون", boardVerify: "بورڈ سے تصدیق کریں", catalogNote: "جماعت-مضمون اندراج", boardNote: "قومی بورڈز کے عام مضامین دکھائے گئے ہیں۔ جہاں تصدیق لکھا ہے وہاں اپنے بورڈ یا اسکول سے تصدیق کریں۔", comingSoon: "اسباق جلد آ رہے ہیں", lessonsWord: "اسباق", classWord: "جماعت", maths: "ریاضی", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کریں", student: "طالب علم",
     selectStudent: "طالب علم منتخب کریں", language: "زبان", ask: "استاد سے پوچھیں",
     speak: "سوال بولیں", listen: "سنیں", answer: "جواب", whiteboard: "وائٹ بورڈ",
@@ -85,10 +85,10 @@ const I18N = {
     askPlaceholder: "مجھے کسر سکھائیں", whatLearn: "آج آپ کیا سیکھنا چاہتے ہیں؟", bigListen: "▶ سنیں اور سیکھیں", micAsk: "🎤 بول کر پوچھیں", easyNote: "آسان ہے: بڑا بٹن دبائیں، استاد اردو میں بولے گا۔ فون میں اردو آواز ہونا ضروری نہیں۔", urduRecorded: "اردو ریکارڈ شدہ آواز چل رہی ہے۔",
     webpDone: "WebP اسکین اسی آلے پر محفوظ ہو گیا۔ اصل تصویر محفوظ نہیں ہوئی۔",
     scanFail: "یہ تصویر پڑھی نہیں جا سکی۔", checkQ: "اب آپ کوشش کریں:", ocrDone: "مفت مقامی OCR نے اسی آلے پر صفحہ پڑھ لیا۔ متن جانچ لیں۔" },
-  "pa-PK": { dir: "rtl", free: "ہر بچے لئی زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم دے سبق", lessonsNote:"موضوع چنو۔ سبق شروع کرن نال استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کرو", allSubjects:"سارے مضمون", doneTopic:"ہو گیا", progressTopics:"مکمل موضوع", myClass:"میری جماعت", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"پہلاں وڈے دا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"پہلاں کوئی وڈا سائن ان کرے۔ فیر استاد، سبق، اسکین، ٹیسٹ تے لائبریری تہاڈے بچے لئی کھلن گے۔ تہاڈا اکاؤنٹ ایسے فون تے رہندا اے۔", signupNote:"ماں پیو شروع وچ مفت سائن اپ کرن۔ شروع وچ کوئی ادائیگی نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"پہلاں کوئی وڈا سائن ان کرے، فیر تہاڈا بچہ استاد کولوں سکھ سکدا اے۔", welcome:"جی آیاں نوں", gateTitle:"تہاڈے بچے لئی محفوظ استاد", gateNote:"انگریزی، اردو تے پنجابی شاہ مکھی وچ 94 سبق۔ پہلاں کوئی وڈا سائن ان کرے — بچیاں نوں لاگ ان دی لوڑ نئیں۔", trustVoice:"تہاڈے بچے دی آواز ایسے فون تے رہندی اے", trustSyllabus:"جواب نصاب توں، سبق دے ناں نال", trustSafe:"صرف تعلیم، ہر جواب تے حفاظتی جانچ", localAccount:"ایس فون تے پہلاں توں اکاؤنٹ اے؟", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
+  "pa-PK": { dir: "rtl", free: "ہر بچے لئی زندگی بھر مفت مدد", teacherPage:"استاد", lessons:"طالب علم دے سبق", lessonsNote:"موضوع چنو۔ سبق شروع کرن نال استاد والا صفحہ کھلے گا۔", startLesson:"سبق شروع کرو", allSubjects:"سارے مضمون", doneTopic:"ہو گیا", progressTopics:"مکمل موضوع", myClass:"میری جماعت", testsPage:"ٹیسٹ تے جائزہ", libraryPage:"لائبریری", choosePage:"صفحہ چنو", pageNote:"ہر کم لئی اک سوکھا صفحہ۔ چنو کتھے جانا اے۔", login:"سائن ان", authFirstTitle:"پہلاں وڈے دا لاگ ان", signup:"سائن اپ", logout:"لاگ آؤٹ", username:"ورتن والا ناں", password:"پاس ورڈ", confirmPassword:"پاس ورڈ فیر لکھو", noAccount:"ہالے اکاؤنٹ نئیں اے؟", haveAccount:"پہلاں توں اکاؤنٹ اے؟", loginNote:"پہلاں کوئی وڈا سائن ان کرے۔ فیر استاد، سبق، اسکین، ٹیسٹ تے لائبریری تہاڈے بچے لئی کھلن گے۔ تہاڈا اکاؤنٹ ایسے فون تے رہندا اے۔", signupNote:"ماں پیو شروع وچ مفت سائن اپ کرن۔ شروع وچ کوئی ادائیگی نئیں، کوئی اشتہار نئیں۔ اکاؤنٹ تے بچیاں دا ڈیٹا صرف ایسے فون/براؤزر وچ رہندا اے، سرور میموری نئیں۔", loginFirstNote:"پہلاں کوئی وڈا سائن ان کرے، فیر تہاڈا بچہ استاد کولوں سکھ سکدا اے۔", welcome:"جی آیاں نوں", gateTitle:"تہاڈے بچے لئی محفوظ استاد", gateNote:"انگریزی، اردو تے پنجابی شاہ مکھی وچ 214 سبق۔ پہلاں کوئی وڈا سائن ان کرے — بچیاں نوں لاگ ان دی لوڑ نئیں۔", trustVoice:"تہاڈے بچے دی آواز ایسے فون تے رہندی اے", trustSyllabus:"جواب نصاب توں، سبق دے ناں نال", trustSafe:"صرف تعلیم، ہر جواب تے حفاظتی جانچ", localAccount:"ایس فون تے پہلاں توں اکاؤنٹ اے؟", authFillAll:"پہلاں ناں، ورتن والا ناں تے پاس ورڈ لکھو۔", authUsernameInvalid:"ورتن والا ناں: 3 توں 30 حرف، نمبر، نقطہ، ڈیش یا انڈر اسکور۔", authPasswordShort:"پاس ورڈ گھٹ توں گھٹ 8 حرفاں دا ہووے۔", authPasswordMismatch:"پاس ورڈ اک جہے نئیں نیں۔", authUserExists:"ایہہ ورتن والا ناں ایسے آلے تے پہلاں توں اے۔ لاگ ان کرو۔", authAccountExists:"ایسے آلے تے پہلاں توں اکاؤنٹ اے۔ اوسے اکاؤنٹ نال لاگ ان کرو۔", authWrongLogin:"ورتن والا ناں یا پاس ورڈ غلط اے۔ اکاؤنٹ نئیں اے تے پہلاں سائن اپ کرو۔", authStorageFailed:"اکاؤنٹ ایسے آلے تے محفوظ نئیں ہو سکیا۔", parentSetup: "ماں پیو دی ترتیب",
     parentNote: "صرف ماں پیو بچے شامل کردے نیں۔ ڈیٹا ایسے فون/براؤزر وچ رہندا اے۔ سرور میموری نئیں اے۔", parentTrustTitle: "ماں پیو لئی — پہلاں ایہہ پڑھو", parentTrust: "شروع وچ مفت اے: کوئی ادائیگی نئیں، کوئی اشتہار نئیں تے کوئی کنجی نئیں لکھنی۔ تہاڈے بچے دا ناں، جماعت تے ترقی ایسے فون وچ رہندی اے۔ مرد یا عورت استاد تسی آپ چنندے او — کوئی طے شدہ چناؤ نئیں — تے تسی ایس نوں کدے وی بدل سکدے او۔ تھلے اپنے بچے دا اندراج کرو، فیر فون بچے نوں دے دیو۔",
     childNickname: "بچے دا پیار دا ناں (اصل ناں نئیں)", ageBand: "عمر دا گروپ", parentConsent: "میں ماں پیو یا سرپرست آں تے ایس فون تے بچے دی پروفائل دی اجازت دیندا/دیندی آں۔ میں کدے وی ویکھ یا مٹا سکدا/سکدی آں۔", consentRequired: "ماں پیو: پہلاں اجازت والے خانے تے نشان لاؤ۔", className: "جماعت", childGender: "بچے دی جنس",
-    male: "منڈا", female: "کڑی", subjects: "مضمون", chooseGroup: "اپنا گروپ چنو", comingSoon: "سبق جلدی آ رہے نیں", lessonsWord: "سبق", classWord: "جماعت", maths: "حساب", science: "سائنس",
+    male: "منڈا", female: "کڑی", subjects: "مضمون", chooseGroup: "اپنا گروپ چنو", boardWord: "بورڈ", routineTitle: "72 دن ذہنی معمول", routineNote: "72 سکھن دے دن، ہفتے وچ 5 دن تے 2 آرام دے دن، عمر دے حساب نال 10 توں 20 منٹ۔ ہر دن کجھ نواں: یاد، پہیلی، کہانی، ساہ، نظم و ضبط، تخلیق تے سوال۔ دہرائی دا مطلب پہلاں آپ یاد کرنا، فیر ویکھنا اے۔ کوئی نمبر، درجہ یا لیبل نہیں۔ بچہ پریشان یا تھکا ہووے تے اوس دن رک جاؤ۔", routineDay: "دن", routineProgress: "ترقی", routineDone: "دن مکمل نشان لاؤ", routineRevision: "پہلاں آپ یاد کرو، فیر ایہہ پرانے دن ویکھو", routineMinutes: "منٹ", routineAgeNote: "چھوٹے بچے بولن یا تصویر بنان؛ وڈے بچے لکھن تے سمجھان۔", monthlyTitle: "مہینے وار سکھن دی ترقی جانچ", monthlyNote: "صرف ماں پیو لئی۔ ایہہ سکھن دی ترقی جانچ اے، نفسیاتی تشخیص نہیں۔ کوئی نمبر، درجہ یا لیبل نہیں۔ ریکارڈ صرف ماں پیو لئی ایسے فون اتے رہندا اے۔ اردو تے انگریزی دوویں ٹھیک نیں، اوہ زبان ورتو جہڑی بچہ ودھ سمجھدا اے۔ بچہ پریشان ہووے تے رک جاؤ۔", monthlyConsent: "میں ماں پیو یا سرپرست آں تے ایہہ جانچ ایسے فون اتے سنبھالن اتے راضی آں۔", monthlyMemory: "پرانے دن یاد کرنا", monthlyUnderstanding: "اپنے لفظاں وچ سمجھانا", monthlyConfidence: "نویاں سرگرمیاں آزمانا", monthlyEase: "سوکھ نال", monthlyHint: "اشارے نال", monthlyPractice: "ہور مشق چاہیدی اے", monthlySave: "جانچ سنبھالو تے اگلے مہینے دا منصوبہ بناؤ", monthlyPlan: "اگلے مہینے دا منصوبہ", monthlyFocus: "نرم دھیان", monthlyContinue: "ہفتے وچ 5 دن جاری رکھو، 2 آرام دے دن، پہلاں یاد کرو فیر ویکھو۔ پریشانی یا تھکن اتے رک جاؤ۔", monthlyNeedConsent: "پہلاں ماں پیو دی رضامندی اتے نشان لاؤ۔", allBoards: "سارے بورڈ", subjectWord: "مضمون", boardVerify: "بورڈ توں تصدیق کرو", catalogNote: "جماعت-مضمون اندراج", boardNote: "قومی بورڈاں دے عام مضمون وکھائے گئے نیں۔ جتھے تصدیق لکھیا اے اوتھے اپنے بورڈ یا اسکول توں تصدیق کرو۔", comingSoon: "سبق جلدی آ رہے نیں", lessonsWord: "سبق", classWord: "جماعت", maths: "حساب", science: "سائنس",
     english: "انگریزی", urdu: "اردو", computer: "کمپیوٹر", social: "معاشرتی علوم", islamiat: "اسلامیات", addChild: "بچہ شامل کرو", student: "طالب علم",
     selectStudent: "طالب علم چنو", language: "زبان", ask: "استاد نوں پچھو",
     speak: "سوال بولو", listen: "سنو", answer: "جواب", whiteboard: "وائٹ بورڈ",
@@ -4150,6 +4150,5166 @@ const LESSONS = [
       "visual": "📘",
       "source": "local-curriculum"
     }
+  },
+  {
+    "id": "catalog-1-communication-skills-taking-turns-to-speak-and-listen",
+    "keys": [
+      "taking turns to speak and listen",
+      "communication skills"
+    ],
+    "className": "1",
+    "subject": "Communication Skills",
+    "chapter": "Talking and Listening",
+    "page": "Starter",
+    "topic": "Taking Turns to Speak and Listen",
+    "label": "Class 1 / Communication Skills / Taking Turns to Speak and Listen",
+    "en": "Good talking means one person speaks while others listen. Wait for your turn, look at the speaker, and use a kind voice. Listening carefully helps you understand and answer well.",
+    "ur": "اچھی گفتگو کا مطلب ہے کہ ایک شخص بولے اور باقی سنیں۔ اپنی باری کا انتظار کریں، بولنے والے کی طرف دیکھیں اور نرم آواز استعمال کریں۔ غور سے سننے سے آپ کو بات سمجھنے اور اچھا جواب دینے میں مدد ملتی ہے۔",
+    "pa": "چنگی گل بات دا مطلب اے کہ اک بندہ بولے تے باقی سُنن۔ اپنی واری دا انتظار کرو، بولن والے ول ویکھو تے نرم آواز ورتو۔ غور نال سُنن نال تہانوں گل سمجھن تے چنگا جواب دین وچ مدد ملدی اے۔",
+    "example": {
+      "en": "Example: Ali speaks first, then Sara waits and shares her idea.",
+      "pa": "مثال: علی پہلاں بولدا اے، فیر سارہ انتظار کر کے اپنا خیال دسدی اے۔",
+      "ur": "مثال: علی پہلے بولتا ہے، پھر سارہ انتظار کر کے اپنا خیال بتاتی ہے۔"
+    },
+    "check": {
+      "en": "What should you do while another person is speaking?",
+      "pa": "جدوں کوئی دوجا بندہ بول رہیا ہووے تے تہانوں کی کرنا چاہیدا اے؟",
+      "ur": "جب کوئی دوسرا شخص بول رہا ہو تو آپ کو کیا کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "taking turns to speak and listen"
+    ],
+    "weakNext": {
+      "en": "Revise Taking Turns to Speak and Listen with the example, then try again.",
+      "ur": "مثال کے ساتھ Taking Turns to Speak and Listen دوبارہ پڑھیں۔",
+      "pa": "مثال نال Taking Turns to Speak and Listen دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Taking Turns to Speak and Listen educational diagram",
+      "description": "Age-appropriate educational visual for Taking Turns to Speak and Listen",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-computer-main-parts-of-a-computer",
+    "keys": [
+      "main parts of a computer",
+      "computer"
+    ],
+    "className": "1",
+    "subject": "Computer",
+    "chapter": "Meet the Computer",
+    "page": "Starter",
+    "topic": "Main Parts of a Computer",
+    "label": "Class 1 / Computer / Main Parts of a Computer",
+    "en": "A computer has a screen that shows pictures and words. The keyboard helps us type letters, and the mouse helps us point and click. We should touch computer parts gently and with clean hands.",
+    "ur": "کمپیوٹر کی اسکرین تصویریں اور الفاظ دکھاتی ہے۔ کی بورڈ ہمیں حروف لکھنے میں مدد دیتا ہے اور ماؤس اشارہ کرنے اور کلک کرنے میں مدد دیتا ہے۔ ہمیں کمپیوٹر کے حصوں کو نرمی سے اور صاف ہاتھوں سے چھونا چاہیے۔",
+    "pa": "کمپیوٹر دی سکرین تصویراں تے لفظ وکھاندی اے۔ کی بورڈ سانوں اکھر لکھن وچ مدد دیندا اے تے ماؤس اشارہ کرن تے کلک کرن وچ مدد دیندا اے۔ سانوں کمپیوٹر دے حصیاں نوں نرمی نال تے صاف ہتھاں نال چھونا چاہیدا اے۔",
+    "example": {
+      "en": "Example: We see a drawing on the screen and move the mouse to point at it.",
+      "pa": "مثال: اسیں سکرین تے اک تصویر ویکھدے آں تے اوہدے ول اشارہ کرن لئی ماؤس ہلاندے آں۔",
+      "ur": "مثال: ہم اسکرین پر ایک تصویر دیکھتے ہیں اور اس کی طرف اشارہ کرنے کے لیے ماؤس حرکت دیتے ہیں۔"
+    },
+    "check": {
+      "en": "Which part of the computer shows pictures and words?",
+      "pa": "کمپیوٹر دا کہڑا حصہ تصویراں تے لفظ وکھاندا اے؟",
+      "ur": "کمپیوٹر کا کون سا حصہ تصویریں اور الفاظ دکھاتا ہے؟"
+    },
+    "answerKeys": [
+      "main parts of a computer"
+    ],
+    "weakNext": {
+      "en": "Revise Main Parts of a Computer with the example, then try again.",
+      "ur": "مثال کے ساتھ Main Parts of a Computer دوبارہ پڑھیں۔",
+      "pa": "مثال نال Main Parts of a Computer دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Main Parts of a Computer educational diagram",
+      "description": "Age-appropriate educational visual for Main Parts of a Computer",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-current-affairs-looking-at-the-date-and-source-of-news",
+    "keys": [
+      "looking at the date and source of news",
+      "current affairs"
+    ],
+    "className": "1",
+    "subject": "Current Affairs",
+    "chapter": "Understanding News",
+    "page": "Starter",
+    "topic": "Looking at the Date and Source of News",
+    "label": "Class 1 / Current Affairs / Looking at the Date and Source of News",
+    "en": "News tells us about things happening around us. Before believing news, look at its date and see who shared it. If you are not sure, ask a teacher or another trusted adult.",
+    "ur": "خبریں ہمیں اپنے آس پاس ہونے والی باتوں کے بارے میں بتاتی ہیں۔ خبر پر یقین کرنے سے پہلے اس کی تاریخ دیکھیں اور یہ جانیں کہ اسے کس نے بتایا ہے۔ اگر یقین نہ ہو تو استاد یا کسی بھروسے والے بڑے سے پوچھیں۔",
+    "pa": "خبراں سانوں اپنے آلے دوالے ہون والیاں گلاں بارے دسدیاں نیں۔ خبر تے یقین کرن توں پہلاں اوہدی تاریخ ویکھو تے ایہہ جانو کہ اوہنوں کس نے دسیا اے۔ جے یقین نہ ہووے تے استاد یا کسے بھروسے والے وڈے کولوں پچھو۔",
+    "example": {
+      "en": "Example: A news page shows today's date and the name of the newspaper.",
+      "pa": "مثال: خبر والے صفحے تے اج دی تاریخ تے اخبار دا ناں لکھیا ہوندا اے۔",
+      "ur": "مثال: خبر والے صفحے پر آج کی تاریخ اور اخبار کا نام لکھا ہوتا ہے۔"
+    },
+    "check": {
+      "en": "What two things should you look at before believing news?",
+      "pa": "خبر تے یقین کرن توں پہلاں تہانوں کہڑیاں دو چیزاں ویکھنیاں چاہیدیاں نیں؟",
+      "ur": "خبر پر یقین کرنے سے پہلے آپ کو کون سی دو چیزیں دیکھنی چاہئیں؟"
+    },
+    "answerKeys": [
+      "looking at the date and source of news"
+    ],
+    "weakNext": {
+      "en": "Revise Looking at the Date and Source of News with the example, then try again.",
+      "ur": "مثال کے ساتھ Looking at the Date and Source of News دوبارہ پڑھیں۔",
+      "pa": "مثال نال Looking at the Date and Source of News دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Looking at the Date and Source of News educational diagram",
+      "description": "Age-appropriate educational visual for Looking at the Date and Source of News",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-digital-literacy-using-devices-with-a-trusted-adult",
+    "keys": [
+      "using devices with a trusted adult",
+      "digital literacy"
+    ],
+    "className": "1",
+    "subject": "Digital Literacy",
+    "chapter": "Safe Device Use",
+    "page": "Starter",
+    "topic": "Using Devices with a Trusted Adult",
+    "label": "Class 1 / Digital Literacy / Using Devices with a Trusted Adult",
+    "en": "Young children should use phones, tablets, and computers with a trusted adult nearby. Ask before tapping a new button or opening a new game. Stop and tell an adult if something looks strange or scary.",
+    "ur": "چھوٹے بچوں کو فون، ٹیبلیٹ اور کمپیوٹر کسی بھروسے والے بڑے کے قریب رہ کر استعمال کرنے چاہئیں۔ نیا بٹن دبانے یا نئی گیم کھولنے سے پہلے پوچھیں۔ اگر کوئی چیز عجیب یا ڈراؤنی لگے تو رک جائیں اور کسی بڑے کو بتائیں۔",
+    "pa": "نکے بچیاں نوں فون، ٹیبلیٹ تے کمپیوٹر کسے بھروسے والے وڈے دے نیڑے رہ کے ورتنے چاہیدے نیں۔ نواں بٹن دبن یا نویں گیم کھولن توں پہلاں پچھو۔ جے کوئی چیز عجیب یا ڈراؤنی لگے تے رک جاؤ تے کسے وڈے نوں دسو۔",
+    "example": {
+      "en": "Example: Before opening a new drawing app, Ahmed asks his teacher.",
+      "pa": "مثال: نویں ڈرائنگ ایپ کھولن توں پہلاں احمد اپنے استاد کولوں پچھدا اے۔",
+      "ur": "مثال: نئی ڈرائنگ ایپ کھولنے سے پہلے احمد اپنے استاد سے پوچھتا ہے۔"
+    },
+    "check": {
+      "en": "What should you do if something on a screen looks scary?",
+      "pa": "جے سکرین تے کوئی چیز ڈراؤنی لگے تے تہانوں کی کرنا چاہیدا اے؟",
+      "ur": "اگر اسکرین پر کوئی چیز ڈراؤنی لگے تو آپ کو کیا کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "using devices with a trusted adult"
+    ],
+    "weakNext": {
+      "en": "Revise Using Devices with a Trusted Adult with the example, then try again.",
+      "ur": "مثال کے ساتھ Using Devices with a Trusted Adult دوبارہ پڑھیں۔",
+      "pa": "مثال نال Using Devices with a Trusted Adult دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Using Devices with a Trusted Adult educational diagram",
+      "description": "Age-appropriate educational visual for Using Devices with a Trusted Adult",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-english-linguistics-beginning-sounds-of-words",
+    "keys": [
+      "beginning sounds of words",
+      "english linguistics"
+    ],
+    "className": "1",
+    "subject": "English Linguistics",
+    "chapter": "Sounds of English",
+    "page": "Starter",
+    "topic": "Beginning Sounds of Words",
+    "label": "Class 1 / English Linguistics / Beginning Sounds of Words",
+    "en": "Every word begins with a sound. The word cat begins with the sound /k/, and the word sun begins with the sound /s/. Listening to the first sound helps us read and spell words.",
+    "ur": "ہر لفظ ایک آواز سے شروع ہوتا ہے۔ لفظ cat کی پہلی آواز /k/ ہے اور لفظ sun کی پہلی آواز /s/ ہے۔ پہلی آواز سننے سے ہمیں الفاظ پڑھنے اور ان کے ہجے کرنے میں مدد ملتی ہے۔",
+    "pa": "ہر لفظ اک آواز توں شروع ہوندا اے۔ لفظ cat دی پہلی آواز /k/ اے تے لفظ sun دی پہلی آواز /s/ اے۔ پہلی آواز سُنن نال سانوں لفظ پڑھن تے اوہناں دے ہجے کرن وچ مدد ملدی اے۔",
+    "example": {
+      "en": "Example: Ball and book both begin with the sound /b/.",
+      "pa": "مثال: Ball تے book دونویں /b/ دی آواز توں شروع ہوندے نیں۔",
+      "ur": "مثال: Ball اور book دونوں /b/ کی آواز سے شروع ہوتے ہیں۔"
+    },
+    "check": {
+      "en": "What is the beginning sound of the word sun?",
+      "pa": "لفظ sun دی پہلی آواز کی اے؟",
+      "ur": "لفظ sun کی پہلی آواز کیا ہے؟"
+    },
+    "answerKeys": [
+      "beginning sounds of words"
+    ],
+    "weakNext": {
+      "en": "Revise Beginning Sounds of Words with the example, then try again.",
+      "ur": "مثال کے ساتھ Beginning Sounds of Words دوبارہ پڑھیں۔",
+      "pa": "مثال نال Beginning Sounds of Words دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Beginning Sounds of Words educational diagram",
+      "description": "Age-appropriate educational visual for Beginning Sounds of Words",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-financial-literacy-needs-and-wants",
+    "keys": [
+      "needs and wants",
+      "financial literacy"
+    ],
+    "className": "1",
+    "subject": "Financial Literacy",
+    "chapter": "Smart Choices",
+    "page": "Starter",
+    "topic": "Needs and Wants",
+    "label": "Class 1 / Financial Literacy / Needs and Wants",
+    "en": "A need is something we must have, like food, water, and clothes. A want is something we would like but can live without, like a new toy. We should take care of our needs first.",
+    "ur": "ضرورت وہ چیز ہے جو ہمارے لیے لازمی ہو، جیسے کھانا، پانی اور کپڑے۔ خواہش وہ چیز ہے جو ہم چاہتے ہوں لیکن اس کے بغیر بھی رہ سکتے ہوں، جیسے نیا کھلونا۔ ہمیں پہلے اپنی ضرورتوں کا خیال رکھنا چاہیے۔",
+    "pa": "لوڑ اوہ چیز اے جہڑی ساڈے لئی لازمی ہووے، جیویں کھانا، پانی تے کپڑے۔ چاہت اوہ چیز اے جہڑی اسیں چاہندے ہوئیے پر اوہدے بغیر وی رہ سکدے ہوئیے، جیویں نواں کھڈونا۔ سانوں پہلاں اپنیاں لوڑاں دا خیال رکھنا چاہیدا اے۔",
+    "example": {
+      "en": "Example: Drinking water is a need, and a shiny sticker is a want.",
+      "pa": "مثال: پین والا پانی لوڑ اے تے چمکدار سٹیکر چاہت اے۔",
+      "ur": "مثال: پینے کا پانی ضرورت ہے اور چمک دار اسٹیکر خواہش ہے۔"
+    },
+    "check": {
+      "en": "Is food a need or a want?",
+      "pa": "کھانا لوڑ اے یا چاہت؟",
+      "ur": "کھانا ضرورت ہے یا خواہش؟"
+    },
+    "answerKeys": [
+      "needs and wants"
+    ],
+    "weakNext": {
+      "en": "Revise Needs and Wants with the example, then try again.",
+      "ur": "مثال کے ساتھ Needs and Wants دوبارہ پڑھیں۔",
+      "pa": "مثال نال Needs and Wants دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Needs and Wants educational diagram",
+      "description": "Age-appropriate educational visual for Needs and Wants",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-science-what-plants-need-to-grow",
+    "keys": [
+      "what plants need to grow",
+      "science"
+    ],
+    "className": "1",
+    "subject": "Science",
+    "chapter": "Plants Around Us",
+    "page": "Starter",
+    "topic": "What Plants Need to Grow",
+    "label": "Class 1 / Science / What Plants Need to Grow",
+    "en": "Plants need sunlight, water, and air to grow. Their roots take water from the soil, and their leaves use sunlight to make food. We should care for plants and not pull their leaves.",
+    "ur": "پودوں کو بڑھنے کے لیے دھوپ، پانی اور ہوا کی ضرورت ہوتی ہے۔ ان کی جڑیں مٹی سے پانی لیتی ہیں اور پتے دھوپ سے خوراک بناتے ہیں۔ ہمیں پودوں کی دیکھ بھال کرنی چاہیے اور ان کے پتے نہیں توڑنے چاہئیں۔",
+    "pa": "بوٹیاں نوں وڈا ہون لئی دھپ، پانی تے ہوا دی لوڑ ہوندی اے۔ اوہناں دیاں جڑاں مٹی وچوں پانی لیندیاں نیں تے پتے دھپ نال خوراک بناندے نیں۔ سانوں بوٹیاں دی دیکھ بھال کرنی چاہیدی اے تے اوہناں دے پتے نہیں توڑنے چاہیدے۔",
+    "example": {
+      "en": "Example: A small plant near a window grows well when we water it.",
+      "pa": "مثال: باری دے کول رکھیا نکا بوٹا پانی دین نال چنگی طرح وڈا ہوندا اے۔",
+      "ur": "مثال: کھڑکی کے پاس رکھا چھوٹا پودا پانی دینے سے اچھی طرح بڑھتا ہے۔"
+    },
+    "check": {
+      "en": "Name two things a plant needs to grow.",
+      "pa": "بوٹے دے وڈا ہون لئی لوڑیندیاں دو چیزاں دے ناں دسو۔",
+      "ur": "پودے کے بڑھنے کے لیے درکار دو چیزوں کے نام بتائیں۔"
+    },
+    "answerKeys": [
+      "what plants need to grow"
+    ],
+    "weakNext": {
+      "en": "Revise What Plants Need to Grow with the example, then try again.",
+      "ur": "مثال کے ساتھ What Plants Need to Grow دوبارہ پڑھیں۔",
+      "pa": "مثال نال What Plants Need to Grow دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "What Plants Need to Grow educational diagram",
+      "description": "Age-appropriate educational visual for What Plants Need to Grow",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-social-studies-helpers-in-our-community",
+    "keys": [
+      "helpers in our community",
+      "social studies"
+    ],
+    "className": "1",
+    "subject": "Social Studies",
+    "chapter": "People Around Us",
+    "page": "Starter",
+    "topic": "Helpers in Our Community",
+    "label": "Class 1 / Social Studies / Helpers in Our Community",
+    "en": "Many people help us in our community. Teachers help us learn, doctors help us stay healthy, and cleaners help keep places tidy. We should thank helpers and treat them with respect.",
+    "ur": "ہماری برادری میں بہت سے لوگ ہماری مدد کرتے ہیں۔ اساتذہ ہمیں سیکھنے میں مدد دیتے ہیں، ڈاکٹر ہماری صحت کا خیال رکھتے ہیں اور صفائی کرنے والے جگہوں کو صاف رکھتے ہیں۔ ہمیں مددگاروں کا شکریہ ادا کرنا اور ان کی عزت کرنی چاہیے۔",
+    "pa": "ساڈے علاقے وچ بہت سارے لوک ساڈی مدد کردے نیں۔ استاد سانوں سکھن وچ مدد دیندے نیں، ڈاکٹر ساڈی صحت دا خیال رکھدے نیں تے صفائی کرن والے تھاواں نوں صاف رکھدے نیں۔ سانوں مددگاراں دا شکریہ ادا کرنا تے اوہناں دی عزت کرنی چاہیدی اے۔",
+    "example": {
+      "en": "Example: A teacher helps children read, write, and ask questions.",
+      "pa": "مثال: استاد بچیاں نوں پڑھن، لکھن تے سوال پچھن وچ مدد دیندا اے۔",
+      "ur": "مثال: استاد بچوں کو پڑھنے، لکھنے اور سوال پوچھنے میں مدد دیتا ہے۔"
+    },
+    "check": {
+      "en": "Who helps us learn at school?",
+      "pa": "سکول وچ سانوں سکھن وچ کون مدد دیندا اے؟",
+      "ur": "اسکول میں ہمیں سیکھنے میں کون مدد دیتا ہے؟"
+    },
+    "answerKeys": [
+      "helpers in our community"
+    ],
+    "weakNext": {
+      "en": "Revise Helpers in Our Community with the example, then try again.",
+      "ur": "مثال کے ساتھ Helpers in Our Community دوبارہ پڑھیں۔",
+      "pa": "مثال نال Helpers in Our Community دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Helpers in Our Community educational diagram",
+      "description": "Age-appropriate educational visual for Helpers in Our Community",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-1-tarbiyat-using-kind-and-honest-words",
+    "keys": [
+      "using kind and honest words",
+      "tarbiyat"
+    ],
+    "className": "1",
+    "subject": "Tarbiyat",
+    "chapter": "Good Manners",
+    "page": "Starter",
+    "topic": "Using Kind and Honest Words",
+    "label": "Class 1 / Tarbiyat / Using Kind and Honest Words",
+    "en": "Kind words make other people feel happy and safe. We should say please, thank you, and sorry when needed. We should also tell the truth, even when it feels difficult.",
+    "ur": "نرم الفاظ دوسرے لوگوں کو خوش اور محفوظ محسوس کراتے ہیں۔ ہمیں ضرورت کے وقت براہ کرم، شکریہ اور معذرت کہنا چاہیے۔ ہمیں سچ بھی بولنا چاہیے، چاہے وہ مشکل لگے۔",
+    "pa": "نرم لفظ دوجے لوکاں نوں خوش تے محفوظ محسوس کراندے نیں۔ سانوں لوڑ ویلے مہربانی، شکریہ تے معافی کہنا چاہیدا اے۔ سانوں سچ وی بولنا چاہیدا اے، بھاویں اوہ اوکھا لگے۔",
+    "example": {
+      "en": "Example: When a friend gives you a pencil, say thank you with a smile.",
+      "pa": "مثال: جدوں دوست تہانوں پنسل دیوے تے مسکرا کے شکریہ کہو۔",
+      "ur": "مثال: جب دوست آپ کو پنسل دے تو مسکرا کر شکریہ کہیں۔"
+    },
+    "check": {
+      "en": "What kind words can you say when someone helps you?",
+      "pa": "جدوں کوئی تہاڈی مدد کرے تے تسیں کہڑے نرم لفظ کہہ سکدے او؟",
+      "ur": "جب کوئی آپ کی مدد کرے تو آپ کون سے نرم الفاظ کہہ سکتے ہیں؟"
+    },
+    "answerKeys": [
+      "using kind and honest words"
+    ],
+    "weakNext": {
+      "en": "Revise Using Kind and Honest Words with the example, then try again.",
+      "ur": "مثال کے ساتھ Using Kind and Honest Words دوبارہ پڑھیں۔",
+      "pa": "مثال نال Using Kind and Honest Words دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Using Kind and Honest Words educational diagram",
+      "description": "Age-appropriate educational visual for Using Kind and Honest Words",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-communication-skills-asking-polite-questions",
+    "keys": [
+      "asking polite questions",
+      "communication skills"
+    ],
+    "className": "2",
+    "subject": "Communication Skills",
+    "chapter": "Asking and Answering",
+    "page": "Starter",
+    "topic": "Asking Polite Questions",
+    "label": "Class 2 / Communication Skills / Asking Polite Questions",
+    "en": "Polite questions help us learn without hurting anyone's feelings. Use words like please and may I, and listen to the full answer. If you do not understand, calmly ask again.",
+    "ur": "شائستہ سوال ہمیں کسی کا دل دکھائے بغیر سیکھنے میں مدد دیتے ہیں۔ براہ کرم اور کیا میں جیسے الفاظ استعمال کریں اور پورا جواب سنیں۔ اگر بات سمجھ نہ آئے تو سکون سے دوبارہ پوچھیں۔",
+    "pa": "شائستہ سوال سانوں کسے دا دل دکھائے بغیر سکھن وچ مدد دیندے نیں۔ مہربانی تے کی میں جہے لفظ ورتو تے پورا جواب سُنو۔ جے گل سمجھ نہ آوے تے سکون نال دوبارہ پچھو۔",
+    "example": {
+      "en": "Example: Please may I borrow your ruler for a minute?",
+      "pa": "مثال: مہربانی کر کے، کی میں اک منٹ لئی تہاڈا سکیل لے سکدا آں؟",
+      "ur": "مثال: براہ کرم، کیا میں ایک منٹ کے لیے آپ کا اسکیل لے سکتا ہوں؟"
+    },
+    "check": {
+      "en": "Which polite words can you use when asking for help?",
+      "pa": "مدد منگدے ویلے تسیں کہڑے شائستہ لفظ ورت سکدے او؟",
+      "ur": "مدد مانگتے وقت آپ کون سے شائستہ الفاظ استعمال کر سکتے ہیں؟"
+    },
+    "answerKeys": [
+      "asking polite questions"
+    ],
+    "weakNext": {
+      "en": "Revise Asking Polite Questions with the example, then try again.",
+      "ur": "مثال کے ساتھ Asking Polite Questions دوبارہ پڑھیں۔",
+      "pa": "مثال نال Asking Polite Questions دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Asking Polite Questions educational diagram",
+      "description": "Age-appropriate educational visual for Asking Polite Questions",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-computer-letters-numbers-and-the-space-bar",
+    "keys": [
+      "letters, numbers, and the space bar",
+      "computer"
+    ],
+    "className": "2",
+    "subject": "Computer",
+    "chapter": "Using the Keyboard",
+    "page": "Starter",
+    "topic": "Letters, Numbers, and the Space Bar",
+    "label": "Class 2 / Computer / Letters, Numbers, and the Space Bar",
+    "en": "The keyboard has letter keys, number keys, and a long space bar. The space bar makes a gap between words so sentences are easy to read. Press keys gently and keep your fingers ready to type.",
+    "ur": "کی بورڈ میں حروف کی کنجیاں، اعداد کی کنجیاں اور ایک لمبی اسپیس بار ہوتی ہے۔ اسپیس بار الفاظ کے درمیان فاصلہ بناتی ہے تاکہ جملے آسانی سے پڑھے جا سکیں۔ کنجیاں نرمی سے دبائیں اور انگلیاں لکھنے کے لیے تیار رکھیں۔",
+    "pa": "کی بورڈ وچ اکھراں دیاں کنجیاں، عدداں دیاں کنجیاں تے اک لمبی سپیس بار ہوندی اے۔ سپیس بار لفظاں دے وچکار فاصلہ بناندی اے تاں جو جملے آسانی نال پڑھے جا سکن۔ کنجیاں نرمی نال دباؤ تے انگلیاں لکھن لئی تیار رکھو۔",
+    "example": {
+      "en": "Example: Typing my cat uses the space bar between the two words.",
+      "pa": "مثال: my cat لکھدے ویلے دونواں لفظاں دے وچکار سپیس بار ورتی جاندی اے۔",
+      "ur": "مثال: my cat لکھتے وقت دونوں الفاظ کے درمیان اسپیس بار استعمال ہوتی ہے۔"
+    },
+    "check": {
+      "en": "Which key makes a gap between words?",
+      "pa": "کہڑی کنجی لفظاں دے وچکار فاصلہ بناندی اے؟",
+      "ur": "کون سی کنجی الفاظ کے درمیان فاصلہ بناتی ہے؟"
+    },
+    "answerKeys": [
+      "letters, numbers, and the space bar"
+    ],
+    "weakNext": {
+      "en": "Revise Letters, Numbers, and the Space Bar with the example, then try again.",
+      "ur": "مثال کے ساتھ Letters, Numbers, and the Space Bar دوبارہ پڑھیں۔",
+      "pa": "مثال نال Letters, Numbers, and the Space Bar دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Letters, Numbers, and the Space Bar educational diagram",
+      "description": "Age-appropriate educational visual for Letters, Numbers, and the Space Bar",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-current-affairs-headlines-pictures-and-who-wrote-the-news",
+    "keys": [
+      "headlines, pictures, and who wrote the news",
+      "current affairs"
+    ],
+    "className": "2",
+    "subject": "Current Affairs",
+    "chapter": "Reading News Carefully",
+    "page": "Starter",
+    "topic": "Headlines, Pictures, and Who Wrote the News",
+    "label": "Class 2 / Current Affairs / Headlines, Pictures, and Who Wrote the News",
+    "en": "A headline gives a short idea about a news story, but it does not tell everything. Look at the picture, read the full story, and check who wrote it. A picture alone may not explain what really happened.",
+    "ur": "سرخی خبر کے بارے میں مختصر خیال دیتی ہے، لیکن وہ سب کچھ نہیں بتاتی۔ تصویر دیکھیں، پوری خبر پڑھیں اور یہ دیکھیں کہ اسے کس نے لکھا ہے۔ صرف تصویر سے یہ واضح نہیں ہوتا کہ اصل میں کیا ہوا۔",
+    "pa": "سرخی خبر بارے نکا جہیا خیال دیندی اے، پر اوہ سب کجھ نہیں دسدی۔ تصویر ویکھو، پوری خبر پڑھو تے ایہہ ویکھو کہ اوہنوں کس نے لکھیا اے۔ صرف تصویر نال ایہہ صاف نہیں ہوندا کہ اصل وچ کی ہویا۔",
+    "example": {
+      "en": "Example: A headline about rain becomes clearer after reading where and when it rained.",
+      "pa": "مثال: مینہہ دی سرخی ایہہ پڑھن مگروں صاف ہو جاندی اے کہ مینہہ کتھے تے کدوں پیا۔",
+      "ur": "مثال: بارش کی سرخی یہ پڑھنے کے بعد واضح ہو جاتی ہے کہ بارش کہاں اور کب ہوئی۔"
+    },
+    "check": {
+      "en": "Why should we read more than only the headline?",
+      "pa": "سانوں صرف سرخی توں ودھ کیوں پڑھنا چاہیدا اے؟",
+      "ur": "ہمیں صرف سرخی سے زیادہ کیوں پڑھنا چاہیے؟"
+    },
+    "answerKeys": [
+      "headlines, pictures, and who wrote the news"
+    ],
+    "weakNext": {
+      "en": "Revise Headlines, Pictures, and Who Wrote the News with the example, then try again.",
+      "ur": "مثال کے ساتھ Headlines, Pictures, and Who Wrote the News دوبارہ پڑھیں۔",
+      "pa": "مثال نال Headlines, Pictures, and Who Wrote the News دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Headlines, Pictures, and Who Wrote the News educational diagram",
+      "description": "Age-appropriate educational visual for Headlines, Pictures, and Who Wrote the News",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-digital-literacy-keeping-personal-information-private",
+    "keys": [
+      "keeping personal information private",
+      "digital literacy"
+    ],
+    "className": "2",
+    "subject": "Digital Literacy",
+    "chapter": "Staying Safe Online",
+    "page": "Starter",
+    "topic": "Keeping Personal Information Private",
+    "label": "Class 2 / Digital Literacy / Keeping Personal Information Private",
+    "en": "Personal information includes your full name, home address, school name, and photos. Do not share these things with people you do not know online. Always ask a trusted adult before sharing anything.",
+    "ur": "ذاتی معلومات میں آپ کا پورا نام، گھر کا پتہ، اسکول کا نام اور تصویریں شامل ہیں۔ یہ چیزیں آن لائن ان لوگوں کے ساتھ نہ بانٹیں جنہیں آپ نہیں جانتے۔ کچھ بھی بانٹنے سے پہلے ہمیشہ کسی بھروسے والے بڑے سے پوچھیں۔",
+    "pa": "ذاتی معلومات وچ تہاڈا پورا ناں، گھر دا پتہ، سکول دا ناں تے تصویراں شامل نیں۔ ایہہ چیزاں آن لائن اوہناں لوکاں نال نہ ونڈو جنہاں نوں تسیں نہیں جاندے۔ کجھ وی ونڈن توں پہلاں ہمیشہ کسے بھروسے والے وڈے کولوں پچھو۔",
+    "example": {
+      "en": "Example: If a game asks for your home address, stop and tell an adult.",
+      "pa": "مثال: جے کوئی گیم تہاڈے گھر دا پتہ منگے تے رک جاؤ تے کسے وڈے نوں دسو۔",
+      "ur": "مثال: اگر کوئی گیم آپ کے گھر کا پتہ مانگے تو رک جائیں اور کسی بڑے کو بتائیں۔"
+    },
+    "check": {
+      "en": "Name one kind of personal information you should keep private.",
+      "pa": "ذاتی معلومات دی اک قسم دسو جہنوں تہانوں خفیہ رکھنا چاہیدا اے۔",
+      "ur": "ذاتی معلومات کی ایک قسم بتائیں جسے آپ کو خفیہ رکھنا چاہیے۔"
+    },
+    "answerKeys": [
+      "keeping personal information private"
+    ],
+    "weakNext": {
+      "en": "Revise Keeping Personal Information Private with the example, then try again.",
+      "ur": "مثال کے ساتھ Keeping Personal Information Private دوبارہ پڑھیں۔",
+      "pa": "مثال نال Keeping Personal Information Private دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Keeping Personal Information Private educational diagram",
+      "description": "Age-appropriate educational visual for Keeping Personal Information Private",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-english-nouns-for-people-places-animals-and-things",
+    "keys": [
+      "nouns for people, places, animals, and things",
+      "english"
+    ],
+    "className": "2",
+    "subject": "English",
+    "chapter": "Naming Words",
+    "page": "Starter",
+    "topic": "Nouns for People, Places, Animals, and Things",
+    "label": "Class 2 / English / Nouns for People, Places, Animals, and Things",
+    "en": "A noun is a naming word. It can name a person, a place, an animal, or a thing. Finding nouns helps us understand who or what a sentence is about.",
+    "ur": "اسم نام بتانے والا لفظ ہوتا ہے۔ یہ کسی شخص، جگہ، جانور یا چیز کا نام ہو سکتا ہے۔ اسم تلاش کرنے سے ہمیں سمجھ آتا ہے کہ جملہ کس کے یا کس چیز کے بارے میں ہے۔",
+    "pa": "اسم ناں دسن والا لفظ ہوندا اے۔ ایہہ کسے بندے، تھاں، جانور یا چیز دا ناں ہو سکدا اے۔ اسم لبھن نال سانوں سمجھ آندا اے کہ جملہ کس دے یا کس چیز بارے اے۔",
+    "example": {
+      "en": "Example: In The dog runs in the park, dog and park are nouns.",
+      "pa": "مثال: جملے The dog runs in the park وچ dog تے park اسم نیں۔",
+      "ur": "مثال: جملے The dog runs in the park میں dog اور park اسم ہیں۔"
+    },
+    "check": {
+      "en": "Which word is a noun in the sentence Sara reads a book?",
+      "pa": "جملے Sara reads a book وچ کہڑا لفظ اسم اے؟",
+      "ur": "جملے Sara reads a book میں کون سا لفظ اسم ہے؟"
+    },
+    "answerKeys": [
+      "nouns for people, places, animals, and things"
+    ],
+    "weakNext": {
+      "en": "Revise Nouns for People, Places, Animals, and Things with the example, then try again.",
+      "ur": "مثال کے ساتھ Nouns for People, Places, Animals, and Things دوبارہ پڑھیں۔",
+      "pa": "مثال نال Nouns for People, Places, Animals, and Things دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Nouns for People, Places, Animals, and Things educational diagram",
+      "description": "Age-appropriate educational visual for Nouns for People, Places, Animals, and Things",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-english-linguistics-word-order-in-simple-sentences",
+    "keys": [
+      "word order in simple sentences",
+      "english linguistics"
+    ],
+    "className": "2",
+    "subject": "English Linguistics",
+    "chapter": "How Sentences Work",
+    "page": "Starter",
+    "topic": "Word Order in Simple Sentences",
+    "label": "Class 2 / English Linguistics / Word Order in Simple Sentences",
+    "en": "English sentences usually put the person or thing first and the action after it. We say The bird sings, not Sings the bird. Correct word order makes our meaning clear.",
+    "ur": "انگریزی جملوں میں عام طور پر شخص یا چیز پہلے آتی ہے اور عمل اس کے بعد آتا ہے۔ ہم The bird sings کہتے ہیں، Sings the bird نہیں کہتے۔ الفاظ کی درست ترتیب ہمارے مطلب کو واضح کرتی ہے۔",
+    "pa": "انگریزی جملےآں وچ عام طور تے بندہ یا چیز پہلاں آندی اے تے کم اوہدے مگروں آندا اے۔ اسیں The bird sings کہندے آں، Sings the bird نہیں کہندے۔ لفظاں دی درست ترتیب ساڈے مطلب نوں صاف کردی اے۔",
+    "example": {
+      "en": "Example: The baby sleeps is a clear sentence because the words are in order.",
+      "pa": "مثال: The baby sleeps صاف جملہ اے کیوں جے لفظ درست ترتیب وچ نیں۔",
+      "ur": "مثال: The baby sleeps واضح جملہ ہے کیونکہ الفاظ درست ترتیب میں ہیں۔"
+    },
+    "check": {
+      "en": "Which sentence has the correct word order: The cat runs or Runs the cat?",
+      "pa": "کس جملے وچ لفظاں دی ترتیب درست اے: The cat runs یا Runs the cat؟",
+      "ur": "کس جملے میں الفاظ کی ترتیب درست ہے: The cat runs یا Runs the cat؟"
+    },
+    "answerKeys": [
+      "word order in simple sentences"
+    ],
+    "weakNext": {
+      "en": "Revise Word Order in Simple Sentences with the example, then try again.",
+      "ur": "مثال کے ساتھ Word Order in Simple Sentences دوبارہ پڑھیں۔",
+      "pa": "مثال نال Word Order in Simple Sentences دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Word Order in Simple Sentences educational diagram",
+      "description": "Age-appropriate educational visual for Word Order in Simple Sentences",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-financial-literacy-saving-small-amounts-step-by-step",
+    "keys": [
+      "saving small amounts step by step",
+      "financial literacy"
+    ],
+    "className": "2",
+    "subject": "Financial Literacy",
+    "chapter": "Saving for a Goal",
+    "page": "Starter",
+    "topic": "Saving Small Amounts Step by Step",
+    "label": "Class 2 / Financial Literacy / Saving Small Amounts Step by Step",
+    "en": "Saving means keeping some money for later instead of spending it all at once. Saving a little again and again can help us reach a small goal. Keep saved money in a safe place with an adult's help.",
+    "ur": "بچت کا مطلب ہے سارا پیسہ ایک ہی وقت میں خرچ کرنے کے بجائے کچھ پیسہ بعد کے لیے رکھنا۔ بار بار تھوڑی بچت کرنے سے ہم چھوٹا مقصد حاصل کر سکتے ہیں۔ بچایا ہوا پیسہ کسی بڑے کی مدد سے محفوظ جگہ پر رکھیں۔",
+    "pa": "بچت دا مطلب اے سارا پیسہ اکو ویلے خرچ کرن دی تھاں کجھ پیسہ مگروں لئی رکھنا۔ بار بار تھوڑی بچت کرن نال اسیں نکا مقصد حاصل کر سکدے آں۔ بچایا ہویا پیسہ کسے وڈے دی مدد نال محفوظ تھاں تے رکھو۔",
+    "example": {
+      "en": "Example: Saving a few coins each week can help buy a storybook later.",
+      "pa": "مثال: ہر ہفتے کجھ سکے بچان نال مگروں کہانی دی کتاب خریدن وچ مدد مل سکدی اے۔",
+      "ur": "مثال: ہر ہفتے چند سکے بچانے سے بعد میں کہانی کی کتاب خریدنے میں مدد مل سکتی ہے۔"
+    },
+    "check": {
+      "en": "What does saving money mean?",
+      "pa": "پیسہ بچان دا کی مطلب اے؟",
+      "ur": "پیسہ بچانے کا کیا مطلب ہے؟"
+    },
+    "answerKeys": [
+      "saving small amounts step by step"
+    ],
+    "weakNext": {
+      "en": "Revise Saving Small Amounts Step by Step with the example, then try again.",
+      "ur": "مثال کے ساتھ Saving Small Amounts Step by Step دوبارہ پڑھیں۔",
+      "pa": "مثال نال Saving Small Amounts Step by Step دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Saving Small Amounts Step by Step educational diagram",
+      "description": "Age-appropriate educational visual for Saving Small Amounts Step by Step",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-general-knowledge-days-months-and-the-calendar",
+    "keys": [
+      "days, months, and the calendar",
+      "general knowledge"
+    ],
+    "className": "2",
+    "subject": "General Knowledge",
+    "chapter": "Time and Seasons",
+    "page": "Starter",
+    "topic": "Days, Months, and the Calendar",
+    "label": "Class 2 / General Knowledge / Days, Months, and the Calendar",
+    "en": "A week has seven days, and a year has twelve months. A calendar helps us find dates, plan school days, and remember special days. We can check the calendar to know what day it is today.",
+    "ur": "ایک ہفتے میں سات دن ہوتے ہیں اور ایک سال میں بارہ مہینے ہوتے ہیں۔ کیلنڈر ہمیں تاریخیں تلاش کرنے، اسکول کے دنوں کی منصوبہ بندی کرنے اور خاص دن یاد رکھنے میں مدد دیتا ہے۔ ہم کیلنڈر دیکھ کر جان سکتے ہیں کہ آج کون سا دن ہے۔",
+    "pa": "اک ہفتے وچ ست دن ہوندے نیں تے اک سال وچ باراں مہینے ہوندے نیں۔ کیلنڈر سانوں تاریخاں لبھن، سکول دے دناں دی منصوبہ بندی کرن تے خاص دن یاد رکھن وچ مدد دیندا اے۔ اسیں کیلنڈر ویکھ کے جان سکدے آں کہ اج کہڑا دن اے۔",
+    "example": {
+      "en": "Example: If today is Monday, tomorrow will be Tuesday.",
+      "pa": "مثال: جے اج پیر اے تے کل منگل ہووے گا۔",
+      "ur": "مثال: اگر آج پیر ہے تو کل منگل ہوگا۔"
+    },
+    "check": {
+      "en": "How many days are there in one week?",
+      "pa": "اک ہفتے وچ کنے دن ہوندے نیں؟",
+      "ur": "ایک ہفتے میں کتنے دن ہوتے ہیں؟"
+    },
+    "answerKeys": [
+      "days, months, and the calendar"
+    ],
+    "weakNext": {
+      "en": "Revise Days, Months, and the Calendar with the example, then try again.",
+      "ur": "مثال کے ساتھ Days, Months, and the Calendar دوبارہ پڑھیں۔",
+      "pa": "مثال نال Days, Months, and the Calendar دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Days, Months, and the Calendar educational diagram",
+      "description": "Age-appropriate educational visual for Days, Months, and the Calendar",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-islamiyat-cleanliness-and-helping-others",
+    "keys": [
+      "cleanliness and helping others",
+      "islamiyat"
+    ],
+    "className": "2",
+    "subject": "Islamiyat",
+    "chapter": "Good Character",
+    "page": "Starter",
+    "topic": "Cleanliness and Helping Others",
+    "label": "Class 2 / Islamiyat / Cleanliness and Helping Others",
+    "en": "Islam teaches us to keep ourselves and our surroundings clean. We should wash our hands, keep our classroom tidy, and help people who need support. Small kind actions show good character.",
+    "ur": "اسلام ہمیں خود کو اور اپنے اردگرد کو صاف رکھنے کی تعلیم دیتا ہے۔ ہمیں اپنے ہاتھ دھونے چاہئیں، اپنی جماعت کو صاف ستھرا رکھنا چاہیے اور ضرورت مند لوگوں کی مدد کرنی چاہیے۔ چھوٹے نیک عمل اچھے اخلاق کو ظاہر کرتے ہیں۔",
+    "pa": "اسلام سانوں اپنے آپ نوں تے اپنے آلے دوالے نوں صاف رکھن دی تعلیم دیندا اے۔ سانوں اپنے ہتھ دھونے چاہیدے نیں، اپنی جماعت نوں صاف ستھرا رکھنا چاہیدا اے تے لوڑ مند لوکاں دی مدد کرنی چاہیدی اے۔ نکے چنگے کم چنگے اخلاق وکھاندے نیں۔",
+    "example": {
+      "en": "Example: Putting litter in the bin keeps the school clean for everyone.",
+      "pa": "مثال: کوڑا کوڑے دان وچ پان نال سکول سب لئی صاف رہندا اے۔",
+      "ur": "مثال: کوڑا کوڑے دان میں ڈالنے سے اسکول سب کے لیے صاف رہتا ہے۔"
+    },
+    "check": {
+      "en": "What is one way to keep your classroom clean?",
+      "pa": "اپنی جماعت نوں صاف رکھن دا اک طریقہ کی اے؟",
+      "ur": "اپنی جماعت کو صاف رکھنے کا ایک طریقہ کیا ہے؟"
+    },
+    "answerKeys": [
+      "cleanliness and helping others"
+    ],
+    "weakNext": {
+      "en": "Revise Cleanliness and Helping Others with the example, then try again.",
+      "ur": "مثال کے ساتھ Cleanliness and Helping Others دوبارہ پڑھیں۔",
+      "pa": "مثال نال Cleanliness and Helping Others دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Cleanliness and Helping Others educational diagram",
+      "description": "Age-appropriate educational visual for Cleanliness and Helping Others",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-social-studies-using-a-simple-classroom-map",
+    "keys": [
+      "using a simple classroom map",
+      "social studies"
+    ],
+    "className": "2",
+    "subject": "Social Studies",
+    "chapter": "Places and Directions",
+    "page": "Starter",
+    "topic": "Using a Simple Classroom Map",
+    "label": "Class 2 / Social Studies / Using a Simple Classroom Map",
+    "en": "A map is a drawing that shows where things are. A classroom map can show the door, board, desks, and windows from above. Maps help us find places and understand directions.",
+    "ur": "نقشہ ایک تصویر ہوتی ہے جو دکھاتی ہے کہ چیزیں کہاں ہیں۔ جماعت کا نقشہ دروازہ، تختہ، میزیں اور کھڑکیاں اوپر سے دکھا سکتا ہے۔ نقشے ہمیں جگہیں تلاش کرنے اور سمتوں کو سمجھنے میں مدد دیتے ہیں۔",
+    "pa": "نقشہ اک تصویر ہوندی اے جہڑی وکھاندی اے کہ چیزاں کتھے نیں۔ جماعت دا نقشہ بوہا، تختہ، میزاں تے باریاں اتوں وکھا سکدا اے۔ نقشے سانوں تھاواں لبھن تے سمتاں سمجھن وچ مدد دیندے نیں۔",
+    "example": {
+      "en": "Example: On the map, the board is at the front and the door is on the side.",
+      "pa": "مثال: نقشے وچ تختہ سامنے اے تے بوہا اک پاسے اے۔",
+      "ur": "مثال: نقشے میں تختہ سامنے ہے اور دروازہ ایک طرف ہے۔"
+    },
+    "check": {
+      "en": "What does a map show us?",
+      "pa": "نقشہ سانوں کی وکھاندا اے؟",
+      "ur": "نقشہ ہمیں کیا دکھاتا ہے؟"
+    },
+    "answerKeys": [
+      "using a simple classroom map"
+    ],
+    "weakNext": {
+      "en": "Revise Using a Simple Classroom Map with the example, then try again.",
+      "ur": "مثال کے ساتھ Using a Simple Classroom Map دوبارہ پڑھیں۔",
+      "pa": "مثال نال Using a Simple Classroom Map دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Using a Simple Classroom Map educational diagram",
+      "description": "Age-appropriate educational visual for Using a Simple Classroom Map",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-tarbiyat-taking-care-of-our-belongings",
+    "keys": [
+      "taking care of our belongings",
+      "tarbiyat"
+    ],
+    "className": "2",
+    "subject": "Tarbiyat",
+    "chapter": "Responsibility",
+    "page": "Starter",
+    "topic": "Taking Care of Our Belongings",
+    "label": "Class 2 / Tarbiyat / Taking Care of Our Belongings",
+    "en": "Responsible children take care of their books, bags, and clothes. Put things back in their place after using them. Caring for belongings helps them last longer and keeps our space tidy.",
+    "ur": "ذمہ دار بچے اپنی کتابوں، بستوں اور کپڑوں کی دیکھ بھال کرتے ہیں۔ چیزیں استعمال کرنے کے بعد انہیں ان کی جگہ پر واپس رکھیں۔ چیزوں کی دیکھ بھال سے وہ زیادہ عرصہ چلتی ہیں اور ہماری جگہ صاف ستھری رہتی ہے۔",
+    "pa": "ذمہ دار بچے اپنیاں کتاباں، بستیاں تے کپڑیاں دی دیکھ بھال کردے نیں۔ چیزاں ورتن مگروں اوہناں نوں اوہناں دی تھاں تے واپس رکھو۔ چیزاں دی دیکھ بھال نال اوہ ودھ چر چلدیاں نیں تے ساڈی تھاں صاف ستھری رہندی اے۔",
+    "example": {
+      "en": "Example: After reading, place the book neatly on the shelf.",
+      "pa": "مثال: پڑھن مگروں کتاب نوں شیلف تے صاف ستھرے انداز وچ رکھو۔",
+      "ur": "مثال: پڑھنے کے بعد کتاب کو شیلف پر صاف ستھرے انداز میں رکھیں۔"
+    },
+    "check": {
+      "en": "Where should you put a book after reading it?",
+      "pa": "کتاب پڑھن مگروں تہانوں اوہنوں کتھے رکھنا چاہیدا اے؟",
+      "ur": "کتاب پڑھنے کے بعد آپ کو اسے کہاں رکھنا چاہیے؟"
+    },
+    "answerKeys": [
+      "taking care of our belongings"
+    ],
+    "weakNext": {
+      "en": "Revise Taking Care of Our Belongings with the example, then try again.",
+      "ur": "مثال کے ساتھ Taking Care of Our Belongings دوبارہ پڑھیں۔",
+      "pa": "مثال نال Taking Care of Our Belongings دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Taking Care of Our Belongings educational diagram",
+      "description": "Age-appropriate educational visual for Taking Care of Our Belongings",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-2-urdu-urdu-naming-words",
+    "keys": [
+      "urdu naming words",
+      "urdu"
+    ],
+    "className": "2",
+    "subject": "Urdu",
+    "chapter": "اسم کی پہچان",
+    "page": "Starter",
+    "topic": "Urdu Naming Words",
+    "label": "Class 2 / Urdu / Urdu Naming Words",
+    "en": "In Urdu, a naming word is called an ism. Words for people, places, animals, and things are nouns, such as teacher, school, cat, and book. Naming words help us say who or what we are talking about.",
+    "ur": "اردو میں نام بتانے والے لفظ کو اسم کہتے ہیں۔ لوگوں، جگہوں، جانوروں اور چیزوں کے نام اسم ہوتے ہیں، جیسے استاد، اسکول، بلی اور کتاب۔ اسم ہمیں بتاتا ہے کہ ہم کس کے یا کس چیز کے بارے میں بات کر رہے ہیں۔",
+    "pa": "اردو وچ ناں دسن والے لفظ نوں اسم کہندے نیں۔ لوکاں، تھاواں، جانوراں تے چیزاں دے ناں اسم ہوندے نیں، جیویں استاد، سکول، بلی تے کتاب۔ اسم سانوں دسدا اے کہ اسیں کس دے یا کس چیز بارے گل کر رہے آں۔",
+    "example": {
+      "en": "Example: In Urdu, kitab is a noun because it names a thing.",
+      "pa": "مثال: اردو وچ کتاب اسم اے کیوں جے ایہہ اک چیز دا ناں اے۔",
+      "ur": "مثال: اردو میں کتاب اسم ہے کیونکہ یہ ایک چیز کا نام ہے۔"
+    },
+    "check": {
+      "en": "Is the Urdu word billi, meaning cat, a noun?",
+      "pa": "کی اردو لفظ بلی اسم اے؟",
+      "ur": "کیا اردو لفظ بلی اسم ہے؟"
+    },
+    "answerKeys": [
+      "urdu naming words"
+    ],
+    "weakNext": {
+      "en": "Revise Urdu Naming Words with the example, then try again.",
+      "ur": "مثال کے ساتھ Urdu Naming Words دوبارہ پڑھیں۔",
+      "pa": "مثال نال Urdu Naming Words دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Urdu Naming Words educational diagram",
+      "description": "Age-appropriate educational visual for Urdu Naming Words",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-communication-skills-speaking-in-order-first-next-and-finally",
+    "keys": [
+      "speaking in order: first, next, and finally",
+      "communication skills"
+    ],
+    "className": "3",
+    "subject": "Communication Skills",
+    "chapter": "Sharing Ideas Clearly",
+    "page": "Starter",
+    "topic": "Speaking in Order: First, Next, and Finally",
+    "label": "Class 3 / Communication Skills / Speaking in Order: First, Next, and Finally",
+    "en": "Clear speaking puts ideas in a helpful order. Words like first, next, and finally show the listener how events or steps follow each other. Speak slowly, face your listeners, and finish with your main point.",
+    "ur": "واضح گفتگو خیالات کو مفید ترتیب میں رکھتی ہے۔ پہلے، پھر اور آخر میں جیسے الفاظ سننے والے کو بتاتے ہیں کہ واقعات یا مراحل کس ترتیب سے آتے ہیں۔ آہستہ بولیں، سننے والوں کی طرف دیکھیں اور اپنی اہم بات پر گفتگو ختم کریں۔",
+    "pa": "صاف گل بات خیالاں نوں فائدے والی ترتیب وچ رکھدی اے۔ پہلاں، فیر تے آخر وچ جہے لفظ سُنن والے نوں دسدے نیں کہ واقعے یا مرحلے کس ترتیب نال آندے نیں۔ ہولی بولو، سُنن والیاں ول ویکھو تے اپنی اہم گل تے گل بات مکاؤ۔",
+    "example": {
+      "en": "Example: First we planted the seed, next we watered it, and finally a leaf appeared.",
+      "pa": "مثال: پہلاں اسیں بیج بویا، فیر اوہنوں پانی دتا تے آخر وچ اک پتا نکلیا۔",
+      "ur": "مثال: پہلے ہم نے بیج بویا، پھر اسے پانی دیا اور آخر میں ایک پتا نکلا۔"
+    },
+    "check": {
+      "en": "Which words help you show the order of steps?",
+      "pa": "کہڑے لفظ مرحلےآں دی ترتیب وکھان وچ مدد دیندے نیں؟",
+      "ur": "کون سے الفاظ مراحل کی ترتیب دکھانے میں مدد دیتے ہیں؟"
+    },
+    "answerKeys": [
+      "speaking in order: first, next, and finally"
+    ],
+    "weakNext": {
+      "en": "Revise Speaking in Order: First, Next, and Finally with the example, then try again.",
+      "ur": "مثال کے ساتھ Speaking in Order: First, Next, and Finally دوبارہ پڑھیں۔",
+      "pa": "مثال نال Speaking in Order: First, Next, and Finally دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Speaking in Order: First, Next, and Finally educational diagram",
+      "description": "Age-appropriate educational visual for Speaking in Order: First, Next, and Finally",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-computer-files-and-folders",
+    "keys": [
+      "files and folders",
+      "computer"
+    ],
+    "className": "3",
+    "subject": "Computer",
+    "chapter": "Organising Work",
+    "page": "Starter",
+    "topic": "Files and Folders",
+    "label": "Class 3 / Computer / Files and Folders",
+    "en": "A file stores work such as a drawing, story, or picture. A folder is like a box that keeps related files together. Giving files clear names makes them easier to find later.",
+    "ur": "فائل میں ڈرائنگ، کہانی یا تصویر جیسا کام محفوظ ہوتا ہے۔ فولڈر ایک ڈبے کی طرح ہوتا ہے جو متعلقہ فائلوں کو ایک ساتھ رکھتا ہے۔ فائلوں کو واضح نام دینے سے انہیں بعد میں تلاش کرنا آسان ہو جاتا ہے۔",
+    "pa": "فائل وچ ڈرائنگ، کہانی یا تصویر جہیا کم محفوظ ہوندا اے۔ فولڈر اک ڈبے وانگ ہوندا اے جہڑا متعلقہ فائلاں نوں اکٹھیاں رکھدا اے۔ فائلاں نوں صاف ناں دین نال اوہناں نوں مگروں لبھنا آسان ہو جاندا اے۔",
+    "example": {
+      "en": "Example: A folder called My Stories can hold three story files.",
+      "pa": "مثال: میریاں کہانیاں ناں والے فولڈر وچ تن کہانیاں دیاں فائلاں رکھیاں جا سکدیاں نیں۔",
+      "ur": "مثال: میری کہانیاں نامی فولڈر میں تین کہانیوں کی فائلیں رکھی جا سکتی ہیں۔"
+    },
+    "check": {
+      "en": "What is the difference between a file and a folder?",
+      "pa": "فائل تے فولڈر وچ کی فرق اے؟",
+      "ur": "فائل اور فولڈر میں کیا فرق ہے؟"
+    },
+    "answerKeys": [
+      "files and folders"
+    ],
+    "weakNext": {
+      "en": "Revise Files and Folders with the example, then try again.",
+      "ur": "مثال کے ساتھ Files and Folders دوبارہ پڑھیں۔",
+      "pa": "مثال نال Files and Folders دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Files and Folders educational diagram",
+      "description": "Age-appropriate educational visual for Files and Folders",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-current-affairs-facts-opinions-and-comparing-sources",
+    "keys": [
+      "facts, opinions, and comparing sources",
+      "current affairs"
+    ],
+    "className": "3",
+    "subject": "Current Affairs",
+    "chapter": "Checking Information",
+    "page": "Starter",
+    "topic": "Facts, Opinions, and Comparing Sources",
+    "label": "Class 3 / Current Affairs / Facts, Opinions, and Comparing Sources",
+    "en": "A fact can be checked, but an opinion shows what someone thinks or feels. When news is important, compare it with another trusted source and check the date. If sources disagree, wait and ask a trusted adult before sharing.",
+    "ur": "حقیقت کو جانچا جا سکتا ہے، لیکن رائے ظاہر کرتی ہے کہ کوئی کیا سوچتا یا محسوس کرتا ہے۔ جب خبر اہم ہو تو اسے کسی اور بھروسے والے ذریعے سے ملائیں اور تاریخ دیکھیں۔ اگر ذرائع متفق نہ ہوں تو بانٹنے سے پہلے انتظار کریں اور کسی بھروسے والے بڑے سے پوچھیں۔",
+    "pa": "حقیقت نوں جانچیا جا سکدا اے، پر رائے وکھاندی اے کہ کوئی کی سوچدا یا محسوس کردا اے۔ جدوں خبر اہم ہووے تے اوہنوں کسے ہور بھروسے والے ذریعے نال ملاؤ تے تاریخ ویکھو۔ جے ذریعے متفق نہ ہون تے ونڈن توں پہلاں انتظار کرو تے کسے بھروسے والے وڈے کولوں پچھو۔",
+    "example": {
+      "en": "Example: The match starts at four is a fact, while it will be the best match is an opinion.",
+      "pa": "مثال: میچ چار بجے شروع ہووے گا حقیقت اے، جد کہ ایہہ سب توں چنگا میچ ہووے گا رائے اے۔",
+      "ur": "مثال: میچ چار بجے شروع ہوگا حقیقت ہے، جبکہ یہ بہترین میچ ہوگا رائے ہے۔"
+    },
+    "check": {
+      "en": "How is a fact different from an opinion?",
+      "pa": "حقیقت رائے توں کس طرح وکھری اے؟",
+      "ur": "حقیقت رائے سے کس طرح مختلف ہے؟"
+    },
+    "answerKeys": [
+      "facts, opinions, and comparing sources"
+    ],
+    "weakNext": {
+      "en": "Revise Facts, Opinions, and Comparing Sources with the example, then try again.",
+      "ur": "مثال کے ساتھ Facts, Opinions, and Comparing Sources دوبارہ پڑھیں۔",
+      "pa": "مثال نال Facts, Opinions, and Comparing Sources دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Facts, Opinions, and Comparing Sources educational diagram",
+      "description": "Age-appropriate educational visual for Facts, Opinions, and Comparing Sources",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-digital-literacy-thinking-before-clicking",
+    "keys": [
+      "thinking before clicking",
+      "digital literacy"
+    ],
+    "className": "3",
+    "subject": "Digital Literacy",
+    "chapter": "Passwords and Links",
+    "page": "Starter",
+    "topic": "Thinking Before Clicking",
+    "label": "Class 3 / Digital Literacy / Thinking Before Clicking",
+    "en": "A password is a secret that protects an account, so it should not be shared with friends. Unexpected links and messages may try to trick us into clicking. Pause, do not click, and show the message to a trusted adult.",
+    "ur": "پاس ورڈ ایک راز ہوتا ہے جو اکاؤنٹ کی حفاظت کرتا ہے، اس لیے اسے دوستوں کے ساتھ نہیں بانٹنا چاہیے۔ غیر متوقع لنک اور پیغامات ہمیں کلک کرنے کے لیے دھوکا دینے کی کوشش کر سکتے ہیں۔ رک جائیں، کلک نہ کریں اور پیغام کسی بھروسے والے بڑے کو دکھائیں۔",
+    "pa": "پاس ورڈ اک راز ہوندا اے جہڑا اکاؤنٹ دی حفاظت کردا اے، ایس لئی اوہنوں دوستاں نال نہیں ونڈنا چاہیدا۔ غیر متوقع لنک تے پیغام سانوں کلک کرن لئی دھوکا دین دی کوشش کر سکدے نیں۔ رک جاؤ، کلک نہ کرو تے پیغام کسے بھروسے والے وڈے نوں وکھاؤ۔",
+    "example": {
+      "en": "Example: A message promising a free prize for clicking quickly should be shown to an adult.",
+      "pa": "مثال: چھیتی کلک کرن تے مفت انعام دا وعدہ کرن والا پیغام کسے وڈے نوں وکھانا چاہیدا اے۔",
+      "ur": "مثال: جلدی کلک کرنے پر مفت انعام کا وعدہ کرنے والا پیغام کسی بڑے کو دکھانا چاہیے۔"
+    },
+    "check": {
+      "en": "What should you do when an unexpected link asks you to click quickly?",
+      "pa": "جدوں کوئی غیر متوقع لنک تہانوں چھیتی کلک کرن نوں کہے تے تہانوں کی کرنا چاہیدا اے؟",
+      "ur": "جب کوئی غیر متوقع لنک آپ کو جلدی کلک کرنے کو کہے تو آپ کو کیا کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "thinking before clicking"
+    ],
+    "weakNext": {
+      "en": "Revise Thinking Before Clicking with the example, then try again.",
+      "ur": "مثال کے ساتھ Thinking Before Clicking دوبارہ پڑھیں۔",
+      "pa": "مثال نال Thinking Before Clicking دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Thinking Before Clicking educational diagram",
+      "description": "Age-appropriate educational visual for Thinking Before Clicking",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-english-verbs-in-the-present-and-past",
+    "keys": [
+      "verbs in the present and past",
+      "english"
+    ],
+    "className": "3",
+    "subject": "English",
+    "chapter": "Action Words",
+    "page": "Starter",
+    "topic": "Verbs in the Present and Past",
+    "label": "Class 3 / English / Verbs in the Present and Past",
+    "en": "A verb is an action word, such as run, read, or jump. Present-tense verbs tell what happens now, and past-tense verbs tell what already happened. For many verbs, we add ed to make the past form.",
+    "ur": "فعل عمل بتانے والا لفظ ہوتا ہے، جیسے دوڑنا، پڑھنا یا کودنا۔ حال کے فعل بتاتے ہیں کہ اب کیا ہو رہا ہے اور ماضی کے فعل بتاتے ہیں کہ پہلے کیا ہو چکا ہے۔ بہت سے افعال کی ماضی شکل بنانے کے لیے ہم ed شامل کرتے ہیں۔",
+    "pa": "فعل کم دسن والا لفظ ہوندا اے، جیویں دوڑنا، پڑھنا یا کودنا۔ حال دے فعل دسدے نیں کہ ہن کی ہو رہیا اے تے ماضی دے فعل دسدے نیں کہ پہلاں کی ہو چکیا اے۔ بہت سارے فعلاں دی ماضی شکل بنان لئی اسیں ed شامل کردے آں۔",
+    "example": {
+      "en": "Example: Today we play outside, but yesterday we played inside.",
+      "pa": "مثال: اج اسیں باہر کھیڈدے آں، پر کل اسیں اندر کھیڈے ساں۔",
+      "ur": "مثال: آج ہم باہر کھیلتے ہیں، لیکن کل ہم اندر کھیلے تھے۔"
+    },
+    "check": {
+      "en": "What is the past form of the verb jump?",
+      "pa": "فعل jump دی ماضی شکل کی اے؟",
+      "ur": "فعل jump کی ماضی شکل کیا ہے؟"
+    },
+    "answerKeys": [
+      "verbs in the present and past"
+    ],
+    "weakNext": {
+      "en": "Revise Verbs in the Present and Past with the example, then try again.",
+      "ur": "مثال کے ساتھ Verbs in the Present and Past دوبارہ پڑھیں۔",
+      "pa": "مثال نال Verbs in the Present and Past دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Verbs in the Present and Past educational diagram",
+      "description": "Age-appropriate educational visual for Verbs in the Present and Past",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-english-linguistics-prefixes-and-suffixes",
+    "keys": [
+      "prefixes and suffixes",
+      "english linguistics"
+    ],
+    "className": "3",
+    "subject": "English Linguistics",
+    "chapter": "Building Words",
+    "page": "Starter",
+    "topic": "Prefixes and Suffixes",
+    "label": "Class 3 / English Linguistics / Prefixes and Suffixes",
+    "en": "A prefix is added to the beginning of a word, and a suffix is added to the end. The prefix un can mean not, as in unhappy, while the suffix ful can mean full of, as in helpful. These parts help us guess the meanings of new words.",
+    "ur": "سابقہ لفظ کے شروع میں شامل کیا جاتا ہے اور لاحقہ لفظ کے آخر میں شامل کیا جاتا ہے۔ سابقہ un کا مطلب نہیں ہو سکتا ہے، جیسے unhappy میں، جبکہ لاحقہ ful کا مطلب بھرا ہوا ہو سکتا ہے، جیسے helpful میں۔ یہ حصے نئے الفاظ کے معنی سمجھنے میں ہماری مدد کرتے ہیں۔",
+    "pa": "سابقہ لفظ دے شروع وچ شامل کیتا جاندا اے تے لاحقہ لفظ دے آخر وچ شامل کیتا جاندا اے۔ سابقہ un دا مطلب نہیں ہو سکدا اے، جیویں unhappy وچ، جد کہ لاحقہ ful دا مطلب بھریا ہویا ہو سکدا اے، جیویں helpful وچ۔ ایہہ حصے نویں لفظاں دے معنی سمجھن وچ ساڈی مدد کردے نیں۔",
+    "example": {
+      "en": "Example: Careful means full of care because it ends with ful.",
+      "pa": "مثال: Careful دا مطلب احتیاط نال بھریا ہویا اے کیوں جے ایہہ ful تے مکدا اے۔",
+      "ur": "مثال: Careful کا مطلب احتیاط سے بھرا ہوا ہے کیونکہ یہ ful پر ختم ہوتا ہے۔"
+    },
+    "check": {
+      "en": "Is un in unhappy a prefix or a suffix?",
+      "pa": "unhappy وچ un سابقہ اے یا لاحقہ؟",
+      "ur": "unhappy میں un سابقہ ہے یا لاحقہ؟"
+    },
+    "answerKeys": [
+      "prefixes and suffixes"
+    ],
+    "weakNext": {
+      "en": "Revise Prefixes and Suffixes with the example, then try again.",
+      "ur": "مثال کے ساتھ Prefixes and Suffixes دوبارہ پڑھیں۔",
+      "pa": "مثال نال Prefixes and Suffixes دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Prefixes and Suffixes educational diagram",
+      "description": "Age-appropriate educational visual for Prefixes and Suffixes",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-financial-literacy-spend-save-and-share",
+    "keys": [
+      "spend, save, and share",
+      "financial literacy"
+    ],
+    "className": "3",
+    "subject": "Financial Literacy",
+    "chapter": "Planning Money",
+    "page": "Starter",
+    "topic": "Spend, Save, and Share",
+    "label": "Class 3 / Financial Literacy / Spend, Save, and Share",
+    "en": "A simple money plan can divide money into spending, saving, and sharing. Spending covers things we choose now, saving keeps money for later, and sharing helps others. Planning before spending helps us make thoughtful choices.",
+    "ur": "پیسے کا سادہ منصوبہ پیسے کو خرچ، بچت اور بانٹنے میں تقسیم کر سکتا ہے۔ خرچ ان چیزوں کے لیے ہوتا ہے جو ہم اب منتخب کرتے ہیں، بچت پیسہ بعد کے لیے رکھتی ہے اور بانٹنا دوسروں کی مدد کرتا ہے۔ خرچ کرنے سے پہلے منصوبہ بندی ہمیں سوچ سمجھ کر انتخاب کرنے میں مدد دیتی ہے۔",
+    "pa": "پیسے دا سادہ منصوبہ پیسے نوں خرچ، بچت تے ونڈن وچ ونڈ سکدا اے۔ خرچ اوہناں چیزاں لئی ہوندا اے جہڑیاں اسیں ہن چُندے آں، بچت پیسہ مگروں لئی رکھدی اے تے ونڈنا دوجیاں دی مدد کردا اے۔ خرچ کرن توں پہلاں منصوبہ بندی سانوں سوچ سمجھ کے چنن وچ مدد دیندی اے۔",
+    "example": {
+      "en": "Example: From ten rupees, a child might spend five, save three, and share two.",
+      "pa": "مثال: دس روپیاں وچوں بچہ پنج خرچ کر سکدا اے، تن بچا سکدا اے تے دو ونڈ سکدا اے۔",
+      "ur": "مثال: دس روپوں میں سے بچہ پانچ خرچ کر سکتا ہے، تین بچا سکتا ہے اور دو بانٹ سکتا ہے۔"
+    },
+    "check": {
+      "en": "What are the three parts of this simple money plan?",
+      "pa": "ایس سادہ مالی منصوبے دے تن حصے کہڑے نیں؟",
+      "ur": "اس سادہ مالی منصوبے کے تین حصے کون سے ہیں؟"
+    },
+    "answerKeys": [
+      "spend, save, and share"
+    ],
+    "weakNext": {
+      "en": "Revise Spend, Save, and Share with the example, then try again.",
+      "ur": "مثال کے ساتھ Spend, Save, and Share دوبارہ پڑھیں۔",
+      "pa": "مثال نال Spend, Save, and Share دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Spend, Save, and Share educational diagram",
+      "description": "Age-appropriate educational visual for Spend, Save, and Share",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-general-knowledge-the-sun-earth-and-moon",
+    "keys": [
+      "the sun, earth, and moon",
+      "general knowledge"
+    ],
+    "className": "3",
+    "subject": "General Knowledge",
+    "chapter": "Earth and Space",
+    "page": "Starter",
+    "topic": "The Sun, Earth, and Moon",
+    "label": "Class 3 / General Knowledge / The Sun, Earth, and Moon",
+    "en": "The Sun is a star that gives Earth light and warmth. Earth travels around the Sun, and the Moon travels around Earth. The Moon does not make its own light; it reflects sunlight.",
+    "ur": "سورج ایک ستارہ ہے جو زمین کو روشنی اور گرمی دیتا ہے۔ زمین سورج کے گرد گھومتی ہے اور چاند زمین کے گرد گھومتا ہے۔ چاند اپنی روشنی خود نہیں بناتا؛ وہ سورج کی روشنی کو منعکس کرتا ہے۔",
+    "pa": "سورج اک ستارہ اے جہڑا زمین نوں روشنی تے گرمی دیندا اے۔ زمین سورج دے آلے دوالے گھمدی اے تے چن زمین دے آلے دوالے گھمدا اے۔ چن اپنی روشنی آپ نہیں بناندا؛ اوہ سورج دی روشنی نوں منعکس کردا اے۔",
+    "example": {
+      "en": "Example: At night, we may see the Moon shining because sunlight reaches it.",
+      "pa": "مثال: رات نوں اسیں چن نوں چمکدا ویکھ سکدے آں کیوں جے سورج دی روشنی اوہدے تک اپڑدی اے۔",
+      "ur": "مثال: رات کو ہم چاند کو چمکتا دیکھ سکتے ہیں کیونکہ سورج کی روشنی اس تک پہنچتی ہے۔"
+    },
+    "check": {
+      "en": "Does the Moon make its own light?",
+      "pa": "کی چن اپنی روشنی آپ بناندا اے؟",
+      "ur": "کیا چاند اپنی روشنی خود بناتا ہے؟"
+    },
+    "answerKeys": [
+      "the sun, earth, and moon"
+    ],
+    "weakNext": {
+      "en": "Revise The Sun, Earth, and Moon with the example, then try again.",
+      "ur": "مثال کے ساتھ The Sun, Earth, and Moon دوبارہ پڑھیں۔",
+      "pa": "مثال نال The Sun, Earth, and Moon دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "The Sun, Earth, and Moon educational diagram",
+      "description": "Age-appropriate educational visual for The Sun, Earth, and Moon",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-tarbiyat-solving-disagreements-calmly",
+    "keys": [
+      "solving disagreements calmly",
+      "tarbiyat"
+    ],
+    "className": "3",
+    "subject": "Tarbiyat",
+    "chapter": "Understanding Feelings",
+    "page": "Starter",
+    "topic": "Solving Disagreements Calmly",
+    "label": "Class 3 / Tarbiyat / Solving Disagreements Calmly",
+    "en": "People sometimes disagree, but we can still speak respectfully. Listen to the other person, explain your feelings without blaming, and look for a fair solution. If voices become too loud, take a pause and ask an adult for help.",
+    "ur": "لوگ کبھی کبھی اختلاف کرتے ہیں، لیکن ہم پھر بھی عزت سے بات کر سکتے ہیں۔ دوسرے شخص کی بات سنیں، الزام لگائے بغیر اپنے جذبات بتائیں اور منصفانہ حل تلاش کریں۔ اگر آوازیں بہت بلند ہو جائیں تو رک جائیں اور کسی بڑے سے مدد مانگیں۔",
+    "pa": "لوک کدی کدی اختلاف کردے نیں، پر اسیں فیر وی عزت نال گل کر سکدے آں۔ دوجے بندے دی گل سُنو، الزام لائے بغیر اپنے جذبات دسو تے انصاف والا حل لبھو۔ جے آوازاں بہت اُچیاں ہو جان تے رک جاؤ تے کسے وڈے کولوں مدد منگو۔",
+    "example": {
+      "en": "Example: Two friends can take turns using a ball instead of arguing over it.",
+      "pa": "مثال: دو دوست گیند تے لڑن دی تھاں واری واری اوہنوں ورت سکدے نیں۔",
+      "ur": "مثال: دو دوست گیند پر جھگڑنے کے بجائے باری باری اسے استعمال کر سکتے ہیں۔"
+    },
+    "check": {
+      "en": "What can you do when a disagreement becomes too loud?",
+      "pa": "جدوں اختلاف بہت اُچی آواز وچ ہون لگے تے تسیں کی کر سکدے او؟",
+      "ur": "جب اختلاف بہت بلند آواز میں ہونے لگے تو آپ کیا کر سکتے ہیں؟"
+    },
+    "answerKeys": [
+      "solving disagreements calmly"
+    ],
+    "weakNext": {
+      "en": "Revise Solving Disagreements Calmly with the example, then try again.",
+      "ur": "مثال کے ساتھ Solving Disagreements Calmly دوبارہ پڑھیں۔",
+      "pa": "مثال نال Solving Disagreements Calmly دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Solving Disagreements Calmly educational diagram",
+      "description": "Age-appropriate educational visual for Solving Disagreements Calmly",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-3-urdu-making-complete-urdu-sentences",
+    "keys": [
+      "making complete urdu sentences",
+      "urdu"
+    ],
+    "className": "3",
+    "subject": "Urdu",
+    "chapter": "جملہ سازی",
+    "page": "Starter",
+    "topic": "Making Complete Urdu Sentences",
+    "label": "Class 3 / Urdu / Making Complete Urdu Sentences",
+    "en": "A complete Urdu sentence gives a full meaning and usually ends with a full stop. It tells who does something and what happens, as in the sentence meaning The child reads a book. Adding clear words makes the sentence easier to understand.",
+    "ur": "مکمل اردو جملہ پورا مطلب دیتا ہے اور عام طور پر ختمے پر ختم ہوتا ہے۔ یہ بتاتا ہے کہ کون کچھ کرتا ہے اور کیا ہوتا ہے، جیسے بچہ کتاب پڑھتا ہے۔ واضح الفاظ شامل کرنے سے جملہ سمجھنا آسان ہو جاتا ہے۔",
+    "pa": "مکمل اردو جملہ پورا مطلب دیندا اے تے عام طور تے ختمے تے مکدا اے۔ ایہہ دسدا اے کہ کون کجھ کردا اے تے کی ہوندا اے، جیویں بچہ کتاب پڑھدا اے۔ صاف لفظ شامل کرن نال جملہ سمجھنا آسان ہو جاندا اے۔",
+    "example": {
+      "en": "Example: The Urdu sentence meaning Sara writes neatly is a complete sentence.",
+      "pa": "مثال: سارہ صاف لکھدی اے اک مکمل جملہ اے۔",
+      "ur": "مثال: سارہ صاف لکھتی ہے ایک مکمل جملہ ہے۔"
+    },
+    "check": {
+      "en": "What does a complete sentence give us?",
+      "pa": "مکمل جملہ سانوں کی دیندا اے؟",
+      "ur": "مکمل جملہ ہمیں کیا دیتا ہے؟"
+    },
+    "answerKeys": [
+      "making complete urdu sentences"
+    ],
+    "weakNext": {
+      "en": "Revise Making Complete Urdu Sentences with the example, then try again.",
+      "ur": "مثال کے ساتھ Making Complete Urdu Sentences دوبارہ پڑھیں۔",
+      "pa": "مثال نال Making Complete Urdu Sentences دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Making Complete Urdu Sentences educational diagram",
+      "description": "Age-appropriate educational visual for Making Complete Urdu Sentences",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-communication-skills-listening-carefully-and-replying-politely",
+    "keys": [
+      "listening carefully and replying politely",
+      "communication skills"
+    ],
+    "className": "4",
+    "subject": "Communication Skills",
+    "chapter": "Speaking and Listening",
+    "page": "Starter",
+    "topic": "Listening Carefully and Replying Politely",
+    "label": "Class 4 / Communication Skills / Listening Carefully and Replying Politely",
+    "en": "Good communication begins with listening without interrupting. Look at the speaker, understand the main idea, and then reply in a calm and polite voice. Asking a short question can show that you were listening carefully.",
+    "ur": "اچھی گفتگو کی ابتدا بغیر ٹوکے سننے سے ہوتی ہے۔ بولنے والے کی طرف دیکھیں، اصل بات سمجھیں اور پھر پرسکون اور شائستہ آواز میں جواب دیں۔ چھوٹا سا سوال پوچھنا ظاہر کرتا ہے کہ آپ نے توجہ سے سنا۔",
+    "pa": "چنگی گل بات دی شروعات بغیر ٹوکے سنن توں ہوندی اے۔ بولن والے ول ویکھو، اصل گل سمجھو تے فیر ٹھنڈی تے شائستہ آواز وچ جواب دیو۔ نکا جیا سوال پچھنا دسدا اے کہ تسیں دھیان نال سنیا۔",
+    "example": {
+      "en": "Example: A friend says, 'I lost my pencil.' You reply, 'I am sorry. Would you like to borrow mine?'",
+      "pa": "مثال: دوست آکھدا اے، ’میری پنسل گم ہو گئی۔‘ تسیں جواب دیندے او، ’افسوس ہویا۔ کی تسیں میری پنسل لینا چاہو گے؟‘",
+      "ur": "مثال: دوست کہتا ہے، ’میری پنسل گم ہو گئی۔‘ آپ جواب دیتے ہیں، ’افسوس ہوا۔ کیا آپ میری پنسل لینا چاہیں گے؟‘"
+    },
+    "check": {
+      "en": "Why should we listen before we reply?",
+      "pa": "سانوں جواب دین توں پہلاں کیوں سننا چاہیدا اے؟",
+      "ur": "ہمیں جواب دینے سے پہلے کیوں سننا چاہیے؟"
+    },
+    "answerKeys": [
+      "listening carefully and replying politely"
+    ],
+    "weakNext": {
+      "en": "Revise Listening Carefully and Replying Politely with the example, then try again.",
+      "ur": "مثال کے ساتھ Listening Carefully and Replying Politely دوبارہ پڑھیں۔",
+      "pa": "مثال نال Listening Carefully and Replying Politely دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Listening Carefully and Replying Politely educational diagram",
+      "description": "Age-appropriate educational visual for Listening Carefully and Replying Politely",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-computer-input-and-output-devices",
+    "keys": [
+      "input and output devices",
+      "computer"
+    ],
+    "className": "4",
+    "subject": "Computer",
+    "chapter": "Computer Parts",
+    "page": "Starter",
+    "topic": "Input and Output Devices",
+    "label": "Class 4 / Computer / Input and Output Devices",
+    "en": "Input devices send information into a computer, such as a keyboard, mouse, and microphone. Output devices show or play information from the computer, such as a monitor, printer, and speaker. Some devices, like a touchscreen, can do both jobs.",
+    "ur": "ان پٹ آلات کمپیوٹر میں معلومات بھیجتے ہیں، جیسے کی بورڈ، ماؤس اور مائیکروفون۔ آؤٹ پٹ آلات کمپیوٹر کی معلومات دکھاتے یا سناتے ہیں، جیسے مانیٹر، پرنٹر اور اسپیکر۔ ٹچ اسکرین جیسے بعض آلات دونوں کام کر سکتے ہیں۔",
+    "pa": "ان پٹ آلے کمپیوٹر وچ معلومات گھلدے نیں، جیویں کی بورڈ، ماؤس تے مائیکروفون۔ آؤٹ پٹ آلے کمپیوٹر دی معلومات وکھاندے یا سناندے نیں، جیویں مانیٹر، پرنٹر تے اسپیکر۔ ٹچ اسکرین ورگے کجھ آلے دوویں کم کر سکدے نیں۔",
+    "example": {
+      "en": "Example: You type with a keyboard, and the letters appear on the monitor.",
+      "pa": "مثال: تسیں کی بورڈ نال لکھدے او تے اکھر مانیٹر اتے نظر آندے نیں۔",
+      "ur": "مثال: آپ کی بورڈ سے لکھتے ہیں اور حروف مانیٹر پر نظر آتے ہیں۔"
+    },
+    "check": {
+      "en": "Is a printer an input device or an output device?",
+      "pa": "پرنٹر ان پٹ آلہ اے یا آؤٹ پٹ آلہ؟",
+      "ur": "پرنٹر ان پٹ آلہ ہے یا آؤٹ پٹ آلہ؟"
+    },
+    "answerKeys": [
+      "input and output devices"
+    ],
+    "weakNext": {
+      "en": "Revise Input and Output Devices with the example, then try again.",
+      "ur": "مثال کے ساتھ Input and Output Devices دوبارہ پڑھیں۔",
+      "pa": "مثال نال Input and Output Devices دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Input and Output Devices educational diagram",
+      "description": "Age-appropriate educational visual for Input and Output Devices",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-current-affairs-reading-a-news-headline-carefully",
+    "keys": [
+      "reading a news headline carefully",
+      "current affairs"
+    ],
+    "className": "4",
+    "subject": "Current Affairs",
+    "chapter": "Understanding News",
+    "page": "Starter",
+    "topic": "Reading a News Headline Carefully",
+    "label": "Class 4 / Current Affairs / Reading a News Headline Carefully",
+    "en": "A headline gives the main idea of a news story in a few words. Before believing or sharing news, check who wrote it, when it was published, and whether another trusted source says the same thing. Never share a story only because its headline looks exciting.",
+    "ur": "سرخی چند الفاظ میں خبر کا اصل خیال بتاتی ہے۔ خبر پر یقین کرنے یا آگے بھیجنے سے پہلے دیکھیں کہ اسے کس نے لکھا، کب شائع ہوئی اور کیا کوئی دوسرا قابلِ اعتماد ذریعہ بھی یہی کہتا ہے۔ صرف دلچسپ سرخی دیکھ کر خبر آگے نہ بھیجیں۔",
+    "pa": "سرخی کجھ لفظاں وچ خبر دا اصل خیال دسدی اے۔ خبر اتے یقین کرن یا اگے گھلن توں پہلاں ویکھو کہ اوہنوں کنے لکھیا، کدوں چھپی تے کی کوئی دوجا بھروسے والا ذریعہ وی ایہو آکھدا اے۔ صرف دلچسپ سرخی ویکھ کے خبر اگے نہ گھلو۔",
+    "example": {
+      "en": "Example: If a message says school is closed, check the school notice or ask a teacher before sharing it.",
+      "pa": "مثال: جے پیغام وچ سکول بند ہون دی خبر ہووے تے اگے گھلن توں پہلاں سکول دا نوٹس ویکھو یا استاد کولوں پچھو۔",
+      "ur": "مثال: اگر پیغام میں اسکول بند ہونے کی خبر ہو تو آگے بھیجنے سے پہلے اسکول کا نوٹس دیکھیں یا استاد سے پوچھیں۔"
+    },
+    "check": {
+      "en": "What three things should you check before sharing news?",
+      "pa": "خبر اگے گھلن توں پہلاں کہڑیاں تن گلاں ویکھنیاں چاہیدیاں نیں؟",
+      "ur": "خبر آگے بھیجنے سے پہلے کون سی تین باتیں دیکھنی چاہئیں؟"
+    },
+    "answerKeys": [
+      "reading a news headline carefully"
+    ],
+    "weakNext": {
+      "en": "Revise Reading a News Headline Carefully with the example, then try again.",
+      "ur": "مثال کے ساتھ Reading a News Headline Carefully دوبارہ پڑھیں۔",
+      "pa": "مثال نال Reading a News Headline Carefully دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Reading a News Headline Carefully educational diagram",
+      "description": "Age-appropriate educational visual for Reading a News Headline Carefully",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-digital-literacy-keeping-passwords-and-private-information-safe",
+    "keys": [
+      "keeping passwords and private information safe",
+      "digital literacy"
+    ],
+    "className": "4",
+    "subject": "Digital Literacy",
+    "chapter": "Staying Safe Online",
+    "page": "Starter",
+    "topic": "Keeping Passwords and Private Information Safe",
+    "label": "Class 4 / Digital Literacy / Keeping Passwords and Private Information Safe",
+    "en": "A password is like a key to your account and should not be shared with friends. Use a long password that is hard for others to guess, and tell a trusted adult if a website asks for private information. Log out when you finish using a shared device.",
+    "ur": "پاس ورڈ آپ کے اکاؤنٹ کی چابی کی طرح ہے اور اسے دوستوں کو نہیں بتانا چاہیے۔ لمبا پاس ورڈ رکھیں جس کا اندازہ لگانا مشکل ہو، اور اگر کوئی ویب سائٹ نجی معلومات مانگے تو قابلِ اعتماد بڑے کو بتائیں۔ مشترکہ آلہ استعمال کرنے کے بعد لاگ آؤٹ کریں۔",
+    "pa": "پاس ورڈ تہاڈے اکاؤنٹ دی چابی وانگ اے تے اوہنوں دوستاں نوں نہیں دسنا چاہیدا۔ لمبا پاس ورڈ رکھو جیہدا اندازہ لانا اوکھا ہووے، تے جے کوئی ویب سائٹ نجی معلومات منگے تے بھروسے والے وڈے نوں دسو۔ سانجھا آلہ ورتن مگروں لاگ آؤٹ کرو۔",
+    "example": {
+      "en": "Example: Do not use your name or birthday as a password because others may guess it easily.",
+      "pa": "مثال: اپنا ناں یا جم دن پاس ورڈ نہ بناؤ کیوں جے دوجے اوہدا سوکھا اندازہ لا سکدے نیں۔",
+      "ur": "مثال: اپنا نام یا تاریخِ پیدائش پاس ورڈ نہ بنائیں کیونکہ دوسرے اس کا آسانی سے اندازہ لگا سکتے ہیں۔"
+    },
+    "check": {
+      "en": "Who should you tell if a website asks for private information?",
+      "pa": "جے کوئی ویب سائٹ نجی معلومات منگے تے کنوں دسنا چاہیدا اے؟",
+      "ur": "اگر کوئی ویب سائٹ نجی معلومات مانگے تو کس کو بتانا چاہیے؟"
+    },
+    "answerKeys": [
+      "keeping passwords and private information safe"
+    ],
+    "weakNext": {
+      "en": "Revise Keeping Passwords and Private Information Safe with the example, then try again.",
+      "ur": "مثال کے ساتھ Keeping Passwords and Private Information Safe دوبارہ پڑھیں۔",
+      "pa": "مثال نال Keeping Passwords and Private Information Safe دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Keeping Passwords and Private Information Safe educational diagram",
+      "description": "Age-appropriate educational visual for Keeping Passwords and Private Information Safe",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-english-linguistics-nouns-verbs-and-adjectives",
+    "keys": [
+      "nouns, verbs, and adjectives",
+      "english linguistics"
+    ],
+    "className": "4",
+    "subject": "English Linguistics",
+    "chapter": "Parts of Speech",
+    "page": "Starter",
+    "topic": "Nouns, Verbs, and Adjectives",
+    "label": "Class 4 / English Linguistics / Nouns, Verbs, and Adjectives",
+    "en": "A noun names a person, place, animal, or thing. A verb shows an action, and an adjective describes a noun. Finding these words helps us understand and build clear sentences.",
+    "ur": "اسم کسی شخص، جگہ، جانور یا چیز کا نام ہوتا ہے۔ فعل کوئی کام ظاہر کرتا ہے اور صفت اسم کی خوبی بیان کرتی ہے۔ ان الفاظ کو پہچاننے سے واضح جملے سمجھنے اور بنانے میں مدد ملتی ہے۔",
+    "pa": "اسم کسے بندے، تھاں، جانور یا چیز دا ناں ہوندا اے۔ فعل کوئی کم دسدا اے تے صفت اسم دی خوبی بیان کردی اے۔ ایہناں لفظاں نوں پچھانن نال صاف جملے سمجھن تے بنان وچ مدد ملدی اے۔",
+    "example": {
+      "en": "Example: In 'The small cat runs,' cat is a noun, runs is a verb, and small is an adjective.",
+      "pa": "مثال: ’نکی بلی دوڑدی اے‘ وچ بلی اسم، دوڑدی اے فعل تے نکی صفت اے۔",
+      "ur": "مثال: ’چھوٹی بلی دوڑتی ہے‘ میں بلی اسم، دوڑتی ہے فعل اور چھوٹی صفت ہے۔"
+    },
+    "check": {
+      "en": "In 'The tall boy jumps,' which word is the verb?",
+      "pa": "’لمبا منڈا ٹپدا اے‘ وچ فعل کہڑا لفظ اے؟",
+      "ur": "’لمبا لڑکا کودتا ہے‘ میں فعل کون سا لفظ ہے؟"
+    },
+    "answerKeys": [
+      "nouns, verbs, and adjectives"
+    ],
+    "weakNext": {
+      "en": "Revise Nouns, Verbs, and Adjectives with the example, then try again.",
+      "ur": "مثال کے ساتھ Nouns, Verbs, and Adjectives دوبارہ پڑھیں۔",
+      "pa": "مثال نال Nouns, Verbs, and Adjectives دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Nouns, Verbs, and Adjectives educational diagram",
+      "description": "Age-appropriate educational visual for Nouns, Verbs, and Adjectives",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-financial-literacy-needs-wants-and-saving",
+    "keys": [
+      "needs, wants, and saving",
+      "financial literacy"
+    ],
+    "className": "4",
+    "subject": "Financial Literacy",
+    "chapter": "Money Choices",
+    "page": "Starter",
+    "topic": "Needs, Wants, and Saving",
+    "label": "Class 4 / Financial Literacy / Needs, Wants, and Saving",
+    "en": "Needs are things we must have, such as food, water, and school supplies. Wants are things we would like but can wait for, such as a new toy. Saving a small part of money regularly helps us reach a goal later.",
+    "ur": "ضرورتیں وہ چیزیں ہیں جو ہمارے لیے لازم ہیں، جیسے کھانا، پانی اور اسکول کا سامان۔ خواہشات وہ چیزیں ہیں جو ہم چاہتے ہیں مگر ان کے لیے انتظار کر سکتے ہیں، جیسے نیا کھلونا۔ باقاعدگی سے تھوڑی رقم بچانا بعد میں مقصد پورا کرنے میں مدد دیتا ہے۔",
+    "pa": "لوڑاں اوہ چیزاں نیں جیہڑیاں ساڈے لئی ضروری نیں، جیویں کھانا، پانی تے سکول دا سامان۔ چاہتاں اوہ چیزاں نیں جیہڑیاں اسی چاہندے آں پر اوہناں لئی اڈیک سکدے آں، جیویں نواں کھڈونا۔ باقاعدگی نال تھوڑی رقم بچانا بعد وچ مقصد پورا کرن وچ مدد دیندا اے۔",
+    "example": {
+      "en": "Example: Saving ten rupees each week can help you buy a notebook later.",
+      "pa": "مثال: ہر ہفتے دس روپے بچان نال بعد وچ کاپی خریدن وچ مدد مل سکدی اے۔",
+      "ur": "مثال: ہر ہفتے دس روپے بچانے سے بعد میں کاپی خریدنے میں مدد مل سکتی ہے۔"
+    },
+    "check": {
+      "en": "Is drinking water a need or a want?",
+      "pa": "پین والا پانی لوڑ اے یا چاہت؟",
+      "ur": "پینے کا پانی ضرورت ہے یا خواہش؟"
+    },
+    "answerKeys": [
+      "needs, wants, and saving"
+    ],
+    "weakNext": {
+      "en": "Revise Needs, Wants, and Saving with the example, then try again.",
+      "ur": "مثال کے ساتھ Needs, Wants, and Saving دوبارہ پڑھیں۔",
+      "pa": "مثال نال Needs, Wants, and Saving دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Needs, Wants, and Saving educational diagram",
+      "description": "Age-appropriate educational visual for Needs, Wants, and Saving",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-general-knowledge-continents-and-oceans",
+    "keys": [
+      "continents and oceans",
+      "general knowledge"
+    ],
+    "className": "4",
+    "subject": "General Knowledge",
+    "chapter": "Our World",
+    "page": "Starter",
+    "topic": "Continents and Oceans",
+    "label": "Class 4 / General Knowledge / Continents and Oceans",
+    "en": "Earth has seven continents, which are very large areas of land. It also has five oceans, which are very large areas of salt water. Maps and globes help us find where continents and oceans are.",
+    "ur": "زمین پر سات براعظم ہیں جو خشکی کے بہت بڑے حصے ہیں۔ اس پر پانچ سمندر بھی ہیں جو کھارے پانی کے بہت بڑے حصے ہیں۔ نقشے اور گلوب ہمیں براعظموں اور سمندروں کی جگہ تلاش کرنے میں مدد دیتے ہیں۔",
+    "pa": "دھرتی اتے ست براعظم نیں جیہڑے خشکی دے بہت وڈے حصے نیں۔ اوہدے اتے پنج سمندر وی نیں جیہڑے کھارے پانی دے بہت وڈے حصے نیں۔ نقشے تے گلوب سانوں براعظماں تے سمندراں دی تھاں لبھن وچ مدد دیندے نیں۔",
+    "example": {
+      "en": "Example: Pakistan is in Asia, the largest continent.",
+      "pa": "مثال: پاکستان ایشیا وچ اے جیہڑا سب توں وڈا براعظم اے۔",
+      "ur": "مثال: پاکستان ایشیا میں ہے جو سب سے بڑا براعظم ہے۔"
+    },
+    "check": {
+      "en": "How many continents are there on Earth?",
+      "pa": "دھرتی اتے کنے براعظم نیں؟",
+      "ur": "زمین پر کتنے براعظم ہیں؟"
+    },
+    "answerKeys": [
+      "continents and oceans"
+    ],
+    "weakNext": {
+      "en": "Revise Continents and Oceans with the example, then try again.",
+      "ur": "مثال کے ساتھ Continents and Oceans دوبارہ پڑھیں۔",
+      "pa": "مثال نال Continents and Oceans دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Continents and Oceans educational diagram",
+      "description": "Age-appropriate educational visual for Continents and Oceans",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-islamiyat-honesty-and-kindness-in-daily-life",
+    "keys": [
+      "honesty and kindness in daily life",
+      "islamiyat"
+    ],
+    "className": "4",
+    "subject": "Islamiyat",
+    "chapter": "Good Character",
+    "page": "Starter",
+    "topic": "Honesty and Kindness in Daily Life",
+    "label": "Class 4 / Islamiyat / Honesty and Kindness in Daily Life",
+    "en": "Islam teaches us to speak truthfully and treat others with kindness. We should return things that belong to others and help people who need support. Good manners at home, school, and in the community are part of a strong character.",
+    "ur": "اسلام ہمیں سچ بولنے اور دوسروں کے ساتھ نرمی سے پیش آنے کی تعلیم دیتا ہے۔ ہمیں دوسروں کی چیزیں واپس کرنی چاہئیں اور ضرورت مند لوگوں کی مدد کرنی چاہیے۔ گھر، اسکول اور معاشرے میں اچھے اخلاق مضبوط کردار کا حصہ ہیں۔",
+    "pa": "اسلام سانوں سچ بولن تے دوجیاں نال نرمی نال پیش آن دی تعلیم دیندا اے۔ سانوں دوجیاں دیاں چیزاں واپس کرنیاں چاہیدیاں نیں تے لوڑ مند لوکاں دی مدد کرنی چاہیدی اے۔ گھر، سکول تے معاشرے وچ چنگے اخلاق مضبوط کردار دا حصہ نیں۔",
+    "example": {
+      "en": "Example: If you find a classmate's book, return it to the owner or give it to your teacher.",
+      "pa": "مثال: جے تہانوں ہم جماعت دی کتاب لبھے تے اوہنوں مالک نوں واپس کرو یا استاد نوں دے دیو۔",
+      "ur": "مثال: اگر آپ کو ہم جماعت کی کتاب ملے تو اسے مالک کو واپس کریں یا استاد کو دے دیں۔"
+    },
+    "check": {
+      "en": "What should you do when you find something that belongs to another person?",
+      "pa": "جد تہانوں کسے دوجے دی چیز لبھے تے کی کرنا چاہیدا اے؟",
+      "ur": "جب آپ کو کسی دوسرے کی چیز ملے تو کیا کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "honesty and kindness in daily life"
+    ],
+    "weakNext": {
+      "en": "Revise Honesty and Kindness in Daily Life with the example, then try again.",
+      "ur": "مثال کے ساتھ Honesty and Kindness in Daily Life دوبارہ پڑھیں۔",
+      "pa": "مثال نال Honesty and Kindness in Daily Life دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Honesty and Kindness in Daily Life educational diagram",
+      "description": "Age-appropriate educational visual for Honesty and Kindness in Daily Life",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-science-food-chains-in-nature",
+    "keys": [
+      "food chains in nature",
+      "science"
+    ],
+    "className": "4",
+    "subject": "Science",
+    "chapter": "Living Things",
+    "page": "Starter",
+    "topic": "Food Chains in Nature",
+    "label": "Class 4 / Science / Food Chains in Nature",
+    "en": "A food chain shows how energy moves from one living thing to another. Plants make their own food using sunlight, and animals get energy by eating plants or other animals. If one part of a food chain changes, other living things may also be affected.",
+    "ur": "غذائی زنجیر دکھاتی ہے کہ توانائی ایک جاندار سے دوسرے جاندار تک کیسے پہنچتی ہے۔ پودے سورج کی روشنی سے اپنی خوراک بناتے ہیں اور جانور پودے یا دوسرے جانور کھا کر توانائی حاصل کرتے ہیں۔ اگر غذائی زنجیر کا ایک حصہ بدل جائے تو دوسرے جاندار بھی متاثر ہو سکتے ہیں۔",
+    "pa": "خوراک دی زنجیر وکھاندی اے کہ توانائی اک جاندار توں دوجے جاندار تک کیویں اپڑدی اے۔ بوٹے سورج دی روشنی نال اپنی خوراک بناندے نیں تے جانور بوٹے یا دوجے جانور کھا کے توانائی لیندے نیں۔ جے خوراک دی زنجیر دا اک حصہ بدل جاوے تے دوجے جاندار وی متاثر ہو سکدے نیں۔",
+    "example": {
+      "en": "Example: Grass is eaten by a grasshopper, and the grasshopper may be eaten by a bird.",
+      "pa": "مثال: گھاہ نوں ٹڈا کھاندا اے تے ٹڈے نوں پنچھی کھا سکدا اے۔",
+      "ur": "مثال: گھاس کو ٹڈا کھاتا ہے اور ٹڈے کو پرندہ کھا سکتا ہے۔"
+    },
+    "check": {
+      "en": "Where do plants get energy to make food?",
+      "pa": "بوٹے خوراک بنان لئی توانائی کتھوں لیندے نیں؟",
+      "ur": "پودے خوراک بنانے کے لیے توانائی کہاں سے حاصل کرتے ہیں؟"
+    },
+    "answerKeys": [
+      "food chains in nature"
+    ],
+    "weakNext": {
+      "en": "Revise Food Chains in Nature with the example, then try again.",
+      "ur": "مثال کے ساتھ Food Chains in Nature دوبارہ پڑھیں۔",
+      "pa": "مثال نال Food Chains in Nature دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Food Chains in Nature educational diagram",
+      "description": "Age-appropriate educational visual for Food Chains in Nature",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-social-studies-using-directions-and-a-simple-map",
+    "keys": [
+      "using directions and a simple map",
+      "social studies"
+    ],
+    "className": "4",
+    "subject": "Social Studies",
+    "chapter": "Maps and Places",
+    "page": "Starter",
+    "topic": "Using Directions and a Simple Map",
+    "label": "Class 4 / Social Studies / Using Directions and a Simple Map",
+    "en": "The four main directions are north, south, east, and west. A compass rose on a map shows these directions and helps us describe where places are. A map key explains the symbols used for places such as schools, roads, and parks.",
+    "ur": "چار اہم سمتیں شمال، جنوب، مشرق اور مغرب ہیں۔ نقشے پر سمت نما ان سمتوں کو دکھاتا ہے اور جگہوں کی سمت بیان کرنے میں مدد دیتا ہے۔ نقشے کی کلید اسکول، سڑک اور پارک جیسی جگہوں کی علامتوں کی وضاحت کرتی ہے۔",
+    "pa": "چار اہم سمتاں اتر، دکھن، چڑھدا تے لہندا نیں۔ نقشے اتے سمت وکھان والا نشان ایہناں سمتاں نوں وکھاندا اے تے تھاواں دی سمت دسن وچ مدد دیندا اے۔ نقشے دی کنجی سکول، سڑک تے پارک ورگیاں تھاواں دے نشاناں دی وضاحت کردی اے۔",
+    "example": {
+      "en": "Example: If the park is above the school on a map with north at the top, the park is north of the school.",
+      "pa": "مثال: جے نقشے وچ اتر اتے ہووے تے پارک سکول توں اتے ہووے تے پارک سکول دے اتر وچ اے۔",
+      "ur": "مثال: اگر نقشے میں شمال اوپر ہو اور پارک اسکول سے اوپر ہو تو پارک اسکول کے شمال میں ہے۔"
+    },
+    "check": {
+      "en": "What are the four main directions?",
+      "pa": "چار اہم سمتاں کہڑیاں نیں؟",
+      "ur": "چار اہم سمتیں کون سی ہیں؟"
+    },
+    "answerKeys": [
+      "using directions and a simple map"
+    ],
+    "weakNext": {
+      "en": "Revise Using Directions and a Simple Map with the example, then try again.",
+      "ur": "مثال کے ساتھ Using Directions and a Simple Map دوبارہ پڑھیں۔",
+      "pa": "مثال نال Using Directions and a Simple Map دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Using Directions and a Simple Map educational diagram",
+      "description": "Age-appropriate educational visual for Using Directions and a Simple Map",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-tarbiyat-responsibility-at-home-and-school",
+    "keys": [
+      "responsibility at home and school",
+      "tarbiyat"
+    ],
+    "className": "4",
+    "subject": "Tarbiyat",
+    "chapter": "Character Building",
+    "page": "Starter",
+    "topic": "Responsibility at Home and School",
+    "label": "Class 4 / Tarbiyat / Responsibility at Home and School",
+    "en": "Being responsible means doing your duties without waiting to be reminded again and again. Keep your books and belongings in their place, finish homework on time, and admit mistakes honestly. Small responsible actions build trust.",
+    "ur": "ذمہ دار ہونے کا مطلب ہے کہ بار بار یاد دلائے بغیر اپنے کام کرنا۔ اپنی کتابیں اور چیزیں ان کی جگہ پر رکھیں، گھر کا کام وقت پر مکمل کریں اور غلطی سچائی سے مان لیں۔ چھوٹے ذمہ دارانہ عمل اعتماد پیدا کرتے ہیں۔",
+    "pa": "ذمہ دار ہون دا مطلب اے کہ بار بار یاد کرائے بغیر اپنے کم کرنا۔ اپنیاں کتاباں تے چیزاں اوہناں دی تھاں اتے رکھو، گھر دا کم ویلے سر پورا کرو تے غلطی سچائی نال من لو۔ نکے ذمہ دارانہ کم بھروسہ پیدا کردے نیں۔",
+    "example": {
+      "en": "Example: Pack your school bag at night so you are ready in the morning.",
+      "pa": "مثال: رات نوں سکول دا بستہ تیار کر لو تاں جے سویرے تیار ہووو۔",
+      "ur": "مثال: رات کو اسکول کا بستہ تیار کر لیں تاکہ صبح تیار ہوں۔"
+    },
+    "check": {
+      "en": "Name one responsible action you can do at school.",
+      "pa": "سکول وچ اک ذمہ دارانہ کم دسو جیہڑا تسیں کر سکدے او۔",
+      "ur": "اسکول میں ایک ذمہ دارانہ عمل بتائیں جو آپ کر سکتے ہیں۔"
+    },
+    "answerKeys": [
+      "responsibility at home and school"
+    ],
+    "weakNext": {
+      "en": "Revise Responsibility at Home and School with the example, then try again.",
+      "ur": "مثال کے ساتھ Responsibility at Home and School دوبارہ پڑھیں۔",
+      "pa": "مثال نال Responsibility at Home and School دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Responsibility at Home and School educational diagram",
+      "description": "Age-appropriate educational visual for Responsibility at Home and School",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-4-urdu-",
+    "keys": [
+      "جملہ اور اس کے حصے",
+      "urdu"
+    ],
+    "className": "4",
+    "subject": "Urdu",
+    "chapter": "اردو قواعد",
+    "page": "Starter",
+    "topic": "جملہ اور اس کے حصے",
+    "label": "Class 4 / Urdu / جملہ اور اس کے حصے",
+    "en": "A sentence is a group of words that gives a complete meaning. In Urdu, a simple sentence usually tells who did something and what happened. A full stop or question mark helps show where the sentence ends.",
+    "ur": "جملہ الفاظ کا ایسا مجموعہ ہے جو مکمل معنی دیتا ہے۔ اردو میں سادہ جملہ عموماً بتاتا ہے کہ کس نے کیا کام کیا اور کیا ہوا۔ ختمہ یا سوالیہ نشان جملے کے اختتام کو ظاہر کرنے میں مدد دیتا ہے۔",
+    "pa": "جملہ لفظاں دا ایہو جیہا مجموعہ اے جیہڑا پورا مطلب دیندا اے۔ اردو وچ سادہ جملہ عام طور اتے دسدا اے کہ کنے کی کم کیتا تے کی ہویا۔ ختمہ یا سوالیہ نشان جملے دے مکن نوں وکھان وچ مدد دیندا اے۔",
+    "example": {
+      "en": "Example: 'Ali read a book.' is a complete sentence because it gives a full meaning.",
+      "pa": "مثال: ’علی نے کتاب پڑھی۔‘ پورا جملہ اے کیوں جے ایہ پورا مطلب دیندا اے۔",
+      "ur": "مثال: ’علی نے کتاب پڑھی۔‘ مکمل جملہ ہے کیونکہ یہ پورا معنی دیتا ہے۔"
+    },
+    "check": {
+      "en": "What makes a group of words a complete sentence?",
+      "pa": "لفظاں دا مجموعہ پورا جملہ کدوں بندا اے؟",
+      "ur": "الفاظ کا مجموعہ مکمل جملہ کب بنتا ہے؟"
+    },
+    "answerKeys": [
+      "جملہ اور اس کے حصے"
+    ],
+    "weakNext": {
+      "en": "Revise جملہ اور اس کے حصے with the example, then try again.",
+      "ur": "مثال کے ساتھ جملہ اور اس کے حصے دوبارہ پڑھیں۔",
+      "pa": "مثال نال جملہ اور اس کے حصے دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "جملہ اور اس کے حصے educational diagram",
+      "description": "Age-appropriate educational visual for جملہ اور اس کے حصے",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-communication-skills-organising-a-short-presentation",
+    "keys": [
+      "organising a short presentation",
+      "communication skills"
+    ],
+    "className": "5",
+    "subject": "Communication Skills",
+    "chapter": "Presenting Ideas",
+    "page": "Starter",
+    "topic": "Organising a Short Presentation",
+    "label": "Class 5 / Communication Skills / Organising a Short Presentation",
+    "en": "A clear presentation has a beginning, a middle, and an ending. Start by telling your topic, give two or three main points with examples, and finish with a short summary. Speak slowly, look at your listeners, and answer questions politely.",
+    "ur": "واضح پیشکش کا آغاز، درمیان اور اختتام ہوتا ہے۔ پہلے اپنا موضوع بتائیں، مثالوں کے ساتھ دو یا تین اہم نکات بیان کریں اور مختصر خلاصے پر ختم کریں۔ آہستہ بولیں، سننے والوں کی طرف دیکھیں اور سوالوں کا شائستگی سے جواب دیں۔",
+    "pa": "صاف پیشکش دا مڈھ، وچکار تے اخیر ہوندا اے۔ پہلاں اپنا موضوع دسو، مثالاں نال دو یا تن اہم نکتے بیان کرو تے نکے خلاصے اتے مکاؤ۔ ہولی بولو، سنن والیاں ول ویکھو تے سوالاں دا شائستگی نال جواب دیو۔",
+    "example": {
+      "en": "Example: 'Today I will talk about saving water. First, close the tap while brushing.'",
+      "pa": "مثال: ’اج میں پانی بچان اتے گل کراں گا۔ پہلاں، دند صاف کردیاں نل بند رکھو۔‘",
+      "ur": "مثال: ’آج میں پانی بچانے پر بات کروں گا۔ پہلے، دانت صاف کرتے وقت نل بند رکھیں۔‘"
+    },
+    "check": {
+      "en": "What are the three parts of a clear presentation?",
+      "pa": "صاف پیشکش دے تن حصے کہڑے نیں؟",
+      "ur": "واضح پیشکش کے تین حصے کون سے ہیں؟"
+    },
+    "answerKeys": [
+      "organising a short presentation"
+    ],
+    "weakNext": {
+      "en": "Revise Organising a Short Presentation with the example, then try again.",
+      "ur": "مثال کے ساتھ Organising a Short Presentation دوبارہ پڑھیں۔",
+      "pa": "مثال نال Organising a Short Presentation دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Organising a Short Presentation educational diagram",
+      "description": "Age-appropriate educational visual for Organising a Short Presentation",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-computer-files-folders-and-saving-work",
+    "keys": [
+      "files, folders, and saving work",
+      "computer"
+    ],
+    "className": "5",
+    "subject": "Computer",
+    "chapter": "Working with Files",
+    "page": "Starter",
+    "topic": "Files, Folders, and Saving Work",
+    "label": "Class 5 / Computer / Files, Folders, and Saving Work",
+    "en": "A file stores information such as a document, picture, or song. Folders help us organise files so they are easy to find later. Giving a file a clear name and saving it in the right folder prevents confusion.",
+    "ur": "فائل دستاویز، تصویر یا گیت جیسی معلومات محفوظ کرتی ہے۔ فولڈر فائلوں کو منظم رکھنے میں مدد دیتے ہیں تاکہ بعد میں آسانی سے مل جائیں۔ فائل کو واضح نام دینا اور درست فولڈر میں محفوظ کرنا الجھن سے بچاتا ہے۔",
+    "pa": "فائل دستاویز، تصویر یا گیت ورگی معلومات سنبھالدی اے۔ فولڈر فائلاں نوں ترتیب نال رکھن وچ مدد دیندے نیں تاں جے بعد وچ سوکھیاں لبھ جان۔ فائل نوں صاف ناں دینا تے ٹھیک فولڈر وچ سنبھالنا الجھن توں بچاندا اے۔",
+    "example": {
+      "en": "Example: Save 'Science Homework' in a folder named 'Class 5 Work'.",
+      "pa": "مثال: ’سائنس دا گھر دا کم‘ ناں دی فائل ’جماعت پنجم دا کم‘ فولڈر وچ سنبھالو۔",
+      "ur": "مثال: ’سائنس کا گھر کا کام‘ نامی فائل ’جماعت پنجم کا کام‘ فولڈر میں محفوظ کریں۔"
+    },
+    "check": {
+      "en": "Why do we use folders on a computer?",
+      "pa": "کمپیوٹر اتے فولڈر کیوں ورتدے آں؟",
+      "ur": "کمپیوٹر پر فولڈر کیوں استعمال کرتے ہیں؟"
+    },
+    "answerKeys": [
+      "files, folders, and saving work"
+    ],
+    "weakNext": {
+      "en": "Revise Files, Folders, and Saving Work with the example, then try again.",
+      "ur": "مثال کے ساتھ Files, Folders, and Saving Work دوبارہ پڑھیں۔",
+      "pa": "مثال نال Files, Folders, and Saving Work دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Files, Folders, and Saving Work educational diagram",
+      "description": "Age-appropriate educational visual for Files, Folders, and Saving Work",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-current-affairs-how-weather-reports-help-communities",
+    "keys": [
+      "how weather reports help communities",
+      "current affairs"
+    ],
+    "className": "5",
+    "subject": "Current Affairs",
+    "chapter": "Community and Environment",
+    "page": "Starter",
+    "topic": "How Weather Reports Help Communities",
+    "label": "Class 5 / Current Affairs / How Weather Reports Help Communities",
+    "en": "Weather reports use observations and scientific tools to predict rain, heat, wind, and storms. Farmers, travellers, and families use these reports to plan safely. A forecast is a careful prediction, so it can change when new information arrives.",
+    "ur": "موسم کی رپورٹیں مشاہدات اور سائنسی آلات سے بارش، گرمی، ہوا اور طوفان کی پیش گوئی کرتی ہیں۔ کسان، مسافر اور خاندان محفوظ منصوبہ بندی کے لیے ان رپورٹوں کا استعمال کرتے ہیں۔ پیش گوئی محتاط اندازہ ہوتی ہے، اس لیے نئی معلومات آنے پر بدل سکتی ہے۔",
+    "pa": "موسم دیاں رپورٹاں مشاہدیاں تے سائنسی آلتاں نال بارش، گرمی، ہوا تے طوفان دی پیش گوئی کردیاں نیں۔ کسان، مسافر تے ٹبر محفوظ منصوبہ بندی لئی ایہناں رپورٹاں نوں ورتدے نیں۔ پیش گوئی محتاط اندازہ ہوندی اے، ایس لئی نویں معلومات آن اتے بدل سکدی اے۔",
+    "example": {
+      "en": "Example: If heavy rain is forecast, a family may carry umbrellas and avoid flooded roads.",
+      "pa": "مثال: جے تیز بارش دی پیش گوئی ہووے تے ٹبر چھتریاں لے سکدا اے تے پانی بھریاں سڑکاں توں بچ سکدا اے۔",
+      "ur": "مثال: اگر تیز بارش کی پیش گوئی ہو تو خاندان چھتریاں لے سکتا ہے اور پانی بھری سڑکوں سے بچ سکتا ہے۔"
+    },
+    "check": {
+      "en": "Why can a weather forecast change?",
+      "pa": "موسم دی پیش گوئی کیوں بدل سکدی اے؟",
+      "ur": "موسم کی پیش گوئی کیوں بدل سکتی ہے؟"
+    },
+    "answerKeys": [
+      "how weather reports help communities"
+    ],
+    "weakNext": {
+      "en": "Revise How Weather Reports Help Communities with the example, then try again.",
+      "ur": "مثال کے ساتھ How Weather Reports Help Communities دوبارہ پڑھیں۔",
+      "pa": "مثال نال How Weather Reports Help Communities دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "How Weather Reports Help Communities educational diagram",
+      "description": "Age-appropriate educational visual for How Weather Reports Help Communities",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-digital-literacy-spotting-misleading-messages",
+    "keys": [
+      "spotting misleading messages",
+      "digital literacy"
+    ],
+    "className": "5",
+    "subject": "Digital Literacy",
+    "chapter": "Thinking Online",
+    "page": "Starter",
+    "topic": "Spotting Misleading Messages",
+    "label": "Class 5 / Digital Literacy / Spotting Misleading Messages",
+    "en": "Some online messages try to trick people with prizes, urgent warnings, or unbelievable claims. Check the sender, look for spelling mistakes and strange links, and ask a trusted adult before clicking. If a message asks for money or private details, do not reply.",
+    "ur": "کچھ آن لائن پیغامات انعام، فوری انتباہ یا ناقابلِ یقین دعووں سے لوگوں کو دھوکا دینے کی کوشش کرتے ہیں۔ بھیجنے والے کو دیکھیں، املا کی غلطیوں اور عجیب روابط پر توجہ دیں اور کلک کرنے سے پہلے قابلِ اعتماد بڑے سے پوچھیں۔ اگر پیغام رقم یا نجی معلومات مانگے تو جواب نہ دیں۔",
+    "pa": "کجھ آن لائن پیغام انعام، فوری تنبیہ یا نہ منن والے دعویاں نال لوکاں نوں دھوکا دین دی کوشش کردے نیں۔ گھلن والے نوں ویکھو، املا دیاں غلطیاں تے عجیب لنکاں اتے دھیان دیو تے کلک کرن توں پہلاں بھروسے والے وڈے کولوں پچھو۔ جے پیغام رقم یا نجی معلومات منگے تے جواب نہ دیو۔",
+    "example": {
+      "en": "Example: A message promising a free phone and asking for private details is a warning sign of a trick.",
+      "pa": "مثال: ’تسیں فون جت لیا، ہنے پاس ورڈ گھلو‘ والا پیغام دھوکے دی نشانی اے۔",
+      "ur": "مثال: ’آپ نے فون جیت لیا، ابھی پاس ورڈ بھیجیں‘ والا پیغام دھوکے کی علامت ہے۔"
+    },
+    "check": {
+      "en": "What should you do before clicking a strange link?",
+      "pa": "عجیب لنک اتے کلک کرن توں پہلاں کی کرنا چاہیدا اے؟",
+      "ur": "عجیب ربط پر کلک کرنے سے پہلے کیا کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "spotting misleading messages"
+    ],
+    "weakNext": {
+      "en": "Revise Spotting Misleading Messages with the example, then try again.",
+      "ur": "مثال کے ساتھ Spotting Misleading Messages دوبارہ پڑھیں۔",
+      "pa": "مثال نال Spotting Misleading Messages دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Spotting Misleading Messages educational diagram",
+      "description": "Age-appropriate educational visual for Spotting Misleading Messages",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-english-linguistics-present-past-and-future-tense",
+    "keys": [
+      "present, past, and future tense",
+      "english linguistics"
+    ],
+    "className": "5",
+    "subject": "English Linguistics",
+    "chapter": "Verb Tenses",
+    "page": "Starter",
+    "topic": "Present, Past, and Future Tense",
+    "label": "Class 5 / English Linguistics / Present, Past, and Future Tense",
+    "en": "Tense shows when an action happens. Present tense is for actions happening now or regularly, past tense is for actions already finished, and future tense is for actions that will happen later. Choosing the correct tense makes the time in a sentence clear.",
+    "ur": "زمانہ ظاہر کرتا ہے کہ عمل کب ہوتا ہے۔ حال کا زمانہ موجودہ یا باقاعدہ عمل کے لیے، ماضی کا زمانہ مکمل ہو چکے عمل کے لیے اور مستقبل کا زمانہ بعد میں ہونے والے عمل کے لیے ہوتا ہے۔ درست زمانہ جملے میں وقت کو واضح کرتا ہے۔",
+    "pa": "زمانہ وکھاندا اے کہ کم کدوں ہوندا اے۔ حال دا زمانہ ہن یا باقاعدہ کم لئی، ماضی دا زمانہ پورے ہو چکے کم لئی تے مستقبل دا زمانہ بعد وچ ہون والے کم لئی ہوندا اے۔ ٹھیک زمانہ جملے وچ ویلے نوں صاف کردا اے۔",
+    "example": {
+      "en": "Example: 'I play today, I played yesterday, and I will play tomorrow.'",
+      "pa": "مثال: ’میں اج کھیڈدا آں، میں کل کھیڈیا سی تے میں کل کھیڈاں گا۔‘",
+      "ur": "مثال: ’میں آج کھیلتا ہوں، میں کل کھیلا تھا اور میں کل کھیلوں گا۔‘"
+    },
+    "check": {
+      "en": "Which tense is used in 'She will visit us tomorrow'?",
+      "pa": "’اوہ کل سانوں ملن آوے گی‘ وچ کہڑا زمانہ اے؟",
+      "ur": "’وہ کل ہم سے ملنے آئے گی‘ میں کون سا زمانہ ہے؟"
+    },
+    "answerKeys": [
+      "present, past, and future tense"
+    ],
+    "weakNext": {
+      "en": "Revise Present, Past, and Future Tense with the example, then try again.",
+      "ur": "مثال کے ساتھ Present, Past, and Future Tense دوبارہ پڑھیں۔",
+      "pa": "مثال نال Present, Past, and Future Tense دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Present, Past, and Future Tense educational diagram",
+      "description": "Age-appropriate educational visual for Present, Past, and Future Tense",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-financial-literacy-making-a-simple-budget",
+    "keys": [
+      "making a simple budget",
+      "financial literacy"
+    ],
+    "className": "5",
+    "subject": "Financial Literacy",
+    "chapter": "Planning Money",
+    "page": "Starter",
+    "topic": "Making a Simple Budget",
+    "label": "Class 5 / Financial Literacy / Making a Simple Budget",
+    "en": "A budget is a plan for how money will be used during a week or month. First list needs, then decide how much to save, and only then plan spending on wants. Writing down spending helps us see where money goes.",
+    "ur": "بجٹ اس بات کا منصوبہ ہے کہ ہفتے یا مہینے میں رقم کیسے استعمال ہوگی۔ پہلے ضرورتیں لکھیں، پھر بچت کی رقم طے کریں اور اس کے بعد خواہشات پر خرچ کا منصوبہ بنائیں۔ خرچ لکھنے سے معلوم ہوتا ہے کہ رقم کہاں جاتی ہے۔",
+    "pa": "بجٹ ایس گل دا منصوبہ اے کہ ہفتے یا مہینے وچ رقم کیویں ورتی جاوے گی۔ پہلاں لوڑاں لکھو، فیر بچت دی رقم طے کرو تے اوہدے بعد چاہتاں اتے خرچ دا منصوبہ بناؤ۔ خرچ لکھن نال پتہ لگدا اے کہ رقم کتھے جاندی اے۔",
+    "example": {
+      "en": "Example: From 100 rupees, you might save 30, spend 50 on needs, and keep 20 for a want.",
+      "pa": "مثال: سو روپے وچوں تسیں تیہہ بچا سکدے او، پنجاہ لوڑاں اتے خرچ کر سکدے او تے ویہہ چاہت لئی رکھ سکدے او۔",
+      "ur": "مثال: سو روپے میں سے آپ تیس بچا سکتے ہیں، پچاس ضرورتوں پر خرچ کر سکتے ہیں اور بیس خواہش کے لیے رکھ سکتے ہیں۔"
+    },
+    "check": {
+      "en": "What should you list first in a budget?",
+      "pa": "بجٹ وچ سب توں پہلاں کی لکھنا چاہیدا اے؟",
+      "ur": "بجٹ میں سب سے پہلے کیا لکھنا چاہیے؟"
+    },
+    "answerKeys": [
+      "making a simple budget"
+    ],
+    "weakNext": {
+      "en": "Revise Making a Simple Budget with the example, then try again.",
+      "ur": "مثال کے ساتھ Making a Simple Budget دوبارہ پڑھیں۔",
+      "pa": "مثال نال Making a Simple Budget دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Making a Simple Budget educational diagram",
+      "description": "Age-appropriate educational visual for Making a Simple Budget",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-general-knowledge-capitals-and-neighbouring-countries",
+    "keys": [
+      "capitals and neighbouring countries",
+      "general knowledge"
+    ],
+    "className": "5",
+    "subject": "General Knowledge",
+    "chapter": "Countries of Asia",
+    "page": "Starter",
+    "topic": "Capitals and Neighbouring Countries",
+    "label": "Class 5 / General Knowledge / Capitals and Neighbouring Countries",
+    "en": "A capital city is where a country's main government offices are usually located. Pakistan's capital is Islamabad, and its neighbours include India, China, Afghanistan, and Iran. Learning capitals and neighbours helps us read maps and understand our region.",
+    "ur": "دارالحکومت وہ شہر ہے جہاں عام طور پر ملک کے اہم سرکاری دفاتر ہوتے ہیں۔ پاکستان کا دارالحکومت اسلام آباد ہے اور اس کے پڑوسیوں میں بھارت، چین، افغانستان اور ایران شامل ہیں۔ دارالحکومت اور پڑوسی ممالک سیکھنے سے نقشے پڑھنے اور خطے کو سمجھنے میں مدد ملتی ہے۔",
+    "pa": "راجگڑھ اوہ شہر اے جتھے عام طور اتے ملک دے اہم سرکاری دفتر ہوندے نیں۔ پاکستان دا راجگڑھ اسلام آباد اے تے اوہدے گوانڈھیاں وچ بھارت، چین، افغانستان تے ایران شامل نیں۔ راجگڑھ تے گوانڈھی ملک سکھن نال نقشے پڑھن تے خطے نوں سمجھن وچ مدد ملدی اے۔",
+    "example": {
+      "en": "Example: Beijing is the capital of China, a neighbour of Pakistan.",
+      "pa": "مثال: بیجنگ چین دا راجگڑھ اے جیہڑا پاکستان دا گوانڈھی ملک اے۔",
+      "ur": "مثال: بیجنگ چین کا دارالحکومت ہے جو پاکستان کا پڑوسی ملک ہے۔"
+    },
+    "check": {
+      "en": "What is the capital of Pakistan?",
+      "pa": "پاکستان دا راجگڑھ کہڑا اے؟",
+      "ur": "پاکستان کا دارالحکومت کون سا ہے؟"
+    },
+    "answerKeys": [
+      "capitals and neighbouring countries"
+    ],
+    "weakNext": {
+      "en": "Revise Capitals and Neighbouring Countries with the example, then try again.",
+      "ur": "مثال کے ساتھ Capitals and Neighbouring Countries دوبارہ پڑھیں۔",
+      "pa": "مثال نال Capitals and Neighbouring Countries دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Capitals and Neighbouring Countries educational diagram",
+      "description": "Age-appropriate educational visual for Capitals and Neighbouring Countries",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-islamiyat-helping-others-and-giving-with-sincerity",
+    "keys": [
+      "helping others and giving with sincerity",
+      "islamiyat"
+    ],
+    "className": "5",
+    "subject": "Islamiyat",
+    "chapter": "Serving Others",
+    "page": "Starter",
+    "topic": "Helping Others and Giving with Sincerity",
+    "label": "Class 5 / Islamiyat / Helping Others and Giving with Sincerity",
+    "en": "Helping others can be done with money, time, knowledge, or a kind word. Giving should be sincere and should not hurt the feelings of the person receiving help. Even removing something harmful from a path is a good deed.",
+    "ur": "دوسروں کی مدد رقم، وقت، علم یا اچھے لفظ سے کی جا سکتی ہے۔ دینا خلوص سے ہونا چاہیے اور مدد لینے والے کے دل کو ٹھیس نہیں پہنچانی چاہیے۔ راستے سے تکلیف دہ چیز ہٹانا بھی نیکی ہے۔",
+    "pa": "دوجیاں دی مدد رقم، ویلے، علم یا چنگے لفظ نال کیتی جا سکدی اے۔ دینا خلوص نال ہونا چاہیدا اے تے مدد لین والے دے دل نوں ٹھیس نہیں اپڑانی چاہیدی۔ راہ وچوں تکلیف والی چیز ہٹانا وی نیکی اے۔",
+    "example": {
+      "en": "Example: Helping a younger student understand homework is a form of giving knowledge.",
+      "pa": "مثال: نکے طالب علم نوں گھر دا کم سمجھانا علم دین دی اک صورت اے۔",
+      "ur": "مثال: چھوٹے طالب علم کو گھر کا کام سمجھانا علم دینے کی ایک صورت ہے۔"
+    },
+    "check": {
+      "en": "Name two ways to help others besides giving money.",
+      "pa": "رقم دین توں علاوہ دوجیاں دی مدد دے دو طریقے دسو۔",
+      "ur": "رقم دینے کے علاوہ دوسروں کی مدد کے دو طریقے بتائیں۔"
+    },
+    "answerKeys": [
+      "helping others and giving with sincerity"
+    ],
+    "weakNext": {
+      "en": "Revise Helping Others and Giving with Sincerity with the example, then try again.",
+      "ur": "مثال کے ساتھ Helping Others and Giving with Sincerity دوبارہ پڑھیں۔",
+      "pa": "مثال نال Helping Others and Giving with Sincerity دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Helping Others and Giving with Sincerity educational diagram",
+      "description": "Age-appropriate educational visual for Helping Others and Giving with Sincerity",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-5-tarbiyat-managing-time-wisely",
+    "keys": [
+      "managing time wisely",
+      "tarbiyat"
+    ],
+    "className": "5",
+    "subject": "Tarbiyat",
+    "chapter": "Good Habits",
+    "page": "Starter",
+    "topic": "Managing Time Wisely",
+    "label": "Class 5 / Tarbiyat / Managing Time Wisely",
+    "en": "Time cannot be saved for later, so we should plan how to use it. Make a simple timetable for study, rest, play, and family time. Starting important work early reduces hurry and mistakes.",
+    "ur": "وقت کو بعد کے لیے محفوظ نہیں کیا جا سکتا، اس لیے اس کے استعمال کا منصوبہ بنانا چاہیے۔ مطالعے، آرام، کھیل اور خاندان کے وقت کے لیے سادہ جدول بنائیں۔ اہم کام جلد شروع کرنے سے جلد بازی اور غلطیاں کم ہوتی ہیں۔",
+    "pa": "ویلے نوں بعد لئی سنبھالیا نہیں جا سکدا، ایس لئی اوہدے ورتن دا منصوبہ بنانا چاہیدا اے۔ پڑھائی، آرام، کھیڈ تے ٹبر دے ویلے لئی سادہ جدول بناؤ۔ اہم کم چھیتی شروع کرن نال کاہلی تے غلطیاں گھٹ ہوندیاں نیں۔",
+    "example": {
+      "en": "Example: Finish homework before playing so the evening stays relaxed.",
+      "pa": "مثال: کھیڈن توں پہلاں گھر دا کم پورا کرو تاں جے شام سکون والی رہے۔",
+      "ur": "مثال: کھیلنے سے پہلے گھر کا کام مکمل کریں تاکہ شام پرسکون رہے۔"
+    },
+    "check": {
+      "en": "Why is a timetable useful?",
+      "pa": "ویلے دا جدول کیوں فائدے مند اے؟",
+      "ur": "جدولِ وقت کیوں مفید ہے؟"
+    },
+    "answerKeys": [
+      "managing time wisely"
+    ],
+    "weakNext": {
+      "en": "Revise Managing Time Wisely with the example, then try again.",
+      "ur": "مثال کے ساتھ Managing Time Wisely دوبارہ پڑھیں۔",
+      "pa": "مثال نال Managing Time Wisely دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Managing Time Wisely educational diagram",
+      "description": "Age-appropriate educational visual for Managing Time Wisely",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-6-communication-skills-disagreeing-respectfully-in-a-discussion",
+    "keys": [
+      "disagreeing respectfully in a discussion",
+      "communication skills"
+    ],
+    "className": "6",
+    "subject": "Communication Skills",
+    "chapter": "Discussion Skills",
+    "page": "Starter",
+    "topic": "Disagreeing Respectfully in a Discussion",
+    "label": "Class 6 / Communication Skills / Disagreeing Respectfully in a Discussion",
+    "en": "In a discussion, people may have different opinions, and that is normal. Listen to the other person's reasons, explain your view with evidence, and avoid personal attacks. A respectful discussion can help everyone learn something new.",
+    "ur": "بحث میں لوگوں کی رائے مختلف ہو سکتی ہے اور یہ معمول کی بات ہے۔ دوسرے کی وجوہات سنیں، دلیل کے ساتھ اپنی رائے بیان کریں اور ذاتی حملوں سے بچیں۔ باعزت بحث سے سب کو کچھ نیا سیکھنے میں مدد مل سکتی ہے۔",
+    "pa": "بحث وچ لوکاں دی رائے وکھری ہو سکدی اے تے ایہ عام گل اے۔ دوجے دیاں وجہاں سنو، دلیل نال اپنی رائے بیان کرو تے ذاتی حملیاں توں بچو۔ عزت والی بحث نال سب نوں کجھ نواں سکھن وچ مدد مل سکدی اے۔",
+    "example": {
+      "en": "Example: Say, 'I see your point, but I think another option may work because it saves time.'",
+      "pa": "مثال: آکھو، ’میں تہاڈی گل سمجھدا آں، پر میرے خیال وچ دوجا انتخاب چنگا ہو سکدا اے کیوں جے اوہدے نال ویلا بچدا اے۔‘",
+      "ur": "مثال: کہیں، ’میں آپ کی بات سمجھتا ہوں، مگر میرے خیال میں دوسرا انتخاب بہتر ہو سکتا ہے کیونکہ اس سے وقت بچتا ہے۔‘"
+    },
+    "check": {
+      "en": "How can you disagree without being rude?",
+      "pa": "بدتمیزی کیتے بغیر اختلاف کیویں وکھایا جا سکدا اے؟",
+      "ur": "بدتمیزی کیے بغیر اختلاف کیسے ظاہر کیا جا سکتا ہے؟"
+    },
+    "answerKeys": [
+      "disagreeing respectfully in a discussion"
+    ],
+    "weakNext": {
+      "en": "Revise Disagreeing Respectfully in a Discussion with the example, then try again.",
+      "ur": "مثال کے ساتھ Disagreeing Respectfully in a Discussion دوبارہ پڑھیں۔",
+      "pa": "مثال نال Disagreeing Respectfully in a Discussion دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Disagreeing Respectfully in a Discussion educational diagram",
+      "description": "Age-appropriate educational visual for Disagreeing Respectfully in a Discussion",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-6-current-affairs-climate-change-and-community-action",
+    "keys": [
+      "climate change and community action",
+      "current affairs"
+    ],
+    "className": "6",
+    "subject": "Current Affairs",
+    "chapter": "Environment and Society",
+    "page": "Starter",
+    "topic": "Climate Change and Community Action",
+    "label": "Class 6 / Current Affairs / Climate Change and Community Action",
+    "en": "Climate change means long-term changes in Earth's weather patterns, mainly caused by human activities that release greenhouse gases. Communities can respond by saving energy, planting trees, reducing waste, and preparing for floods and heat. Small actions become powerful when many people join them.",
+    "ur": "موسمیاتی تبدیلی کا مطلب زمین کے موسمی نمونوں میں طویل مدتی تبدیلی ہے، جس کی بڑی وجہ انسانی سرگرمیاں ہیں جو گرین ہاؤس گیسیں خارج کرتی ہیں۔ برادریاں توانائی بچا کر، درخت لگا کر، فضلہ کم کر کے اور سیلاب و گرمی کی تیاری کر کے جواب دے سکتی ہیں۔ چھوٹے عمل اس وقت طاقتور بن جاتے ہیں جب بہت سے لوگ ان میں شامل ہوں۔",
+    "pa": "موسمیاتی تبدیلی دا مطلب دھرتی دے موسمی نمونیاں وچ لمے ویلے دی تبدیلی اے، جیہدی وڈی وجہ انسانی سرگرمیاں نیں جیہڑیاں گرین ہاؤس گیساں کڈھدیاں نیں۔ برادریاں توانائی بچا کے، رکھ لا کے، فضلہ گھٹ کر کے تے ہڑھ و گرمی دی تیاری کر کے جواب دے سکدیاں نیں۔ نکے کم اودوں طاقتور بن جاندے نیں جد بہت سارے لوک اوہناں وچ شامل ہون۔",
+    "example": {
+      "en": "Example: A school can plant shade trees and teach students to switch off unused lights.",
+      "pa": "مثال: سکول چھاں والے رکھ لا سکدا اے تے طالب علماں نوں لوڑ توں ودھ بتیاں بند کرنا سکھا سکدا اے۔",
+      "ur": "مثال: اسکول سایہ دار درخت لگا سکتا ہے اور طلبہ کو غیر ضروری بتیاں بند کرنا سکھا سکتا ہے۔"
+    },
+    "check": {
+      "en": "Name two actions a community can take to respond to climate change.",
+      "pa": "موسمیاتی تبدیلی دے جواب وچ برادری دے دو کم دسو۔",
+      "ur": "موسمیاتی تبدیلی کے جواب میں برادری کے دو عمل بتائیں۔"
+    },
+    "answerKeys": [
+      "climate change and community action"
+    ],
+    "weakNext": {
+      "en": "Revise Climate Change and Community Action with the example, then try again.",
+      "ur": "مثال کے ساتھ Climate Change and Community Action دوبارہ پڑھیں۔",
+      "pa": "مثال نال Climate Change and Community Action دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Climate Change and Community Action educational diagram",
+      "description": "Age-appropriate educational visual for Climate Change and Community Action",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-6-digital-literacy-checking-whether-a-website-is-trustworthy",
+    "keys": [
+      "checking whether a website is trustworthy",
+      "digital literacy"
+    ],
+    "className": "6",
+    "subject": "Digital Literacy",
+    "chapter": "Evaluating Information",
+    "page": "Starter",
+    "topic": "Checking Whether a Website Is Trustworthy",
+    "label": "Class 6 / Digital Literacy / Checking Whether a Website Is Trustworthy",
+    "en": "A trustworthy website clearly shows who made it, when information was updated, and where facts came from. Compare important claims with at least two other reliable sources before using them in schoolwork. Be careful with websites that only try to sell something or make people angry.",
+    "ur": "قابلِ اعتماد ویب سائٹ واضح طور پر بتاتی ہے کہ اسے کس نے بنایا، معلومات کب تازہ کی گئیں اور حقائق کہاں سے لیے گئے۔ اسکول کے کام میں استعمال کرنے سے پہلے اہم دعووں کا کم از کم دو دیگر قابلِ اعتماد ذرائع سے موازنہ کریں۔ ان ویب سائٹوں سے محتاط رہیں جو صرف کچھ بیچنے یا لوگوں کو غصہ دلانے کی کوشش کرتی ہیں۔",
+    "pa": "بھروسے والی ویب سائٹ صاف دسدی اے کہ اوہنوں کنے بنایا، معلومات کدوں تازہ کیتیاں گئیاں تے حقیقتاں کتھوں لئیاں گئیاں۔ سکول دے کم وچ ورتن توں پہلاں اہم دعویاں دا گھٹ توں گھٹ دو ہور بھروسے والے ذریعاں نال مقابلہ کرو۔ اوہناں ویب سائٹاں توں محتاط رہو جیہڑیاں صرف کجھ ویچن یا لوکاں نوں غصہ دوان دی کوشش کردیاں نیں۔",
+    "example": {
+      "en": "Example: For a science fact, check a textbook or a university or government education website as well.",
+      "pa": "مثال: سائنسی حقیقت لئی درسی کتاب یا یونیورسٹی یا سرکاری تعلیمی ویب سائٹ وی ویکھو۔",
+      "ur": "مثال: سائنسی حقیقت کے لیے درسی کتاب یا یونیورسٹی یا سرکاری تعلیمی ویب سائٹ بھی دیکھیں۔"
+    },
+    "check": {
+      "en": "What three signs help show that a website is trustworthy?",
+      "pa": "کہڑیاں تن نشانیاں ویب سائٹ دے بھروسے والی ہون نوں وکھاندیاں نیں؟",
+      "ur": "کون سی تین علامتیں ویب سائٹ کے قابلِ اعتماد ہونے کو ظاہر کرتی ہیں؟"
+    },
+    "answerKeys": [
+      "checking whether a website is trustworthy"
+    ],
+    "weakNext": {
+      "en": "Revise Checking Whether a Website Is Trustworthy with the example, then try again.",
+      "ur": "مثال کے ساتھ Checking Whether a Website Is Trustworthy دوبارہ پڑھیں۔",
+      "pa": "مثال نال Checking Whether a Website Is Trustworthy دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Checking Whether a Website Is Trustworthy educational diagram",
+      "description": "Age-appropriate educational visual for Checking Whether a Website Is Trustworthy",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-6-english-linguistics-writing-a-strong-paragraph",
+    "keys": [
+      "writing a strong paragraph",
+      "english linguistics"
+    ],
+    "className": "6",
+    "subject": "English Linguistics",
+    "chapter": "Writing Skills",
+    "page": "Starter",
+    "topic": "Writing a Strong Paragraph",
+    "label": "Class 6 / English Linguistics / Writing a Strong Paragraph",
+    "en": "A paragraph is a group of sentences about one main idea. It usually begins with a topic sentence, continues with supporting details and examples, and ends with a concluding sentence. Keeping one idea in each paragraph makes writing easy to follow.",
+    "ur": "پیراگراف ایک اہم خیال کے بارے میں جملوں کا مجموعہ ہوتا ہے۔ یہ عموماً موضوعی جملے سے شروع ہوتا ہے، معاون تفصیلات اور مثالوں سے آگے بڑھتا ہے اور اختتامی جملے پر ختم ہوتا ہے۔ ہر پیراگراف میں ایک خیال رکھنے سے تحریر آسانی سے سمجھ آتی ہے۔",
+    "pa": "پیراگراف اک اہم خیال بارے جملےاں دا مجموعہ ہوندا اے۔ ایہ عام طور اتے موضوعی جملے توں شروع ہوندا اے، معاون تفصیلاں تے مثالاں نال اگے ودھدا اے تے اختتامی جملے اتے مکدا اے۔ ہر پیراگراف وچ اک خیال رکھن نال لکھت سوکھی سمجھ آندی اے۔",
+    "example": {
+      "en": "Example: 'Trees are important for our city' can be a topic sentence, followed by reasons and examples.",
+      "pa": "مثال: ’رکھ ساڈے شہر لئی اہم نیں‘ موضوعی جملہ ہو سکدا اے، جیہدے بعد وجہاں تے مثالاں آندیاں نیں۔",
+      "ur": "مثال: ’درخت ہمارے شہر کے لیے اہم ہیں‘ موضوعی جملہ ہو سکتا ہے، جس کے بعد وجوہات اور مثالیں آتی ہیں۔"
+    },
+    "check": {
+      "en": "What does a topic sentence do in a paragraph?",
+      "pa": "پیراگراف وچ موضوعی جملہ کی کم کردا اے؟",
+      "ur": "پیراگراف میں موضوعی جملہ کیا کام کرتا ہے؟"
+    },
+    "answerKeys": [
+      "writing a strong paragraph"
+    ],
+    "weakNext": {
+      "en": "Revise Writing a Strong Paragraph with the example, then try again.",
+      "ur": "مثال کے ساتھ Writing a Strong Paragraph دوبارہ پڑھیں۔",
+      "pa": "مثال نال Writing a Strong Paragraph دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Writing a Strong Paragraph educational diagram",
+      "description": "Age-appropriate educational visual for Writing a Strong Paragraph",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-6-financial-literacy-unit-price-and-smart-buying-decisions",
+    "keys": [
+      "unit price and smart buying decisions",
+      "financial literacy"
+    ],
+    "className": "6",
+    "subject": "Financial Literacy",
+    "chapter": "Comparing Prices",
+    "page": "Starter",
+    "topic": "Unit Price and Smart Buying Decisions",
+    "label": "Class 6 / Financial Literacy / Unit Price and Smart Buying Decisions",
+    "en": "Unit price tells the cost for one kilogram, one litre, or one item, which helps compare different pack sizes fairly. The cheapest option is not always best if quality is poor or the product will be wasted. Always check the total price, quantity, and expiry date before buying.",
+    "ur": "اکائی قیمت ایک کلوگرام، ایک لیٹر یا ایک چیز کی قیمت بتاتی ہے، جس سے مختلف سائز کے پیکٹوں کا منصفانہ موازنہ کرنے میں مدد ملتی ہے۔ سب سے سستا انتخاب ہمیشہ بہترین نہیں ہوتا اگر معیار خراب ہو یا چیز ضائع ہو جائے۔ خریدنے سے پہلے ہمیشہ کل قیمت، مقدار اور اختتامی تاریخ دیکھیں۔",
+    "pa": "اکائی قیمت اک کلوگرام، اک لیٹر یا اک چیز دی قیمت دسدی اے، جیہدے نال وکھرے سائز دے پیکٹاں دا ٹھیک مقابلہ کرن وچ مدد ملدی اے۔ سب توں سستا انتخاب ہمیشہ سب توں چنگا نہیں ہوندا جے معیار ماڑا ہووے یا چیز ضائع ہو جاوے۔ خریدن توں پہلاں ہمیشہ کل قیمت، مقدار تے مکن دی تاریخ ویکھو۔",
+    "example": {
+      "en": "Example: If 2 kilograms cost 400 rupees, the unit price is 200 rupees per kilogram.",
+      "pa": "مثال: جے دو کلوگرام دی قیمت چار سو روپے ہووے تے اکائی قیمت دو سو روپے فی کلوگرام اے۔",
+      "ur": "مثال: اگر دو کلوگرام کی قیمت چار سو روپے ہو تو اکائی قیمت دو سو روپے فی کلوگرام ہے۔"
+    },
+    "check": {
+      "en": "Why is unit price useful when comparing products?",
+      "pa": "چیزاں دا مقابلہ کردیاں اکائی قیمت کیوں فائدے مند اے؟",
+      "ur": "مصنوعات کا موازنہ کرتے وقت اکائی قیمت کیوں مفید ہے؟"
+    },
+    "answerKeys": [
+      "unit price and smart buying decisions"
+    ],
+    "weakNext": {
+      "en": "Revise Unit Price and Smart Buying Decisions with the example, then try again.",
+      "ur": "مثال کے ساتھ Unit Price and Smart Buying Decisions دوبارہ پڑھیں۔",
+      "pa": "مثال نال Unit Price and Smart Buying Decisions دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Unit Price and Smart Buying Decisions educational diagram",
+      "description": "Age-appropriate educational visual for Unit Price and Smart Buying Decisions",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-6-general-knowledge-how-inventions-change-daily-life",
+    "keys": [
+      "how inventions change daily life",
+      "general knowledge"
+    ],
+    "className": "6",
+    "subject": "General Knowledge",
+    "chapter": "Inventions and Discoveries",
+    "page": "Starter",
+    "topic": "How Inventions Change Daily Life",
+    "label": "Class 6 / General Knowledge / How Inventions Change Daily Life",
+    "en": "Inventions are new tools or methods created to solve problems. Printing, electricity, telephones, and the internet changed how people learn, work, and communicate. Every invention should be used responsibly so its benefits are greater than its harms.",
+    "ur": "ایجادات مسائل حل کرنے کے لیے بنائے گئے نئے آلات یا طریقے ہیں۔ چھپائی، بجلی، ٹیلی فون اور انٹرنیٹ نے لوگوں کے سیکھنے، کام کرنے اور رابطے کے طریقے بدل دیے۔ ہر ایجاد ذمہ داری سے استعمال کرنی چاہیے تاکہ اس کے فائدے نقصانات سے زیادہ ہوں۔",
+    "pa": "ایجاداں مسئلے حل کرن لئی بنائے گئے نویں آلے یا طریقے نیں۔ چھپائی، بجلی، ٹیلی فون تے انٹرنیٹ نے لوکاں دے سکھن، کم کرن تے رابطے دے طریقے بدل دتے۔ ہر ایجاد ذمہ داری نال ورتنی چاہیدی اے تاں جے اوہدے فائدے نقصاناں توں ودھ ہون۔",
+    "example": {
+      "en": "Example: Electric light allows students to read safely after sunset.",
+      "pa": "مثال: بجلی دی روشنی طالب علماں نوں سورج ڈبن مگروں محفوظ طریقے نال پڑھن دیندی اے۔",
+      "ur": "مثال: بجلی کی روشنی طلبہ کو غروبِ آفتاب کے بعد محفوظ طریقے سے پڑھنے دیتی ہے۔"
+    },
+    "check": {
+      "en": "Name one invention and explain how it changed daily life.",
+      "pa": "اک ایجاد دا ناں دسو تے وضاحت کرو کہ اوہنے روز دی زندگی کیویں بدلی۔",
+      "ur": "ایک ایجاد کا نام بتائیں اور وضاحت کریں کہ اس نے روزمرہ زندگی کیسے بدلی۔"
+    },
+    "answerKeys": [
+      "how inventions change daily life"
+    ],
+    "weakNext": {
+      "en": "Revise How Inventions Change Daily Life with the example, then try again.",
+      "ur": "مثال کے ساتھ How Inventions Change Daily Life دوبارہ پڑھیں۔",
+      "pa": "مثال نال How Inventions Change Daily Life دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "How Inventions Change Daily Life educational diagram",
+      "description": "Age-appropriate educational visual for How Inventions Change Daily Life",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-6-tarbiyat-working-in-a-team-with-empathy",
+    "keys": [
+      "working in a team with empathy",
+      "tarbiyat"
+    ],
+    "className": "6",
+    "subject": "Tarbiyat",
+    "chapter": "Teamwork and Leadership",
+    "page": "Starter",
+    "topic": "Working in a Team with Empathy",
+    "label": "Class 6 / Tarbiyat / Working in a Team with Empathy",
+    "en": "A good team member listens, shares work fairly, and encourages others. Empathy means trying to understand how another person feels before judging them. Leaders in a team serve the group by organising tasks and giving credit to everyone.",
+    "ur": "اچھا ٹیم رکن سنتا ہے، کام منصفانہ طور پر بانٹتا ہے اور دوسروں کی حوصلہ افزائی کرتا ہے۔ ہمدردی کا مطلب ہے کہ کسی کے بارے میں فیصلہ کرنے سے پہلے اس کے احساسات سمجھنے کی کوشش کرنا۔ ٹیم کے رہنما کام منظم کر کے اور سب کو کریڈٹ دے کر گروہ کی خدمت کرتے ہیں۔",
+    "pa": "چنگا ٹیم رکن سندا اے، کم انصاف نال ونڈدا اے تے دوجیاں دی حوصلہ افزائی کردا اے۔ ہمدردی دا مطلب اے کہ کسے بارے فیصلہ کرن توں پہلاں اوہدے احساس سمجھن دی کوشش کرنا۔ ٹیم دے رہنما کم ترتیب دے کے تے سب نوں کریڈٹ دے کے گروہ دی خدمت کردے نیں۔",
+    "example": {
+      "en": "Example: In a group project, one student researches, another writes, and another presents, while all help check the work.",
+      "pa": "مثال: گروہی منصوبے وچ اک طالب علم تحقیق کردا اے، دوجا لکھدا اے تے تیجا پیش کردا اے، جد کہ سب کم جانچن وچ مدد کردے نیں۔",
+      "ur": "مثال: گروہی منصوبے میں ایک طالب علم تحقیق کرتا ہے، دوسرا لکھتا ہے اور تیسرا پیش کرتا ہے، جبکہ سب کام جانچنے میں مدد کرتے ہیں۔"
+    },
+    "check": {
+      "en": "How does empathy help a team work better?",
+      "pa": "ہمدردی ٹیم نوں چنگا کم کرن وچ کیویں مدد دیندی اے؟",
+      "ur": "ہمدردی ٹیم کو بہتر کام کرنے میں کیسے مدد دیتی ہے؟"
+    },
+    "answerKeys": [
+      "working in a team with empathy"
+    ],
+    "weakNext": {
+      "en": "Revise Working in a Team with Empathy with the example, then try again.",
+      "ur": "مثال کے ساتھ Working in a Team with Empathy دوبارہ پڑھیں۔",
+      "pa": "مثال نال Working in a Team with Empathy دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Working in a Team with Empathy educational diagram",
+      "description": "Age-appropriate educational visual for Working in a Team with Empathy",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-communication-skills-listening-with-respect",
+    "keys": [
+      "listening with respect",
+      "communication skills"
+    ],
+    "className": "7",
+    "subject": "Communication Skills",
+    "chapter": "Listening and Speaking",
+    "page": "Starter",
+    "topic": "Listening with Respect",
+    "label": "Class 7 / Communication Skills / Listening with Respect",
+    "en": "Good communication begins with listening without interrupting. Look at the speaker, understand the main idea, and then reply in clear and polite words.",
+    "ur": "اچھی گفتگو بغیر ٹوکے سننے سے شروع ہوتی ہے۔ بولنے والے کی طرف دیکھیں، اصل بات سمجھیں اور پھر واضح اور شائستہ الفاظ میں جواب دیں۔",
+    "pa": "چنگی گل بات بغیر ٹوکے سنن توں شروع ہوندی اے۔ بولن والے ول ویکھو، اصل گل سمجھو تے فیر صاف تے شائستہ لفظاں وچ جواب دیو۔",
+    "example": {
+      "en": "Example: A student listens to the full question before answering.",
+      "pa": "مثال: اک طالب علم جواب دین توں پہلاں پورا سوال سندا اے۔",
+      "ur": "مثال: ایک طالب علم جواب دینے سے پہلے پورا سوال سنتا ہے۔"
+    },
+    "check": {
+      "en": "Why should we listen before replying?",
+      "pa": "جواب دین توں پہلاں سننا کیوں ضروری اے؟",
+      "ur": "جواب دینے سے پہلے سننا کیوں ضروری ہے؟"
+    },
+    "answerKeys": [
+      "listening with respect"
+    ],
+    "weakNext": {
+      "en": "Revise Listening with Respect with the example, then try again.",
+      "ur": "مثال کے ساتھ Listening with Respect دوبارہ پڑھیں۔",
+      "pa": "مثال نال Listening with Respect دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Listening with Respect educational diagram",
+      "description": "Age-appropriate educational visual for Listening with Respect",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-computer-files-and-folders",
+    "keys": [
+      "files and folders",
+      "computer"
+    ],
+    "className": "7",
+    "subject": "Computer",
+    "chapter": "Using a Computer",
+    "page": "Starter",
+    "topic": "Files and Folders",
+    "label": "Class 7 / Computer / Files and Folders",
+    "en": "A file stores information such as text, a picture, or a sound. Folders help us arrange related files so they are easy to find later.",
+    "ur": "فائل میں متن، تصویر یا آواز جیسی معلومات محفوظ ہوتی ہیں۔ فولڈر متعلقہ فائلوں کو ترتیب دینے میں مدد دیتے ہیں تاکہ وہ بعد میں آسانی سے مل جائیں۔",
+    "pa": "فائل وچ متن، تصویر یا آواز ورگی معلومات محفوظ ہوندیاں نیں۔ فولڈر متعلقہ فائلاں نوں ترتیب دین وچ مدد دیندے نیں تاں جو اوہ بعد وچ سوکھ نال مل جان۔",
+    "example": {
+      "en": "Example: Put all science notes in a folder named Science.",
+      "pa": "مثال: سائنس دے سارے نوٹس سائنس ناں دے فولڈر وچ رکھو۔",
+      "ur": "مثال: سائنس کے تمام نوٹس سائنس نامی فولڈر میں رکھیں۔"
+    },
+    "check": {
+      "en": "How do folders help computer users?",
+      "pa": "فولڈر کمپیوٹر ورتن والیاں دی کیویں مدد کردے نیں؟",
+      "ur": "فولڈر کمپیوٹر استعمال کرنے والوں کی کیسے مدد کرتے ہیں؟"
+    },
+    "answerKeys": [
+      "files and folders"
+    ],
+    "weakNext": {
+      "en": "Revise Files and Folders with the example, then try again.",
+      "ur": "مثال کے ساتھ Files and Folders دوبارہ پڑھیں۔",
+      "pa": "مثال نال Files and Folders دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Files and Folders educational diagram",
+      "description": "Age-appropriate educational visual for Files and Folders",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-current-affairs-checking-news-carefully",
+    "keys": [
+      "checking news carefully",
+      "current affairs"
+    ],
+    "className": "7",
+    "subject": "Current Affairs",
+    "chapter": "Understanding News",
+    "page": "Starter",
+    "topic": "Checking News Carefully",
+    "label": "Class 7 / Current Affairs / Checking News Carefully",
+    "en": "Before believing a news item, check who published it and when. Compare it with another trusted source and do not share it if the facts are unclear.",
+    "ur": "کسی خبر پر یقین کرنے سے پہلے دیکھیں کہ اسے کس نے اور کب شائع کیا۔ اس کا موازنہ کسی دوسرے قابل اعتماد ذریعے سے کریں اور حقائق واضح نہ ہوں تو اسے آگے نہ بھیجیں۔",
+    "pa": "کسے خبر تے یقین کرن توں پہلاں ویکھو کہ اوہ کس نے تے کدوں شائع کیتی۔ اوہدا موازنہ کسے دوجے بھروسے والے ذریعے نال کرو تے جے حقائق صاف نہ ہون تاں اوہنوں اگے نہ بھیجو۔",
+    "example": {
+      "en": "Example: A student checks the date and source of a weather report.",
+      "pa": "مثال: اک طالب علم موسم دی رپورٹ دی تاریخ تے ذریعہ جانچدا اے۔",
+      "ur": "مثال: ایک طالب علم موسم کی رپورٹ کی تاریخ اور ذریعہ جانچتا ہے۔"
+    },
+    "check": {
+      "en": "What should you check before sharing news?",
+      "pa": "خبر اگے بھیجن توں پہلاں تہانوں کی جانچنا چاہیدا اے؟",
+      "ur": "خبر آگے بھیجنے سے پہلے آپ کو کیا جانچنا چاہیے؟"
+    },
+    "answerKeys": [
+      "checking news carefully"
+    ],
+    "weakNext": {
+      "en": "Revise Checking News Carefully with the example, then try again.",
+      "ur": "مثال کے ساتھ Checking News Carefully دوبارہ پڑھیں۔",
+      "pa": "مثال نال Checking News Carefully دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Checking News Carefully educational diagram",
+      "description": "Age-appropriate educational visual for Checking News Carefully",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-digital-literacy-strong-passwords",
+    "keys": [
+      "strong passwords",
+      "digital literacy"
+    ],
+    "className": "7",
+    "subject": "Digital Literacy",
+    "chapter": "Online Safety",
+    "page": "Starter",
+    "topic": "Strong Passwords",
+    "label": "Class 7 / Digital Literacy / Strong Passwords",
+    "en": "A strong password is long and different for each account. Never share your password with others, even if someone claims to need it for help.",
+    "ur": "مضبوط پاس ورڈ لمبا ہوتا ہے اور ہر اکاؤنٹ کے لیے مختلف ہوتا ہے۔ اپنا پاس ورڈ کسی کے ساتھ نہ بانٹیں، چاہے کوئی مدد کے نام پر ہی کیوں نہ مانگے۔",
+    "pa": "مضبوط پاس ورڈ لمبا ہوندا اے تے ہر اکاؤنٹ لئی وکھرا ہوندا اے۔ اپنا پاس ورڈ کسے نال نہ ونڈو، بھاویں کوئی مدد دے ناں تے ہی کیوں نہ منگے۔",
+    "example": {
+      "en": "Example: Use a long phrase that only you can remember.",
+      "pa": "مثال: اک لمبا جملہ ورتو جیہڑا صرف تہانوں یاد ہووے۔",
+      "ur": "مثال: ایک لمبا جملہ استعمال کریں جو صرف آپ کو یاد ہو۔"
+    },
+    "check": {
+      "en": "Why should each account have a different password?",
+      "pa": "ہر اکاؤنٹ دا پاس ورڈ وکھرا کیوں ہونا چاہیدا اے؟",
+      "ur": "ہر اکاؤنٹ کا پاس ورڈ مختلف کیوں ہونا چاہیے؟"
+    },
+    "answerKeys": [
+      "strong passwords"
+    ],
+    "weakNext": {
+      "en": "Revise Strong Passwords with the example, then try again.",
+      "ur": "مثال کے ساتھ Strong Passwords دوبارہ پڑھیں۔",
+      "pa": "مثال نال Strong Passwords دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Strong Passwords educational diagram",
+      "description": "Age-appropriate educational visual for Strong Passwords",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-english-linguistics-nouns-and-verbs",
+    "keys": [
+      "nouns and verbs",
+      "english linguistics"
+    ],
+    "className": "7",
+    "subject": "English Linguistics",
+    "chapter": "Grammar Basics",
+    "page": "Starter",
+    "topic": "Nouns and Verbs",
+    "label": "Class 7 / English Linguistics / Nouns and Verbs",
+    "en": "A noun names a person, place, thing, or idea. A verb shows an action or a state, and both help a sentence make complete sense.",
+    "ur": "اسم کسی شخص، جگہ، چیز یا خیال کا نام ہوتا ہے۔ فعل عمل یا حالت ظاہر کرتا ہے، اور دونوں مل کر جملے کو مکمل معنی دیتے ہیں۔",
+    "pa": "اسم کسے بندے، تھاں، چیز یا خیال دا ناں ہوندا اے۔ فعل عمل یا حالت ظاہر کردا اے، تے دونویں مل کے جملے نوں مکمل معنی دیندے نیں۔",
+    "example": {
+      "en": "Example: In 'Ali reads', Ali is a noun and reads is a verb.",
+      "pa": "مثال: 'علی پڑھدا اے' وچ علی اسم اے تے پڑھدا اے فعل اے۔",
+      "ur": "مثال: 'علی پڑھتا ہے' میں علی اسم ہے اور پڑھتا ہے فعل ہے۔"
+    },
+    "check": {
+      "en": "Which word is the verb in 'Sara writes neatly'?",
+      "pa": "'سارہ صاف لکھدی اے' وچ فعل کیہڑا لفظ اے؟",
+      "ur": "'سارہ صاف لکھتی ہے' میں فعل کون سا لفظ ہے؟"
+    },
+    "answerKeys": [
+      "nouns and verbs"
+    ],
+    "weakNext": {
+      "en": "Revise Nouns and Verbs with the example, then try again.",
+      "ur": "مثال کے ساتھ Nouns and Verbs دوبارہ پڑھیں۔",
+      "pa": "مثال نال Nouns and Verbs دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Nouns and Verbs educational diagram",
+      "description": "Age-appropriate educational visual for Nouns and Verbs",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-financial-literacy-saving-small-amounts",
+    "keys": [
+      "saving small amounts",
+      "financial literacy"
+    ],
+    "className": "7",
+    "subject": "Financial Literacy",
+    "chapter": "Money Habits",
+    "page": "Starter",
+    "topic": "Saving Small Amounts",
+    "label": "Class 7 / Financial Literacy / Saving Small Amounts",
+    "en": "Saving means keeping part of your money for a future need instead of spending it all at once. Even small regular savings can grow into a useful amount over time.",
+    "ur": "بچت کا مطلب ہے سارا پیسہ ایک ساتھ خرچ کرنے کے بجائے اس کا کچھ حصہ مستقبل کی ضرورت کے لیے رکھنا۔ چھوٹی مگر باقاعدہ بچت بھی وقت کے ساتھ مفید رقم بن سکتی ہے۔",
+    "pa": "بچت دا مطلب اے سارا پیسہ اکٹھا خرچ کرن دی بجائے اوہدا کجھ حصہ آون والی لوڑ لئی رکھنا۔ نکی پر باقاعدہ بچت وی ویلے نال مفید رقم بن سکدی اے۔",
+    "example": {
+      "en": "Example: Save a few rupees each week for school supplies.",
+      "pa": "مثال: اسکول دیاں چیزاں لئی ہر ہفتے کجھ روپے بچاؤ۔",
+      "ur": "مثال: اسکول کی اشیا کے لیے ہر ہفتے کچھ روپے بچائیں۔"
+    },
+    "check": {
+      "en": "Why is regular saving useful?",
+      "pa": "باقاعدہ بچت کیوں مفید اے؟",
+      "ur": "باقاعدہ بچت کیوں مفید ہے؟"
+    },
+    "answerKeys": [
+      "saving small amounts"
+    ],
+    "weakNext": {
+      "en": "Revise Saving Small Amounts with the example, then try again.",
+      "ur": "مثال کے ساتھ Saving Small Amounts دوبارہ پڑھیں۔",
+      "pa": "مثال نال Saving Small Amounts دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Saving Small Amounts educational diagram",
+      "description": "Age-appropriate educational visual for Saving Small Amounts",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-general-knowledge-continents-and-oceans",
+    "keys": [
+      "continents and oceans",
+      "general knowledge"
+    ],
+    "className": "7",
+    "subject": "General Knowledge",
+    "chapter": "Our World",
+    "page": "Starter",
+    "topic": "Continents and Oceans",
+    "label": "Class 7 / General Knowledge / Continents and Oceans",
+    "en": "Earth has seven continents, including Asia, Africa, and Europe. Large bodies of salt water between continents are called oceans, such as the Pacific and Atlantic.",
+    "ur": "زمین پر سات براعظم ہیں، جن میں ایشیا، افریقہ اور یورپ شامل ہیں۔ براعظموں کے درمیان نمکین پانی کے بڑے ذخیرے سمندر کہلاتے ہیں، جیسے بحرالکاہل اور بحراوقیانوس۔",
+    "pa": "زمین تے ست براعظم نیں، جنہاں وچ ایشیا، افریقہ تے یورپ شامل نیں۔ براعظماں دے وچکار نمکین پانی دے وڈے ذخیرے سمندر کہاندے نیں، جیویں بحرالکاہل تے بحراوقیانوس۔",
+    "example": {
+      "en": "Example: Pakistan is located in the continent of Asia.",
+      "pa": "مثال: پاکستان ایشیا دے براعظم وچ واقع اے۔",
+      "ur": "مثال: پاکستان ایشیا کے براعظم میں واقع ہے۔"
+    },
+    "check": {
+      "en": "How many continents are there on Earth?",
+      "pa": "زمین تے کنے براعظم نیں؟",
+      "ur": "زمین پر کتنے براعظم ہیں؟"
+    },
+    "answerKeys": [
+      "continents and oceans"
+    ],
+    "weakNext": {
+      "en": "Revise Continents and Oceans with the example, then try again.",
+      "ur": "مثال کے ساتھ Continents and Oceans دوبارہ پڑھیں۔",
+      "pa": "مثال نال Continents and Oceans دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Continents and Oceans educational diagram",
+      "description": "Age-appropriate educational visual for Continents and Oceans",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-geography-of-pakistan-the-indus-river-system",
+    "keys": [
+      "the indus river system",
+      "geography of pakistan"
+    ],
+    "className": "7",
+    "subject": "Geography of Pakistan",
+    "chapter": "Rivers and Land",
+    "page": "Starter",
+    "topic": "The Indus River System",
+    "label": "Class 7 / Geography of Pakistan / The Indus River System",
+    "en": "The Indus River flows through Pakistan from north to south and reaches the Arabian Sea. Its water supports farming, cities, and wildlife along its banks.",
+    "ur": "دریائے سندھ شمال سے جنوب کی طرف پاکستان سے گزرتا ہوا بحیرہ عرب تک پہنچتا ہے۔ اس کا پانی اس کے کناروں پر کھیتی باڑی، شہروں اور جنگلی حیات کی مدد کرتا ہے۔",
+    "pa": "دریائے سندھ اتر توں دکھن ول پاکستان وچوں لنگھدا ہویا بحیرہ عرب تیکر اپڑدا اے۔ اوہدا پانی اوہدے کنڈھیاں تے کھیتی باڑی، شہراں تے جنگلی حیات دی مدد کردا اے۔",
+    "example": {
+      "en": "Example: Farmers use river water to irrigate their fields.",
+      "pa": "مثال: کسان اپنے کھیتاں نوں پانی دین لئی دریا دا پانی ورتدے نیں۔",
+      "ur": "مثال: کسان اپنے کھیتوں کو سیراب کرنے کے لیے دریا کا پانی استعمال کرتے ہیں۔"
+    },
+    "check": {
+      "en": "Where does the Indus River end?",
+      "pa": "دریائے سندھ کتھے مکدا اے؟",
+      "ur": "دریائے سندھ کہاں ختم ہوتا ہے؟"
+    },
+    "answerKeys": [
+      "the indus river system"
+    ],
+    "weakNext": {
+      "en": "Revise The Indus River System with the example, then try again.",
+      "ur": "مثال کے ساتھ The Indus River System دوبارہ پڑھیں۔",
+      "pa": "مثال نال The Indus River System دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "The Indus River System educational diagram",
+      "description": "Age-appropriate educational visual for The Indus River System",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-history-for-pakistan-pakistan-in-1947",
+    "keys": [
+      "pakistan in 1947",
+      "history for pakistan"
+    ],
+    "className": "7",
+    "subject": "History for Pakistan",
+    "chapter": "Independence",
+    "page": "Starter",
+    "topic": "Pakistan in 1947",
+    "label": "Class 7 / History for Pakistan / Pakistan in 1947",
+    "en": "Pakistan became an independent country on 14 August 1947. People celebrate Independence Day each year to remember this important event and the efforts behind it.",
+    "ur": "پاکستان 14 اگست 1947 کو ایک آزاد ملک بنا۔ لوگ ہر سال اس اہم واقعے اور اس کے پیچھے کی کوششوں کو یاد کرنے کے لیے یوم آزادی مناتے ہیں۔",
+    "pa": "پاکستان 14 اگست 1947 نوں اک آزاد ملک بنیا۔ لوک ہر سال ایس اہم واقعے تے اوہدے پچھے دیاں کوششاں نوں یاد کرن لئی یوم آزادی مناندے نیں۔",
+    "example": {
+      "en": "Example: Schools hold flag ceremonies on Independence Day.",
+      "pa": "مثال: اسکول یوم آزادی تے پرچم کشائی دیاں تقریباں کردے نیں۔",
+      "ur": "مثال: اسکول یوم آزادی پر پرچم کشائی کی تقریبات منعقد کرتے ہیں۔"
+    },
+    "check": {
+      "en": "When did Pakistan become independent?",
+      "pa": "پاکستان کدوں آزاد ہویا؟",
+      "ur": "پاکستان کب آزاد ہوا؟"
+    },
+    "answerKeys": [
+      "pakistan in 1947"
+    ],
+    "weakNext": {
+      "en": "Revise Pakistan in 1947 with the example, then try again.",
+      "ur": "مثال کے ساتھ Pakistan in 1947 دوبارہ پڑھیں۔",
+      "pa": "مثال نال Pakistan in 1947 دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Pakistan in 1947 educational diagram",
+      "description": "Age-appropriate educational visual for Pakistan in 1947",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-islamiyat-honesty-in-daily-life",
+    "keys": [
+      "honesty in daily life",
+      "islamiyat"
+    ],
+    "className": "7",
+    "subject": "Islamiyat",
+    "chapter": "Good Character",
+    "page": "Starter",
+    "topic": "Honesty in Daily Life",
+    "label": "Class 7 / Islamiyat / Honesty in Daily Life",
+    "en": "Honesty means speaking the truth and keeping promises. An honest person is trusted by family, friends, and teachers.",
+    "ur": "ایمانداری کا مطلب سچ بولنا اور وعدے پورے کرنا ہے۔ ایماندار شخص پر خاندان، دوست اور استاد بھروسا کرتے ہیں۔",
+    "pa": "ایمانداری دا مطلب سچ بولنا تے وعدے پورے کرنا اے۔ ایماندار بندے تے ٹبر، دوست تے استاد بھروسا کردے نیں۔",
+    "example": {
+      "en": "Example: Return a lost pencil to its owner instead of keeping it.",
+      "pa": "مثال: گواچی ہوئی پنسل اپنے کول رکھن دی بجائے اوہدے مالک نوں واپس کرو۔",
+      "ur": "مثال: گمشدہ پنسل اپنے پاس رکھنے کے بجائے اس کے مالک کو واپس کریں۔"
+    },
+    "check": {
+      "en": "How does honesty build trust?",
+      "pa": "ایمانداری بھروسا کیویں پیدا کردی اے؟",
+      "ur": "ایمانداری بھروسا کیسے پیدا کرتی ہے؟"
+    },
+    "answerKeys": [
+      "honesty in daily life"
+    ],
+    "weakNext": {
+      "en": "Revise Honesty in Daily Life with the example, then try again.",
+      "ur": "مثال کے ساتھ Honesty in Daily Life دوبارہ پڑھیں۔",
+      "pa": "مثال نال Honesty in Daily Life دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Honesty in Daily Life educational diagram",
+      "description": "Age-appropriate educational visual for Honesty in Daily Life",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-tarbiyat-respecting-elders",
+    "keys": [
+      "respecting elders",
+      "tarbiyat"
+    ],
+    "className": "7",
+    "subject": "Tarbiyat",
+    "chapter": "Good Manners",
+    "page": "Starter",
+    "topic": "Respecting Elders",
+    "label": "Class 7 / Tarbiyat / Respecting Elders",
+    "en": "Respecting elders means listening to them, speaking politely, and helping them when needed. Such manners make the home and school peaceful for everyone.",
+    "ur": "بڑوں کا احترام کرنے کا مطلب ان کی بات سننا، شائستگی سے بولنا اور ضرورت پر ان کی مدد کرنا ہے۔ ایسے آداب گھر اور اسکول کو سب کے لیے پرامن بناتے ہیں۔",
+    "pa": "وڈیاں دا احترام کرن دا مطلب اوہناں دی گل سننا، شائستگی نال بولنا تے لوڑ پین تے اوہناں دی مدد کرنا اے۔ ایہو جئے آداب گھر تے اسکول نوں ساریاں لئی پرامن بناندے نیں۔",
+    "example": {
+      "en": "Example: Offer your seat to an elderly person.",
+      "pa": "مثال: کسے بزرگ بندے نوں اپنی تھاں بیٹھن لئی پیش کرو۔",
+      "ur": "مثال: کسی بزرگ شخص کو اپنی جگہ بیٹھنے کے لیے پیش کریں۔"
+    },
+    "check": {
+      "en": "What is one way to show respect to elders?",
+      "ur": "بڑوں کے احترام کا ایک طریقہ کیا ہے؟",
+      "pa": "وڈیاں دے احترام دا اک طریقہ کیہ اے؟"
+    },
+    "answerKeys": [
+      "respecting elders"
+    ],
+    "weakNext": {
+      "en": "Revise Respecting Elders with the example, then try again.",
+      "ur": "مثال کے ساتھ Respecting Elders دوبارہ پڑھیں۔",
+      "pa": "مثال نال Respecting Elders دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Respecting Elders educational diagram",
+      "description": "Age-appropriate educational visual for Respecting Elders",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-7-urdu-",
+    "keys": [
+      "اسم اور فعل کی پہچان",
+      "urdu"
+    ],
+    "className": "7",
+    "subject": "Urdu",
+    "chapter": "قواعد",
+    "page": "Starter",
+    "topic": "اسم اور فعل کی پہچان",
+    "label": "Class 7 / Urdu / اسم اور فعل کی پہچان",
+    "en": "In Urdu grammar, a noun names a person, place, or thing. A verb tells what action is happening, such as reading, writing, or playing.",
+    "ur": "اردو قواعد میں اسم کسی شخص، جگہ یا چیز کا نام ہوتا ہے۔ فعل بتاتا ہے کہ کیا عمل ہو رہا ہے، جیسے پڑھنا، لکھنا یا کھیلنا۔",
+    "pa": "اردو قواعد وچ اسم کسے بندے، تھاں یا چیز دا ناں ہوندا اے۔ فعل دسدا اے کہ کیہ عمل ہو رہیا اے، جیویں پڑھنا، لکھنا یا کھیڈنا۔",
+    "example": {
+      "en": "Example: In 'the child plays', child is a noun and plays is a verb.",
+      "pa": "مثال: 'بچہ کھیڈدا اے' وچ بچہ اسم اے تے کھیڈدا اے فعل اے۔",
+      "ur": "مثال: 'بچہ کھیلتا ہے' میں بچہ اسم ہے اور کھیلتا ہے فعل ہے۔"
+    },
+    "check": {
+      "en": "What does a verb show in a sentence?",
+      "pa": "جملے وچ فعل کیہ ظاہر کردا اے؟",
+      "ur": "جملے میں فعل کیا ظاہر کرتا ہے؟"
+    },
+    "answerKeys": [
+      "اسم اور فعل کی پہچان"
+    ],
+    "weakNext": {
+      "en": "Revise اسم اور فعل کی پہچان with the example, then try again.",
+      "ur": "مثال کے ساتھ اسم اور فعل کی پہچان دوبارہ پڑھیں۔",
+      "pa": "مثال نال اسم اور فعل کی پہچان دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "اسم اور فعل کی پہچان educational diagram",
+      "description": "Age-appropriate educational visual for اسم اور فعل کی پہچان",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-communication-skills-presenting-an-idea",
+    "keys": [
+      "presenting an idea",
+      "communication skills"
+    ],
+    "className": "8",
+    "subject": "Communication Skills",
+    "chapter": "Speaking Clearly",
+    "page": "Starter",
+    "topic": "Presenting an Idea",
+    "label": "Class 8 / Communication Skills / Presenting an Idea",
+    "en": "To present an idea clearly, begin with your main point and then give supporting details. Speak slowly, use simple words, and invite questions at the end.",
+    "ur": "کسی خیال کو واضح طور پر پیش کرنے کے لیے اپنی اصل بات سے آغاز کریں اور پھر معاون تفصیلات دیں۔ آہستہ بولیں، سادہ الفاظ استعمال کریں اور آخر میں سوالات کی دعوت دیں۔",
+    "pa": "کسے خیال نوں صاف طور تے پیش کرن لئی اپنی اصل گل توں شروع کرو تے فیر معاون تفصیلاں دیو۔ ہولی بولو، سادہ لفظ ورتو تے آخر وچ سوالاں دی دعوت دیو۔",
+    "example": {
+      "en": "Example: Start a class talk by stating your topic in one sentence.",
+      "pa": "مثال: کلاس دی گل بات دا آغاز اپنے موضوع نوں اک جملے وچ دس کے کرو۔",
+      "ur": "مثال: کلاس کی گفتگو کا آغاز اپنے موضوع کو ایک جملے میں بیان کر کے کریں۔"
+    },
+    "check": {
+      "en": "What should come first in a clear presentation?",
+      "pa": "صاف پیشکش وچ سب توں پہلاں کیہ آنا چاہیدا اے؟",
+      "ur": "واضح پیشکش میں سب سے پہلے کیا آنا چاہیے؟"
+    },
+    "answerKeys": [
+      "presenting an idea"
+    ],
+    "weakNext": {
+      "en": "Revise Presenting an Idea with the example, then try again.",
+      "ur": "مثال کے ساتھ Presenting an Idea دوبارہ پڑھیں۔",
+      "pa": "مثال نال Presenting an Idea دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Presenting an Idea educational diagram",
+      "description": "Age-appropriate educational visual for Presenting an Idea",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-current-affairs-fact-and-opinion",
+    "keys": [
+      "fact and opinion",
+      "current affairs"
+    ],
+    "className": "8",
+    "subject": "Current Affairs",
+    "chapter": "Reading Reports",
+    "page": "Starter",
+    "topic": "Fact and Opinion",
+    "label": "Class 8 / Current Affairs / Fact and Opinion",
+    "en": "A fact can be checked with evidence, such as a date or a measurement. An opinion shows what someone thinks or feels, so readers should learn to tell them apart.",
+    "ur": "حقیقت کو ثبوت سے جانچا جا سکتا ہے، جیسے تاریخ یا پیمائش۔ رائے ظاہر کرتی ہے کہ کوئی کیا سوچتا یا محسوس کرتا ہے، اس لیے قارئین کو ان میں فرق کرنا سیکھنا چاہیے۔",
+    "pa": "حقیقت نوں ثبوت نال جانچیا جا سکدا اے، جیویں تاریخ یا پیمائش۔ رائے ظاہر کردی اے کہ کوئی کیہ سوچدا یا محسوس کردا اے، ایس لئی پڑھن والیاں نوں اوہناں وچ فرق کرنا سکھنا چاہیدا اے۔",
+    "example": {
+      "en": "Example: 'Rain fell yesterday' is a fact, but 'rain is pleasant' is an opinion.",
+      "pa": "مثال: 'کل بارش ہوئی' حقیقت اے، پر 'بارش خوشگوار اے' رائے اے۔",
+      "ur": "مثال: 'کل بارش ہوئی' حقیقت ہے، مگر 'بارش خوشگوار ہے' رائے ہے۔"
+    },
+    "check": {
+      "en": "How can a fact be checked?",
+      "pa": "حقیقت نوں کیویں جانچیا جا سکدا اے؟",
+      "ur": "حقیقت کو کیسے جانچا جا سکتا ہے؟"
+    },
+    "answerKeys": [
+      "fact and opinion"
+    ],
+    "weakNext": {
+      "en": "Revise Fact and Opinion with the example, then try again.",
+      "ur": "مثال کے ساتھ Fact and Opinion دوبارہ پڑھیں۔",
+      "pa": "مثال نال Fact and Opinion دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Fact and Opinion educational diagram",
+      "description": "Age-appropriate educational visual for Fact and Opinion",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-digital-literacy-protecting-personal-information",
+    "keys": [
+      "protecting personal information",
+      "digital literacy"
+    ],
+    "className": "8",
+    "subject": "Digital Literacy",
+    "chapter": "Privacy and Safety",
+    "page": "Starter",
+    "topic": "Protecting Personal Information",
+    "label": "Class 8 / Digital Literacy / Protecting Personal Information",
+    "en": "Private details include where a person lives, contact numbers, and school details. Keep them private, tell only trusted people, and check privacy settings on every app you use.",
+    "ur": "ذاتی معلومات میں آپ کا پتہ، فون نمبر اور اسکول کی تفصیلات شامل ہیں۔ یہ صرف قابل اعتماد لوگوں کے ساتھ بانٹیں اور استعمال کی جانے والی ہر ایپ کی رازداری کی ترتیبات جانچیں۔",
+    "pa": "ذاتی معلومات وچ تہاڈا پتہ، فون نمبر تے اسکول دیاں تفصیلاں شامل نیں۔ ایہ صرف بھروسے والے لوکاں نال ونڈو تے ورتی جان والی ہر ایپ دی رازداری دیاں ترتیباں جانچو۔",
+    "example": {
+      "en": "Example: Do not post a home location on a public page.",
+      "pa": "مثال: اپنے گھر دا پتہ کسے عوامی صفحے تے نہ لاؤ۔",
+      "ur": "مثال: اپنا گھر کا پتہ کسی عوامی صفحے پر نہ لگائیں۔"
+    },
+    "check": {
+      "en": "Why should privacy settings be checked?",
+      "pa": "رازداری دیاں ترتیباں کیوں جانچنیاں چاہیدیاں نیں؟",
+      "ur": "رازداری کی ترتیبات کیوں جانچنی چاہئیں؟"
+    },
+    "answerKeys": [
+      "protecting personal information"
+    ],
+    "weakNext": {
+      "en": "Revise Protecting Personal Information with the example, then try again.",
+      "ur": "مثال کے ساتھ Protecting Personal Information دوبارہ پڑھیں۔",
+      "pa": "مثال نال Protecting Personal Information دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Protecting Personal Information educational diagram",
+      "description": "Age-appropriate educational visual for Protecting Personal Information",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-english-linguistics-types-of-sentences",
+    "keys": [
+      "types of sentences",
+      "english linguistics"
+    ],
+    "className": "8",
+    "subject": "English Linguistics",
+    "chapter": "Sentence Structure",
+    "page": "Starter",
+    "topic": "Types of Sentences",
+    "label": "Class 8 / English Linguistics / Types of Sentences",
+    "en": "A statement gives information, a question asks for information, and a command gives an instruction. An exclamation shows strong feeling and ends with an exclamation mark.",
+    "ur": "بیانیہ جملہ معلومات دیتا ہے، سوالیہ جملہ معلومات مانگتا ہے اور حکمیہ جملہ ہدایت دیتا ہے۔ فجائیہ جملہ شدید جذبات ظاہر کرتا ہے اور فجائیہ نشان پر ختم ہوتا ہے۔",
+    "pa": "بیانیہ جملہ معلومات دیندا اے، سوالیہ جملہ معلومات منگدا اے تے حکمیہ جملہ ہدایت دیندا اے۔ فجائیہ جملہ تیز جذبات ظاہر کردا اے تے فجائیہ نشان تے مکدا اے۔",
+    "example": {
+      "en": "Example: 'Please close the door' is a command.",
+      "pa": "مثال: 'مہربانی کر کے بوہا بند کرو' اک حکم اے۔",
+      "ur": "مثال: 'براہ کرم دروازہ بند کریں' ایک حکم ہے۔"
+    },
+    "check": {
+      "en": "Which sentence type asks for information?",
+      "pa": "کیہڑی قسم دا جملہ معلومات منگدا اے؟",
+      "ur": "کون سی قسم کا جملہ معلومات مانگتا ہے؟"
+    },
+    "answerKeys": [
+      "types of sentences"
+    ],
+    "weakNext": {
+      "en": "Revise Types of Sentences with the example, then try again.",
+      "ur": "مثال کے ساتھ Types of Sentences دوبارہ پڑھیں۔",
+      "pa": "مثال نال Types of Sentences دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Types of Sentences educational diagram",
+      "description": "Age-appropriate educational visual for Types of Sentences",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-financial-literacy-needs-and-wants",
+    "keys": [
+      "needs and wants",
+      "financial literacy"
+    ],
+    "className": "8",
+    "subject": "Financial Literacy",
+    "chapter": "Budgeting",
+    "page": "Starter",
+    "topic": "Needs and Wants",
+    "label": "Class 8 / Financial Literacy / Needs and Wants",
+    "en": "Needs are things required for daily life, such as food and school books. Wants are enjoyable extras, and a simple budget helps us cover needs before spending on wants.",
+    "ur": "ضروریات وہ چیزیں ہیں جو روزمرہ زندگی کے لیے لازم ہیں، جیسے خوراک اور اسکول کی کتابیں۔ خواہشات خوشگوار اضافی چیزیں ہیں، اور سادہ بجٹ خواہشات پر خرچ سے پہلے ضروریات پوری کرنے میں مدد دیتا ہے۔",
+    "pa": "لوڑاں اوہ چیزاں نیں جیہڑیاں روز دی زندگی لئی لازم نیں، جیویں خوراک تے اسکول دیاں کتاباں۔ چاہتاں خوشگوار ودھ چیزاں نیں، تے سادہ بجٹ چاہتاں تے خرچ توں پہلاں لوڑاں پورا کرن وچ مدد دیندا اے۔",
+    "example": {
+      "en": "Example: A notebook is a need, while a new game may be a want.",
+      "pa": "مثال: نوٹ بک لوڑ اے، جد کہ نویں کھیڈ چاہت ہو سکدی اے۔",
+      "ur": "مثال: نوٹ بک ضرورت ہے، جبکہ نیا کھیل خواہش ہو سکتا ہے۔"
+    },
+    "check": {
+      "en": "What should a budget cover first?",
+      "pa": "بجٹ وچ سب توں پہلاں کیہ شامل ہونا چاہیدا اے؟",
+      "ur": "بجٹ میں سب سے پہلے کیا شامل ہونا چاہیے؟"
+    },
+    "answerKeys": [
+      "needs and wants"
+    ],
+    "weakNext": {
+      "en": "Revise Needs and Wants with the example, then try again.",
+      "ur": "مثال کے ساتھ Needs and Wants دوبارہ پڑھیں۔",
+      "pa": "مثال نال Needs and Wants دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Needs and Wants educational diagram",
+      "description": "Age-appropriate educational visual for Needs and Wants",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-general-knowledge-planets-of-the-solar-system",
+    "keys": [
+      "planets of the solar system",
+      "general knowledge"
+    ],
+    "className": "8",
+    "subject": "General Knowledge",
+    "chapter": "Space",
+    "page": "Starter",
+    "topic": "Planets of the Solar System",
+    "label": "Class 8 / General Knowledge / Planets of the Solar System",
+    "en": "Eight planets travel around the Sun in our solar system. Earth is the third planet from the Sun and the only one known to support life.",
+    "ur": "ہمارے نظام شمسی میں آٹھ سیارے سورج کے گرد گردش کرتے ہیں۔ زمین سورج سے تیسرا سیارہ ہے اور زندگی کی حمایت کرنے والا واحد معلوم سیارہ ہے۔",
+    "pa": "ساڈے نظام شمسی وچ اٹھ سیارے سورج دے آلے دوالے گھمدے نیں۔ زمین سورج توں تیجا سیارہ اے تے زندگی دی حمایت کرن والا اکو معلوم سیارہ اے۔",
+    "example": {
+      "en": "Example: Mars is often called the Red Planet.",
+      "pa": "مثال: مریخ نوں اکثر سرخ سیارہ کہیا جاندا اے۔",
+      "ur": "مثال: مریخ کو اکثر سرخ سیارہ کہا جاتا ہے۔"
+    },
+    "check": {
+      "en": "Which planet is third from the Sun?",
+      "pa": "سورج توں تیجا سیارہ کیہڑا اے؟",
+      "ur": "سورج سے تیسرا سیارہ کون سا ہے؟"
+    },
+    "answerKeys": [
+      "planets of the solar system"
+    ],
+    "weakNext": {
+      "en": "Revise Planets of the Solar System with the example, then try again.",
+      "ur": "مثال کے ساتھ Planets of the Solar System دوبارہ پڑھیں۔",
+      "pa": "مثال نال Planets of the Solar System دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Planets of the Solar System educational diagram",
+      "description": "Age-appropriate educational visual for Planets of the Solar System",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-mathematics-finding-a-percentage",
+    "keys": [
+      "finding a percentage",
+      "mathematics"
+    ],
+    "className": "8",
+    "subject": "Mathematics",
+    "chapter": "Percentages",
+    "page": "Starter",
+    "topic": "Finding a Percentage",
+    "label": "Class 8 / Mathematics / Finding a Percentage",
+    "en": "A percentage shows a part out of one hundred. To find a percentage of a number, multiply the number by the percentage and divide by one hundred.",
+    "ur": "فیصد سو میں سے ایک حصہ ظاہر کرتا ہے۔ کسی عدد کا فیصد معلوم کرنے کے لیے عدد کو فیصد سے ضرب دیں اور سو پر تقسیم کریں۔",
+    "pa": "فیصد سو وچوں اک حصہ ظاہر کردا اے۔ کسے عدد دا فیصد معلوم کرن لئی عدد نوں فیصد نال ضرب دیو تے سو تے تقسیم کرو۔",
+    "example": {
+      "en": "Example: Ten percent of 200 is 20.",
+      "pa": "مثال: 200 دا دس فیصد 20 اے۔",
+      "ur": "مثال: 200 کا دس فیصد 20 ہے۔"
+    },
+    "check": {
+      "en": "What is twenty-five percent of 80?",
+      "pa": "80 دا پچھی فیصد کنا اے؟",
+      "ur": "80 کا پچیس فیصد کتنا ہے؟"
+    },
+    "answerKeys": [
+      "finding a percentage"
+    ],
+    "weakNext": {
+      "en": "Revise Finding a Percentage with the example, then try again.",
+      "ur": "مثال کے ساتھ Finding a Percentage دوبارہ پڑھیں۔",
+      "pa": "مثال نال Finding a Percentage دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Finding a Percentage educational diagram",
+      "description": "Age-appropriate educational visual for Finding a Percentage",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-8-tarbiyat-managing-your-time",
+    "keys": [
+      "managing your time",
+      "tarbiyat"
+    ],
+    "className": "8",
+    "subject": "Tarbiyat",
+    "chapter": "Responsibility",
+    "page": "Starter",
+    "topic": "Managing Your Time",
+    "label": "Class 8 / Tarbiyat / Managing Your Time",
+    "en": "Managing time means planning study, rest, and play instead of leaving everything to the last moment. A small daily plan helps you finish work calmly and on time.",
+    "ur": "وقت کا انتظام کرنے کا مطلب پڑھائی، آرام اور کھیل کی منصوبہ بندی کرنا ہے، بجائے اس کے کہ سب کچھ آخری لمحے پر چھوڑ دیا جائے۔ چھوٹا روزانہ منصوبہ کام کو سکون سے اور وقت پر مکمل کرنے میں مدد دیتا ہے۔",
+    "pa": "ویلہ سنبھالن دا مطلب پڑھائی، آرام تے کھیڈ دی منصوبہ بندی کرنا اے، ایس دی بجائے کہ سب کجھ آخری پل تے چھڈ دتا جاوے۔ نکا روز دا منصوبہ کم نوں سکون نال تے ویلے تے مکمل کرن وچ مدد دیندا اے۔",
+    "example": {
+      "en": "Example: Write homework tasks in a diary each morning.",
+      "pa": "مثال: ہر سویرے گھر دا کم ڈائری وچ لکھو۔",
+      "ur": "مثال: ہر صبح گھر کے کام ڈائری میں لکھیں۔"
+    },
+    "check": {
+      "en": "How does a daily plan help you?",
+      "pa": "روز دا منصوبہ تہاڈی کیویں مدد کردا اے؟",
+      "ur": "روزانہ کا منصوبہ آپ کی کیسے مدد کرتا ہے؟"
+    },
+    "answerKeys": [
+      "managing your time"
+    ],
+    "weakNext": {
+      "en": "Revise Managing Your Time with the example, then try again.",
+      "ur": "مثال کے ساتھ Managing Your Time دوبارہ پڑھیں۔",
+      "pa": "مثال نال Managing Your Time دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Managing Your Time educational diagram",
+      "description": "Age-appropriate educational visual for Managing Your Time",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-english-the-topic-sentence",
+    "keys": [
+      "the topic sentence",
+      "english"
+    ],
+    "className": "9",
+    "subject": "English",
+    "chapter": "Writing Skills",
+    "page": "Starter",
+    "topic": "The Topic Sentence",
+    "label": "Class 9 / English / The Topic Sentence",
+    "en": "A topic sentence states the main idea of a paragraph in one clear sentence. The sentences after it give details, reasons, or examples that support that idea.",
+    "ur": "موضوعی جملہ ایک واضح جملے میں پیراگراف کا اصل خیال بیان کرتا ہے۔ اس کے بعد کے جملے اس خیال کی حمایت کے لیے تفصیلات، وجوہات یا مثالیں دیتے ہیں۔",
+    "pa": "موضوعی جملہ اک صاف جملے وچ پیراگراف دا اصل خیال دسدا اے۔ اوہدے بعد دے جملے ایس خیال دی حمایت لئی تفصیلاں، وجہاں یا مثالاں دیندے نیں۔",
+    "example": {
+      "en": "Example: 'Trees clean our air' can begin a paragraph about trees.",
+      "pa": "مثال: 'رکھ ساڈی ہوا صاف کردے نیں' رکھاں بارے پیراگراف دا آغاز ہو سکدا اے۔",
+      "ur": "مثال: 'درخت ہماری ہوا صاف کرتے ہیں' درختوں کے بارے میں پیراگراف کا آغاز ہو سکتا ہے۔"
+    },
+    "check": {
+      "en": "What does a topic sentence state?",
+      "pa": "موضوعی جملہ کیہ دسدا اے؟",
+      "ur": "موضوعی جملہ کیا بیان کرتا ہے؟"
+    },
+    "answerKeys": [
+      "the topic sentence"
+    ],
+    "weakNext": {
+      "en": "Revise The Topic Sentence with the example, then try again.",
+      "ur": "مثال کے ساتھ The Topic Sentence دوبارہ پڑھیں۔",
+      "pa": "مثال نال The Topic Sentence دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "The Topic Sentence educational diagram",
+      "description": "Age-appropriate educational visual for The Topic Sentence",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-islamiyat-rights-of-neighbours",
+    "keys": [
+      "rights of neighbours",
+      "islamiyat"
+    ],
+    "className": "9",
+    "subject": "Islamiyat",
+    "chapter": "Social Values",
+    "page": "Starter",
+    "topic": "Rights of Neighbours",
+    "label": "Class 9 / Islamiyat / Rights of Neighbours",
+    "en": "Islam teaches kindness and respect toward neighbours, regardless of differences. Helping them in need and avoiding harm to them strengthens the whole community.",
+    "ur": "اسلام اختلافات کے باوجود پڑوسیوں کے ساتھ مہربانی اور احترام کی تعلیم دیتا ہے۔ ضرورت میں ان کی مدد کرنا اور انہیں نقصان پہنچانے سے بچنا پورے معاشرے کو مضبوط کرتا ہے۔",
+    "pa": "اسلام اختلافاں دے باوجود گوانڈھیاں نال مہربانی تے احترام دی تعلیم دیندا اے۔ لوڑ وچ اوہناں دی مدد کرنا تے اوہناں نوں نقصان اپڑان توں بچنا پورے معاشرے نوں مضبوط کردا اے۔",
+    "example": {
+      "en": "Example: Share food with a neighbour who is unwell.",
+      "pa": "مثال: بیمار گوانڈھی نال کھانا ونڈو۔",
+      "ur": "مثال: بیمار پڑوسی کے ساتھ کھانا بانٹیں۔"
+    },
+    "check": {
+      "en": "How should we treat our neighbours?",
+      "pa": "سانوں اپنے گوانڈھیاں نال کیہو جیہا سلوک کرنا چاہیدا اے؟",
+      "ur": "ہمیں اپنے پڑوسیوں کے ساتھ کیسا سلوک کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "rights of neighbours"
+    ],
+    "weakNext": {
+      "en": "Revise Rights of Neighbours with the example, then try again.",
+      "ur": "مثال کے ساتھ Rights of Neighbours دوبارہ پڑھیں۔",
+      "pa": "مثال نال Rights of Neighbours دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Rights of Neighbours educational diagram",
+      "description": "Age-appropriate educational visual for Rights of Neighbours",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-urdu-",
+    "keys": [
+      "تشبیہ کا استعمال",
+      "urdu"
+    ],
+    "className": "9",
+    "subject": "Urdu",
+    "chapter": "ادب و قواعد",
+    "page": "Starter",
+    "topic": "تشبیہ کا استعمال",
+    "label": "Class 9 / Urdu / تشبیہ کا استعمال",
+    "en": "A simile compares two things using words such as 'like' or 'as'. In Urdu writing, a good simile makes a description clearer and more beautiful without changing its meaning.",
+    "ur": "تشبیہ دو چیزوں کا موازنہ 'جیسا' یا 'کی طرح' جیسے الفاظ سے کرتی ہے۔ اردو تحریر میں اچھی تشبیہ معنی بدلے بغیر بیان کو واضح اور خوبصورت بناتی ہے۔",
+    "pa": "تشبیہ دو چیزاں دا موازنہ 'جیہا' یا 'دی طرح' ورگے لفظاں نال کردی اے۔ اردو لکھت وچ چنگی تشبیہ معنی بدلے بغیر بیان نوں صاف تے سوہنا بناندی اے۔",
+    "example": {
+      "en": "Example: 'Her smile was like morning light' is a simile.",
+      "pa": "مثال: 'اوہدی مسکراہٹ سویر دی روشنی دی طرح سی' اک تشبیہ اے۔",
+      "ur": "مثال: 'اس کی مسکراہٹ صبح کی روشنی کی طرح تھی' ایک تشبیہ ہے۔"
+    },
+    "check": {
+      "en": "Which words often show a simile?",
+      "pa": "کیہڑے لفظ اکثر تشبیہ ظاہر کردے نیں؟",
+      "ur": "کون سے الفاظ اکثر تشبیہ ظاہر کرتے ہیں؟"
+    },
+    "answerKeys": [
+      "تشبیہ کا استعمال"
+    ],
+    "weakNext": {
+      "en": "Revise تشبیہ کا استعمال with the example, then try again.",
+      "ur": "مثال کے ساتھ تشبیہ کا استعمال دوبارہ پڑھیں۔",
+      "pa": "مثال نال تشبیہ کا استعمال دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "تشبیہ کا استعمال educational diagram",
+      "description": "Age-appropriate educational visual for تشبیہ کا استعمال",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-computer-science-and-entrepreneurship-from-problem-to-product",
+    "keys": [
+      "from problem to product",
+      "computer science and entrepreneurship"
+    ],
+    "className": "9",
+    "subject": "Computer Science and Entrepreneurship",
+    "chapter": "Building Solutions",
+    "page": "Starter",
+    "topic": "From Problem to Product",
+    "label": "Class 9 / Computer Science and Entrepreneurship / From Problem to Product",
+    "en": "An entrepreneur first finds a real problem that people face. Then a simple product or service is designed, tested with users, and improved from their feedback.",
+    "ur": "کاروباری شخص پہلے وہ اصل مسئلہ تلاش کرتا ہے جس کا لوگ سامنا کرتے ہیں۔ پھر ایک سادہ مصنوعہ یا خدمت تیار کی جاتی ہے، صارفین کے ساتھ آزمائی جاتی ہے اور ان کی رائے سے بہتر بنائی جاتی ہے۔",
+    "pa": "کاروباری بندہ پہلاں اوہ اصل مسئلہ لبھدا اے جیہدا لوک سامنا کردے نیں۔ فیر اک سادہ چیز یا خدمت تیار کیتی جاندی اے، ورتن والیاں نال آزمائی جاندی اے تے اوہناں دی رائے نال بہتر بنائی جاندی اے۔",
+    "example": {
+      "en": "Example: A reminder app can help students submit homework on time.",
+      "pa": "مثال: یاد دہانی والی ایپ طالب علماں نوں ویلے تے گھر دا کم جمع کران وچ مدد دے سکدی اے۔",
+      "ur": "مثال: یاد دہانی والی ایپ طلبہ کو وقت پر گھر کا کام جمع کرانے میں مدد دے سکتی ہے۔"
+    },
+    "check": {
+      "en": "What should an entrepreneur find first?",
+      "pa": "کاروباری بندے نوں سب توں پہلاں کیہ لبھنا چاہیدا اے؟",
+      "ur": "کاروباری شخص کو سب سے پہلے کیا تلاش کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "from problem to product"
+    ],
+    "weakNext": {
+      "en": "Revise From Problem to Product with the example, then try again.",
+      "ur": "مثال کے ساتھ From Problem to Product دوبارہ پڑھیں۔",
+      "pa": "مثال نال From Problem to Product دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "From Problem to Product educational diagram",
+      "description": "Age-appropriate educational visual for From Problem to Product",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-agriculture-sciences-tech-keeping-soil-healthy",
+    "keys": [
+      "keeping soil healthy",
+      "agriculture sciences (tech)"
+    ],
+    "className": "9",
+    "subject": "Agriculture Sciences (Tech)",
+    "chapter": "Soil and Crops",
+    "page": "Starter",
+    "topic": "Keeping Soil Healthy",
+    "label": "Class 9 / Agriculture Sciences (Tech) / Keeping Soil Healthy",
+    "en": "Healthy soil contains air, water, minerals, and living organisms that help plants grow. Adding compost and avoiding excess chemicals can protect soil for future crops.",
+    "ur": "صحت مند مٹی میں ہوا، پانی، معدنیات اور جاندار ہوتے ہیں جو پودوں کی نشوونما میں مدد دیتے ہیں۔ کھاد شامل کرنا اور زیادہ کیمیکلز سے بچنا مستقبل کی فصلوں کے لیے مٹی کی حفاظت کر سکتا ہے۔",
+    "pa": "صحت مند مٹی وچ ہوا، پانی، معدنیات تے جاندار ہوندے نیں جیہڑے بوٹیاں دی ودھوتری وچ مدد دیندے نیں۔ کھاد شامل کرنا تے بوہتے کیمیکلاں توں بچنا آون والیاں فصلاں لئی مٹی دی حفاظت کر سکدا اے۔",
+    "example": {
+      "en": "Example: Kitchen vegetable waste can be turned into compost.",
+      "pa": "مثال: رسوئی دیاں سبزیاں دے کچرے نوں کھاد وچ بدلیا جا سکدا اے۔",
+      "ur": "مثال: باورچی خانے کی سبزیوں کے فضلے کو کھاد میں بدلا جا سکتا ہے۔"
+    },
+    "check": {
+      "en": "What does healthy soil contain?",
+      "pa": "صحت مند مٹی وچ کیہ ہوندا اے؟",
+      "ur": "صحت مند مٹی میں کیا ہوتا ہے؟"
+    },
+    "answerKeys": [
+      "keeping soil healthy"
+    ],
+    "weakNext": {
+      "en": "Revise Keeping Soil Healthy with the example, then try again.",
+      "ur": "مثال کے ساتھ Keeping Soil Healthy دوبارہ پڑھیں۔",
+      "pa": "مثال نال Keeping Soil Healthy دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Keeping Soil Healthy educational diagram",
+      "description": "Age-appropriate educational visual for Keeping Soil Healthy",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-biology-tech-photosynthesis-and-lab-safety",
+    "keys": [
+      "photosynthesis and lab safety",
+      "biology (tech)"
+    ],
+    "className": "9",
+    "subject": "Biology (Tech)",
+    "chapter": "Plant Processes",
+    "page": "Starter",
+    "topic": "Photosynthesis and Lab Safety",
+    "label": "Class 9 / Biology (Tech) / Photosynthesis and Lab Safety",
+    "en": "Photosynthesis is the process by which green plants use sunlight, water, and carbon dioxide to make food. In practical work, handle glassware carefully and follow the teacher's safety instructions.",
+    "ur": "ضیائی تالیف وہ عمل ہے جس سے سبز پودے سورج کی روشنی، پانی اور کاربن ڈائی آکسائیڈ استعمال کر کے خوراک بناتے ہیں۔ عملی کام میں شیشے کے برتن احتیاط سے استعمال کریں اور استاد کی حفاظتی ہدایات پر عمل کریں۔",
+    "pa": "ضیائی تالیف اوہ عمل اے جیہدے نال ہرے بوٹے سورج دی روشنی، پانی تے کاربن ڈائی آکسائیڈ ورت کے خوراک بناندے نیں۔ عملی کم وچ شیشے دے بھانڈے احتیاط نال ورتو تے استاد دیاں حفاظتی ہدایتاں تے عمل کرو۔",
+    "example": {
+      "en": "Example: A leaf kept in sunlight produces starch during photosynthesis.",
+      "pa": "مثال: سورج دی روشنی وچ رکھیا ہویا پتہ ضیائی تالیف دے دوران نشاستہ بناندا اے۔",
+      "ur": "مثال: سورج کی روشنی میں رکھا ہوا پتہ ضیائی تالیف کے دوران نشاستہ بناتا ہے۔"
+    },
+    "check": {
+      "en": "What three things do plants use for photosynthesis?",
+      "pa": "بوٹے ضیائی تالیف لئی کیہڑیاں تن چیزاں ورتدے نیں؟",
+      "ur": "پودے ضیائی تالیف کے لیے کون سی تین چیزیں استعمال کرتے ہیں؟"
+    },
+    "answerKeys": [
+      "photosynthesis and lab safety"
+    ],
+    "weakNext": {
+      "en": "Revise Photosynthesis and Lab Safety with the example, then try again.",
+      "ur": "مثال کے ساتھ Photosynthesis and Lab Safety دوبارہ پڑھیں۔",
+      "pa": "مثال نال Photosynthesis and Lab Safety دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Photosynthesis and Lab Safety educational diagram",
+      "description": "Age-appropriate educational visual for Photosynthesis and Lab Safety",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-chemistry-tech-indicators-and-safe-handling",
+    "keys": [
+      "indicators and safe handling",
+      "chemistry (tech)"
+    ],
+    "className": "9",
+    "subject": "Chemistry (Tech)",
+    "chapter": "Acids and Bases",
+    "page": "Starter",
+    "topic": "Indicators and Safe Handling",
+    "label": "Class 9 / Chemistry (Tech) / Indicators and Safe Handling",
+    "en": "Indicators change colour to show whether a solution is acidic, alkaline, or neutral. Never taste laboratory chemicals, and always wear the safety equipment your teacher provides.",
+    "ur": "اشارے رنگ بدل کر ظاہر کرتے ہیں کہ محلول تیزابی، اساسى یا غیر جانبدار ہے۔ لیبارٹری کے کیمیکلز کبھی نہ چکھیں اور ہمیشہ وہ حفاظتی سامان پہنیں جو استاد فراہم کرے۔",
+    "pa": "اشارے رنگ بدل کے ظاہر کردے نیں کہ محلول تیزابی، اساسى یا غیر جانبدار اے۔ لیبارٹری دے کیمیکل کدی نہ چکھو تے ہمیشہ اوہ حفاظتی سامان پاؤ جیہڑا استاد دیوے۔",
+    "example": {
+      "en": "Example: Litmus paper can be used as a simple indicator.",
+      "pa": "مثال: لٹمس کاغذ نوں سادہ اشارے دے طور تے ورتیا جا سکدا اے۔",
+      "ur": "مثال: لٹمس کاغذ کو سادہ اشارے کے طور پر استعمال کیا جا سکتا ہے۔"
+    },
+    "check": {
+      "en": "Why must laboratory chemicals never be tasted?",
+      "pa": "لیبارٹری دے کیمیکل کدی کیوں نہیں چکھنے چاہیدے؟",
+      "ur": "لیبارٹری کے کیمیکلز کبھی کیوں نہیں چکھنے چاہئیں؟"
+    },
+    "answerKeys": [
+      "indicators and safe handling"
+    ],
+    "weakNext": {
+      "en": "Revise Indicators and Safe Handling with the example, then try again.",
+      "ur": "مثال کے ساتھ Indicators and Safe Handling دوبارہ پڑھیں۔",
+      "pa": "مثال نال Indicators and Safe Handling دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Indicators and Safe Handling educational diagram",
+      "description": "Age-appropriate educational visual for Indicators and Safe Handling",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-communication-skills-tech-writing-a-clear-work-email",
+    "keys": [
+      "writing a clear work email",
+      "communication skills (tech)"
+    ],
+    "className": "9",
+    "subject": "Communication Skills (Tech)",
+    "chapter": "Workplace Communication",
+    "page": "Starter",
+    "topic": "Writing a Clear Work Email",
+    "label": "Class 9 / Communication Skills (Tech) / Writing a Clear Work Email",
+    "en": "A clear work email has a short subject line, a polite greeting, and one main request. End by thanking the reader and checking names, dates, and attachments before sending.",
+    "ur": "واضح دفتری ای میل میں مختصر موضوع، شائستہ سلام اور ایک اصل درخواست ہوتی ہے۔ آخر میں قاری کا شکریہ ادا کریں اور بھیجنے سے پہلے نام، تاریخیں اور منسلکات جانچیں۔",
+    "pa": "صاف دفتری ای میل وچ نکا موضوع، شائستہ سلام تے اک اصل درخواست ہوندی اے۔ آخر وچ پڑھن والے دا شکریہ ادا کرو تے بھیجن توں پہلاں ناں، تاریخاں تے منسلکات جانچو۔",
+    "example": {
+      "en": "Example: Use the subject 'Request for Meeting on Monday'.",
+      "pa": "مثال: موضوع دے طور تے 'سوموار نوں ملاقات دی درخواست' ورتو۔",
+      "ur": "مثال: موضوع کے طور پر 'پیر کو ملاقات کی درخواست' استعمال کریں۔"
+    },
+    "check": {
+      "en": "What should you check before sending a work email?",
+      "pa": "دفتری ای میل بھیجن توں پہلاں تہانوں کیہ جانچنا چاہیدا اے؟",
+      "ur": "دفتری ای میل بھیجنے سے پہلے آپ کو کیا جانچنا چاہیے؟"
+    },
+    "answerKeys": [
+      "writing a clear work email"
+    ],
+    "weakNext": {
+      "en": "Revise Writing a Clear Work Email with the example, then try again.",
+      "ur": "مثال کے ساتھ Writing a Clear Work Email دوبارہ پڑھیں۔",
+      "pa": "مثال نال Writing a Clear Work Email دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Writing a Clear Work Email educational diagram",
+      "description": "Age-appropriate educational visual for Writing a Clear Work Email",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-computer-science-and-entrepreneurship-tech-testing-a-simple-prototype",
+    "keys": [
+      "testing a simple prototype",
+      "computer science and entrepreneurship (tech)"
+    ],
+    "className": "9",
+    "subject": "Computer Science and Entrepreneurship (Tech)",
+    "chapter": "Digital Products",
+    "page": "Starter",
+    "topic": "Testing a Simple Prototype",
+    "label": "Class 9 / Computer Science and Entrepreneurship (Tech) / Testing a Simple Prototype",
+    "en": "A prototype is an early model used to test whether an idea works. Ask a few users to try it, note where they get stuck, and fix those problems before building the full product.",
+    "ur": "نمونہ ابتدائی ماڈل ہوتا ہے جو یہ آزمانے کے لیے استعمال ہوتا ہے کہ خیال کام کرتا ہے یا نہیں۔ چند صارفین سے اسے آزمانے کو کہیں، نوٹ کریں کہ وہ کہاں اٹکتے ہیں اور مکمل مصنوعہ بنانے سے پہلے وہ مسائل حل کریں۔",
+    "pa": "نمونہ شروع دا ماڈل ہوندا اے جیہڑا ایہ آزمان لئی ورتیا جاندا اے کہ خیال کم کردا اے یا نہیں۔ کجھ ورتن والیاں نوں اوہنوں آزمان نوں کہو، نوٹ کرو کہ اوہ کتھے اٹکدے نیں تے مکمل چیز بنان توں پہلاں اوہ مسئلے حل کرو۔",
+    "example": {
+      "en": "Example: Test a paper sketch of an app screen with classmates.",
+      "pa": "مثال: ہم جماعتاں نال ایپ دی اسکرین دا کاغذی خاکہ آزماؤ۔",
+      "ur": "مثال: ہم جماعتوں کے ساتھ ایپ کی اسکرین کا کاغذی خاکہ آزمائیں۔"
+    },
+    "check": {
+      "en": "Why is a prototype tested with users?",
+      "pa": "نمونے نوں ورتن والیاں نال کیوں آزمایا جاندا اے؟",
+      "ur": "نمونے کو صارفین کے ساتھ کیوں آزمایا جاتا ہے؟"
+    },
+    "answerKeys": [
+      "testing a simple prototype"
+    ],
+    "weakNext": {
+      "en": "Revise Testing a Simple Prototype with the example, then try again.",
+      "ur": "مثال کے ساتھ Testing a Simple Prototype دوبارہ پڑھیں۔",
+      "pa": "مثال نال Testing a Simple Prototype دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Testing a Simple Prototype educational diagram",
+      "description": "Age-appropriate educational visual for Testing a Simple Prototype",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-fashion-designing-tech-measuring-for-a-garment",
+    "keys": [
+      "measuring for a garment",
+      "fashion designing (tech)"
+    ],
+    "className": "9",
+    "subject": "Fashion Designing (Tech)",
+    "chapter": "Pattern Basics",
+    "page": "Starter",
+    "topic": "Measuring for a Garment",
+    "label": "Class 9 / Fashion Designing (Tech) / Measuring for a Garment",
+    "en": "Accurate body measurements are the first step in making a well-fitting garment. Use a flexible tape, record each measurement clearly, and add a small allowance for comfortable movement.",
+    "ur": "درست جسمانی پیمائش اچھے فٹ والے لباس بنانے کا پہلا قدم ہے۔ لچکدار فیتہ استعمال کریں، ہر پیمائش واضح طور پر لکھیں اور آرام دہ حرکت کے لیے تھوڑی گنجائش شامل کریں۔",
+    "pa": "ٹھیک جسمانی پیمائش چنگے فٹ والے کپڑے بنان دا پہلا قدم اے۔ لچکدار فیتہ ورتو، ہر پیمائش صاف طور تے لکھو تے آرام دہ حرکت لئی تھوڑی گنجائش شامل کرو۔",
+    "example": {
+      "en": "Example: Measure around the chest while the person breathes normally.",
+      "pa": "مثال: جد بندہ عام طور تے ساہ لے رہیا ہووے تاں چھاتی دے آلے دوالے پیمائش کرو۔",
+      "ur": "مثال: جب شخص عام طور پر سانس لے رہا ہو تو سینے کے گرد پیمائش کریں۔"
+    },
+    "check": {
+      "en": "Why is a small allowance added to measurements?",
+      "pa": "پیمائش وچ تھوڑی گنجائش کیوں شامل کیتی جاندی اے؟",
+      "ur": "پیمائش میں تھوڑی گنجائش کیوں شامل کی جاتی ہے؟"
+    },
+    "answerKeys": [
+      "measuring for a garment"
+    ],
+    "weakNext": {
+      "en": "Revise Measuring for a Garment with the example, then try again.",
+      "ur": "مثال کے ساتھ Measuring for a Garment دوبارہ پڑھیں۔",
+      "pa": "مثال نال Measuring for a Garment دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Measuring for a Garment educational diagram",
+      "description": "Age-appropriate educational visual for Measuring for a Garment",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-general-science-tech-saving-energy-at-home",
+    "keys": [
+      "saving energy at home",
+      "general science (tech)"
+    ],
+    "className": "9",
+    "subject": "General Science (Tech)",
+    "chapter": "Energy in Daily Life",
+    "page": "Starter",
+    "topic": "Saving Energy at Home",
+    "label": "Class 9 / General Science (Tech) / Saving Energy at Home",
+    "en": "Switching off unused lights and fans saves electricity and reduces waste. Using daylight for reading and repairing leaking taps also helps conserve natural resources.",
+    "ur": "غیر استعمال شدہ بتیاں اور پنکھے بند کرنا بجلی بچاتا ہے اور ضیاع کم کرتا ہے۔ پڑھنے کے لیے دن کی روشنی استعمال کرنا اور ٹپکتے نلکے مرمت کرنا بھی قدرتی وسائل بچانے میں مدد دیتا ہے۔",
+    "pa": "نہ ورتیاں بتیاں تے پکھے بند کرنا بجلی بچاندا اے تے ضیاع گھٹ کردا اے۔ پڑھن لئی دن دی روشنی ورتنا تے ٹپکدے نلکے مرمت کرنا وی قدرتی وسائل بچان وچ مدد دیندا اے۔",
+    "example": {
+      "en": "Example: Turn off the fan when leaving an empty room.",
+      "pa": "مثال: خالی کمرے وچوں نکلدے ویلے پکھا بند کر دیو۔",
+      "ur": "مثال: خالی کمرے سے نکلتے وقت پنکھا بند کر دیں۔"
+    },
+    "check": {
+      "en": "What are two ways to save energy at home?",
+      "ur": "گھر میں توانائی بچانے کے دو طریقے کیا ہیں؟",
+      "pa": "گھر وچ توانائی بچان دے دو طریقے کیہ نیں؟"
+    },
+    "answerKeys": [
+      "saving energy at home"
+    ],
+    "weakNext": {
+      "en": "Revise Saving Energy at Home with the example, then try again.",
+      "ur": "مثال کے ساتھ Saving Energy at Home دوبارہ پڑھیں۔",
+      "pa": "مثال نال Saving Energy at Home دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Saving Energy at Home educational diagram",
+      "description": "Age-appropriate educational visual for Saving Energy at Home",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-health-sciences-tech-handwashing-for-health",
+    "keys": [
+      "handwashing for health",
+      "health sciences (tech)"
+    ],
+    "className": "9",
+    "subject": "Health Sciences (Tech)",
+    "chapter": "Personal Hygiene",
+    "page": "Starter",
+    "topic": "Handwashing for Health",
+    "label": "Class 9 / Health Sciences (Tech) / Handwashing for Health",
+    "en": "Washing hands with soap before eating and after using the toilet removes germs from the skin. Clean hands help protect you and others from common infections.",
+    "ur": "کھانے سے پہلے اور بیت الخلا استعمال کرنے کے بعد صابن سے ہاتھ دھونا جلد سے جراثیم دور کرتا ہے۔ صاف ہاتھ آپ کو اور دوسروں کو عام انفیکشن سے بچانے میں مدد دیتے ہیں۔",
+    "pa": "کھان توں پہلاں تے بیت الخلا ورتن توں بعد صابن نال ہتھ دھونا چمڑی توں جراثیم دور کردا اے۔ صاف ہتھ تہانوں تے دوجیاں نوں عام انفیکشن توں بچان وچ مدد دیندے نیں۔",
+    "example": {
+      "en": "Example: Scrub palms, backs of hands, and between fingers with soap.",
+      "pa": "مثال: ہتھیلیاں، ہتھاں دی پشت تے انگلاں دے وچکار صابن نال رگڑو۔",
+      "ur": "مثال: ہتھیلیاں، ہاتھوں کی پشت اور انگلیوں کے درمیان صابن سے رگڑیں۔"
+    },
+    "check": {
+      "en": "When should hands be washed with soap?",
+      "pa": "ہتھ صابن نال کدوں دھونے چاہیدے نیں؟",
+      "ur": "ہاتھ صابن سے کب دھونے چاہئیں؟"
+    },
+    "answerKeys": [
+      "handwashing for health"
+    ],
+    "weakNext": {
+      "en": "Revise Handwashing for Health with the example, then try again.",
+      "ur": "مثال کے ساتھ Handwashing for Health دوبارہ پڑھیں۔",
+      "pa": "مثال نال Handwashing for Health دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Handwashing for Health educational diagram",
+      "description": "Age-appropriate educational visual for Handwashing for Health",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-information-and-communication-technologies-tech-how-devices-connect",
+    "keys": [
+      "how devices connect",
+      "information and communication technologies (tech)"
+    ],
+    "className": "9",
+    "subject": "Information and Communication Technologies (Tech)",
+    "chapter": "Networks",
+    "page": "Starter",
+    "topic": "How Devices Connect",
+    "label": "Class 9 / Information and Communication Technologies (Tech) / How Devices Connect",
+    "en": "A network connects devices so they can share information and services. A home router links phones and computers to each other and to the internet.",
+    "ur": "نیٹ ورک آلات کو جوڑتا ہے تاکہ وہ معلومات اور خدمات بانٹ سکیں۔ گھر کا راؤٹر فون اور کمپیوٹر کو ایک دوسرے سے اور انٹرنیٹ سے جوڑتا ہے۔",
+    "pa": "نیٹ ورک آلے جوڑدا اے تاں جو اوہ معلومات تے خدمتاں ونڈ سکن۔ گھر دا راؤٹر فون تے کمپیوٹر نوں اک دوجے نال تے انٹرنیٹ نال جوڑدا اے۔",
+    "example": {
+      "en": "Example: A school computer lab uses a network to share a printer.",
+      "pa": "مثال: اسکول دی کمپیوٹر لیب پرنٹر ونڈن لئی نیٹ ورک ورتدی اے۔",
+      "ur": "مثال: اسکول کی کمپیوٹر لیب پرنٹر بانٹنے کے لیے نیٹ ورک استعمال کرتی ہے۔"
+    },
+    "check": {
+      "en": "What does a home router connect?",
+      "pa": "گھر دا راؤٹر کیہ جوڑدا اے؟",
+      "ur": "گھر کا راؤٹر کیا جوڑتا ہے؟"
+    },
+    "answerKeys": [
+      "how devices connect"
+    ],
+    "weakNext": {
+      "en": "Revise How Devices Connect with the example, then try again.",
+      "ur": "مثال کے ساتھ How Devices Connect دوبارہ پڑھیں۔",
+      "pa": "مثال نال How Devices Connect دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "How Devices Connect educational diagram",
+      "description": "Age-appropriate educational visual for How Devices Connect",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-9-physics-tech-speed-distance-and-time",
+    "keys": [
+      "speed, distance and time",
+      "physics (tech)"
+    ],
+    "className": "9",
+    "subject": "Physics (Tech)",
+    "chapter": "Motion",
+    "page": "Starter",
+    "topic": "Speed, Distance and Time",
+    "label": "Class 9 / Physics (Tech) / Speed, Distance and Time",
+    "en": "Speed tells how fast an object moves and is found by dividing distance by time. If distance is in metres and time is in seconds, speed is measured in metres per second.",
+    "ur": "رفتار بتاتی ہے کہ کوئی چیز کتنی تیزی سے حرکت کرتی ہے اور یہ فاصلے کو وقت پر تقسیم کر کے معلوم کی جاتی ہے۔ اگر فاصلہ میٹر میں اور وقت سیکنڈ میں ہو تو رفتار میٹر فی سیکنڈ میں ناپی جاتی ہے۔",
+    "pa": "رفتار دسدی اے کہ کوئی چیز کنی تیزی نال حرکت کردی اے تے ایہ فاصلے نوں ویلے تے تقسیم کر کے معلوم کیتی جاندی اے۔ جے فاصلہ میٹر وچ تے ویلہ سیکنڈ وچ ہووے تاں رفتار میٹر فی سیکنڈ وچ ناپی جاندی اے۔",
+    "example": {
+      "en": "Example: Travelling 100 metres in 20 seconds gives a speed of 5 metres per second.",
+      "pa": "مثال: 20 سیکنڈ وچ 100 میٹر سفر کرن نال رفتار 5 میٹر فی سیکنڈ ہوندی اے۔",
+      "ur": "مثال: 20 سیکنڈ میں 100 میٹر سفر کرنے سے رفتار 5 میٹر فی سیکنڈ ہوتی ہے۔"
+    },
+    "check": {
+      "en": "How is speed calculated from distance and time?",
+      "pa": "فاصلے تے ویلے توں رفتار کیویں معلوم کیتی جاندی اے؟",
+      "ur": "فاصلے اور وقت سے رفتار کیسے معلوم کی جاتی ہے؟"
+    },
+    "answerKeys": [
+      "speed, distance and time"
+    ],
+    "weakNext": {
+      "en": "Revise Speed, Distance and Time with the example, then try again.",
+      "ur": "مثال کے ساتھ Speed, Distance and Time دوبارہ پڑھیں۔",
+      "pa": "مثال نال Speed, Distance and Time دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Speed, Distance and Time educational diagram",
+      "description": "Age-appropriate educational visual for Speed, Distance and Time",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-english-writing-a-clear-paragraph-with-a-topic-sentence",
+    "keys": [
+      "writing a clear paragraph with a topic sentence",
+      "english"
+    ],
+    "className": "10",
+    "subject": "English",
+    "chapter": "Writing Skills",
+    "page": "Starter",
+    "topic": "Writing a Clear Paragraph with a Topic Sentence",
+    "label": "Class 10 / English / Writing a Clear Paragraph with a Topic Sentence",
+    "en": "A good paragraph begins with a topic sentence that states the main idea in one clear line. The sentences after it give reasons, details, or examples that support that idea, and the final sentence can restate the point briefly. Keeping one main idea in each paragraph makes your writing easy to follow.",
+    "ur": "اچھا پیراگراف موضوعی جملے سے شروع ہوتا ہے جو مرکزی خیال کو ایک واضح سطر میں بیان کرتا ہے۔ اس کے بعد کے جملے اس خیال کی حمایت میں وجوہات، تفصیلات یا مثالیں دیتے ہیں اور آخری جملہ بات کو مختصر طور پر دہرا سکتا ہے۔ ہر پیراگراف میں ایک مرکزی خیال رکھنے سے تحریر سمجھنا آسان ہو جاتی ہے۔",
+    "pa": "چنگا پیراگراف موضوع والے جملے نال شروع ہوندا اے جیہڑا مرکزی خیال نوں اک صاف سطر وچ دسدا اے۔ اوس توں بعد والے جملے اوس خیال دی حمایت وچ وجہاں، تفصیلاں یا مثالاں دیندے نیں تے آخری جملہ گل نوں مختصر کر کے دہرا سکدا اے۔ ہر پیراگراف وچ اک مرکزی خیال رکھن نال لکھت سمجھنی سوکھی ہو جاندی اے۔",
+    "example": {
+      "en": "Example: School gardens teach patience is a topic sentence, and sentences about watering seeds and waiting for sprouts support it.",
+      "pa": "مثال: اسکول دے باغ صبر سکھاندے نیں اک موضوع والا جملہ اے تے بیجاں نوں پانی دین تے کونپلاں دی اڈیک والے جملے اوس دی حمایت کردے نیں۔",
+      "ur": "مثال: اسکول کے باغات صبر سکھاتے ہیں ایک موضوعی جملہ ہے اور بیجوں کو پانی دینے اور کونپلوں کے انتظار کے جملے اس کی حمایت کرتے ہیں۔"
+    },
+    "check": {
+      "en": "What does a topic sentence tell the reader?",
+      "pa": "موضوع والا جملہ پڑھن والے نوں کی دسدا اے؟",
+      "ur": "موضوعی جملہ قاری کو کیا بتاتا ہے؟"
+    },
+    "answerKeys": [
+      "writing a clear paragraph with a topic sentence"
+    ],
+    "weakNext": {
+      "en": "Revise Writing a Clear Paragraph with a Topic Sentence with the example, then try again.",
+      "ur": "مثال کے ساتھ Writing a Clear Paragraph with a Topic Sentence دوبارہ پڑھیں۔",
+      "pa": "مثال نال Writing a Clear Paragraph with a Topic Sentence دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Writing a Clear Paragraph with a Topic Sentence educational diagram",
+      "description": "Age-appropriate educational visual for Writing a Clear Paragraph with a Topic Sentence",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-pakistan-studies-rights-and-responsibilities-of-citizens",
+    "keys": [
+      "rights and responsibilities of citizens",
+      "pakistan studies"
+    ],
+    "className": "10",
+    "subject": "Pakistan Studies",
+    "chapter": "Citizenship and Society",
+    "page": "Starter",
+    "topic": "Rights and Responsibilities of Citizens",
+    "label": "Class 10 / Pakistan Studies / Rights and Responsibilities of Citizens",
+    "en": "Citizens have rights such as education, safety, and fair treatment under the law. With these rights come responsibilities, including obeying laws, respecting others, and caring for public property. A strong society grows when people claim their rights peacefully and also fulfil their duties.",
+    "ur": "شہریوں کو تعلیم، تحفظ اور قانون کے تحت منصفانہ سلوک جیسے حقوق حاصل ہوتے ہیں۔ ان حقوق کے ساتھ ذمہ داریاں بھی آتی ہیں جن میں قوانین کی پابندی، دوسروں کا احترام اور عوامی املاک کی حفاظت شامل ہے۔ مضبوط معاشرہ اس وقت بنتا ہے جب لوگ پرامن طریقے سے اپنے حقوق مانگیں اور اپنے فرائض بھی پورے کریں۔",
+    "pa": "شہریاں نوں تعلیم، تحفظ تے قانون دے تحت انصاف والے سلوک ورگے حق ملدے نیں۔ ایہناں حقاں نال ذمہ داریاں وی آندیاں نیں جیہناں وچ قانوناں دی پابندی، دوجیاں دا احترام تے عوامی جائیداد دی حفاظت شامل اے۔ مضبوط معاشرہ اودوں بندا اے جدوں لوک پرامن طریقے نال اپنے حق منگن تے اپنے فرض وی پورے کرن۔",
+    "example": {
+      "en": "Example: Using a public library is a right, while returning books on time and keeping them clean is a responsibility.",
+      "pa": "مثال: عوامی لائبریری ورتنا حق اے جد کہ کتاباں ویلے سر موڑنا تے صاف رکھنا ذمہ داری اے۔",
+      "ur": "مثال: عوامی لائبریری استعمال کرنا حق ہے جبکہ کتابیں وقت پر واپس کرنا اور صاف رکھنا ذمہ داری ہے۔"
+    },
+    "check": {
+      "en": "What is one right and one responsibility of a citizen?",
+      "ur": "شہری کا ایک حق اور ایک ذمہ داری کیا ہے؟",
+      "pa": "شہری دا اک حق تے اک ذمہ داری کی اے؟"
+    },
+    "answerKeys": [
+      "rights and responsibilities of citizens"
+    ],
+    "weakNext": {
+      "en": "Revise Rights and Responsibilities of Citizens with the example, then try again.",
+      "ur": "مثال کے ساتھ Rights and Responsibilities of Citizens دوبارہ پڑھیں۔",
+      "pa": "مثال نال Rights and Responsibilities of Citizens دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Rights and Responsibilities of Citizens educational diagram",
+      "description": "Age-appropriate educational visual for Rights and Responsibilities of Citizens",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-urdu-writing-a-summary-in-your-own-words",
+    "keys": [
+      "writing a summary in your own words",
+      "urdu"
+    ],
+    "className": "10",
+    "subject": "Urdu",
+    "chapter": "نثر",
+    "page": "Starter",
+    "topic": "Writing a Summary in Your Own Words",
+    "label": "Class 10 / Urdu / Writing a Summary in Your Own Words",
+    "en": "A summary presents the main points of a passage in fewer words without copying its sentences. First read the passage carefully, note the central idea and key points, then write them in your own simple language. Leave out examples and minor details so the summary stays short and clear.",
+    "ur": "خلاصہ کسی عبارت کے مرکزی نکات کو کم الفاظ میں پیش کرتا ہے اور اس کے جملے نقل نہیں کرتا۔ پہلے عبارت کو غور سے پڑھیں، مرکزی خیال اور اہم نکات نوٹ کریں، پھر انہیں اپنی سادہ زبان میں لکھیں۔ مثالیں اور چھوٹی تفصیلات چھوڑ دیں تاکہ خلاصہ مختصر اور واضح رہے۔",
+    "pa": "خلاصہ کسے عبارت دے مرکزی نکتے گھٹ لفظاں وچ پیش کردا اے تے اوس دے جملے نقل نہیں کردا۔ پہلاں عبارت نوں غور نال پڑھو، مرکزی خیال تے اہم نکتے نوٹ کرو، فیر اوہناں نوں اپنی سادہ زبان وچ لکھو۔ مثالاں تے نکّیاں تفصیلاں چھڈ دیو تاں جو خلاصہ مختصر تے صاف رہے۔",
+    "example": {
+      "en": "Example: A long passage about saving water can be summarised as: use water carefully because every drop matters for homes and farms.",
+      "pa": "مثال: پانی بچان اُتے لمبی عبارت دا خلاصہ ایویں ہو سکدا اے: پانی احتیاط نال ورتو کیوں جے ہر قطرہ گھراں تے کھیتاں لئی اہم اے۔",
+      "ur": "مثال: پانی بچانے پر لمبی عبارت کا خلاصہ یوں ہو سکتا ہے: پانی احتیاط سے استعمال کریں کیونکہ ہر قطرہ گھروں اور کھیتوں کے لیے اہم ہے۔"
+    },
+    "check": {
+      "en": "Why should a summary avoid copying sentences from the passage?",
+      "pa": "خلاصے وچ عبارت دے جملے نقل کرن توں کیوں بچنا چاہیدا اے؟",
+      "ur": "خلاصے میں عبارت کے جملے نقل کرنے سے کیوں بچنا چاہیے؟"
+    },
+    "answerKeys": [
+      "writing a summary in your own words"
+    ],
+    "weakNext": {
+      "en": "Revise Writing a Summary in Your Own Words with the example, then try again.",
+      "ur": "مثال کے ساتھ Writing a Summary in Your Own Words دوبارہ پڑھیں۔",
+      "pa": "مثال نال Writing a Summary in Your Own Words دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Writing a Summary in Your Own Words educational diagram",
+      "description": "Age-appropriate educational visual for Writing a Summary in Your Own Words",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-biology-how-the-heart-circulates-blood",
+    "keys": [
+      "how the heart circulates blood",
+      "biology"
+    ],
+    "className": "10",
+    "subject": "Biology",
+    "chapter": "Human Body Systems",
+    "page": "Starter",
+    "topic": "How the Heart Circulates Blood",
+    "label": "Class 10 / Biology / How the Heart Circulates Blood",
+    "en": "The heart is a muscular pump with four chambers that keeps blood moving around the body. The right side sends blood to the lungs to pick up oxygen, and the left side pumps oxygen-rich blood to the body tissues. Valves inside the heart open and close so blood flows in one direction.",
+    "ur": "دل چار خانوں والا عضلاتی پمپ ہے جو خون کو جسم میں گردش میں رکھتا ہے۔ دایاں حصہ خون کو آکسیجن لینے کے لیے پھیپھڑوں کی طرف بھیجتا ہے اور بایاں حصہ آکسیجن سے بھرپور خون جسم کے بافتوں تک پمپ کرتا ہے۔ دل کے اندر والوز کھلتے اور بند ہوتے ہیں تاکہ خون ایک ہی سمت میں بہے۔",
+    "pa": "دل چار خانیاں والا عضلاتی پمپ اے جیہڑا خون نوں جسم وچ گردش وچ رکھدا اے۔ سجا پاسہ خون نوں آکسیجن لین لئی پھیپھڑیاں ول بھیجدا اے تے کھبا پاسہ آکسیجن نال بھرپور خون جسم دے بافتاں تک پمپ کردا اے۔ دل دے اندر والوز کھلدے تے بند ہوندے نیں تاں جو خون اکو سمت وچ وگے۔",
+    "example": {
+      "en": "Example: When you run, your heart beats faster so more oxygen-rich blood reaches your leg muscles.",
+      "pa": "مثال: جدوں تسی دوڑدے او تے دل تیزی نال دھڑکدا اے تاں جو آکسیجن نال بھرپور خون لتاں دے عضلات تک ودھ پہنچے۔",
+      "ur": "مثال: جب آپ دوڑتے ہیں تو دل تیزی سے دھڑکتا ہے تاکہ آکسیجن سے بھرپور خون ٹانگوں کے عضلات تک زیادہ پہنچے۔"
+    },
+    "check": {
+      "en": "Which side of the heart pumps blood to the body tissues?",
+      "pa": "دل دا کیہڑا پاسہ خون جسم دے بافتاں تک پمپ کردا اے؟",
+      "ur": "دل کا کون سا حصہ خون جسم کے بافتوں تک پمپ کرتا ہے؟"
+    },
+    "answerKeys": [
+      "how the heart circulates blood"
+    ],
+    "weakNext": {
+      "en": "Revise How the Heart Circulates Blood with the example, then try again.",
+      "ur": "مثال کے ساتھ How the Heart Circulates Blood دوبارہ پڑھیں۔",
+      "pa": "مثال نال How the Heart Circulates Blood دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "How the Heart Circulates Blood educational diagram",
+      "description": "Age-appropriate educational visual for How the Heart Circulates Blood",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-computer-science-and-entrepreneurship-planning-a-small-service-with-a-spreadshe",
+    "keys": [
+      "planning a small service with a spreadsheet budget",
+      "computer science and entrepreneurship"
+    ],
+    "className": "10",
+    "subject": "Computer Science and Entrepreneurship",
+    "chapter": "Digital Skills and Enterprise",
+    "page": "Starter",
+    "topic": "Planning a Small Service with a Spreadsheet Budget",
+    "label": "Class 10 / Computer Science and Entrepreneurship / Planning a Small Service with a Spreadsheet Budget",
+    "en": "A spreadsheet can list the costs of a small service, such as materials, transport, and printing, in neat rows and columns. Adding formulas for totals helps you see the full cost before you set a fair price. Reviewing the sheet regularly shows where spending can be reduced without lowering quality.",
+    "ur": "اسپریڈشیٹ کسی چھوٹی خدمت کے اخراجات جیسے سامان، نقل و حمل اور چھپائی کو صاف قطاروں اور کالموں میں درج کر سکتی ہے۔ مجموعے کے فارمولے شامل کرنے سے منصفانہ قیمت مقرر کرنے سے پہلے پورا خرچ نظر آ جاتا ہے۔ شیٹ کا باقاعدہ جائزہ بتاتا ہے کہ معیار گھٹائے بغیر خرچ کہاں کم ہو سکتا ہے۔",
+    "pa": "اسپریڈشیٹ کسے نکّی خدمت دے خرچے جیویں سامان، آواجائی تے چھپائی نوں صاف قطاراں تے کالم وچ لکھ سکدی اے۔ مجموعے دے فارمولے پان نال مناسب قیمت رکھن توں پہلاں پورا خرچ نظر آ جاندا اے۔ شیٹ دا باقاعدہ جائزہ دسدا اے کہ معیار گھٹائے بغیر خرچ کتھے گھٹ ہو سکدا اے۔",
+    "example": {
+      "en": "Example: A student poster-printing service lists paper, ink, and delivery costs, then uses a total formula to check the full cost per poster.",
+      "pa": "مثال: طالب علماں دی پوسٹر چھپائی خدمت کاغذ، سیاہی تے ترسیل دے خرچے لکھدی اے فیر مجموعے دے فارمولے نال فی پوسٹر پورا خرچ جانچدی اے۔",
+      "ur": "مثال: طلبہ کی پوسٹر چھپائی خدمت کاغذ، سیاہی اور ترسیل کے اخراجات لکھتی ہے پھر مجموعے کے فارمولے سے فی پوسٹر پورا خرچ جانچتی ہے۔"
+    },
+    "check": {
+      "en": "Why is a total formula useful before setting a price?",
+      "pa": "قیمت رکھن توں پہلاں مجموعے دا فارمولا کیوں مفید اے؟",
+      "ur": "قیمت مقرر کرنے سے پہلے مجموعے کا فارمولا کیوں مفید ہے؟"
+    },
+    "answerKeys": [
+      "planning a small service with a spreadsheet budget"
+    ],
+    "weakNext": {
+      "en": "Revise Planning a Small Service with a Spreadsheet Budget with the example, then try again.",
+      "ur": "مثال کے ساتھ Planning a Small Service with a Spreadsheet Budget دوبارہ پڑھیں۔",
+      "pa": "مثال نال Planning a Small Service with a Spreadsheet Budget دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Planning a Small Service with a Spreadsheet Budget educational diagram",
+      "description": "Age-appropriate educational visual for Planning a Small Service with a Spreadsheet Budget",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-physics-reflection-of-light-from-a-plane-mirror",
+    "keys": [
+      "reflection of light from a plane mirror",
+      "physics"
+    ],
+    "className": "10",
+    "subject": "Physics",
+    "chapter": "Light",
+    "page": "Starter",
+    "topic": "Reflection of Light from a Plane Mirror",
+    "label": "Class 10 / Physics / Reflection of Light from a Plane Mirror",
+    "en": "When light strikes a smooth surface such as a plane mirror, it bounces back in a regular way called reflection. The angle at which light arrives equals the angle at which it leaves, both measured from an imaginary line called the normal. This is why a plane mirror forms a clear image that appears behind the mirror.",
+    "ur": "جب روشنی ہموار سطح جیسے مستوی آئینے سے ٹکراتی ہے تو وہ باقاعدہ طریقے سے واپس مڑتی ہے جسے انعکاس کہتے ہیں۔ روشنی کے آنے کا زاویہ اس کے واپس جانے کے زاویے کے برابر ہوتا ہے اور دونوں ایک فرضی لکیر یعنی عمود سے ناپے جاتے ہیں۔ اسی لیے مستوی آئینہ واضح عکس بناتا ہے جو آئینے کے پیچھے نظر آتا ہے۔",
+    "pa": "جدوں روشنی ہموار سطح جیویں مستوی شیشے نال ٹکردی اے تے اوہ باقاعدہ طریقے نال واپس مڑدی اے جیہنوں انعکاس آکھدے نیں۔ روشنی دے آن دا زاویہ اوس دے واپس جان دے زاویے دے برابر ہوندا اے تے دونویں اک فرضی لکیر یعنی عمود توں ناپے جاندے نیں۔ ایسے لئی مستوی شیشہ صاف عکس بناندا اے جیہڑا شیشے دے پچھے نظر آندا اے۔",
+    "example": {
+      "en": "Example: A ray hitting a mirror at 30 degrees from the normal reflects away at 30 degrees on the other side of the normal.",
+      "pa": "مثال: عمود توں 30 درجے اُتے شیشے نال ٹکران والی کرن عمود دے دوجے پاسے 30 درجے اُتے واپس مڑدی اے۔",
+      "ur": "مثال: عمود سے 30 درجے پر آئینے سے ٹکرانے والی کرن عمود کی دوسری طرف 30 درجے پر واپس مڑتی ہے۔"
+    },
+    "check": {
+      "en": "If light arrives at a mirror at 45 degrees from the normal, at what angle does it reflect?",
+      "pa": "جے روشنی عمود توں 45 درجے اُتے شیشے تک آوے تے اوہ کس زاویے اُتے واپس مڑے گی؟",
+      "ur": "اگر روشنی عمود سے 45 درجے پر آئینے تک آئے تو وہ کس زاویے پر واپس مڑے گی؟"
+    },
+    "answerKeys": [
+      "reflection of light from a plane mirror"
+    ],
+    "weakNext": {
+      "en": "Revise Reflection of Light from a Plane Mirror with the example, then try again.",
+      "ur": "مثال کے ساتھ Reflection of Light from a Plane Mirror دوبارہ پڑھیں۔",
+      "pa": "مثال نال Reflection of Light from a Plane Mirror دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Reflection of Light from a Plane Mirror educational diagram",
+      "description": "Age-appropriate educational visual for Reflection of Light from a Plane Mirror",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-agriculture-sciences-tech-soil-testing-and-balanced-fertiliser-use",
+    "keys": [
+      "soil testing and balanced fertiliser use",
+      "agriculture sciences (tech)"
+    ],
+    "className": "10",
+    "subject": "Agriculture Sciences (Tech)",
+    "chapter": "Crop Care",
+    "page": "Starter",
+    "topic": "Soil Testing and Balanced Fertiliser Use",
+    "label": "Class 10 / Agriculture Sciences (Tech) / Soil Testing and Balanced Fertiliser Use",
+    "en": "Soil testing shows which nutrients a field already has and which ones the crop still needs. Using only the needed fertiliser in the right amount saves money and protects water from extra chemicals. Farmers should follow the test report and local agriculture guidance instead of guessing the dose.",
+    "ur": "مٹی کی جانچ بتاتی ہے کہ کھیت میں کون سے غذائی اجزا پہلے سے موجود ہیں اور فصل کو مزید کن کی ضرورت ہے۔ صرف ضرورت کی کھاد درست مقدار میں استعمال کرنے سے پیسہ بچتا ہے اور پانی اضافی کیمیکلز سے محفوظ رہتا ہے۔ کسانوں کو اندازے کے بجائے جانچ رپورٹ اور مقامی زرعی رہنمائی پر عمل کرنا چاہیے۔",
+    "pa": "مٹی دی جانچ دسدی اے کہ کھیت وچ کیہڑے غذائی اجزا پہلاں توں موجود نیں تے فصل نوں ہور کیہناں دی لوڑ اے۔ صرف لوڑ دی کھاد ٹھیک مقدار وچ ورتن نال پیسہ بچدا اے تے پانی وادھو کیمیکلاں توں محفوظ رہندا اے۔ کساناں نوں اندازے دی تھاں جانچ رپورٹ تے مقامی زرعی رہنمائی اُتے عمل کرنا چاہیدا اے۔",
+    "example": {
+      "en": "Example: If a soil test shows enough phosphorus, the farmer skips phosphorus fertiliser and only adds what the crop lacks.",
+      "pa": "مثال: جے مٹی دی جانچ وچ فاسفورس کافی نکلے تے کسان فاسفورس والی کھاد چھڈ کے صرف اوہو پاندا اے جیہدی فصل نوں کمی اے۔",
+      "ur": "مثال: اگر مٹی کی جانچ میں فاسفورس کافی نکلے تو کسان فاسفورس والی کھاد چھوڑ کر صرف وہی شامل کرتا ہے جس کی فصل کو کمی ہے۔"
+    },
+    "check": {
+      "en": "How does soil testing help protect water?",
+      "pa": "مٹی دی جانچ پانی دی حفاظت وچ کیویں مدد کردی اے؟",
+      "ur": "مٹی کی جانچ پانی کی حفاظت میں کیسے مدد کرتی ہے؟"
+    },
+    "answerKeys": [
+      "soil testing and balanced fertiliser use"
+    ],
+    "weakNext": {
+      "en": "Revise Soil Testing and Balanced Fertiliser Use with the example, then try again.",
+      "ur": "مثال کے ساتھ Soil Testing and Balanced Fertiliser Use دوبارہ پڑھیں۔",
+      "pa": "مثال نال Soil Testing and Balanced Fertiliser Use دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Soil Testing and Balanced Fertiliser Use educational diagram",
+      "description": "Age-appropriate educational visual for Soil Testing and Balanced Fertiliser Use",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-biology-tech-safe-handling-of-laboratory-samples",
+    "keys": [
+      "safe handling of laboratory samples",
+      "biology (tech)"
+    ],
+    "className": "10",
+    "subject": "Biology (Tech)",
+    "chapter": "Applied Biology",
+    "page": "Starter",
+    "topic": "Safe Handling of Laboratory Samples",
+    "label": "Class 10 / Biology (Tech) / Safe Handling of Laboratory Samples",
+    "en": "Laboratory samples must be labelled clearly, handled with clean gloves, and kept in sealed containers. Students should never taste, smell directly, or carry samples near food, and they must wash their hands after practical work. Following the teacher's instructions and disposing of waste in the marked bin keeps everyone safe.",
+    "ur": "لیبارٹری کے نمونوں پر واضح لیبل لگانا، صاف دستانوں سے پکڑنا اور بند برتنوں میں رکھنا ضروری ہے۔ طلبہ نمونوں کو کبھی چکھیں نہیں، براہ راست سونگھیں نہیں اور کھانے کے قریب نہ لے جائیں، اور عملی کام کے بعد ہاتھ ضرور دھوئیں۔ استاد کی ہدایات پر عمل اور فضلہ مقررہ ڈبے میں ڈالنا سب کو محفوظ رکھتا ہے۔",
+    "pa": "لیبارٹری دے نمونیاں اُتے صاف لیبل لانا، صاف دستانیاں نال پھڑنا تے بند برتناں وچ رکھنا ضروری اے۔ طالب علم نمونیاں نوں کدی چکھن نہیں، سدھا سنگھن نہیں تے کھانے دے نیڑے نہ لے جان، تے عملی کم توں بعد ہتھ ضرور دھون۔ استاد دیاں ہدایتاں اُتے عمل تے فضلہ مقررہ ڈبے وچ پانا سب نوں محفوظ رکھدا اے۔",
+    "example": {
+      "en": "Example: A leaf sample for microscope work is placed in a labelled sealed box, not carried loose in a pocket.",
+      "pa": "مثال: خوردبین دے کم لئی پتے دا نمونہ لیبل والے بند ڈبے وچ رکھیا جاندا اے، جیب وچ کھلا نہیں لے جایا جاندا۔",
+      "ur": "مثال: خوردبین کے کام کے لیے پتے کا نمونہ لیبل والے بند ڈبے میں رکھا جاتا ہے، جیب میں کھلا نہیں لے جایا جاتا۔"
+    },
+    "check": {
+      "en": "What should you do with your hands after practical work?",
+      "pa": "عملی کم توں بعد تہانوں اپنے ہتھاں نال کی کرنا چاہیدا اے؟",
+      "ur": "عملی کام کے بعد آپ کو اپنے ہاتھوں کے ساتھ کیا کرنا چاہیے؟"
+    },
+    "answerKeys": [
+      "safe handling of laboratory samples"
+    ],
+    "weakNext": {
+      "en": "Revise Safe Handling of Laboratory Samples with the example, then try again.",
+      "ur": "مثال کے ساتھ Safe Handling of Laboratory Samples دوبارہ پڑھیں۔",
+      "pa": "مثال نال Safe Handling of Laboratory Samples دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Safe Handling of Laboratory Samples educational diagram",
+      "description": "Age-appropriate educational visual for Safe Handling of Laboratory Samples",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-chemistry-tech-reading-safety-labels-on-household-chemicals",
+    "keys": [
+      "reading safety labels on household chemicals",
+      "chemistry (tech)"
+    ],
+    "className": "10",
+    "subject": "Chemistry (Tech)",
+    "chapter": "Applied Chemistry",
+    "page": "Starter",
+    "topic": "Reading Safety Labels on Household Chemicals",
+    "label": "Class 10 / Chemistry (Tech) / Reading Safety Labels on Household Chemicals",
+    "en": "Safety labels on cleaning products tell you how to use, store, and dispose of a chemical safely. Warning symbols and words such as keep away from children or do not mix must always be followed. Never transfer chemicals into drink bottles, because someone may mistake them for a beverage.",
+    "ur": "صفائی کی مصنوعات پر حفاظتی لیبل بتاتے ہیں کہ کیمیکل کو محفوظ طریقے سے کیسے استعمال، ذخیرہ اور ٹھکانے لگانا ہے۔ انتباہی علامات اور بچوں سے دور رکھیں یا ملائیں نہیں جیسے الفاظ پر ہمیشہ عمل کرنا چاہیے۔ کیمیکلز کو کبھی مشروب کی بوتلوں میں نہ ڈالیں کیونکہ کوئی انہیں مشروب سمجھ سکتا ہے۔",
+    "pa": "صفائی دیاں مصنوعات اُتے حفاظتی لیبل دسدے نیں کہ کیمیکل نوں محفوظ طریقے نال کیویں ورتنا، رکھنا تے ٹھکانے لانا اے۔ انتباہی نشاناں تے بچیاں توں دور رکھو یا ملاؤ نہیں ورگے لفظاں اُتے ہمیشہ عمل کرنا چاہیدا اے۔ کیمیکلاں نوں کدی مشروب دیاں بوتلاں وچ نہ پاؤ کیوں جے کوئی اوہناں نوں مشروب سمجھ سکدا اے۔",
+    "example": {
+      "en": "Example: A bleach bottle label may say use gloves and keep the bottle upright in a cool place away from food.",
+      "pa": "مثال: بلیچ دی بوتل دے لیبل اُتے لکھیا ہو سکدا اے کہ دستانے ورتو تے بوتل نوں کھانے توں دور ٹھنڈی تھاں سدھا رکھو۔",
+      "ur": "مثال: بلیچ کی بوتل کے لیبل پر لکھا ہو سکتا ہے کہ دستانے استعمال کریں اور بوتل کو کھانے سے دور ٹھنڈی جگہ سیدھا رکھیں۔"
+    },
+    "check": {
+      "en": "Why should chemicals never be poured into drink bottles?",
+      "pa": "کیمیکلاں نوں مشروب دیاں بوتلاں وچ کیوں نہیں پانا چاہیدا؟",
+      "ur": "کیمیکلز کو مشروب کی بوتلوں میں کیوں نہیں ڈالنا چاہیے؟"
+    },
+    "answerKeys": [
+      "reading safety labels on household chemicals"
+    ],
+    "weakNext": {
+      "en": "Revise Reading Safety Labels on Household Chemicals with the example, then try again.",
+      "ur": "مثال کے ساتھ Reading Safety Labels on Household Chemicals دوبارہ پڑھیں۔",
+      "pa": "مثال نال Reading Safety Labels on Household Chemicals دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Reading Safety Labels on Household Chemicals educational diagram",
+      "description": "Age-appropriate educational visual for Reading Safety Labels on Household Chemicals",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-communication-skills-and-personal-grooming-tech-polite-listening-and-neat-prese",
+    "keys": [
+      "polite listening and neat presentation",
+      "communication skills and personal grooming (tech)"
+    ],
+    "className": "10",
+    "subject": "Communication Skills and Personal Grooming (Tech)",
+    "chapter": "Workplace Communication",
+    "page": "Starter",
+    "topic": "Polite Listening and Neat Presentation",
+    "label": "Class 10 / Communication Skills and Personal Grooming (Tech) / Polite Listening and Neat Presentation",
+    "en": "Polite listening means letting the other person finish, keeping eye contact, and asking a short question if something is unclear. Neat presentation, such as clean clothes, tidy hair, and prepared notes, shows respect for the people you meet. Both habits help you make a calm and trustworthy first impression.",
+    "ur": "شائستہ سننے کا مطلب ہے دوسرے شخص کو بات مکمل کرنے دینا، آنکھوں کا رابطہ رکھنا اور بات واضح نہ ہو تو مختصر سوال پوچھنا۔ صاف لباس، سنورے بال اور تیار نوٹس جیسی صاف ستھری پیشکش ان لوگوں کے احترام کو ظاہر کرتی ہے جن سے آپ ملتے ہیں۔ دونوں عادتیں پرسکون اور قابل اعتماد پہلا تاثر بنانے میں مدد دیتی ہیں۔",
+    "pa": "شائستہ سنن دا مطلب اے دوجے بندے نوں گل مکمل کرن دینا، اکھاں دا رابطہ رکھنا تے گل صاف نہ ہووے تے نکا جیہا سوال پچھنا۔ صاف کپڑے، سنورے وال تے تیار نوٹس ورگی صاف ستھری پیشکش اوہناں لوکاں دے احترام نوں ظاہر کردی اے جیہناں نوں تسی ملدے او۔ دونویں عادتاں پرسکون تے قابل اعتماد پہلا تاثر بنان وچ مدد دیندیاں نیں۔",
+    "example": {
+      "en": "Example: In a class presentation, a student listens to the full question first, then answers briefly instead of interrupting.",
+      "pa": "مثال: کلاس دی پیشکش وچ طالب علم پہلاں پورا سوال سندا اے فیر ٹوکن دی تھاں مختصر جواب دیندا اے۔",
+      "ur": "مثال: کلاس کی پیشکش میں طالب علم پہلے پورا سوال سنتا ہے پھر ٹوکنے کے بجائے مختصر جواب دیتا ہے۔"
+    },
+    "check": {
+      "en": "What is one sign of polite listening?",
+      "pa": "شائستہ سنن دی اک نشانی کی اے؟",
+      "ur": "شائستہ سننے کی ایک نشانی کیا ہے؟"
+    },
+    "answerKeys": [
+      "polite listening and neat presentation"
+    ],
+    "weakNext": {
+      "en": "Revise Polite Listening and Neat Presentation with the example, then try again.",
+      "ur": "مثال کے ساتھ Polite Listening and Neat Presentation دوبارہ پڑھیں۔",
+      "pa": "مثال نال Polite Listening and Neat Presentation دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Polite Listening and Neat Presentation educational diagram",
+      "description": "Age-appropriate educational visual for Polite Listening and Neat Presentation",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-computer-science-and-entrepreneurship-tech-creating-a-simple-product-catalogue-",
+    "keys": [
+      "creating a simple product catalogue page",
+      "computer science and entrepreneurship (tech)"
+    ],
+    "className": "10",
+    "subject": "Computer Science and Entrepreneurship (Tech)",
+    "chapter": "Digital Enterprise",
+    "page": "Starter",
+    "topic": "Creating a Simple Product Catalogue Page",
+    "label": "Class 10 / Computer Science and Entrepreneurship (Tech) / Creating a Simple Product Catalogue Page",
+    "en": "A product catalogue page shows each item with a clear photo, a short description, and its price. Items should be grouped in simple categories so visitors can find what they need quickly. Keep personal information off the page and use only a business contact method that you are allowed to share.",
+    "ur": "مصنوعات کی فہرست والا صفحہ ہر چیز کو واضح تصویر، مختصر تفصیل اور قیمت کے ساتھ دکھاتا ہے۔ چیزوں کو سادہ زمروں میں رکھنا چاہیے تاکہ آنے والے ضرورت کی چیز جلد تلاش کر سکیں۔ ذاتی معلومات صفحے پر نہ رکھیں اور صرف وہی کاروباری رابطہ طریقہ استعمال کریں جسے بانٹنے کی اجازت ہو۔",
+    "pa": "مصنوعات دی فہرست والا صفحہ ہر چیز نوں صاف تصویر، مختصر تفصیل تے قیمت نال وکھاندا اے۔ چیزاں نوں سادہ زمریاں وچ رکھنا چاہیدا اے تاں جو آن والے لوڑ دی چیز چھیتی لبھ سکن۔ ذاتی معلومات صفحے اُتے نہ رکھو تے صرف اوہو کاروباری رابطہ طریقہ ورتو جیہنوں ونڈن دی اجازت ہووے۔",
+    "example": {
+      "en": "Example: A handmade notebook catalogue groups items under plain, lined, and drawing notebooks, each with size and price.",
+      "pa": "مثال: ہتھ نال بنیاں کاپیاں دی فہرست چیزاں نوں سادہ، لکیراں والی تے ڈرائنگ کاپیاں وچ ونڈدی اے تے ہر اک نال سائز تے قیمت دیندی اے۔",
+      "ur": "مثال: ہاتھ سے بنی کاپیوں کی فہرست چیزوں کو سادہ، لکیروں والی اور ڈرائنگ کاپیوں میں بانٹتی ہے اور ہر ایک کے ساتھ سائز اور قیمت دیتی ہے۔"
+    },
+    "check": {
+      "en": "Why should catalogue items be grouped in categories?",
+      "pa": "فہرست دیاں چیزاں نوں زمریاں وچ کیوں ونڈنا چاہیدا اے؟",
+      "ur": "فہرست کی چیزوں کو زمروں میں کیوں بانٹنا چاہیے؟"
+    },
+    "answerKeys": [
+      "creating a simple product catalogue page"
+    ],
+    "weakNext": {
+      "en": "Revise Creating a Simple Product Catalogue Page with the example, then try again.",
+      "ur": "مثال کے ساتھ Creating a Simple Product Catalogue Page دوبارہ پڑھیں۔",
+      "pa": "مثال نال Creating a Simple Product Catalogue Page دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Creating a Simple Product Catalogue Page educational diagram",
+      "description": "Age-appropriate educational visual for Creating a Simple Product Catalogue Page",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-fashion-designing-tech-choosing-fabric-for-season-and-comfort",
+    "keys": [
+      "choosing fabric for season and comfort",
+      "fashion designing (tech)"
+    ],
+    "className": "10",
+    "subject": "Fashion Designing (Tech)",
+    "chapter": "Textiles",
+    "page": "Starter",
+    "topic": "Choosing Fabric for Season and Comfort",
+    "label": "Class 10 / Fashion Designing (Tech) / Choosing Fabric for Season and Comfort",
+    "en": "Fabric choice should match the season, the purpose of the garment, and the comfort of the wearer. Light, breathable cotton suits hot weather, while thicker woven fabrics give more warmth in winter. Checking how a fabric washes, shrinks, and holds colour helps a design last longer.",
+    "ur": "کپڑے کا انتخاب موسم، لباس کے مقصد اور پہننے والے کے آرام کے مطابق ہونا چاہیے۔ ہلکی اور ہوا دار سوتی گرم موسم کے لیے موزوں ہے جبکہ موٹے بنے ہوئے کپڑے سردیوں میں زیادہ گرمی دیتے ہیں۔ یہ جانچنا کہ کپڑا کیسے دھلتا، سکڑتا اور رنگ برقرار رکھتا ہے ڈیزائن کو دیرپا بناتا ہے۔",
+    "pa": "کپڑے دا انتخاب موسم، لباس دے مقصد تے پان والے دے آرام دے مطابق ہونا چاہیدا اے۔ ہلکی تے ہوا دار سوتی گرم موسم لئی موزوں اے جد کہ موٹے بنے ہوئے کپڑے سردیاں وچ ودھ گرمی دیندے نیں۔ ایہہ جانچنا کہ کپڑا کیویں دھلدا، سکڑدا تے رنگ برقرار رکھدا اے ڈیزائن نوں دیرپا بناندا اے۔",
+    "example": {
+      "en": "Example: A summer school shirt in light cotton feels cooler than the same shirt made from heavy winter fabric.",
+      "pa": "مثال: ہلکی سوتی نال بنی گرمیاں دی اسکول شرٹ بھاری سردیاں والے کپڑے دی اوسے شرٹ توں ودھ ٹھنڈی محسوس ہوندی اے۔",
+      "ur": "مثال: ہلکی سوتی سے بنی گرمیوں کی اسکول شرٹ بھاری سردیوں والے کپڑے کی اسی شرٹ سے زیادہ ٹھنڈی محسوس ہوتی ہے۔"
+    },
+    "check": {
+      "en": "Which fabric quality suits hot weather, and why?",
+      "pa": "گرم موسم لئی کپڑے دی کیہڑی خوبی موزوں اے تے کیوں؟",
+      "ur": "گرم موسم کے لیے کپڑے کی کون سی خوبی موزوں ہے اور کیوں؟"
+    },
+    "answerKeys": [
+      "choosing fabric for season and comfort"
+    ],
+    "weakNext": {
+      "en": "Revise Choosing Fabric for Season and Comfort with the example, then try again.",
+      "ur": "مثال کے ساتھ Choosing Fabric for Season and Comfort دوبارہ پڑھیں۔",
+      "pa": "مثال نال Choosing Fabric for Season and Comfort دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Choosing Fabric for Season and Comfort educational diagram",
+      "description": "Age-appropriate educational visual for Choosing Fabric for Season and Comfort",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-general-science-tech-why-metals-rust-and-how-to-slow-it",
+    "keys": [
+      "why metals rust and how to slow it",
+      "general science (tech)"
+    ],
+    "className": "10",
+    "subject": "General Science (Tech)",
+    "chapter": "Everyday Science",
+    "page": "Starter",
+    "topic": "Why Metals Rust and How to Slow It",
+    "label": "Class 10 / General Science (Tech) / Why Metals Rust and How to Slow It",
+    "en": "Iron rusts when it stays in contact with both air and water for a long time. The reddish-brown rust weakens the metal and can spoil tools, gates, and machine parts. Painting, oiling, or keeping iron dry slows rusting by blocking air and water from the surface.",
+    "ur": "لوہا اس وقت زنگ آلود ہوتا ہے جب وہ لمبے عرصے تک ہوا اور پانی دونوں کے رابطے میں رہے۔ سرخی مائل بھورا زنگ دھات کو کمزور کرتا ہے اور اوزار، دروازے اور مشین کے پرزے خراب کر سکتا ہے۔ رنگ کرنا، تیل لگانا یا لوہے کو خشک رکھنا سطح تک ہوا اور پانی روک کر زنگ سست کرتا ہے۔",
+    "pa": "لوہا اودوں زنگ آلود ہوندا اے جدوں اوہ لمبے چر تک ہوا تے پانی دونواں دے رابطے وچ رہے۔ سرخی مائل بھورا زنگ دھات نوں کمزور کردا اے تے اوزار، بوہے تے مشین دے پرزے خراب کر سکدا اے۔ رنگ کرنا، تیل لانا یا لوہے نوں خشک رکھنا سطح تک ہوا تے پانی روک کے زنگ سست کردا اے۔",
+    "example": {
+      "en": "Example: A painted iron gate rusts more slowly than an unpainted gate left in the rain.",
+      "pa": "مثال: رنگ کیتا ہویا لوہے دا بوہا بارش وچ چھڈے گئے بے رنگ بوہے توں آہستہ زنگ پھڑدا اے۔",
+      "ur": "مثال: رنگ کیا ہوا لوہے کا دروازہ بارش میں چھوڑے گئے بے رنگ دروازے سے آہستہ زنگ پکڑتا ہے۔"
+    },
+    "check": {
+      "en": "Which two things must touch iron for rust to form?",
+      "pa": "زنگ بنن لئی لوہے نوں کیہڑیاں دو چیزاں دا رابطہ چاہیدا اے؟",
+      "ur": "زنگ بننے کے لیے لوہے کو کن دو چیزوں کا رابطہ درکار ہے؟"
+    },
+    "answerKeys": [
+      "why metals rust and how to slow it"
+    ],
+    "weakNext": {
+      "en": "Revise Why Metals Rust and How to Slow It with the example, then try again.",
+      "ur": "مثال کے ساتھ Why Metals Rust and How to Slow It دوبارہ پڑھیں۔",
+      "pa": "مثال نال Why Metals Rust and How to Slow It دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Why Metals Rust and How to Slow It educational diagram",
+      "description": "Age-appropriate educational visual for Why Metals Rust and How to Slow It",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-health-sciences-tech-hand-hygiene-and-safe-food-storage",
+    "keys": [
+      "hand hygiene and safe food storage",
+      "health sciences (tech)"
+    ],
+    "className": "10",
+    "subject": "Health Sciences (Tech)",
+    "chapter": "Healthy Living",
+    "page": "Starter",
+    "topic": "Hand Hygiene and Safe Food Storage",
+    "label": "Class 10 / Health Sciences (Tech) / Hand Hygiene and Safe Food Storage",
+    "en": "Washing hands with soap before eating and after using the washroom removes many germs that can spread illness. Cooked food should be covered, kept away from raw items, and refrigerated promptly if it will be eaten later. Clean hands, clean surfaces, and safe storage together protect the whole family.",
+    "ur": "کھانے سے پہلے اور بیت الخلا کے بعد صابن سے ہاتھ دھونا بہت سے جراثیم دور کرتا ہے جو بیماری پھیلا سکتے ہیں۔ پکا ہوا کھانا ڈھانپ کر، کچی چیزوں سے دور رکھ کر اور بعد میں کھانا ہو تو جلد فریج میں رکھنا چاہیے۔ صاف ہاتھ، صاف سطحیں اور محفوظ ذخیرہ مل کر پورے خاندان کی حفاظت کرتے ہیں۔",
+    "pa": "کھانے توں پہلاں تے بیت الخلا توں بعد صابن نال ہتھ دھونا بہت سارے جراثیم دور کردا اے جیہڑے بیماری پھیلا سکدے نیں۔ پکیا ہویا کھانا ڈھک کے، کچیاں چیزاں توں دور رکھ کے تے بعد وچ کھانا ہووے تے چھیتی فریج وچ رکھنا چاہیدا اے۔ صاف ہتھ، صاف سطحاں تے محفوظ ذخیرہ مل کے پورے خاندان دی حفاظت کردے نیں۔",
+    "example": {
+      "en": "Example: After handling raw vegetables, wash your hands before touching cooked rice that is ready to serve.",
+      "pa": "مثال: کچیاں سبزیاں پھڑن توں بعد پیش کرن لئی تیار پکے چاولاں نوں چھون توں پہلاں ہتھ دھوؤ۔",
+      "ur": "مثال: کچی سبزیاں پکڑنے کے بعد پیش کرنے کے لیے تیار پکے چاولوں کو چھونے سے پہلے ہاتھ دھوئیں۔"
+    },
+    "check": {
+      "en": "When are two important times to wash your hands with soap?",
+      "pa": "صابن نال ہتھ دھون دے دو اہم ویلے کیہڑے نیں؟",
+      "ur": "صابن سے ہاتھ دھونے کے دو اہم وقت کون سے ہیں؟"
+    },
+    "answerKeys": [
+      "hand hygiene and safe food storage"
+    ],
+    "weakNext": {
+      "en": "Revise Hand Hygiene and Safe Food Storage with the example, then try again.",
+      "ur": "مثال کے ساتھ Hand Hygiene and Safe Food Storage دوبارہ پڑھیں۔",
+      "pa": "مثال نال Hand Hygiene and Safe Food Storage دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Hand Hygiene and Safe Food Storage educational diagram",
+      "description": "Age-appropriate educational visual for Hand Hygiene and Safe Food Storage",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-information-and-communication-technologies-tech-how-devices-share-information-s",
+    "keys": [
+      "how devices share information safely",
+      "information and communication technologies (tech)"
+    ],
+    "className": "10",
+    "subject": "Information and Communication Technologies (Tech)",
+    "chapter": "Networks and Safety",
+    "page": "Starter",
+    "topic": "How Devices Share Information Safely",
+    "label": "Class 10 / Information and Communication Technologies (Tech) / How Devices Share Information Safely",
+    "en": "Devices on a network share information by sending data in small packets through cables or wireless signals. Strong passwords, updated software, and checking the sender before opening attachments help keep that sharing safe. Never share personal details or verification codes with unknown people online.",
+    "ur": "نیٹ ورک پر آلات کیبلز یا وائرلیس سگنلز کے ذریعے ڈیٹا کو چھوٹے پیکٹس میں بھیج کر معلومات بانٹتے ہیں۔ مضبوط پاس ورڈ، تازہ سافٹ ویئر اور منسلکات کھولنے سے پہلے بھیجنے والے کی جانچ اس بانٹ کو محفوظ رکھتی ہے۔ نامعلوم لوگوں کے ساتھ آن لائن ذاتی تفصیلات یا تصدیقی کوڈ کبھی نہ بانٹیں۔",
+    "pa": "نیٹ ورک اُتے آلات کیبلاں یا وائرلیس سگنلاں راہیں ڈیٹا نوں نکّے پیکٹاں وچ بھیج کے معلومات ونڈدے نیں۔ مضبوط پاس ورڈ، تازہ سافٹ ویئر تے منسلکات کھولن توں پہلاں بھیجن والے دی جانچ ایس ونڈ نوں محفوظ رکھدی اے۔ نامعلوم لوکاں نال آن لائن ذاتی تفصیلاں یا تصدیقی کوڈ کدی نہ ونڈو۔",
+    "example": {
+      "en": "Example: A school computer sends a document to a shared printer as packets, and the printer reassembles them into pages.",
+      "pa": "مثال: اسکول دا کمپیوٹر دستاویز نوں مشترکہ پرنٹر تک پیکٹاں دی صورت بھیجدا اے تے پرنٹر اوہناں نوں صفحیاں وچ مڑ جوڑدا اے۔",
+      "ur": "مثال: اسکول کا کمپیوٹر دستاویز کو مشترکہ پرنٹر تک پیکٹس کی صورت بھیجتا ہے اور پرنٹر انہیں صفحات میں دوبارہ جوڑتا ہے۔"
+    },
+    "check": {
+      "en": "What are two habits that keep network sharing safe?",
+      "ur": "نیٹ ورک پر بانٹ کو محفوظ رکھنے والی دو عادتیں کون سی ہیں؟",
+      "pa": "نیٹ ورک اُتے ونڈ نوں محفوظ رکھن والیاں دو عادتاں کیہڑیاں نیں؟"
+    },
+    "answerKeys": [
+      "how devices share information safely"
+    ],
+    "weakNext": {
+      "en": "Revise How Devices Share Information Safely with the example, then try again.",
+      "ur": "مثال کے ساتھ How Devices Share Information Safely دوبارہ پڑھیں۔",
+      "pa": "مثال نال How Devices Share Information Safely دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "How Devices Share Information Safely educational diagram",
+      "description": "Age-appropriate educational visual for How Devices Share Information Safely",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-10-physics-tech-levers-in-everyday-tools",
+    "keys": [
+      "levers in everyday tools",
+      "physics (tech)"
+    ],
+    "className": "10",
+    "subject": "Physics (Tech)",
+    "chapter": "Applied Physics",
+    "page": "Starter",
+    "topic": "Levers in Everyday Tools",
+    "label": "Class 10 / Physics (Tech) / Levers in Everyday Tools",
+    "en": "A lever is a rigid bar that turns around a fixed point called the fulcrum to multiply force or movement. Moving the fulcrum closer to the load lets a smaller effort lift a heavier object, though the effort must travel a longer distance. Scissors, crowbars, and seesaws all use this simple principle.",
+    "ur": "لیور ایک سخت سلاخ ہے جو مقررہ نقطے یعنی ٹیک کے گرد گھوم کر قوت یا حرکت کو بڑھاتی ہے۔ ٹیک کو بوجھ کے قریب لانے سے چھوٹی کوشش بھاری چیز اٹھا سکتی ہے، اگرچہ کوشش کو زیادہ فاصلہ طے کرنا پڑتا ہے۔ قینچی، سبّل اور جھولا سب اسی سادہ اصول کو استعمال کرتے ہیں۔",
+    "pa": "لیور اک سخت سلاخ اے جیہڑی مقررہ نقطے یعنی ٹیک دے گرد گھم کے قوت یا حرکت نوں ودھاندی اے۔ ٹیک نوں بوجھ دے نیڑے لیان نال نکّی کوشش بھاری چیز چک سکدی اے، بھاویں کوشش نوں ودھ فاصلہ طے کرنا پئے۔ قینچی، سبّل تے جھولا سب ایسے سادہ اصول نوں ورتدے نیں۔",
+    "example": {
+      "en": "Example: A crowbar placed with its fulcrum near a heavy stone lets one person lift the stone edge with modest effort.",
+      "pa": "مثال: بھاری پتھر دے نیڑے ٹیک رکھ کے سبّل لان نال اک بندہ معمولی کوشش نال پتھر دا کنارہ چک سکدا اے۔",
+      "ur": "مثال: بھاری پتھر کے قریب ٹیک رکھ کر سبّل لگانے سے ایک شخص معمولی کوشش سے پتھر کا کنارہ اٹھا سکتا ہے۔"
+    },
+    "check": {
+      "en": "What is the fixed point of a lever called?",
+      "pa": "لیور دے مقررہ نقطے نوں کی آکھدے نیں؟",
+      "ur": "لیور کے مقررہ نقطے کو کیا کہتے ہیں؟"
+    },
+    "answerKeys": [
+      "levers in everyday tools"
+    ],
+    "weakNext": {
+      "en": "Revise Levers in Everyday Tools with the example, then try again.",
+      "ur": "مثال کے ساتھ Levers in Everyday Tools دوبارہ پڑھیں۔",
+      "pa": "مثال نال Levers in Everyday Tools دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Levers in Everyday Tools educational diagram",
+      "description": "Age-appropriate educational visual for Levers in Everyday Tools",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-11-biology-structure-and-function-of-mitochondria",
+    "keys": [
+      "structure and function of mitochondria",
+      "biology"
+    ],
+    "className": "11",
+    "subject": "Biology",
+    "chapter": "Cell Biology",
+    "page": "Starter",
+    "topic": "Structure and Function of Mitochondria",
+    "label": "Class 11 / Biology / Structure and Function of Mitochondria",
+    "en": "Mitochondria are organelles that release energy from food molecules through cellular respiration. Their inner membrane is folded into cristae, which increase the surface area where energy-producing reactions occur. Cells that need much energy, such as muscle cells, usually contain many mitochondria.",
+    "ur": "مائٹوکونڈریا وہ عضیے ہیں جو خلیاتی تنفس کے ذریعے غذائی سالمات سے توانائی خارج کرتے ہیں۔ ان کی اندرونی جھلی کرسٹی کی صورت میں تہہ دار ہوتی ہے جس سے توانائی بنانے والے تعاملات کی سطح بڑھ جاتی ہے۔ جن خلیوں کو زیادہ توانائی درکار ہو، جیسے عضلاتی خلیے، ان میں عام طور پر بہت سے مائٹوکونڈریا ہوتے ہیں۔",
+    "pa": "مائٹوکونڈریا اوہ عضیے نیں جیہڑے خلیاتی تنفس راہیں غذائی سالمیاں توں توانائی خارج کردے نیں۔ ایہناں دی اندرونی جھلی کرسٹی دی صورت وچ تہہ دار ہوندی اے جیہدے نال توانائی بنان والے تعاملاں دی سطح ودھ جاندی اے۔ جیہناں خلیاں نوں ودھ توانائی چاہیدی ہووے، جیویں عضلاتی خلیے، اوہناں وچ عام طور اُتے بہت سارے مائٹوکونڈریا ہوندے نیں۔",
+    "example": {
+      "en": "Example: A heart muscle cell contains many mitochondria because it contracts continuously and needs a steady energy supply.",
+      "pa": "مثال: دل دے عضلاتی خلیے وچ بہت سارے مائٹوکونڈریا ہوندے نیں کیوں جے اوہ مسلسل سکڑدا اے تے اوہنوں مستقل توانائی چاہیدی ہوندی اے۔",
+      "ur": "مثال: دل کے عضلاتی خلیے میں بہت سے مائٹوکونڈریا ہوتے ہیں کیونکہ وہ مسلسل سکڑتا ہے اور اسے مستقل توانائی درکار ہوتی ہے۔"
+    },
+    "check": {
+      "en": "How do cristae help mitochondria produce energy?",
+      "pa": "کرسٹی مائٹوکونڈریا نوں توانائی بنان وچ کیویں مدد کردیاں نیں؟",
+      "ur": "کرسٹی مائٹوکونڈریا کو توانائی بنانے میں کیسے مدد کرتی ہیں؟"
+    },
+    "answerKeys": [
+      "structure and function of mitochondria"
+    ],
+    "weakNext": {
+      "en": "Revise Structure and Function of Mitochondria with the example, then try again.",
+      "ur": "مثال کے ساتھ Structure and Function of Mitochondria دوبارہ پڑھیں۔",
+      "pa": "مثال نال Structure and Function of Mitochondria دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Structure and Function of Mitochondria educational diagram",
+      "description": "Age-appropriate educational visual for Structure and Function of Mitochondria",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-11-computer-science-and-entrepreneurship-using-conditions-in-a-program-to-make-dec",
+    "keys": [
+      "using conditions in a program to make decisions",
+      "computer science and entrepreneurship"
+    ],
+    "className": "11",
+    "subject": "Computer Science and Entrepreneurship",
+    "chapter": "Programming and Enterprise",
+    "page": "Starter",
+    "topic": "Using Conditions in a Program to Make Decisions",
+    "label": "Class 11 / Computer Science and Entrepreneurship / Using Conditions in a Program to Make Decisions",
+    "en": "A condition lets a program choose different actions depending on whether a statement is true or false. In an if-else structure, one block runs when the condition is true and another runs when it is false. Clear conditions make software respond correctly to different inputs without repeating code.",
+    "ur": "شرط پروگرام کو یہ انتخاب دیتی ہے کہ بیان درست ہے یا غلط، اس کے مطابق مختلف عمل کرے۔ اگر ورنہ ساخت میں شرط درست ہو تو ایک حصہ چلتا ہے اور غلط ہو تو دوسرا حصہ چلتا ہے۔ واضح شرائط سافٹ ویئر کو کوڈ دہرائے بغیر مختلف ان پٹ پر درست ردعمل دینے کے قابل بناتی ہیں۔",
+    "pa": "شرط پروگرام نوں ایہہ انتخاب دیندی اے کہ بیان درست اے یا غلط، اوس دے مطابق وکھرے عمل کرے۔ جے ورنہ ساخت وچ شرط درست ہووے تے اک حصہ چلدا اے تے غلط ہووے تے دوجا حصہ چلدا اے۔ صاف شرطاں سافٹ ویئر نوں کوڈ دہرائے بغیر وکھرے ان پٹ اُتے درست ردعمل دین دے قابل بناندیاں نیں۔",
+    "example": {
+      "en": "Example: A stock program shows in stock when quantity is greater than zero, otherwise it shows order more.",
+      "pa": "مثال: اسٹاک پروگرام مقدار صفر توں ودھ ہووے تے موجود وکھاندا اے ورنہ ہور منگواؤ وکھاندا اے۔",
+      "ur": "مثال: اسٹاک پروگرام مقدار صفر سے زیادہ ہو تو موجود دکھاتا ہے ورنہ مزید منگوائیں دکھاتا ہے۔"
+    },
+    "check": {
+      "en": "In an if-else structure, which block runs when the condition is false?",
+      "pa": "جے ورنہ ساخت وچ شرط غلط ہووے تے کیہڑا حصہ چلدا اے؟",
+      "ur": "اگر ورنہ ساخت میں شرط غلط ہو تو کون سا حصہ چلتا ہے؟"
+    },
+    "answerKeys": [
+      "using conditions in a program to make decisions"
+    ],
+    "weakNext": {
+      "en": "Revise Using Conditions in a Program to Make Decisions with the example, then try again.",
+      "ur": "مثال کے ساتھ Using Conditions in a Program to Make Decisions دوبارہ پڑھیں۔",
+      "pa": "مثال نال Using Conditions in a Program to Make Decisions دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Using Conditions in a Program to Make Decisions educational diagram",
+      "description": "Age-appropriate educational visual for Using Conditions in a Program to Make Decisions",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-11-english-identifying-the-theme-of-a-short-story",
+    "keys": [
+      "identifying the theme of a short story",
+      "english"
+    ],
+    "className": "11",
+    "subject": "English",
+    "chapter": "Literature and Language",
+    "page": "Starter",
+    "topic": "Identifying the Theme of a Short Story",
+    "label": "Class 11 / English / Identifying the Theme of a Short Story",
+    "en": "The theme of a story is its central message about life, not merely a summary of its events. To find it, notice what the main character learns, how conflicts are resolved, and which ideas keep returning. A theme is usually stated as a complete thought, such as honesty builds trust.",
+    "ur": "کہانی کا موضوع زندگی کے بارے میں اس کا مرکزی پیغام ہوتا ہے، صرف واقعات کا خلاصہ نہیں۔ اسے تلاش کرنے کے لیے دیکھیں کہ مرکزی کردار کیا سیکھتا ہے، تنازعات کیسے حل ہوتے ہیں اور کون سے خیالات بار بار آتے ہیں۔ موضوع عام طور پر مکمل خیال کی صورت بیان ہوتا ہے، جیسے ایمانداری اعتماد بناتی ہے۔",
+    "pa": "کہانی دا موضوع زندگی بارے اوس دا مرکزی پیغام ہوندا اے، صرف واقعات دا خلاصہ نہیں۔ اوہنوں لبھن لئی ویکھو کہ مرکزی کردار کی سکھدا اے، جھگڑے کیویں حل ہوندے نیں تے کیہڑے خیال مڑ مڑ آندے نیں۔ موضوع عام طور اُتے مکمل خیال دی صورت بیان ہوندا اے، جیویں ایمانداری اعتماد بناندی اے۔",
+    "example": {
+      "en": "Example: In a story where a boy returns a lost wallet and gains a friend, the theme may be that honesty earns respect.",
+      "pa": "مثال: جیہڑی کہانی وچ منڈا گمشدہ بٹوا موڑ کے دوست بنا لوے، اوس دا موضوع ہو سکدا اے کہ ایمانداری عزت دلاندی اے۔",
+      "ur": "مثال: جس کہانی میں لڑکا گمشدہ بٹوا واپس کر کے دوست بنا لے، اس کا موضوع ہو سکتا ہے کہ ایمانداری عزت دلاتی ہے۔"
+    },
+    "check": {
+      "en": "How is a theme different from a summary of events?",
+      "pa": "موضوع واقعات دے خلاصے توں کیویں وکھرا اے؟",
+      "ur": "موضوع واقعات کے خلاصے سے کیسے مختلف ہے؟"
+    },
+    "answerKeys": [
+      "identifying the theme of a short story"
+    ],
+    "weakNext": {
+      "en": "Revise Identifying the Theme of a Short Story with the example, then try again.",
+      "ur": "مثال کے ساتھ Identifying the Theme of a Short Story دوبارہ پڑھیں۔",
+      "pa": "مثال نال Identifying the Theme of a Short Story دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Identifying the Theme of a Short Story educational diagram",
+      "description": "Age-appropriate educational visual for Identifying the Theme of a Short Story",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-11-physics-newton-s-second-law-and-acceleration",
+    "keys": [
+      "newton's second law and acceleration",
+      "physics"
+    ],
+    "className": "11",
+    "subject": "Physics",
+    "chapter": "Mechanics",
+    "page": "Starter",
+    "topic": "Newton's Second Law and Acceleration",
+    "label": "Class 11 / Physics / Newton's Second Law and Acceleration",
+    "en": "Newton's second law states that the acceleration of an object depends on the net force acting on it and on its mass. The relationship is written as force equals mass multiplied by acceleration. For the same force, a heavier object accelerates less than a lighter one.",
+    "ur": "نیوٹن کا دوسرا قانون کہتا ہے کہ کسی جسم کی اسراع اس پر لگنے والی خالص قوت اور اس کی کمیت پر منحصر ہوتی ہے۔ یہ تعلق یوں لکھا جاتا ہے کہ قوت کمیت اور اسراع کی ضرب کے برابر ہے۔ ایک جیسی قوت پر بھاری جسم ہلکے جسم کے مقابلے میں کم اسراع حاصل کرتا ہے۔",
+    "pa": "نیوٹن دا دوجا قانون آکھدا اے کہ کسے جسم دی اسراع اوس اُتے لگن والی خالص قوت تے اوس دی کمیت اُتے منحصر ہوندی اے۔ ایہہ تعلق ایویں لکھیا جاندا اے کہ قوت کمیت تے اسراع دی ضرب دے برابر اے۔ اکو جیہی قوت اُتے بھاری جسم ہلکے جسم دے مقابلے وچ گھٹ اسراع حاصل کردا اے۔",
+    "example": {
+      "en": "Example: Pushing an empty trolley and a loaded trolley with equal force makes the empty one speed up faster.",
+      "pa": "مثال: خالی تے بھری ٹرالی نوں برابر قوت نال دھکن اُتے خالی ٹرالی تیزی نال رفتار پھڑدی اے۔",
+      "ur": "مثال: خالی اور بھری ٹرالی کو برابر قوت سے دھکیلنے پر خالی ٹرالی تیزی سے رفتار پکڑتی ہے۔"
+    },
+    "check": {
+      "en": "For the same force, which object accelerates less: a heavier one or a lighter one?",
+      "pa": "اکو جیہی قوت اُتے کیہڑا جسم گھٹ اسراع حاصل کردا اے: بھاری یا ہلکا؟",
+      "ur": "ایک جیسی قوت پر کون سا جسم کم اسراع حاصل کرتا ہے: بھاری یا ہلکا؟"
+    },
+    "answerKeys": [
+      "newton's second law and acceleration"
+    ],
+    "weakNext": {
+      "en": "Revise Newton's Second Law and Acceleration with the example, then try again.",
+      "ur": "مثال کے ساتھ Newton's Second Law and Acceleration دوبارہ پڑھیں۔",
+      "pa": "مثال نال Newton's Second Law and Acceleration دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Newton's Second Law and Acceleration educational diagram",
+      "description": "Age-appropriate educational visual for Newton's Second Law and Acceleration",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-11-urdu-recognising-qafia-and-radif-in-a-ghazal",
+    "keys": [
+      "recognising qafia and radif in a ghazal",
+      "urdu"
+    ],
+    "className": "11",
+    "subject": "Urdu",
+    "chapter": "شاعری",
+    "page": "Starter",
+    "topic": "Recognising Qafia and Radif in a Ghazal",
+    "label": "Class 11 / Urdu / Recognising Qafia and Radif in a Ghazal",
+    "en": "In a ghazal, the radif is the word or phrase repeated at the end of lines, while the qafia is the rhyming word just before it. Finding the repeated ending first makes it easier to spot the rhyming words. Together, qafia and radif give the ghazal its musical pattern.",
+    "ur": "غزل میں ردیف وہ لفظ یا عبارت ہے جو مصرعوں کے آخر میں دہرائی جاتی ہے جبکہ قافیہ اس سے پہلے آنے والا ہم آواز لفظ ہے۔ پہلے دہرایا جانے والا اختتام تلاش کرنے سے ہم آواز الفاظ پہچاننا آسان ہو جاتا ہے۔ قافیہ اور ردیف مل کر غزل کو اس کی موسیقانہ ترتیب دیتے ہیں۔",
+    "pa": "غزل وچ ردیف اوہ لفظ یا عبارت اے جیہڑی مصرعیاں دے آخر وچ دہرائی جاندی اے جد کہ قافیہ اوس توں پہلاں آن والا ہم آواز لفظ اے۔ پہلاں دہرایا جان والا اختتام لبھن نال ہم آواز لفظ پچھاننے سوکھے ہو جاندے نیں۔ قافیہ تے ردیف مل کے غزل نوں اوس دی موسیقانہ ترتیب دیندے نیں۔",
+    "example": {
+      "en": "Example: If lines end with the repeated words hai zindagi, that phrase is the radif and the rhyming words before it are the qafia.",
+      "pa": "مثال: جے مصرعے دہرائے گئے لفظاں اے زندگی اُتے ختم ہون تے ایہہ عبارت ردیف اے تے اوس توں پہلاں دے ہم آواز لفظ قافیہ نیں۔",
+      "ur": "مثال: اگر مصرعے دہرائے گئے الفاظ ہے زندگی پر ختم ہوں تو یہ عبارت ردیف ہے اور اس سے پہلے کے ہم آواز الفاظ قافیہ ہیں۔"
+    },
+    "check": {
+      "en": "Which comes first in a line: the qafia or the radif?",
+      "pa": "مصرعے وچ پہلاں کیہڑا آندا اے: قافیہ یا ردیف؟",
+      "ur": "مصرعے میں پہلے کون آتا ہے: قافیہ یا ردیف؟"
+    },
+    "answerKeys": [
+      "recognising qafia and radif in a ghazal"
+    ],
+    "weakNext": {
+      "en": "Revise Recognising Qafia and Radif in a Ghazal with the example, then try again.",
+      "ur": "مثال کے ساتھ Recognising Qafia and Radif in a Ghazal دوبارہ پڑھیں۔",
+      "pa": "مثال نال Recognising Qafia and Radif in a Ghazal دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Recognising Qafia and Radif in a Ghazal educational diagram",
+      "description": "Age-appropriate educational visual for Recognising Qafia and Radif in a Ghazal",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-12-biology-how-traits-are-inherited",
+    "keys": [
+      "how traits are inherited",
+      "biology"
+    ],
+    "className": "12",
+    "subject": "Biology",
+    "chapter": "Genetics",
+    "page": "Starter",
+    "topic": "How Traits Are Inherited",
+    "label": "Class 12 / Biology / How Traits Are Inherited",
+    "en": "Traits are passed from parents to offspring through genes carried on chromosomes. Each offspring receives one copy of a gene from each parent, and the combination helps determine the trait that appears. Some gene versions are dominant and show their effect even when only one copy is present.",
+    "ur": "صفات والدین سے اولاد تک کروموسومز پر موجود جینز کے ذریعے منتقل ہوتی ہیں۔ ہر اولاد کو ہر والدین سے جین کی ایک نقل ملتی ہے اور ان کا مجموعہ ظاہر ہونے والی صفت کے تعین میں مدد دیتا ہے۔ جین کی بعض اقسام غالب ہوتی ہیں اور ایک نقل موجود ہونے پر بھی اپنا اثر دکھاتی ہیں۔",
+    "pa": "صفات ماں پیو توں اولاد تک کروموسومز اُتے موجود جینز راہیں منتقل ہوندیاں نیں۔ ہر اولاد نوں ہر ماں پیو توں جین دی اک نقل ملدی اے تے اوہناں دا مجموعہ ظاہر ہون والی صفت دے تعین وچ مدد دیندا اے۔ جین دیاں بعض قسماں غالب ہوندیاں نیں تے اک نقل موجود ہون اُتے وی اپنا اثر وکھاندیاں نیں۔",
+    "example": {
+      "en": "Example: A pea plant receiving one dominant tall gene and one recessive short gene usually grows tall.",
+      "pa": "مثال: مٹر دا بوٹا جیہنوں اک غالب لمبا جین تے اک مغلوب نکا جین ملے عام طور اُتے لمبا ودھدا اے۔",
+      "ur": "مثال: مٹر کا پودا جسے ایک غالب لمبا جین اور ایک مغلوب چھوٹا جین ملے عام طور پر لمبا بڑھتا ہے۔"
+    },
+    "check": {
+      "en": "From where does an offspring receive its two copies of a gene?",
+      "pa": "اولاد نوں جین دیاں دو نقلیں کتھوں ملدیاں نیں؟",
+      "ur": "اولاد کو جین کی دو نقلیں کہاں سے ملتی ہیں؟"
+    },
+    "answerKeys": [
+      "how traits are inherited"
+    ],
+    "weakNext": {
+      "en": "Revise How Traits Are Inherited with the example, then try again.",
+      "ur": "مثال کے ساتھ How Traits Are Inherited دوبارہ پڑھیں۔",
+      "pa": "مثال نال How Traits Are Inherited دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "How Traits Are Inherited educational diagram",
+      "description": "Age-appropriate educational visual for How Traits Are Inherited",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-12-chemistry-functional-groups-in-organic-compounds",
+    "keys": [
+      "functional groups in organic compounds",
+      "chemistry"
+    ],
+    "className": "12",
+    "subject": "Chemistry",
+    "chapter": "Organic Chemistry",
+    "page": "Starter",
+    "topic": "Functional Groups in Organic Compounds",
+    "label": "Class 12 / Chemistry / Functional Groups in Organic Compounds",
+    "en": "A functional group is the part of an organic molecule that mainly decides its chemical behaviour. Alcohols contain a hydroxyl group, while carboxylic acids contain a carboxyl group that makes them acidic. Recognising the functional group helps predict how a compound will react.",
+    "ur": "عملی گروہ نامیاتی سالمے کا وہ حصہ ہے جو بنیادی طور پر اس کے کیمیائی رویے کا فیصلہ کرتا ہے۔ الکوحل میں ہائیڈروکسل گروہ ہوتا ہے جبکہ کاربوکسلک تیزابوں میں کاربوکسل گروہ ہوتا ہے جو انہیں تیزابی بناتا ہے۔ عملی گروہ پہچاننے سے اندازہ ہوتا ہے کہ مرکب کیسے تعامل کرے گا۔",
+    "pa": "عملی گروہ نامیاتی سالمے دا اوہ حصہ اے جیہڑا بنیادی طور اُتے اوس دے کیمیائی رویے دا فیصلہ کردا اے۔ الکوحل وچ ہائیڈروکسل گروہ ہوندا اے جد کہ کاربوکسلک تیزاباں وچ کاربوکسل گروہ ہوندا اے جیہڑا اوہناں نوں تیزابی بناندا اے۔ عملی گروہ پچھانن نال اندازہ ہوندا اے کہ مرکب کیویں تعامل کرے گا۔",
+    "example": {
+      "en": "Example: Ethanol behaves like other alcohols because it contains a hydroxyl group attached to its carbon chain.",
+      "pa": "مثال: ایتھانول دوجے الکوحل ورگا رویہ رکھدا اے کیوں جے اوس دی کاربن زنجیر نال ہائیڈروکسل گروہ جڑیا ہوندا اے۔",
+      "ur": "مثال: ایتھانول دوسرے الکوحل جیسا رویہ رکھتا ہے کیونکہ اس کی کاربن زنجیر سے ہائیڈروکسل گروہ جڑا ہوتا ہے۔"
+    },
+    "check": {
+      "en": "Which functional group is present in alcohols?",
+      "pa": "الکوحل وچ کیہڑا عملی گروہ موجود ہوندا اے؟",
+      "ur": "الکوحل میں کون سا عملی گروہ موجود ہوتا ہے؟"
+    },
+    "answerKeys": [
+      "functional groups in organic compounds"
+    ],
+    "weakNext": {
+      "en": "Revise Functional Groups in Organic Compounds with the example, then try again.",
+      "ur": "مثال کے ساتھ Functional Groups in Organic Compounds دوبارہ پڑھیں۔",
+      "pa": "مثال نال Functional Groups in Organic Compounds دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Functional Groups in Organic Compounds educational diagram",
+      "description": "Age-appropriate educational visual for Functional Groups in Organic Compounds",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-12-computer-science-and-entrepreneurship-organising-records-in-a-database-table",
+    "keys": [
+      "organising records in a database table",
+      "computer science and entrepreneurship"
+    ],
+    "className": "12",
+    "subject": "Computer Science and Entrepreneurship",
+    "chapter": "Data and Enterprise",
+    "page": "Starter",
+    "topic": "Organising Records in a Database Table",
+    "label": "Class 12 / Computer Science and Entrepreneurship / Organising Records in a Database Table",
+    "en": "A database table organises records in rows, with each column holding one type of information such as item name or quantity. A primary key gives every record a unique identity so records are never confused with each other. Well-designed tables make searching, sorting, and updating business records fast and reliable.",
+    "ur": "ڈیٹا بیس جدول ریکارڈز کو قطاروں میں منظم کرتا ہے اور ہر کالم میں ایک قسم کی معلومات ہوتی ہے جیسے چیز کا نام یا مقدار۔ بنیادی کلید ہر ریکارڈ کو منفرد شناخت دیتی ہے تاکہ ریکارڈز آپس میں خلط ملط نہ ہوں۔ اچھی طرح بنائے گئے جدول کاروباری ریکارڈز کی تلاش، ترتیب اور تازہ کاری کو تیز اور قابل اعتماد بناتے ہیں۔",
+    "pa": "ڈیٹا بیس جدول ریکارڈاں نوں قطاراں وچ منظم کردا اے تے ہر کالم وچ اک قسم دی معلومات ہوندی اے جیویں چیز دا ناں یا مقدار۔ بنیادی کنجی ہر ریکارڈ نوں منفرد پچھان دیندی اے تاں جو ریکارڈ آپس وچ رل مل نہ جان۔ چنگی طرح بنائے گئے جدول کاروباری ریکارڈاں دی لبھ، ترتیب تے تازہ کاری نوں تیز تے قابل اعتماد بناندے نیں۔",
+    "example": {
+      "en": "Example: An inventory table uses a unique item code as the primary key, with columns for item name, quantity, and shelf number.",
+      "pa": "مثال: ذخیرے دا جدول منفرد چیز کوڈ نوں بنیادی کنجی بناندا اے تے اوس وچ چیز دے ناں، مقدار تے شیلف نمبر دے کالم ہوندے نیں۔",
+      "ur": "مثال: ذخیرے کا جدول منفرد چیز کوڈ کو بنیادی کلید بناتا ہے اور اس میں چیز کے نام، مقدار اور شیلف نمبر کے کالم ہوتے ہیں۔"
+    },
+    "check": {
+      "en": "Why does every record need a unique primary key?",
+      "pa": "ہر ریکارڈ نوں منفرد بنیادی کنجی کیوں چاہیدی ہوندی اے؟",
+      "ur": "ہر ریکارڈ کو منفرد بنیادی کلید کیوں درکار ہوتی ہے؟"
+    },
+    "answerKeys": [
+      "organising records in a database table"
+    ],
+    "weakNext": {
+      "en": "Revise Organising Records in a Database Table with the example, then try again.",
+      "ur": "مثال کے ساتھ Organising Records in a Database Table دوبارہ پڑھیں۔",
+      "pa": "مثال نال Organising Records in a Database Table دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Organising Records in a Database Table educational diagram",
+      "description": "Age-appropriate educational visual for Organising Records in a Database Table",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-12-mathematics-the-derivative-as-a-rate-of-change",
+    "keys": [
+      "the derivative as a rate of change",
+      "mathematics"
+    ],
+    "className": "12",
+    "subject": "Mathematics",
+    "chapter": "Calculus",
+    "page": "Starter",
+    "topic": "The Derivative as a Rate of Change",
+    "label": "Class 12 / Mathematics / The Derivative as a Rate of Change",
+    "en": "The derivative of a function measures how fast its output changes as the input changes. On a graph, the derivative at a point equals the slope of the tangent line drawn at that point. Rates such as speed from distance and growth from population are everyday uses of derivatives.",
+    "ur": "کسی تفاعل کا مشتق ناپتا ہے کہ ان پٹ بدلنے پر اس کی آؤٹ پٹ کتنی تیزی سے بدلتی ہے۔ گراف پر کسی نقطے پر مشتق اس نقطے پر کھینچی گئی مماس لکیر کی ڈھلوان کے برابر ہوتا ہے۔ فاصلے سے رفتار اور آبادی سے اضافے جیسی شرحیں مشتقات کے روزمرہ استعمال ہیں۔",
+    "pa": "کسے تفاعل دا مشتق ناپدا اے کہ ان پٹ بدلن اُتے اوس دی آؤٹ پٹ کنی تیزی نال بدلدی اے۔ گراف اُتے کسے نقطے اُتے مشتق اوس نقطے اُتے کھچی گئی مماس لکیر دی ڈھلوان دے برابر ہوندا اے۔ فاصلے توں رفتار تے آبادی توں وادھے ورگیاں شرحاں مشتقات دے روزمرہ استعمال نیں۔",
+    "example": {
+      "en": "Example: If distance travelled is a function of time, its derivative gives the speed at any chosen moment.",
+      "pa": "مثال: جے طے شدہ فاصلہ ویلے دا تفاعل ہووے تے اوس دا مشتق کسے وی چنے ہوئے لمحے دی رفتار دیندا اے۔",
+      "ur": "مثال: اگر طے شدہ فاصلہ وقت کا تفاعل ہو تو اس کا مشتق کسی بھی منتخب لمحے کی رفتار دیتا ہے۔"
+    },
+    "check": {
+      "en": "On a graph, what does the derivative at a point equal?",
+      "pa": "گراف اُتے کسے نقطے اُتے مشتق کس دے برابر ہوندا اے؟",
+      "ur": "گراف پر کسی نقطے پر مشتق کس کے برابر ہوتا ہے؟"
+    },
+    "answerKeys": [
+      "the derivative as a rate of change"
+    ],
+    "weakNext": {
+      "en": "Revise The Derivative as a Rate of Change with the example, then try again.",
+      "ur": "مثال کے ساتھ The Derivative as a Rate of Change دوبارہ پڑھیں۔",
+      "pa": "مثال نال The Derivative as a Rate of Change دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "The Derivative as a Rate of Change educational diagram",
+      "description": "Age-appropriate educational visual for The Derivative as a Rate of Change",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-12-pakistan-studies-pakistan-s-trade-links-with-neighbouring-regions",
+    "keys": [
+      "pakistan's trade links with neighbouring regions",
+      "pakistan studies"
+    ],
+    "className": "12",
+    "subject": "Pakistan Studies",
+    "chapter": "Pakistan and the World",
+    "page": "Starter",
+    "topic": "Pakistan's Trade Links with Neighbouring Regions",
+    "label": "Class 12 / Pakistan Studies / Pakistan's Trade Links with Neighbouring Regions",
+    "en": "Pakistan trades with neighbouring and regional countries through land routes, ports, and air links. Exports such as textiles and agricultural goods earn income, while imports supply items such as fuel and machinery. Peaceful relations and reliable transport make this trade easier and benefit people on all sides.",
+    "ur": "پاکستان زمینی راستوں، بندرگاہوں اور فضائی رابطوں کے ذریعے پڑوسی اور علاقائی ممالک سے تجارت کرتا ہے۔ کپڑے اور زرعی اشیا جیسی برآمدات آمدنی دیتی ہیں جبکہ درآمدات ایندھن اور مشینری جیسی چیزیں فراہم کرتی ہیں۔ پرامن تعلقات اور قابل اعتماد نقل و حمل اس تجارت کو آسان بناتے ہیں اور سب طرف کے لوگوں کو فائدہ دیتے ہیں۔",
+    "pa": "پاکستان زمینی رستیاں، بندرگاہواں تے فضائی رابطیاں راہیں گوانڈھی تے علاقائی ملکاں نال تجارت کردا اے۔ کپڑے تے زرعی چیزاں ورگیاں برآمدات آمدنی دیندیاں نیں جد کہ درآمدات ایندھن تے مشینری ورگیاں چیزاں مہیا کردیاں نیں۔ پرامن تعلقات تے قابل اعتماد آواجائی ایس تجارت نوں سوکھا بناندے نیں تے سب پاسے دے لوکاں نوں فائدہ دیندے نیں۔",
+    "example": {
+      "en": "Example: Goods leaving through a seaport can reach distant markets, while trucks carry trade across nearby land borders.",
+      "pa": "مثال: بندرگاہ توں جان والا سامان دور دیاں منڈیاں تک پہنچ سکدا اے جد کہ ٹرک نیڑے دیاں زمینی سرحداں دے پار تجارت لے جاندے نیں۔",
+      "ur": "مثال: بندرگاہ سے جانے والا سامان دور کی منڈیوں تک پہنچ سکتا ہے جبکہ ٹرک قریبی زمینی سرحدوں کے پار تجارت لے جاتے ہیں۔"
+    },
+    "check": {
+      "en": "What are two routes Pakistan uses for trade with other countries?",
+      "ur": "دوسرے ممالک سے تجارت کے لیے پاکستان کے استعمال کردہ دو راستے کون سے ہیں؟",
+      "pa": "دوجے ملکاں نال تجارت لئی پاکستان دے ورتے گئے دو رستے کیہڑے نیں؟"
+    },
+    "answerKeys": [
+      "pakistan's trade links with neighbouring regions"
+    ],
+    "weakNext": {
+      "en": "Revise Pakistan's Trade Links with Neighbouring Regions with the example, then try again.",
+      "ur": "مثال کے ساتھ Pakistan's Trade Links with Neighbouring Regions دوبارہ پڑھیں۔",
+      "pa": "مثال نال Pakistan's Trade Links with Neighbouring Regions دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Pakistan's Trade Links with Neighbouring Regions educational diagram",
+      "description": "Age-appropriate educational visual for Pakistan's Trade Links with Neighbouring Regions",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
+  },
+  {
+    "id": "catalog-12-physics-electromagnetic-induction-in-a-generator",
+    "keys": [
+      "electromagnetic induction in a generator",
+      "physics"
+    ],
+    "className": "12",
+    "subject": "Physics",
+    "chapter": "Electromagnetism",
+    "page": "Starter",
+    "topic": "Electromagnetic Induction in a Generator",
+    "label": "Class 12 / Physics / Electromagnetic Induction in a Generator",
+    "en": "Electromagnetic induction occurs when a changing magnetic field through a coil produces an induced voltage. In a generator, a coil rotates between magnets so the magnetic field through it keeps changing. Faster rotation or a stronger magnet increases the induced voltage.",
+    "ur": "برقی مقناطیسی تحریض اس وقت ہوتی ہے جب کوائل سے گزرتا بدلتا مقناطیسی میدان محرک وولٹیج پیدا کرتا ہے۔ جنریٹر میں کوائل مقناطیسوں کے درمیان گھومتی ہے اس لیے اس سے گزرتا مقناطیسی میدان بدلتا رہتا ہے۔ تیز گردش یا مضبوط مقناطیس محرک وولٹیج بڑھا دیتا ہے۔",
+    "pa": "برقی مقناطیسی تحریض اودوں ہوندی اے جدوں کوائل وچوں لنگھدا بدلدا مقناطیسی میدان محرک وولٹیج پیدا کردا اے۔ جنریٹر وچ کوائل مقناطیساں دے وچکار گھمدی اے ایس لئی اوس وچوں لنگھدا مقناطیسی میدان بدلدا رہندا اے۔ تیز گردش یا مضبوط مقناطیس محرک وولٹیج ودھا دیندا اے۔",
+    "example": {
+      "en": "Example: A bicycle dynamo lights the lamp brighter when the wheel spins faster and turns the coil more quickly.",
+      "pa": "مثال: سائیکل دا ڈائنامو پہیہ تیز گھمن تے کوائل نوں تیزی نال گھمان اُتے چراغ ودھ روشن کردا اے۔",
+      "ur": "مثال: سائیکل کا ڈائنامو پہیہ تیز گھومنے اور کوائل کو تیزی سے گھمانے پر چراغ زیادہ روشن کرتا ہے۔"
+    },
+    "check": {
+      "en": "What two changes can increase the induced voltage in a generator?",
+      "pa": "جنریٹر وچ محرک وولٹیج ودھان والیاں دو تبدیلیاں کیہڑیاں نیں؟",
+      "ur": "جنریٹر میں محرک وولٹیج بڑھانے والی دو تبدیلیاں کون سی ہیں؟"
+    },
+    "answerKeys": [
+      "electromagnetic induction in a generator"
+    ],
+    "weakNext": {
+      "en": "Revise Electromagnetic Induction in a Generator with the example, then try again.",
+      "ur": "مثال کے ساتھ Electromagnetic Induction in a Generator دوبارہ پڑھیں۔",
+      "pa": "مثال نال Electromagnetic Induction in a Generator دوبارہ پڑھو۔"
+    },
+    "media": {
+      "kind": "diagram",
+      "educational": true,
+      "ageAppropriate": true,
+      "title": "Electromagnetic Induction in a Generator educational diagram",
+      "description": "Age-appropriate educational visual for Electromagnetic Induction in a Generator",
+      "visual": "📘",
+      "source": "local-curriculum"
+    }
   }
 ];
 let allChildren = [];
@@ -4192,25 +9352,58 @@ function fillGroupSelect(sel, cls, keep){
 }
 function renderSubjectTiles(){
   const tiles=$("subjectTiles"); if(!tiles) return;
-  const clsSel=$("subjectClass"), grpSel=$("subjectGroup"), dict=t(), lg=subjectLang();
+  const clsSel=$("subjectClass"), grpSel=$("subjectGroup"),
+    boardSel=$("subjectBoard"), subSel=$("subjectFilter"), langSel=$("subjectLanguage"),
+    dict=t(), lg=subjectLang();
+  const catalog=window.AT96_GRADE_SUBJECT_CATALOG||[];
   if(clsSel && !clsSel.options.length){
     for(let c=1;c<=12;c++){ const o=document.createElement("option");
       o.value=c; o.textContent=(dict.classWord||"Class")+" "+c; clsSel.appendChild(o); }
     clsSel.value="5";
-    clsSel.addEventListener("change",()=>{ fillGroupSelect(grpSel,clsSel.value,""); renderSubjectTiles(); });
+    clsSel.addEventListener("change",()=>{ fillGroupSelect(grpSel,clsSel.value,"");
+      if(subSel) subSel.dataset.cls=""; renderSubjectTiles(); });
     if(grpSel) grpSel.addEventListener("change",renderSubjectTiles);
+    if(boardSel) boardSel.addEventListener("change",renderSubjectTiles);
+    if(subSel) subSel.addEventListener("change",renderSubjectTiles);
+    if(langSel) langSel.addEventListener("change",()=>{ const main=$("language");
+      if(main){ main.value=langSel.value; } applyLanguage(); });
     fillGroupSelect(grpSel,clsSel.value,"");
   }
   const cls=Number(clsSel?clsSel.value:5), group=grpSel?grpSel.value:"";
+  if(boardSel && !boardSel.options.length){
+    const all=document.createElement("option"); all.value="";
+    all.textContent=dict.allBoards||"All boards"; boardSel.appendChild(all);
+    (window.AT96_BOARDS||[]).forEach(b=>{ const o=document.createElement("option");
+      o.value=b.id; o.textContent=b[lg]||b.en; boardSel.appendChild(o); });
+  }
+  if(subSel && subSel.dataset.cls!==String(cls)){
+    const keep=subSel.value; subSel.textContent="";
+    const all=document.createElement("option"); all.value="";
+    all.textContent=dict.allSubjects||"All subjects"; subSel.appendChild(all);
+    [...new Set(catalog.filter(e=>e.className===cls).map(e=>e.subjectId))]
+      .forEach(id=>{ const sub=subjectById(id); if(!sub) return;
+        const o=document.createElement("option"); o.value=id;
+        o.textContent=sub[lg]||sub.en; subSel.appendChild(o); });
+    subSel.value=[...subSel.options].some(o=>o.value===keep)?keep:"";
+    subSel.dataset.cls=String(cls);
+  }
+  const board=boardSel?boardSel.value:"", subject=subSel?subSel.value:"";
+  if(langSel) langSel.value=lang();
+  const entries=catalog.filter(e=>e.className===cls
+    && (!board || e.boards.includes(board))
+    && (!subject || e.subjectId===subject)
+    && (!group || e.groups.includes(group) || e.groups.includes("compulsory")));
   tiles.textContent="";
-  offeringIds(cls,group).forEach(id=>{
-    const sub=subjectById(id); if(!sub) return;
+  entries.forEach(entry=>{
+    const id=entry.subjectId, sub=subjectById(id); if(!sub) return;
     const n=LESSONS.filter(l=>Number(l.className)===cls && lessonSubjectIdWeb(l)===id).length;
     const b=document.createElement("button"); b.type="button"; b.className="subjectTile";
     b.style.background=sub.color;
     const strong=document.createElement("strong"); strong.textContent=sub[lg]||sub.en;
     const span=document.createElement("span");
-    span.textContent=n? n+" "+(dict.lessonsWord||"lessons") : (dict.comingSoon||"Lessons coming soon");
+    span.textContent=(n? n+" "+(dict.lessonsWord||"lessons")
+      : (dict.comingSoon||"Lessons coming soon"))
+      + (entry.boardStatus==="verify" ? " · "+(dict.boardVerify||"verify with board") : "");
     b.append(strong,span);
     if(!n){ b.disabled=true; b.className="subjectTile subjectTileSoon";
       b.setAttribute("aria-disabled","true"); tiles.appendChild(b); return; }
@@ -4220,9 +9413,109 @@ function renderSubjectTiles(){
       location.href="lessons.html"; });
     tiles.appendChild(b); });
   const note=$("subjectNote");
-  if(note) note.textContent=groupsForClassWeb(cls).length && !group
-    ? (dict.chooseGroup||"Choose your group") : "";
+  if(note) note.textContent=entries.length+"/"+catalog.length+" "
+    +(dict.catalogNote||"class-subject entries")+" · "+LESSONS.length+" "
+    +(dict.lessonsWord||"lessons")+". "+(dict.boardNote||"");
 }
+// 72-day mind routine: progress stays on this phone, per child.
+function routineChildKey(){
+  const c=selectedChild();
+  return c ? (c.name+"|"+c.className) : "guest";
+}
+function routineDoneDays(){
+  try{ const all=JSON.parse(localStorage.getItem("aiTeacher96.routine72.v1")||"{}");
+    return Array.isArray(all[routineChildKey()]) ? all[routineChildKey()] : [];
+  }catch(e){ return []; }
+}
+function renderMonthlyCheck(){
+  const box=$("monthlyCheck"); if(!box) return;
+  const dict=t();
+  if(!box.dataset.ready){
+    box.dataset.ready="1";
+    const btn=$("monthlySaveBtn");
+    if(btn) btn.addEventListener("click",()=>{
+      const out=$("monthlyPlanOut"); const d=t();
+      if(!$("monthlyConsent") || !$("monthlyConsent").checked){
+        if(out) out.textContent=d.monthlyNeedConsent||""; return; }
+      const fields=[["monthlyMemorySel",d.monthlyMemory],
+        ["monthlyUnderstandingSel",d.monthlyUnderstanding],
+        ["monthlyConfidenceSel",d.monthlyConfidence]];
+      const focus=fields.filter(([id])=>$(id)&&$(id).value==="practice")
+        .map(([,label])=>label);
+      const record={at:new Date().toISOString(),child:routineChildKey(),
+        values:Object.fromEntries(fields.map(([id])=>[id,$(id)?$(id).value:""]))};
+      try{ const all=JSON.parse(localStorage.getItem("aiTeacher96.monthlyCheck.v1")||"[]");
+        all.push(record);
+        localStorage.setItem("aiTeacher96.monthlyCheck.v1",JSON.stringify(all));
+      }catch(e){}
+      if(out) out.textContent=(d.monthlyPlan||"")+": "
+        +(focus.length?(d.monthlyFocus||"")+": "+focus.join(", ")+". ":"")
+        +(d.monthlyContinue||"");
+    });
+  }
+  ["monthlyMemorySel","monthlyUnderstandingSel","monthlyConfidenceSel"].forEach(id=>{
+    const sel=$(id); if(!sel) return; const cur=sel.value||"ease";
+    sel.textContent="";
+    [["ease",dict.monthlyEase],["hint",dict.monthlyHint],
+     ["practice",dict.monthlyPractice]].forEach(([v,label])=>{
+      const o=document.createElement("option"); o.value=v;
+      o.textContent=label||v; sel.appendChild(o); });
+    sel.value=cur;
+  });
+}
+function renderRoutine(){
+  renderMonthlyCheck();
+  const data=window.AT96_ROUTINE72||[], dict=t(), lg=subjectLang();
+  const done=routineDoneDays();
+  const parentBox=$("routineParentProgress");
+  if(parentBox) parentBox.textContent=(dict.routineProgress||"Progress")+": "
+    +done.length+"/72"+(done.length?" · "+(dict.routineDay||"Day")+" "
+    +Math.max(...done):"");
+  const sel=$("routineDay"), box=$("routineParts");
+  if(!sel || !box || !data.length) return;
+  if(!sel.options.length){
+    data.forEach(d=>{ const o=document.createElement("option");
+      o.value=d.day; o.textContent=(dict.routineDay||"Day")+" "+d.day
+        +" · "+(d.theme[lg]||d.theme.en); sel.appendChild(o); });
+    sel.value=String(Math.min(72,done.length+1));
+    sel.addEventListener("change",renderRoutine);
+    const btn=$("routineDoneBtn");
+    if(btn) btn.addEventListener("click",()=>{
+      const day=Number(sel.value); const days=new Set(routineDoneDays());
+      days.add(day);
+      try{ const all=JSON.parse(localStorage.getItem("aiTeacher96.routine72.v1")||"{}");
+        all[routineChildKey()]=[...days].sort((a,b)=>a-b);
+        localStorage.setItem("aiTeacher96.routine72.v1",JSON.stringify(all));
+      }catch(e){}
+      if(day<72) sel.value=String(day+1);
+      renderRoutine();
+    });
+  }
+  const entry=data[Number(sel.value)-1]||data[0];
+  const child=selectedChild();
+  const cls=child?Number(String(child.className).replace(/[^0-9]/g,""))||5:5;
+  const minutes=cls<=2?10:cls<=5?15:20;
+  const prog=$("routineProgress");
+  if(prog) prog.textContent=done.length+"/72 · "+minutes+" "
+    +(dict.routineMinutes||"minutes")+" · "+(dict.routineAgeNote||"");
+  box.textContent="";
+  entry.parts.forEach(part=>{
+    const card=document.createElement("article"); card.className="lessonCard";
+    const h=document.createElement("h3");
+    h.textContent=(part.title[lg]||part.title.en)+" · "
+      +(entry.theme[lg]||entry.theme.en);
+    const p=document.createElement("p");
+    p.textContent=part.text[lg]||part.text.en;
+    card.append(h,p); box.appendChild(card);
+  });
+  const rev=$("routineRevision");
+  if(rev) rev.textContent=entry.revisionDays.length
+    ? (dict.routineRevision||"Revise these earlier days")+": "
+      +entry.revisionDays.join(", ") : "";
+  const chk=$("routineCheck");
+  if(chk) chk.textContent=entry.check[lg]||entry.check.en;
+}
+
 function renderParentSubjects(){
   const box=$("subjectChecks"); if(!box) return;
   const clsEl=$("className"), grpSel=$("childGroup"), lg=subjectLang();
@@ -4250,7 +9543,7 @@ function applyLanguage() {
   });
   if ($("question")) $("question").placeholder = dict.askPlaceholder;
   try { localStorage.setItem(LANG_KEY, lang()); } catch (e) {}
-  renderStudents(); showTeacher(); renderAuthBar(); renderLessons(); renderSubjectTiles(); renderParentSubjects(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
+  renderStudents(); showTeacher(); renderAuthBar(); renderLessons(); renderSubjectTiles(); renderRoutine(); renderParentSubjects(); if ($("storageMeterBox")) { renderStorage(); showEstimate(); }
 }
 function save() { const u=accountUsername(); children.forEach(c=>{ if(u && !c.owner) c.owner=u; });
   const others=allChildren.filter(c=>c.owner && u && c.owner!==u); allChildren=others.concat(children);
@@ -4391,7 +9684,7 @@ function pickVoice(gender, language) {
   return { voice: vs[0]||null, fallback: !!vs.length };
 }
 // Recorded Urdu pack (Sultan 2026-12-20: Urdu voice not working, method
-// too tough): 44 of 94 lessons + 9 phrases (50 starter lessons have no recorded Urdu yet; honest voice-missing note, never English as Urdu), free gTTS like FirstStep96, embedded
+// too tough): 44 of 214 lessons + 9 phrases (170 starter lessons have no recorded Urdu yet; honest voice-missing note, never English as Urdu), free gTTS like FirstStep96, embedded
 // in audio-ur.js, lazy-loaded only for Urdu, plays offline. No phone
 // Urdu voice install needed. Fallback is a clear simple note, never
 // English pretending to be Urdu.
@@ -4399,7 +9692,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=56";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=57";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;
@@ -5231,7 +10524,7 @@ function submitQuiz() {
 on("recapBtn","click", showRecap);
 on("parentTestBtn","click", () => startQuiz("parent"));
 on("evalBtn","click", () => startQuiz("eval"));
-on("studentSelect","change", () => { showRecap(); showPhrase(); renderStorage(); showEstimate(); });
+on("studentSelect","change", () => { showRecap(); showPhrase(); renderRoutine(); renderStorage(); showEstimate(); });
 on("phraseSpeakBtn","click", () => {
   const c = selectedChild();
   if (!c) { $("testMsg").textContent = t().pickStudentFirst; return; }

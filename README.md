@@ -6,13 +6,13 @@ stays on the parent phone/browser; no server memory.
 - Urdu, English and Punjabi Shahmukhi UI; selected language is saved
   and restored on refresh until the user changes it
 - Parents choose male or female teacher per child (no default), change anytime
-- 94 labelled lessons, classes 1-12, 50-subject Pakistani registry
+- 214 labelled lessons, classes 1-12, 158 class-subject catalog entries (68-subject registry), 72-day mind routine
   (subjects.js generated from react-native/src/subjects.ts; lessons
   synced from react-native/src/lessons.ts by
   tools/generate-website-lessons.mjs); free to start, no payment
   needed to start, no ads
 - Voice with honest fallback, whiteboard, scan-to-WebP
-- On-device keyword search (rag.js) over the 94 lessons; no network
+- On-device keyword search (rag.js) over the 214 lessons; no network
 - iPhone PWA: Safari > Share > Add to Home Screen; offline after
   first load
 
