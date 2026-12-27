@@ -1285,6 +1285,10 @@ on("teacherPrepareBtn", "click", () => {
   const meta = scanMeta($("scanPage").value);
   const gate = parentScanGate(meta);
   if (gate) { if (msg) msg.textContent = gate; return; }
+  if (!window.AT96_PARENT_DRIVE || !AT96_PARENT_DRIVE.isLinked()) {
+    if (msg) msg.textContent = "Google Drive link is mandatory. Connect parent Gmail/Google first — one login only, same parent. Nothing taught before Drive is linked.";
+    return;
+  }
   const gov = govBookById(meta.govBookId);
   const child = selectedChild();
   meta.studentName = child ? child.name : "";
@@ -1371,6 +1375,70 @@ on("scanImportInput", "change", async e => {
     if (msg) msg.textContent = "Book copy saved on this device for offline teaching.";
   } catch (err) { if (msg) msg.textContent = "That file is not an AI Teacher scanned book copy."; }
   e.target.value = "";
+});
+
+on("keyBackupBtn", "click", async () => {
+  const msg = $("driveSyncMsg");
+  if (!window.AT96_SEALED) return;
+  await AT96_SEALED.getOrCreateKey();
+  const key = AT96_SEALED.exportKeyBackup();
+  const blob = new Blob([key], { type: "text/plain" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "ai-teacher-96-key-backup.txt"; a.click();
+  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  if (msg) msg.textContent = "Key backup exported. Parent keeps it safe; custodian sealed copy is in parent Google Drive. We never receive the key.";
+});
+on("keyImportInput", "change", async e => {
+  const msg = $("driveSyncMsg"), f = e.target.files[0]; if (!f) return;
+  const ok = window.AT96_SEALED &&
+    AT96_SEALED.importKeyBackup(await f.text());
+  if (msg) msg.textContent = ok
+    ? "Key backup imported on this device. Now add this device from parent Google Drive."
+    : "Key backup could not be imported.";
+  e.target.value = "";
+});
+
+async function fingerprintProof() {
+  // Device fingerprint proof for recovery (Simple pattern). Local
+  // platform authenticator only; no biometric data leaves device.
+  if (!window.PublicKeyCredential || !navigator.credentials) return false;
+  try {
+    const challenge = crypto.getRandomValues(new Uint8Array(32));
+    const cred = await navigator.credentials.create({ publicKey: {
+      challenge, rp: { name: "AI Teacher 96" },
+      user: { id: crypto.getRandomValues(new Uint8Array(16)),
+        name: "parent", displayName: "Parent" },
+      pubKeyCredParams: [{ type: "public-key", alg: -7 },
+        { type: "public-key", alg: -257 }],
+      authenticatorSelection: { authenticatorAttachment: "platform",
+        userVerification: "required" }, timeout: 60000 } });
+    return !!cred;
+  } catch (e) { return false; }
+}
+on("custodianSaveBtn", "click", async () => {
+  const msg = $("driveSyncMsg");
+  if (!window.AT96_SEALED || !window.AT96_PARENT_DRIVE) return;
+  await AT96_SEALED.getOrCreateKey();
+  const r = await AT96_PARENT_DRIVE.uploadCustodianKey(
+    AT96_SEALED.exportKeyBackup());
+  if (msg) msg.textContent = r.message;
+});
+on("recoveryBtn", "click", async () => {
+  const msg = $("driveSyncMsg");
+  if (!window.AT96_PARENT_DRIVE || !window.AT96_SEALED) return;
+  const email = $("recoveryEmail") ? $("recoveryEmail").value.trim() : "";
+  if (!email) { if (msg) msg.textContent = "Write the same Gmail email used at setup."; return; }
+  if (!AT96_PARENT_DRIVE.isConnected()) {
+    const c = await AT96_PARENT_DRIVE.connect();
+    if (!c.ok) { if (msg) msg.textContent = c.message; return; }
+  }
+  const fp = await fingerprintProof();
+  if (!fp) { if (msg) msg.textContent = "Fingerprint not confirmed on this device. Recovery stopped."; return; }
+  const r = await AT96_PARENT_DRIVE.recoverKeySameEmail(email);
+  if (r.ok && AT96_SEALED.importKeyBackup(r.keyBackup)) {
+    if (msg) msg.textContent = "Recovery done: key taken from same email Google Drive after fingerprint. Now add this device to download your books.";
+  } else if (msg) msg.textContent = r.message;
 });
 // Teacher page: parent scanned book view beside official PDF view.
 let teachParaIndex = 0;

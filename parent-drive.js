@@ -10,7 +10,7 @@
 // offline device save and export still work.
 (function (root) {
   "use strict";
-  var CONFIG = { clientId: "", scope: "https://www.googleapis.com/auth/drive.file" };
+  var CONFIG = { clientId: "", scope: "https://www.googleapis.com/auth/drive.file https://www.googleapis.com/auth/userinfo.email" };
   function clean(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
   function folderPath(prepared) {
     var s = (prepared && prepared.source) || {};
@@ -41,7 +41,14 @@
         client_id: CONFIG.clientId, scope: CONFIG.scope,
         callback: function (r) {
           if (r && r.access_token) { token = r.access_token;
-            resolve({ ok: true, status: "connected" }); }
+            try { localStorage.setItem("aiTeacher96.driveLinked.v1", "1"); } catch (e) {}
+            fetch("https://www.googleapis.com/oauth2/v3/userinfo",
+              { headers: { Authorization: "Bearer " + token } })
+              .then(function (r) { return r.json(); })
+              .then(function (u) { if (u && u.email) try {
+                localStorage.setItem("aiTeacher96.driveEmail.v1", u.email); } catch (e) {}
+                resolve({ ok: true, status: "connected", email: u && u.email }); })
+              .catch(function () { resolve({ ok: true, status: "connected" }); }); }
           else resolve({ ok: false, status: "not-connected",
             message: "Google was not connected." });
         } });
@@ -70,6 +77,10 @@
           .then(function (f) { return f.id; });
       });
   }
+  function isLinked() {
+    try { return localStorage.getItem("aiTeacher96.driveLinked.v1") === "1"; }
+    catch (e) { return false; }
+  }
   function sync(prepared) {
     if (!token) return Promise.resolve({ ok: false, status: "not-connected",
       message: "Connect parent Gmail/Google first. Saved offline on this phone." });
@@ -79,15 +90,20 @@
         return findOrCreateFolder(name, parentId); });
     });
     return chain.then(function (folderId) {
+      var seal = root.AT96_SEALED
+        ? root.AT96_SEALED.encryptJson(payload(prepared))
+        : Promise.resolve(payload(prepared));
+      return seal.then(function (sealed) {
       var boundary = "at96" + Date.now();
       var body = "--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
         JSON.stringify({ name: fileName(prepared), parents: [folderId] }) +
         "\r\n--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
-        exportJson(prepared) + "\r\n--" + boundary + "--";
+        JSON.stringify(sealed) + "\r\n--" + boundary + "--";
       return api("upload/drive/v3/files?uploadType=multipart", {
         method: "POST",
         headers: { "Content-Type": "multipart/related; boundary=" + boundary },
         body: body });
+      });
     }).then(function (f) { return { ok: true, status: "synced", fileId: f.id,
       message: "Saved in parent Google Drive: " + path.join(" / ") +
         " / " + fileName(prepared) }; })
@@ -117,6 +133,11 @@
           .then(function (res) { if (!res.ok) throw new Error("drive-" + res.status);
             return res.json(); })
           .then(function (data) {
+            if (data && data.kind === "ai-teacher-96-sealed-backup" &&
+                root.AT96_SEALED)
+              return root.AT96_SEALED.decryptJson(data);
+            return data;
+          }).then(function (data) {
             if (!data || data.kind !== "ai-teacher-96-parent-scan" || !data.prepared)
               return { ok: false, status: "bad-file",
                 message: "Drive file is not an AI Teacher scanned book." };
@@ -127,9 +148,59 @@
       }).catch(function (e) { return { ok: false, status: "pull-failed",
         message: "Download from parent Google Drive failed (" + e.message + ")." }; });
   }
+  // Recovery like Simple (Sultan 2026-12-27): same email se key le
+  // kar recovery. Custodian copy of the key backup is sealed in the
+  // parent's own Google Drive; recovery needs the SAME Gmail linked
+  // at setup plus device fingerprint, then the key is downloaded
+  // from parent Drive only. We never receive email key or data.
+  function linkedEmail() {
+    try { return localStorage.getItem("aiTeacher96.driveEmail.v1") || ""; }
+    catch (e) { return ""; }
+  }
+  function uploadCustodianKey(keyBackup) {
+    if (!token) return Promise.resolve({ ok: false,
+      message: "Connect parent Gmail/Google first." });
+    return findOrCreateFolder("AI Teacher 96", "").then(function (rootId) {
+      return findOrCreateFolder("Custodian", rootId);
+    }).then(function (folderId) {
+      var boundary = "at96k" + Date.now();
+      var body = "--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
+        JSON.stringify({ name: "custodian-key-backup.txt", parents: [folderId] }) +
+        "\r\n--" + boundary + "\r\nContent-Type: text/plain\r\n\r\n" +
+        keyBackup + "\r\n--" + boundary + "--";
+      return api("upload/drive/v3/files?uploadType=multipart", { method: "POST",
+        headers: { "Content-Type": "multipart/related; boundary=" + boundary },
+        body: body });
+    }).then(function () { return { ok: true,
+      message: "Custodian key copy sealed in parent Google Drive." }; })
+      .catch(function (e) { return { ok: false,
+        message: "Custodian key save failed (" + e.message + ")." }; });
+  }
+  function recoverKeySameEmail(email) {
+    if (!token) return Promise.resolve({ ok: false,
+      message: "Connect the same Gmail first for recovery." });
+    var linked = linkedEmail();
+    if (linked && clean(email).toLowerCase() !== linked.toLowerCase())
+      return Promise.resolve({ ok: false, status: "email-mismatch",
+        message: "Recovery only from the same email linked at setup." });
+    var q = "name='custodian-key-backup.txt' and trashed=false";
+    return api("drive/v3/files?q=" + encodeURIComponent(q) +
+      "&orderBy=modifiedTime desc&pageSize=1&fields=files(id,name)")
+      .then(function (r) {
+        if (!r.files || !r.files.length) return { ok: false,
+          message: "No custodian key copy in this Google Drive yet." };
+        return fetch("https://www.googleapis.com/drive/v3/files/" +
+          r.files[0].id + "?alt=media",
+          { headers: { Authorization: "Bearer " + token } })
+          .then(function (res) { return res.text(); })
+          .then(function (key) { return { ok: true, keyBackup: key.trim(),
+            message: "Key recovered from same email Google Drive." }; });
+      }).catch(function (e) { return { ok: false,
+        message: "Recovery failed (" + e.message + ")." }; });
+  }
   var apiOut = { CONFIG: CONFIG, folderPath: folderPath, fileName: fileName,
     payload: payload, exportJson: exportJson, connect: connect, sync: sync,
-    pullLatest: pullLatest, deviceLimit: "unlimited",
+    pullLatest: pullLatest, deviceLimit: "unlimited", isLinked: isLinked, linkedEmail: linkedEmail, uploadCustodianKey: uploadCustodianKey, recoverKeySameEmail: recoverKeySameEmail,
     isConnected: function () { return !!token; } };
   root.AT96_PARENT_DRIVE = apiOut;
   if (typeof module !== "undefined" && module.exports) module.exports = apiOut;

@@ -69,7 +69,7 @@
 <div class="row"><button id="govMatchBtn" class="btnSecondary" type="button">Find government chapter match</button>
 <button id="teacherPrepareBtn" type="button">Teacher: learn book + government chapter first</button></div>
 <p id="teacherPrepareMsg" role="status"></p>
-<h3>Parent Gmail / Google Drive — student and class wise</h3>
+<h3>Parent Gmail / Google Drive — mandatory, student and class wise</h3>
 <p>Scanned books save on this mobile for offline teaching, and in the parent's own Gmail/Google Drive (AI Teacher 96 / student / class) for online use. We cannot read parent Drive data. Parent controls export and delete.</p>
 <div class="row"><button id="gmailConnectBtn" class="btnSecondary" type="button">Connect parent Gmail / Google</button>
 <button id="driveSyncBtn" type="button">Save to parent Google Drive</button></div>
@@ -78,6 +78,14 @@
 <div class="row"><button id="addDeviceBtn" type="button">Add this device (unlimited devices)</button>
 <label><span>Or import exported book copy</span><input id="scanImportInput" type="file" accept="application/json,.json"></label></div>
 <p>PC, laptop, tablet and phone: unlimited devices. Each added device saves its own copy for offline teaching and syncs online with parent Gmail/Google, student and class wise.</p>
+<p>One login only: same parent 96 login here. Google Drive link is mandatory before the teacher teaches a scanned book. Backup is encrypted with a key made on this device; custodian copy stays sealed in parent Google Drive. We cannot read it.</p>
+<div class="row"><button id="keyBackupBtn" class="btnSecondary" type="button">Export key backup (parent keeps it)</button>
+<label><span>Import key backup on new device</span><input id="keyImportInput" type="file" accept="text/plain,.txt"></label></div>
+<h3>Recovery — same email se key le kar (Simple pattern)</h3>
+<p>Recovery only from the same Gmail linked at setup, with device fingerprint. Custodian key copy stays sealed in parent Google Drive.</p>
+<label><span>Same Gmail email</span><input id="recoveryEmail" type="email" autocomplete="email"></label>
+<div class="row"><button id="custodianSaveBtn" class="btnSecondary" type="button">Save custodian key copy in parent Drive</button>
+<button id="recoveryBtn" type="button">Recover with same email + fingerprint</button></div>
 <p id="driveSyncMsg" role="status"></p>
 <label><span data-i18n="scanText">Extracted text</span><textarea id="scanText" rows="3"></textarea></label>
 <label><span data-i18n="scanMode">Storage mode</span><select id="scanMode">
@@ -100,4 +108,4 @@
 <section class="card bottomLogoutCard" id="bottomLogoutSection" aria-label="Account" hidden><button class="logoutBtn bottomLogoutBtn" type="button" data-i18n="logout" hidden>Logout</button></section>
 </main><footer data-i18n="footer">AI Teacher 96 — a free lifetime booster. An adult signs in first; children learn safely, education only.</footer>
 <nav class="bottomNav" aria-label="Pages"><a href="index.html" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" aria-current="page" class="active" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><button class="logoutBtn bottomNavLogout" type="button" data-i18n="logout" hidden>Logout</button></nav>
-<script defer src="rag.js?v=69"></script><script defer src="source-line.js?v=69"></script><script defer src="books.js?v=69"></script><script defer src="parent-scan.js?v=69"></script><script defer src="https://accounts.google.com/gsi/client"></script><script defer src="parent-drive.js?v=69"></script><script defer src="app.js?v=69"></script></body></html>
+<script defer src="rag.js?v=69"></script><script defer src="source-line.js?v=69"></script><script defer src="books.js?v=69"></script><script defer src="parent-scan.js?v=69"></script><script defer src="https://accounts.google.com/gsi/client"></script><script defer src="parent-key.js?v=69"></script><script defer src="parent-drive.js?v=69"></script><script defer src="app.js?v=69"></script></body></html>
