@@ -47,21 +47,21 @@ test("website wires source line, no fake page, no Qwen rewording", () => {
   assert.doesNotMatch(app, /await brainExplain/);
   for (const page of ["index.html", "lessons.html", "tests.html"])
     assert.match(fs.readFileSync(path.join(root, page), "utf8"),
-      /source-line\.js\?v=86/);
+      /source-line\.js\?v=87/);
   assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
-    /source-line\.js\?v=86/);
+    /source-line\.js\?v=87/);
 });
 
 test("library browse order Board Syllabus Publisher Book Chapter Lesson Page Paragraph", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const lib = fs.readFileSync(path.join(root, "library.html"), "utf8");
-  assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
+  assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(lib, /id="libraryClass"/);
   assert.match(lib, /id="libraryBoard"/);
   for (const b of ["punjab", "federal", "sindh", "kp", "balochistan", "ajk", "oxford", "american", "ib", "cambridge", "british"])
     assert.ok(lib.includes('value="' + b + '"'), b);
-  assert.match(app, /Board → Syllabus → Publisher → Book → Chapter → Lesson → Page → Paragraph/);
+  assert.match(app, /sourceLine\(s\)/);
   assert.match(app, /function renderLibrary/);
   assert.match(app, /AT96_BOOKS\.sourceLine\(s\)/);
-  assert.match(app, /No book-wise official book link verified for this board\/class yet/);
+  assert.match(app, /No verified book link yet/);
 });

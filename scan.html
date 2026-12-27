@@ -4,56 +4,56 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Teacher 96 — Scan to learn</title>
-<meta name="description" content="AI Teacher 96, a free lifetime booster for every child. An adult signs in first. Urdu, English and Punjabi Shahmukhi. No payment needed to start, no ads, data stays on the parent phone.">
+<meta name="description" content="AI Teacher 96. English, Urdu, Punjabi Shahmukhi. Free, no ads.">
 <meta name="robots" content="noindex,follow">
 <link rel="canonical" href="https://teacher.msr4096.com/scan.html">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="AI Teacher 96">
 <meta property="og:title" content="AI Teacher 96 — Scan to learn">
-<meta property="og:description" content="AI Teacher 96, a free lifetime booster for every child. An adult signs in first. Urdu, English and Punjabi Shahmukhi. No payment needed to start, no ads, data stays on the parent phone.">
+<meta property="og:description" content="AI Teacher 96. English, Urdu, Punjabi Shahmukhi. Free, no ads.">
 <meta property="og:url" content="https://teacher.msr4096.com/scan.html">
 <meta property="og:image" content="https://teacher.msr4096.com/icon-512.png">
 <meta name="twitter:card" content="summary">
 <meta name="twitter:title" content="AI Teacher 96 — Scan to learn">
-<meta name="twitter:description" content="AI Teacher 96, a free lifetime booster for every child. An adult signs in first. Urdu, English and Punjabi Shahmukhi. No payment needed to start, no ads, data stays on the parent phone.">
+<meta name="twitter:description" content="AI Teacher 96. English, Urdu, Punjabi Shahmukhi. Free, no ads.">
 <meta name="theme-color" content="#0a5c94">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=86">
+<link rel="stylesheet" href="theme.css?v=87">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="auth.js?v=86"></script></head>
-<body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free lifetime booster for every child</small></span></a><span class="freeBadge" data-i18n="free">Free lifetime booster for every child</span></header>
+<script src="auth.js?v=87"></script></head>
+<body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free for every child</small></span></a><span class="freeBadge" data-i18n="free">Free for every child</span></header>
 <main>
 <section class="card authBar" id="authBar" aria-label="Account"></section>
 <nav class="quickNav" aria-label="Pages"><a href="index.html" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" aria-current="page" class="active" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests &amp; recap</a><a href="library.html" data-i18n="libraryPage">Library</a></nav>
 
 <section class="card toolbarCard" aria-label="Student and language"><label><span data-i18n="selectStudent">Select student</span><select id="studentSelect"></select></label><label><span data-i18n="language">Language</span><select id="language"><option value="en-US">English</option><option value="ur-PK">اردو</option><option value="pa-PK">پنجابی شاہ مکھی</option></select></label></section>
 <section class="card scan" id="scan"><h2 data-i18n="scan">Scan to learn</h2>
-<p data-i18n="scanNote">Scan becomes a lightweight compressed WebP. The original photo is not stored.</p>
-<p data-i18n="sharedNote">Parents can scan books one by one. Data stays on this phone. Same class/subject/book/chapter/page is stored once for all siblings.</p>
+<p data-i18n="scanNote">Scan saved as WebP.</p>
+<p data-i18n="sharedNote">Data stays on this phone.</p>
 <h3 data-i18n="scanHelp">Scan help: poor camera or cannot scan?</h3>
-<p data-i18n="scanHelpNote">Use the guide box camera, gallery photo, or read the page aloud / type it. Poor photos are cleaned before WebP.</p>
+<p data-i18n="scanHelpNote">Camera, gallery, read aloud, or type.</p>
 <div class="row"><button id="guideCameraBtn" type="button" data-i18n="guideCamera">Guide camera</button>
 <button id="hearGuideBtn" class="btnSecondary" type="button" data-i18n="hearGuide">Hear scan help</button>
 <button id="galleryBtn" class="btnSecondary" type="button" data-i18n="galleryPhoto">Gallery photo</button></div>
 <div class="row"><button id="readAloudBtn" type="button" data-i18n="readAloud">Read page aloud</button>
 <button id="typeTextBtn" class="btnSecondary" type="button" data-i18n="typeText">Type page text</button>
 <button id="schoolLibraryBtn" class="btnSecondary" type="button" data-i18n="schoolLibrary">School library</button></div>
-<p data-i18n="schoolLibraryNote">School library: school gives books once, no home scanning. Needs Master Admin approved school books; not connected yet.</p>
+<p data-i18n="schoolLibraryNote">School library: not connected yet.</p>
 <div id="guideBox" hidden><div class="guideWrap"><video id="guideVideo" playsinline muted aria-label="Camera guide"></video><div class="guideFrame" aria-hidden="true"></div></div>
 <label><input id="autoCapture" type="checkbox" checked> <span data-i18n="autoCapture">Auto capture when page is steady</span></label>
 <div class="row"><button id="captureBtn" type="button" data-i18n="capturePage">Capture page</button>
 <button id="stopCameraBtn" class="btnSecondary" type="button" data-i18n="stopCamera">Stop camera</button></div></div>
-<label><input id="enhanceScan" type="checkbox" checked> <span data-i18n="enhanceNote">Clean poor photo automatically (brightness, contrast, sharpen)</span></label>
+<label><input id="enhanceScan" type="checkbox" checked> <span data-i18n="enhanceNote">Clean photo</span></label>
 <p id="scanHelpMsg" role="status"></p>
 <label><span data-i18n="pageImage">Page image</span><input id="scanInput" type="file" accept="image/*" multiple></label>
 <input id="cameraFallback" type="file" accept="image/*" capture="environment" hidden>
-<h3>Parent book scan — teacher learns first, then teaches</h3>
-<p>Parent (adult) only: scan your own child's book. The teacher first learns this scanned book AND the matching government syllabus chapter from the official library, then teaches your child from the added syllabus. Wording stays unchanged from your book. The scan stays on this phone only — never uploaded, never shared. A parent scan is parent-provided, not verified.</p>
-<label><input id="parentScanConsent" type="checkbox"> <span>I am the parent/guardian. This is my child's own book, for private learning on this device only.</span></label>
+<h3>Parent book scan</h3>
+<p>Parent only. Own child book only.</p>
+<label><input id="parentScanConsent" type="checkbox"> <span>I am the parent/guardian. Own child book, private use only.</span></label>
 <label><span>Board</span><input id="scanBoard" placeholder="e.g. Punjab"></label>
 <label><span>Syllabus</span><input id="scanSyllabus" placeholder="e.g. Class 9 Maths"></label>
 <label><span>Publisher</span><input id="scanPublisher"></label>
@@ -65,24 +65,24 @@
 <label><span data-i18n="scanPage">Page</span><input id="scanPage"></label>
 <label><span>Paragraph</span><input id="scanParagraph" placeholder="e.g. 2"></label>
 <p id="parentScanSourceLine" class="sourceLine" role="status"></p>
-<label><span>Matching government syllabus chapter (official library) — parent confirms</span><select id="govMatchSelect"><option value="">Find matching government chapter first</option></select></label>
+<label><span>Matching government chapter</span><select id="govMatchSelect"><option value="">Find matching government chapter first</option></select></label>
 <div class="row"><button id="govMatchBtn" class="btnSecondary" type="button">Find government chapter match</button>
-<button id="teacherPrepareBtn" type="button">Teacher: learn book + government chapter first</button></div>
+<button id="teacherPrepareBtn" type="button">Learn book first</button></div>
 <p id="teacherPrepareMsg" role="status"></p>
-<h3>Parent Gmail / Google Drive — mandatory, student and class wise</h3>
-<p>Scanned books save on this mobile for offline teaching, and in the parent's own Gmail/Google Drive (AI Teacher 96 / student / class) for online use. We cannot read parent Drive data. Parent controls export and delete.</p>
+<h3>Parent Drive — required</h3>
+<p>Saved on phone + parent Drive.</p>
 <div class="row"><button id="gmailConnectBtn" class="btnSecondary" type="button">Connect parent Gmail / Google</button>
 <button id="driveSyncBtn" type="button">Save to parent Google Drive</button></div>
 <div class="row"><button id="scanExportBtn" class="btnSecondary" type="button">Export scanned book</button>
 <button id="scanDeleteBtn" class="btnSecondary" type="button">Delete scanned book from this phone</button></div>
 <div class="row"><button id="addDeviceBtn" type="button">Add this device (unlimited devices)</button>
 <label><span>Or import exported book copy</span><input id="scanImportInput" type="file" accept="application/json,.json"></label></div>
-<p>PC, laptop, tablet and phone: unlimited devices. Each added device saves its own copy for offline teaching and syncs online with parent Gmail/Google, student and class wise.</p>
-<p>One login only: same parent 96 login here. Google Drive link is mandatory before the teacher teaches a scanned book. Backup is encrypted with a key made on this device; custodian copy stays sealed in parent Google Drive. We cannot read it.</p>
+<p>Unlimited devices.</p>
+<p>One login. Drive link required.</p>
 <div class="row"><button id="keyBackupBtn" class="btnSecondary" type="button">Export key backup (parent keeps it)</button>
 <label><span>Import key backup on new device</span><input id="keyImportInput" type="file" accept="text/plain,.txt"></label></div>
-<h3>Recovery — same email se key le kar (Simple pattern)</h3>
-<p>Recovery only from the same Gmail linked at setup, with device fingerprint. Custodian key copy stays sealed in parent Google Drive.</p>
+<h3>Recovery — same email</h3>
+<p>Recovery: same Gmail + fingerprint.</p>
 <label><span>Same Gmail email</span><input id="recoveryEmail" type="email" autocomplete="email"></label>
 <div class="row"><button id="custodianSaveBtn" class="btnSecondary" type="button">Save custodian key copy in parent Drive</button>
 <button id="recoveryBtn" type="button">Recover with same email + fingerprint</button></div>
@@ -92,7 +92,7 @@
 <option value="text-first" data-i18n="modeTextFirst">Text first (WebP only for diagrams)</option>
 <option value="text-only" data-i18n="modeTextOnly">Text only (smallest)</option>
 <option value="webp-every-page" data-i18n="modeWebpAll">WebP every page (largest)</option></select></label>
-<label><input id="scanDiagram" type="checkbox"> <span data-i18n="scanDiagram">This page has a diagram/picture (keep WebP)</span></label>
+<label><input id="scanDiagram" type="checkbox"> <span data-i18n="scanDiagram">Diagram page</span></label>
 <label><span data-i18n="neededChapters">Scan only needed chapters (e.g. 1,3,5)</span><input id="neededChapters" placeholder="1,3,5"></label>
 <label><span data-i18n="batchPages">Pages to scan (estimate first)</span><input id="batchPages" type="number" min="1" value="200"></label>
 <label><span data-i18n="planClasses">Children / different classes</span><input id="planClasses" type="number" min="1" value="5"></label>
@@ -106,6 +106,6 @@
 <div id="bookList" aria-live="polite"></div>
 <div id="webpPreview" aria-live="polite"></div><p id="scanMsg" role="status"></p></section>
 <section class="card bottomLogoutCard" id="bottomLogoutSection" aria-label="Account" hidden><button class="logoutBtn bottomLogoutBtn" type="button" data-i18n="logout" hidden>Logout</button></section>
-</main><footer data-i18n="footer">AI Teacher 96 — a free lifetime booster. An adult signs in first; children learn safely, education only.</footer>
+</main><footer data-i18n="footer">AI Teacher 96 — Education only.</footer>
 <nav class="bottomNav" aria-label="Pages"><a href="index.html" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent setup</a><a href="lessons.html" data-i18n="lessons">Student lessons</a><a href="scan.html" aria-current="page" class="active" data-i18n="scan">Scan to learn</a><a href="tests.html" data-i18n="testsPage">Tests & recap</a><a href="library.html" data-i18n="libraryPage">Library</a><button class="logoutBtn bottomNavLogout" type="button" data-i18n="logout" hidden>Logout</button></nav>
-<script defer src="rag.js?v=86"></script><script defer src="source-line.js?v=86"></script><script defer src="books.js?v=86"></script><script defer src="parent-scan.js?v=86"></script><script defer src="https://accounts.google.com/gsi/client"></script><script defer src="parent-key.js?v=86"></script><script defer src="parent-drive.js?v=86"></script><script defer src="app.js?v=86"></script></body></html>
+<script defer src="rag.js?v=87"></script><script defer src="source-line.js?v=87"></script><script defer src="books.js?v=87"></script><script defer src="parent-scan.js?v=87"></script><script defer src="https://accounts.google.com/gsi/client"></script><script defer src="parent-key.js?v=87"></script><script defer src="parent-drive.js?v=87"></script><script defer src="app.js?v=87"></script></body></html>

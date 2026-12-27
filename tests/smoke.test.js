@@ -208,11 +208,11 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(signin,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(signin,/Fingerprint did not confirm/,"clean sign-in failure wording");
   assert.match(signin,/Connecting/,"button answers immediately, stage messages");
-  assert.match(welcome,/welcome-signin\.js\?v=86/,"own sign-in script on welcome");
+  assert.match(welcome,/welcome-signin\.js\?v=87/,"own sign-in script on welcome");
   const auth96=fs.readFileSync(path.join(root,"auth96.js"),"utf8");
   assert.match(auth96,/client-device/,"fingerprint hints passed to phone");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=86/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=87/,"sign-in script in offline shell");
 });
 
 test("child safety: nickname+age band+consent, no real-name/school fields, secure headers",()=>{
@@ -254,7 +254,7 @@ test("compact verification view: small preview only, source order",()=>{
   assert.match(idx,/id="spokenWords"/); assert.match(idx,/Open this book/);
   const lib=fs.readFileSync(path.join(root,"library.html"),"utf8");
   assert.doesNotMatch(lib,/verifyNote|Small view — open/);
-  assert.match(lib,/Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
+  assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"),/Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.doesNotMatch(app,/Full view|Side by side|verifyFull/);
   assert.match(app,/Official only/); assert.match(app,/Parent only/); });

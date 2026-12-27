@@ -2877,7 +2877,7 @@
       " | Lesson: verify in official book" +
       " | Page: verify in official book" +
       " | Paragraph: verify in official book" +
-      " | Wording: not copied here - read unchanged in official book";
+      " | Wording: unchanged in official book";
   }
   // Sultan 2026-12-27: class mention with every book in selection.
   // Numeric class from the verified entry; ECCE as stated; otherwise

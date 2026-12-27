@@ -70,14 +70,13 @@ test("unlimited devices: copy per device, no cap", () => {
   assert.match(app, /pullLatest/);
   assert.match(app, /scanImportInput/);
   const scanHtml = fs.readFileSync(path.join(root, "scan.html"), "utf8");
-  assert.match(scanHtml, /unlimited devices/);
-  assert.match(scanHtml, /PC, laptop, tablet and phone/);
+  assert.match(scanHtml, /Unlimited devices/);
+  assert.match(scanHtml, /addDeviceBtn/);
 });
 
 test("one login, Drive mandatory, key/backup/custodian sealed", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  assert.match(app, /Google Drive link is mandatory/);
-  assert.match(app, /one login only, same parent/);
+  assert.match(app, /Drive link required/);
   assert.match(app, /keyBackupBtn/);
   const key = fs.readFileSync(path.join(root, "parent-key.js"), "utf8");
   assert.match(key, /AES-GCM/);
@@ -88,7 +87,7 @@ test("one login, Drive mandatory, key/backup/custodian sealed", () => {
   assert.match(drv, /encryptJson/);
   assert.match(drv, /decryptJson/);
   const scanHtml = fs.readFileSync(path.join(root, "scan.html"), "utf8");
-  assert.match(scanHtml, /mandatory/);
+  assert.match(scanHtml, /One login\. Drive link required\./);
   assert.match(scanHtml, /keyImportInput/);
 });
 
@@ -96,12 +95,12 @@ test("recovery same email key, Simple pattern, fingerprint", () => {
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.match(app, /fingerprintProof/);
   assert.match(app, /recoverKeySameEmail/);
-  assert.match(app, /same email Google Drive after fingerprint/);
+  assert.match(app, /Recovery done/);
   const drv = fs.readFileSync(path.join(root, "parent-drive.js"), "utf8");
   assert.match(drv, /custodian-key-backup/);
   assert.match(drv, /email-mismatch/);
   assert.match(drv, /userinfo\.email/);
   const scanHtml = fs.readFileSync(path.join(root, "scan.html"), "utf8");
-  assert.match(scanHtml, /same email se key le kar/);
+  assert.match(scanHtml, /Recovery — same email/);
   assert.match(scanHtml, /recoveryEmail/);
 });
