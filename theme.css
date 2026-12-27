@@ -734,3 +734,13 @@ footer{color:#e6f6ff}
 /* Sultan approved auto scroll highlight: current paragraph clear. */
 .parentScanPage .teachCurrentPara{background:#fde68a;outline:3px solid #f59e0b;border-radius:10px;padding:.5rem;font-weight:800}
 .spokenCaption{scroll-margin-top:76px}
+
+/* Sultan 2026-12-27: teacher face must show after parent chooses
+   female or male. SVG face stays visible until the video loop is
+   actually ready; then video replaces it. No default gender. */
+.teacherFace[data-gender="female"] svg,.teacherFace[data-gender="male"] svg{display:block}
+.teacherFace .teacherVideo{display:none}
+.teacherFace.videoReady[data-gender="female"] .teacherVideo,
+.teacherFace.videoReady[data-gender="male"] .teacherVideo{display:block;width:100%;height:auto}
+.teacherFace.videoReady[data-gender="female"] svg,
+.teacherFace.videoReady[data-gender="male"] svg{display:none}

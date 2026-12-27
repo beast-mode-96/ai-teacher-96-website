@@ -388,19 +388,30 @@ function renderStudents() {
   } else if (keep !== "" && children[Number(keep)]) s.value = keep;
 }
 function selectedChild() { const s=$("studentSelect"); if (!s) return children[0] || null; return children[Number(s.value)] || null; }
+const TEACHER_CHOICE_KEY = "aiTeacher96.teacherChoice.v1";
+function previewTeacher() {
+  // Parent may choose female/male before adding a student; still no
+  // default: only an explicit parent choice shows a face.
+  try { const g = localStorage.getItem(TEACHER_CHOICE_KEY);
+    if (g === "female" || g === "male")
+      return teacherFor({ teacherGender: g }); } catch (e) {}
+  return null;
+}
 function showTeacher() {
-  const c = selectedChild(); const teach = teacherFor(c);
+  const c = selectedChild();
+  const teach = teacherFor(c) || (!c ? previewTeacher() : null);
   if ($("teacherInfo")) $("teacherInfo").textContent = c && teach
     ? teach.avatar + " " + teach.label + " " + t().assignedFor + " " + c.name
     : c ? t().chooseTeacherRequired : t().teacherRule;
   if ($("teacherGenderChange")) { $("teacherGenderChange").value = teach ? teach.gender : "";
-    $("teacherGenderChange").disabled = !c; }
+    $("teacherGenderChange").disabled = false; }
   const face = $("teacherFace");
   if (face) {
     face.dataset.gender = teach ? teach.gender : "";
     const v = $("teacherVideo");
     if (v) { if (teach) loadTeacherVideo(teach.gender);
-      else { v.pause(); v.removeAttribute("src"); v.dataset.gender = ""; } }
+      else { v.pause(); v.removeAttribute("src"); v.dataset.gender = "";
+        face.classList.remove("videoReady"); } }
     $("teacherFaceLabel").textContent = teach ? teach.label : t().chooseTeacher;
     if (!face.classList.contains("talking")) $("teacherTalkState").textContent = t().teacherSilent;
   }
@@ -433,12 +444,17 @@ function loadTeacherVideo(gender) {
     for (let i = 0; i < bin.length; i++) bytes[i] = bin.charCodeAt(i);
     v.src = URL.createObjectURL(new Blob([bytes], { type: "video/webm" }));
     v.dataset.gender = gender;
+    v.oncanplay = () => { const f = $("teacherFace");
+      if (f) f.classList.add("videoReady");
+      v.play().catch(() => {}); };
+    v.onerror = () => { const f = $("teacherFace");
+      if (f) f.classList.remove("videoReady"); };
   };
   if (window.AT96_TEACHER_VIDEO) { apply(); return; }
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=76"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=82"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1526,9 +1542,12 @@ on("teacherGender","change", () => {
   }
 });
 on("teacherGenderChange","change", () => {
-  const c = selectedChild(); if (!c) return;
-  if ($("teacherGenderChange").value !== "male" && $("teacherGenderChange").value !== "female") return;
-  c.teacherGender = $("teacherGenderChange").value;
+  const g = $("teacherGenderChange").value;
+  if (g !== "male" && g !== "female") return;
+  const c = selectedChild();
+  if (!c) { try { localStorage.setItem(TEACHER_CHOICE_KEY, g); } catch (e) {}
+    showTeacher(); return; }
+  c.teacherGender = g;
   save(); showTeacher();
   if ($("setupMsg")) $("setupMsg").textContent = t().teacherChanged; else if ($("voiceNote")) $("voiceNote").textContent = t().teacherChanged;
 });
