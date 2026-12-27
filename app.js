@@ -9620,7 +9620,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=62"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=63"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -9747,7 +9747,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=62";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=63";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;
@@ -10693,8 +10693,8 @@ on("enrolVoiceBtn","click", async () => { await msr96Approve("enrol-voice");
 
 // Library / report / exam / pairing / voice / school prototype.
 function moreLine(text){ const p=document.createElement("p"); p.textContent=text; $("moreBox").appendChild(p); }
-// Library in Sultan order 2026-12-27: Publisher, Book, Chapter,
-// Lesson, Page, Paragraph. Grouped in that exact order; every entry
+// Library in Sultan order 2026-12-27: Board, Syllabus, Publisher,
+// Book, Chapter, Lesson, Page, Paragraph. Grouped in that exact order; every entry
 // shows the one-line source and the wording unchanged. No invented
 // publisher/book/page: unverified fields say "not verified yet".
 function libraryEntries() {
@@ -10719,7 +10719,7 @@ function renderLibrary() {
     (!cls || e.className === cls) && (!board || e.board === board));
   box.textContent = "";
   const head = document.createElement("h3");
-  head.textContent = "Publisher → Book → Chapter → Lesson → Page → Paragraph (" +
+  head.textContent = "Board → Syllabus → Publisher → Book → Chapter → Lesson → Page → Paragraph (" +
     entries.length + " lessons)";
   box.appendChild(head);
   // Group by publisher, then book, then chapter, in that order.
@@ -10729,15 +10729,21 @@ function renderLibrary() {
     const pub = src ? src.publisher : "not verified yet";
     const book = src ? src.book : "not verified yet";
     const chapter = src ? src.chapter : "not verified yet";
-    const key = pub + "\n" + book + "\n" + chapter;
-    if (!groups.has(key)) groups.set(key, { pub, book, chapter, items: [] });
+    const boardName = e.boardName;
+    const syllabus = window.AT96_SOURCE
+      ? AT96_SOURCE.syllabusOf(e.lesson) : "Class " + e.className + " " + e.subject;
+    const key = boardName + "\n" + syllabus + "\n" + pub + "\n" + book + "\n" + chapter;
+    if (!groups.has(key)) groups.set(key,
+      { boardName, syllabus, pub, book, chapter, items: [] });
     groups.get(key).items.push(e);
   });
   [...groups.values()].sort((a, b) =>
-    (a.pub + a.book + a.chapter).localeCompare(b.pub + b.book + b.chapter))
+    (a.boardName + a.syllabus + a.pub + a.book + a.chapter)
+      .localeCompare(b.boardName + b.syllabus + b.pub + b.book + b.chapter))
   .forEach(g => {
     const h = document.createElement("h4");
-    h.textContent = "Publisher: " + g.pub + " | Book: " + g.book +
+    h.textContent = "Board: " + g.boardName + " | Syllabus: " + g.syllabus +
+      " | Publisher: " + g.pub + " | Book: " + g.book +
       " | Chapter: " + g.chapter + " (" + g.items.length + ")";
     box.appendChild(h);
     g.items.sort((a, b) => Number(a.className) - Number(b.className) ||
@@ -10749,7 +10755,7 @@ function renderLibrary() {
         " / " + e.boardName + " / " + e.subject;
       const line = document.createElement("p");
       line.textContent = window.AT96_SOURCE
-        ? AT96_SOURCE.sourceLine(e.lesson) : e.topic;
+        ? AT96_SOURCE.sourceLine({ ...e.lesson, boardName: e.boardName }) : e.topic;
       const para = document.createElement("p");
       para.textContent = "Paragraph: " + e.wording;
       card.append(title, line, para); box.appendChild(card);

@@ -1,6 +1,6 @@
 // AI Teacher 96 source line (Sultan 2026-12-27): every lesson and
-// answer shows ONE line - Publisher | Book | Chapter | Lesson | Page |
-// Paragraph. Nothing is invented: a field is shown only when a real
+// answer shows ONE line - Board | Syllabus | Publisher | Book |
+// Chapter | Lesson | Page | Paragraph, in that exact order. Nothing is invented: a field is shown only when a real
 // book source has been verified and recorded in the registry below.
 // Until then the line says so honestly, and the wording status says
 // the lesson text is our original wording, not book wording.
@@ -26,11 +26,25 @@
     if (s.wording !== "book-unchanged" || !clean(s.licence)) return null;
     return s;
   }
+  function boardOf(lesson) {
+    if (lesson && clean(lesson.boardName)) return clean(lesson.boardName);
+    var c = clean(lesson && lesson.curriculum);
+    if (c) return c.charAt(0).toUpperCase() + c.slice(1);
+    return "Pakistan boards";
+  }
+  function syllabusOf(lesson) {
+    var cls = clean(lesson && lesson.className);
+    var sub = clean(lesson && lesson.subject);
+    if (cls && sub) return "Class " + cls + " " + sub;
+    return clean(lesson && lesson.label) || MISSING;
+  }
   function sourceLine(lesson) {
     var s = sourceFor(lesson);
     var lessonName = clean(lesson && (lesson.topic || lesson.label)) || MISSING;
+    var head = "Board: " + boardOf(lesson) +
+      " | Syllabus: " + syllabusOf(lesson) + " | ";
     if (s) {
-      return "Publisher: " + clean(s.publisher) +
+      return head + "Publisher: " + clean(s.publisher) +
         " | Book: " + clean(s.book) +
         " | Chapter: " + clean(s.chapter) +
         " | Lesson: " + clean(s.lesson) +
@@ -38,7 +52,7 @@
         " | Paragraph: " + clean(s.paragraph) +
         " | Wording: book wording, unchanged";
     }
-    return "Publisher: " + MISSING +
+    return head + "Publisher: " + MISSING +
       " | Book: " + MISSING +
       " | Chapter: " + MISSING +
       " | Lesson: " + lessonName +
@@ -54,7 +68,7 @@
       missing: list.length - complete };
   }
   var api = { REGISTRY: REGISTRY, sourceFor: sourceFor,
-    sourceLine: sourceLine, audit: audit, MISSING: MISSING };
+    sourceLine: sourceLine, audit: audit, boardOf: boardOf, syllabusOf: syllabusOf, MISSING: MISSING };
   root.AT96_SOURCE = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 })(typeof window !== "undefined" ? window : globalThis);
