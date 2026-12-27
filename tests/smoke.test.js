@@ -1,7 +1,7 @@
 "use strict";
 const test=require("node:test"), assert=require("node:assert"), fs=require("fs"), path=require("path");
 const root=path.join(__dirname,"..");
-const pages=["index.html","parent.html","lessons.html","scan.html","tests.html","library.html","login.html","signup.html"];
+const pages=["index.html","parent.html","lessons.html","scan.html","tests.html","library.html","welcome.html","login.html","signup.html"];
 test("pages: no duplicate ids, refs exist, a11y basics",()=>{
   for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
     const ids=[...html.matchAll(/ id="([^"]+)"/g)].map(m=>m[1]);
@@ -37,8 +37,8 @@ test("bottom logout on Teacher + protected pages, logged-in only",()=>{
   for(const pg of pages.slice(0,6)){ const html=fs.readFileSync(path.join(root,pg),"utf8");
     assert.match(html,/bottomLogoutSection/,pg+" page-bottom logout");
     assert.match(html,/bottomNavLogout/,pg+" bottom-nav logout"); }
-  for(const pg of ["login.html","signup.html"]){ const html=fs.readFileSync(path.join(root,pg),"utf8");
-    assert.doesNotMatch(html,/logoutBtn/,pg+" clean auth page"); }
+  for(const pg of ["welcome.html","login.html","signup.html"]){ const html=fs.readFileSync(path.join(root,pg),"utf8");
+    assert.doesNotMatch(html,/logoutBtn/,pg+" clean welcome page"); }
   const s=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(s,/closest\("\.logoutBtn"\)/);
   assert.match(s,/btn\.hidden = !acct/); });
@@ -97,7 +97,7 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
-  assert.match(app,/audio-ur\.js\?v=47/);
+  assert.match(app,/audio-ur\.js\?v=49/);
   assert.equal((app.match(/bigListen:/g)||[]).length,3);
   const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
   const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
@@ -110,24 +110,25 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.equal(Object.keys(data).filter(k=>k.startsWith("phrase-")).length,9);
   assert.equal(Object.keys(data).length,53); });
 
-test("SEO + cache v47 + PWA shell complete on all 8 pages",()=>{
+test("SEO + cache v49 + PWA shell complete on all 9 pages",()=>{
   for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
     assert.match(html,/rel="canonical"/,pg+" canonical");
     assert.match(html,/property="og:title"/,pg+" og");
     assert.match(html,/name="twitter:card"/,pg+" twitter");
-    assert.match(html,/theme\.css\?v=47/,pg+" theme v47");
-    assert.doesNotMatch(html,/\?v=(?!47\b)\d+/,pg+" stale cache version");
+    assert.match(html,/theme\.css\?v=49/,pg+" theme v49");
+    assert.doesNotMatch(html,/\?v=(?!49\b)\d+/,pg+" stale cache version");
     assert.doesNotMatch(html,/<style|\sstyle=/,pg+" one theme.css only");
-    if(pg!=="index.html") assert.match(html,/name="robots" content="noindex/,pg+" noindex");
+    if(pg==="welcome.html") assert.match(html,/name="robots" content="index,follow"/,pg+" only public page indexed");
+    else assert.match(html,/name="robots" content="noindex/,pg+" noindex inside login");
   }
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/ai-teacher96-v47/);
-  for(const f of ["rag.js?v=47","subjects.js?v=47","msr96.js?v=47","app.js?v=47","theme.css?v=47"])
+  assert.match(sw,/ai-teacher96-v49/);
+  for(const f of ["rag.js?v=49","subjects.js?v=49","msr96.js?v=49","app.js?v=49","theme.css?v=49"])
     assert.ok(sw.includes('"'+f+'"'),"sw caches "+f);
   assert.ok(fs.existsSync(path.join(root,"robots.txt")),"robots.txt");
   assert.ok(fs.existsSync(path.join(root,"sitemap.xml")),"sitemap.xml");
   const man=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8"));
-  assert.match(man.description,/free to start/i);
+  assert.match(man.description,/free lifetime booster/i);
 });
 test("parent checkboxes from registry, teacher gender no default",()=>{
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
@@ -155,7 +156,54 @@ test("parent trust 3 languages + coming-soon tile disabled",()=>{
   const theme=fs.readFileSync(path.join(root,"theme.css"),"utf8");
   assert.match(theme,/\.subjectTileSoon/); });
 
-test("signup: create 96 account route exists, one login only",()=>{
-  const s=fs.readFileSync(path.join(root,"signup.html"),"utf8");
+test("welcome: create 96 account + sign in on the one public page",()=>{
+  const s=fs.readFileSync(path.join(root,"welcome.html"),"utf8");
   assert.match(s,/id="create96AccountBtn"[^>]*href="https:\/\/msr4096\.com\/signup\.html"/);
-  assert.match(s,/id="go96SigninBtn"[^>]*href="login\.html"/); });
+  assert.match(s,/id="login96Form"/); assert.match(s,/id="loginForm"/);
+  assert.doesNotMatch(s,/href="(?:index|parent|lessons|scan|tests|library|login|signup)\.html"/,"welcome links nowhere inside");
+  for(const pg of ["login.html","signup.html"]){
+    const stub=fs.readFileSync(path.join(root,pg),"utf8");
+    assert.match(stub,/href="welcome\.html"/,pg+" old link lands on welcome");
+    assert.doesNotMatch(stub,/loginForm|signupForm|gateHero[\s\S]*trustList/,pg+" no separate public content"); } });
+
+test("adult login mandatory: only welcome public, everything inside after login",()=>{
+  const auth=require(path.join(root,"auth.js"));
+  assert.deepEqual(auth.publicPages,["welcome.html"]);
+  assert.deepEqual(auth.legacyPages,["login.html","signup.html"]);
+  for(const pg of ["index.html","parent.html","lessons.html","scan.html","tests.html","library.html"]){
+    assert.ok(auth.protectedPages.includes(pg),pg+" protected");
+    assert.equal(auth.pageAccess(pg,false).ok,false,pg+" closed logged out");
+    assert.equal(auth.pageAccess(pg,false).redirect,"welcome.html?next="+pg);
+    assert.equal(auth.pageAccess(pg,true).ok,true,pg+" open logged in"); }
+  assert.equal(auth.pageAccess("welcome.html",false).ok,true);
+  assert.equal(auth.pageAccess("welcome.html",true).redirect,"index.html");
+  assert.equal(auth.pageAccess("login.html",false).redirect,"welcome.html");
+  assert.equal(auth.pageAccess("login.html",false,"lessons.html").redirect,"welcome.html?next=lessons.html");
+  assert.equal(auth.pageAccess("signup.html",false,"https://example.com").redirect,"welcome.html");
+  assert.equal(auth.pageAccess("login.html",true).redirect,"index.html");
+  assert.equal(auth.pageAccess("unknown.html",false).redirect,"welcome.html");
+  assert.equal(auth.safeNext("lessons.html"),"lessons.html");
+  assert.equal(auth.safeNext("https://example.com"),"index.html");
+  assert.equal(auth.safeNext("//example.com"),"index.html");
+  const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
+  assert.doesNotMatch(app,/open for everyone/);
+  assert.doesNotMatch(app,/href = "(?:login|signup)\.html"|location\.href = "login\.html"|replace\("signup\.html"\)/);
+  assert.equal((app.match(/gateTitle:/g)||[]).length,3);
+  assert.equal((app.match(/trustVoice:/g)||[]).length,3);
+  const welcome=fs.readFileSync(path.join(root,"welcome.html"),"utf8");
+  assert.match(welcome,/gateHero/,"welcome professional front door");
+  assert.match(welcome,/trustList/,"welcome trust list");
+  const theme=fs.readFileSync(path.join(root,"theme.css"),"utf8");
+  assert.match(theme,/\.gateHero/); assert.match(theme,/\.trustList/);
+  // Every machine: phone, tablet, laptop, PC breakpoints in one theme.
+  assert.match(theme,/@media\(max-width:560px\)/,"phone");
+  assert.match(theme,/@media\(min-width:700px\) and \(max-width:899px\)/,"tablet");
+  assert.match(theme,/@media\(min-width:900px\)/,"laptop");
+  assert.match(theme,/@media\(min-width:1280px\)/,"PC");
+  assert.match(theme,/\.welcomeMain\{grid-template-columns:1fr 1fr/,"welcome two columns tablet+");
+  const man=JSON.parse(fs.readFileSync(path.join(root,"manifest.webmanifest"),"utf8"));
+  assert.equal(man.start_url,"welcome.html","installed app opens welcome first");
+  const sitemap=fs.readFileSync(path.join(root,"sitemap.xml"),"utf8");
+  assert.match(sitemap,/welcome\.html/);
+  assert.doesNotMatch(sitemap,/(?:index|parent|lessons|scan|tests|library|login|signup)\.html/,"sitemap welcome only");
+});

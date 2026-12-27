@@ -1,18 +1,21 @@
 "use strict";
 /* AI Teacher 96 simple local parent account (Sultan, 2026-12-20).
-   Public Teacher page shows Sign up / Sign in first. After sign in or
-   sign up, go straight to the Teacher page (Sultan correction). A
-   logged-in visit to login/signup also goes to Teacher. Core values are private
-internal only, no page (Sultan). Every other page opens only
-   after signup/login. No extra login system (Sultan removed it: zyada ho
+   Adult login is mandatory (Sultan, 2026-12-27): without login only
+   the welcome page is public; everything else, Teacher included,
+   opens inside after an adult signs in. Old login/signup links land
+   on the welcome page. After sign in, go straight to the Teacher
+   page (or the page asked for). A logged-in visit to the welcome
+   page also goes to Teacher. Core values are private
+internal only, no page (Sultan).  No extra login system (Sultan removed it: zyada ho
    jayega). Account + session stay in this phone/browser only; no
    server memory, no money. PROTOTYPE local gate only, not verified identity/security boundary.
    Password: PBKDF2-HMAC-SHA256 (WebCrypto), CSPRNG salt, fail closed. */
 (function (root) {
   var ACCOUNT_KEY = "aiTeacher96.account.v1";
   var SESSION_KEY = "aiTeacher96.session.v1";
-  var PUBLIC_PAGES = ["index.html", "login.html", "signup.html", ""];
-  var PROTECTED_PAGES = ["parent.html", "lessons.html", "scan.html",
+  var PUBLIC_PAGES = ["welcome.html"];
+  var LEGACY_PAGES = ["login.html", "signup.html"];
+  var PROTECTED_PAGES = ["index.html", "parent.html", "lessons.html", "scan.html",
     "tests.html", "library.html"];
   var PHRASE_WORDS = ["sun", "moon", "book", "star", "river", "garden",
     "light", "friend", "school", "hope", "peace", "brave"];
@@ -34,7 +37,9 @@ internal only, no page (Sultan). Every other page opens only
     var s = read(SESSION_KEY), a = getAccount();
     if (!s || !a || s.username !== a.username) return null;
     var started = new Date(s.loginAt).getTime();
-    if (!started || Date.now() - started > 30 * 86400000) { remove(SESSION_KEY); return null; }
+    var active = new Date(s.lastActiveAt || s.loginAt).getTime();
+    if (!started || !active || Date.now() - started > 7 * 86400000 ||
+        Date.now() - active > 30 * 60000) { remove(SESSION_KEY); return null; }
     return s;
   }
   function isLoggedIn() { return !!getSession(); }
@@ -42,17 +47,26 @@ internal only, no page (Sultan). Every other page opens only
     var p = String((root.location && root.location.pathname) || "");
     return p.split("/").pop() || "index.html";
   }
-  function pageAccess(page, loggedIn) {
-    if (loggedIn && (page === "login.html" || page === "signup.html"))
+  function pageAccess(page, loggedIn, next) {
+    if (loggedIn && (PUBLIC_PAGES.indexOf(page) !== -1 ||
+        LEGACY_PAGES.indexOf(page) !== -1))
       return { ok: false, redirect: "index.html" };
     if (PUBLIC_PAGES.indexOf(page) !== -1) return { ok: true, redirect: null };
+    if (LEGACY_PAGES.indexOf(page) !== -1) {
+      var keep = PROTECTED_PAGES.indexOf(next) !== -1
+        ? "?next=" + encodeURIComponent(next) : "";
+      return { ok: false, redirect: "welcome.html" + keep };
+    }
     if (PROTECTED_PAGES.indexOf(page) !== -1)
       return loggedIn ? { ok: true, redirect: null }
-        : { ok: false, redirect: "login.html?next=" + encodeURIComponent(page) };
-    return { ok: true, redirect: null };
+        : { ok: false, redirect: "welcome.html?next=" + encodeURIComponent(page) };
+    // Anything else is inside too: no page opens without adult login.
+    return loggedIn ? { ok: true, redirect: null }
+      : { ok: false, redirect: "welcome.html" };
   }
   function safeNext(next) {
-    return "index.html";
+    // Only our own learning pages; never an outside address.
+    return PROTECTED_PAGES.indexOf(next) !== -1 ? next : "index.html";
   }
   function csprng(bytes) {
     if (!root.crypto || !root.crypto.getRandomValues) throw new Error("secure-random-unavailable");
@@ -66,7 +80,7 @@ internal only, no page (Sultan). Every other page opens only
     return words.join("-")+"-"+(100+(((b[4]<<8)|b[5])%900));
   }
   function randomSalt() { return hex(csprng(16)); }
-  var PBKDF2_ITERATIONS = 210000;
+  var PBKDF2_ITERATIONS = 600000; // OWASP PBKDF2-HMAC-SHA256
   function subtle() {
     if (!root.crypto || !root.crypto.subtle || !root.TextEncoder) throw new Error("webcrypto-unavailable");
     return root.crypto.subtle;
@@ -98,6 +112,8 @@ internal only, no page (Sultan). Every other page opens only
   }
   function decryptText(password, payload) {
     var o=JSON.parse(payload);
+    if (!o || o.v !== 1 || !(o.iterations >= 100000 && o.iterations <= 2000000) ||
+        !/^[0-9a-f]{32}$/.test(o.salt || "")) return Promise.reject(new Error("bad-export"));
     return subtle().importKey("raw",new root.TextEncoder().encode(String(password||"")),"PBKDF2",false,["deriveKey"])
     .then(function(k){return subtle().deriveKey({name:"PBKDF2",salt:unhex(o.salt),iterations:o.iterations,hash:"SHA-256"},k,{name:"AES-GCM",length:256},false,["decrypt"]);})
     .then(function(key){return subtle().decrypt({name:"AES-GCM",iv:unb64(o.iv)},key,unb64(o.data));})
@@ -116,7 +132,8 @@ internal only, no page (Sultan). Every other page opens only
     return { ok: true, name: name, username: username };
   }
   function startSession(account) {
-    write(SESSION_KEY, { username: account.username, loginAt: new Date().toISOString() });
+    var now = new Date().toISOString();
+    write(SESSION_KEY, { username: account.username, loginAt: now, lastActiveAt: now });
     return getSession();
   }
   function signup(input) {
@@ -138,20 +155,34 @@ internal only, no page (Sultan). Every other page opens only
       return { ok: true, status: "signed-up", account: publicAccount(account) };
     });
   }
+  var ATTEMPT_KEY = "aiTeacher96.loginAttempts.v1";
+  function lockState() { var a = read(ATTEMPT_KEY) || {};
+    return { fails: a.fails || 0, until: a.until || 0 }; }
+  function noteFail() { var a = lockState(); a.fails += 1;
+    if (a.fails >= 5) a.until = Date.now() +
+      Math.min(15 * 60000, 60000 * Math.pow(2, a.fails - 5));
+    write(ATTEMPT_KEY, a); }
   function login(input) {
     input = input || {};
     var username = cleanUsername(input.username);
     var account = getAccount();
     if (!username || !String(input.password || ""))
       return Promise.resolve({ ok: false, status: "fill-all" });
-    if (!account || account.username !== username)
-      return Promise.resolve({ ok: false, status: "wrong-login" });
+    if (lockState().until > Date.now())
+      return Promise.resolve({ ok: false, status: "locked-try-later" });
+    if (!account || account.username !== username) {
+      noteFail(); return Promise.resolve({ ok: false, status: "wrong-login" }); }
+    if (account.kdf === "96") { noteFail();
+      return Promise.resolve({ ok: false, status: "wrong-login" }); }
     var check = account.kdf === "PBKDF2-SHA256"
       ? hashPassword(account.salt, input.password, account.iterations)
       : legacyHash(account.salt, input.password);
     return check.then(function (hash) {
-      if (!timingSafeEqual(hash, account.hash)) return { ok: false, status: "wrong-login" };
-      if (account.kdf !== "PBKDF2-SHA256") { // upgrade legacy hash
+      if (!timingSafeEqual(hash, account.hash)) {
+        noteFail(); return { ok: false, status: "wrong-login" }; }
+      remove(ATTEMPT_KEY);
+      if (account.kdf !== "PBKDF2-SHA256" ||
+          (account.iterations || 0) < PBKDF2_ITERATIONS) { // upgrade hash
         var salt; try { salt = randomSalt(); } catch(e){ return {ok:false,status:"secure-crypto-unavailable"}; }
         return hashPassword(salt, input.password).then(function(h2){
           account.salt=salt; account.hash=h2; account.kdf="PBKDF2-SHA256";
@@ -164,28 +195,66 @@ internal only, no page (Sultan). Every other page opens only
       return { ok: true, status: "logged-in", account: publicAccount(account) };
     }).catch(function(){ return { ok:false, status:"secure-crypto-unavailable" }; });
   }
+  /* One parent login (Sultan 2026-12-23): the shared 96 login is the
+     only new account. Called only after Auth96 sign-in succeeds; the
+     local record holds no password/hash. Legacy password accounts
+     stay for migration only and cannot be created any more. */
+  function signIn96(username) {
+    var u = String(username || "").trim().toLowerCase().replace(/\s+/g, "");
+    if (!u) return { ok: false, status: "fill-all" };
+    var existing = getAccount();
+    if (existing && existing.username !== u)
+      return { ok: false, status: "account-exists-login" };
+    var account = existing || { name: u, username: u, kdf: "96",
+      phrase: makePhrase(u) };
+    if (!existing) write(ACCOUNT_KEY, account);
+    startSession(account);
+    return { ok: true, status: "logged-in", account: publicAccount(account) };
+  }
   function logout() { remove(SESSION_KEY); return { ok: true, status: "logged-out" }; }
-  function deleteAccount() { remove(SESSION_KEY); remove(ACCOUNT_KEY); return { ok:true, status:"account-deleted" }; }
+  function deleteAccount() { remove(SESSION_KEY); remove(ACCOUNT_KEY); remove(ATTEMPT_KEY); return { ok:true, status:"account-deleted" }; }
   function publicAccount(a) {
     return a ? { name: a.name, username: a.username, phrase: a.phrase } : null;
   }
   function currentAccount() { return isLoggedIn() ? publicAccount(getAccount()) : null; }
 
+  var lastTouch = 0;
+  function touchSession() { var now = Date.now();
+    if (now - lastTouch < 60000) return; lastTouch = now;
+    var s = read(SESSION_KEY); if (!s) return;
+    s.lastActiveAt = new Date(now).toISOString(); write(SESSION_KEY, s); }
+  function lockSession() { remove(SESSION_KEY); }
   var api = { accountKey: ACCOUNT_KEY, sessionKey: SESSION_KEY,
-    publicPages: PUBLIC_PAGES, protectedPages: PROTECTED_PAGES,
+    publicPages: PUBLIC_PAGES, legacyPages: LEGACY_PAGES, protectedPages: PROTECTED_PAGES,
     getAccount: getAccount, getSession: getSession, isLoggedIn: isLoggedIn,
     currentPage: currentPage, pageAccess: pageAccess, safeNext: safeNext,
-    validateSignup: validateSignup, signup: signup, login: login,
+    validateSignup: validateSignup, signup: signup, login: login, signIn96: signIn96,
     logout: logout, deleteAccount: deleteAccount, currentAccount: currentAccount,
-    makePhrase: makePhrase, encryptText: encryptText, decryptText: decryptText,
+    makePhrase: makePhrase, touchSession: touchSession, lockSession: lockSession, encryptText: encryptText, decryptText: decryptText,
     prototype: true, securityBoundary: false };
   root.AT96Auth = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
 
   /* Guard runs in <head> before the page body is shown: a protected
-     page without login goes straight to login, keeping ?next=. */
+     page without login goes straight to welcome, keeping ?next=. */
+  if (root.document && root.document.addEventListener) {
+    var hiddenAt = 0;
+    root.document.addEventListener("visibilitychange", function () {
+      if (root.document.hidden) hiddenAt = Date.now();
+      else if (hiddenAt && Date.now() - hiddenAt > 5 * 60000) {
+        lockSession(); // shared phone: background >5 min needs parent login again
+        if (PROTECTED_PAGES.indexOf(currentPage()) !== -1 && root.location)
+          root.location.replace("welcome.html?next=" + encodeURIComponent(currentPage()));
+      } else touchSession();
+    });
+    ["pointerdown", "keydown"].forEach(function (ev) {
+      root.document.addEventListener(ev, touchSession, { passive: true }); });
+  }
   if (root.location && typeof root.location.replace === "function") {
-    var access = pageAccess(currentPage(), isLoggedIn());
+    var asked = null;
+    try { asked = new root.URLSearchParams(root.location.search || "").get("next"); }
+    catch (e) { asked = null; }
+    var access = pageAccess(currentPage(), isLoggedIn(), asked);
     if (!access.ok && access.redirect) root.location.replace(access.redirect);
   }
 })(typeof window !== "undefined" ? window : globalThis);

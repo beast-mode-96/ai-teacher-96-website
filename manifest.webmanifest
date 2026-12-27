@@ -1,7 +1,7 @@
 {
  "name": "AI Teacher 96",
  "short_name": "Teacher 96",
- "start_url": ".",
+ "start_url": "welcome.html",
  "scope": ".",
  "display": "standalone",
  "background_color": "#070b1e",
@@ -32,5 +32,5 @@
  "categories": [
   "education"
  ],
- "description": "Free AI teacher for every child. Urdu, English and Punjabi Shahmukhi."
+ "description": "AI Teacher 96, a free lifetime booster for every child. An adult signs in first. Urdu, English and Punjabi Shahmukhi."
 }
