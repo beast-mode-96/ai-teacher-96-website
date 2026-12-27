@@ -9620,7 +9620,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=61"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=62"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -9747,7 +9747,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=61";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=62";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;
@@ -10693,11 +10693,74 @@ on("enrolVoiceBtn","click", async () => { await msr96Approve("enrol-voice");
 
 // Library / report / exam / pairing / voice / school prototype.
 function moreLine(text){ const p=document.createElement("p"); p.textContent=text; $("moreBox").appendChild(p); }
-on("libraryBtn","click", () => {
-  $("moreBox").textContent="";
-  LESSONS.filter(l => mediaAllowed(l.media)).forEach(l =>
-    moreLine(l.media.visual + " " + l.className + " / " + l.subject + " / " + l.topic + " — " + l.media.title));
-});
+// Library in Sultan order 2026-12-27: Publisher, Book, Chapter,
+// Lesson, Page, Paragraph. Grouped in that exact order; every entry
+// shows the one-line source and the wording unchanged. No invented
+// publisher/book/page: unverified fields say "not verified yet".
+function libraryEntries() {
+  const pak = LESSONS.map(l => ({ lesson: l, board: "pakistan",
+    boardName: "Pakistan boards", className: l.className,
+    subject: l.subject, topic: l.topic, wording: l.en }));
+  const priv = (window.AT96_CURRICULA || []).flatMap(c =>
+    c.lessons.map(l => ({ lesson: l, board: c.id, boardName: c.name,
+      className: l.className, subject: l.subject, topic: l.topic,
+      wording: l.en })));
+  return [...pak, ...priv];
+}
+function renderLibrary() {
+  const box = $("libraryBox"); if (!box) return;
+  const clsSel = $("libraryClass"), boardSel = $("libraryBoard");
+  if (clsSel && clsSel.options.length === 1)
+    for (let i = 1; i <= 12; i++) {
+      const o = document.createElement("option");
+      o.value = String(i); o.textContent = "Class " + i; clsSel.appendChild(o); }
+  const cls = clsSel ? clsSel.value : "", board = boardSel ? boardSel.value : "";
+  const entries = libraryEntries().filter(e =>
+    (!cls || e.className === cls) && (!board || e.board === board));
+  box.textContent = "";
+  const head = document.createElement("h3");
+  head.textContent = "Publisher → Book → Chapter → Lesson → Page → Paragraph (" +
+    entries.length + " lessons)";
+  box.appendChild(head);
+  // Group by publisher, then book, then chapter, in that order.
+  const groups = new Map();
+  entries.forEach(e => {
+    const src = window.AT96_SOURCE ? AT96_SOURCE.sourceFor(e.lesson) : null;
+    const pub = src ? src.publisher : "not verified yet";
+    const book = src ? src.book : "not verified yet";
+    const chapter = src ? src.chapter : "not verified yet";
+    const key = pub + "\n" + book + "\n" + chapter;
+    if (!groups.has(key)) groups.set(key, { pub, book, chapter, items: [] });
+    groups.get(key).items.push(e);
+  });
+  [...groups.values()].sort((a, b) =>
+    (a.pub + a.book + a.chapter).localeCompare(b.pub + b.book + b.chapter))
+  .forEach(g => {
+    const h = document.createElement("h4");
+    h.textContent = "Publisher: " + g.pub + " | Book: " + g.book +
+      " | Chapter: " + g.chapter + " (" + g.items.length + ")";
+    box.appendChild(h);
+    g.items.sort((a, b) => Number(a.className) - Number(b.className) ||
+      a.boardName.localeCompare(b.boardName) || a.topic.localeCompare(b.topic))
+    .forEach(e => {
+      const card = document.createElement("article"); card.className = "lessonCard";
+      const title = document.createElement("h3");
+      title.textContent = "Lesson: " + e.topic + " — Class " + e.className +
+        " / " + e.boardName + " / " + e.subject;
+      const line = document.createElement("p");
+      line.textContent = window.AT96_SOURCE
+        ? AT96_SOURCE.sourceLine(e.lesson) : e.topic;
+      const para = document.createElement("p");
+      para.textContent = "Paragraph: " + e.wording;
+      card.append(title, line, para); box.appendChild(card);
+    });
+  });
+  if (!entries.length) moreLine("No lessons for this class and board yet.");
+}
+on("libraryBtn","click", renderLibrary);
+on("libraryClass","change", renderLibrary);
+on("libraryBoard","change", renderLibrary);
+if ($("libraryBox")) renderLibrary();
 on("reportBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   const r=recapFor(c); const evals=Array.isArray(c.evaluations)?c.evaluations:[];

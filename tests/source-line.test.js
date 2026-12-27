@@ -52,7 +52,21 @@ test("website wires source line, no fake page, no Qwen rewording", () => {
   assert.doesNotMatch(app, /await brainExplain/);
   for (const page of ["index.html", "lessons.html", "tests.html"])
     assert.match(fs.readFileSync(path.join(root, page), "utf8"),
-      /source-line\.js\?v=61/);
+      /source-line\.js\?v=62/);
   assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
-    /source-line\.js\?v=61/);
+    /source-line\.js\?v=62/);
+});
+
+test("library browse order Publisher Book Chapter Lesson Page Paragraph", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const lib = fs.readFileSync(path.join(root, "library.html"), "utf8");
+  assert.match(lib, /Publisher, Book, Chapter, Lesson, Page, Paragraph/);
+  assert.match(lib, /id="libraryClass"/);
+  assert.match(lib, /id="libraryBoard"/);
+  for (const b of ["pakistan", "oxford", "american", "ib", "cambridge", "british"])
+    assert.ok(lib.includes('value="' + b + '"'), b);
+  assert.match(app, /Publisher → Book → Chapter → Lesson → Page → Paragraph/);
+  assert.match(app, /function renderLibrary/);
+  assert.match(app, /AT96_SOURCE\.sourceLine\(e\.lesson\)/);
+  assert.match(app, /"Paragraph: " \+ e\.wording/);
 });
