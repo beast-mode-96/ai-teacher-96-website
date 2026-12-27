@@ -1873,22 +1873,15 @@ function initBookPage() {
         : /\.pdf($|\?)/i.test(s.url)
           ? "https://docs.google.com/viewer?url=" +
             encodeURIComponent(s.url) + "&embedded=true" : "";
+      // Sultan 2026-12-27: no message below the PDF view; that
+      // space belongs to the PDF. The note only replaces the
+      // frame when a site blocks framing (never below it).
       let note = $("bookFrameNote");
       if (!note) { note = document.createElement("p"); note.id = "bookFrameNote";
         note.className = "bookFrameNote"; frame.after(note); }
-      if (embed) { frame.hidden = false;
-        note.hidden = false; note.textContent = "Loading book\u2026";
-        const token = (frame.dataset.loadToken =
-          String(Number(frame.dataset.loadToken || 0) + 1));
-        frame.onload = () => { if (frame.dataset.loadToken === token)
-          note.hidden = true; };
-        setTimeout(() => { if (frame.dataset.loadToken === token &&
-            !note.hidden) note.textContent = "Tap Open book."; }, 15000);
-        if (frame.src !== embed) frame.src = embed;
-        else note.hidden = true; }
+      if (embed) { frame.hidden = false; note.hidden = true;
+        if (frame.src !== embed) frame.src = embed; }
       else { frame.hidden = true; frame.removeAttribute("src");
-        frame.dataset.loadToken =
-          String(Number(frame.dataset.loadToken || 0) + 1);
         note.hidden = false; note.textContent = "Tap Open book."; }
     }
     const a = $("bookPageLink"); if (a) { a.href = s.url;
