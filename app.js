@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=68"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=69"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1005,14 +1005,42 @@ function encodeWebp(img) {
     attempt(w, h);
   });
 }
+function parentScanSource(pageValue) {
+  const v = id => ($(id) ? $(id).value.trim() : "");
+  return { board: v("scanBoard"), syllabus: v("scanSyllabus"),
+    publisher: v("scanPublisher"), book: v("scanBookTitle"),
+    chapter: v("scanChapter"), lesson: v("scanLesson"),
+    page: String(pageValue == null ? v("scanPage") : pageValue),
+    paragraph: v("scanParagraph") };
+}
 function scanMeta(pageValue) {
   const c = selectedChild();
+  const src = parentScanSource(pageValue);
   const meta = { className: $("scanClass").value.trim() || (c ? c.className : ""),
-    subject: $("scanSubject").value.trim(), bookTitle: $("scanBookTitle").value.trim(),
-    chapter: $("scanChapter").value.trim(), page: String(pageValue),
+    subject: $("scanSubject").value.trim(), bookTitle: src.book,
+    chapter: src.chapter, page: src.page,
+    board: src.board, syllabus: src.syllabus, publisher: src.publisher,
+    lesson: src.lesson, paragraph: src.paragraph,
+    parentConsent: !!($("parentScanConsent") && $("parentScanConsent").checked),
+    parentProvided: true, verified: false,
+    wording: "parent-book-unchanged-private",
+    govBookId: $("govMatchSelect") ? $("govMatchSelect").value : "",
     extractedText: $("scanText").value, childIds: c ? [childIdOf(c)] : [] };
   meta.bookKey = bookKeyOf(meta); meta.key = pageKeyOf(meta);
   return meta;
+}
+// Parent scan gate (Sultan 2026-12-27): adult parent consent + full
+// source line Board/Syllabus/Publisher/Book/Chapter/Lesson/Page/
+// Paragraph confirmed by the parent before anything is saved or
+// taught. Scan text/image never leave this device.
+function parentScanGate(meta) {
+  if (!window.AT96_PARENT_SCAN) return "Parent scan is not ready.";
+  const v = AT96_PARENT_SCAN.validate(
+    { board: meta.board, syllabus: meta.syllabus, publisher: meta.publisher,
+      book: meta.bookTitle, chapter: meta.chapter, lesson: meta.lesson,
+      page: meta.page, paragraph: meta.paragraph }, meta.parentConsent);
+  return v.ok ? "" : "Parent: confirm consent and fill " +
+    v.missing.join(", ") + " first. Nothing was saved.";
 }
 async function tryLocalOcr(file) {
   // Free local OCR only: browser TextDetector runs on this device,
@@ -1034,6 +1062,8 @@ async function saveScanFile(file, pageValue, typedText) {
     if (ocrText) { $("scanText").value = ocrText; $("scanHelpMsg").textContent = t().ocrDone; }
   }
   const meta = scanMeta(pageValue);
+  const gate = parentScanGate(meta);
+  if (gate) return { ok: false, message: gate };
   if (!normPart(meta.className) || !normPart(meta.subject) || !normPart(meta.page))
     return { ok: false, message: t().labelsRequired };
   const needed = $("neededChapters").value.split(/[,,\s]+/).map(x => normPart(x)).filter(Boolean);
@@ -1213,6 +1243,153 @@ on("readAloudBtn","click", () => {
   r.onerror = () => { $("scanHelpMsg").textContent = t().listenMissing; };
   try { r.start(); } catch(e){}
 });
+
+// Parent book scan: match government chapter, teacher prepares
+// (learns scanned book + government chapter) before teaching.
+const PREPARED_KEY = "aiTeacher96.parentScanPrepared.v1";
+function govBookById(id) {
+  return (window.AT96_BOOKS ? AT96_BOOKS.BOOKS : [])
+    .find(b => b.id === id) || null;
+}
+function refreshParentScanLine() {
+  const el = $("parentScanSourceLine");
+  if (el && window.AT96_PARENT_SCAN)
+    el.textContent = AT96_PARENT_SCAN.sourceLine(parentScanSource());
+}
+["scanBoard","scanSyllabus","scanPublisher","scanBookTitle","scanChapter",
+ "scanLesson","scanPage","scanParagraph"].forEach(id => on(id, "input", refreshParentScanLine));
+refreshParentScanLine();
+on("govMatchBtn", "click", () => {
+  const sel = $("govMatchSelect"), msg = $("teacherPrepareMsg");
+  if (!sel || !window.AT96_PARENT_SCAN || !window.AT96_BOOKS) return;
+  const meta = scanMeta($("scanPage").value);
+  const matches = AT96_PARENT_SCAN.matchGovernment(
+    { ...meta, book: meta.bookTitle }, AT96_BOOKS.BOOKS);
+  sel.textContent = "";
+  const first = document.createElement("option"); first.value = "";
+  first.textContent = matches.length
+    ? "Parent: choose the matching government chapter"
+    : "No government chapter match found in library yet";
+  sel.appendChild(first);
+  matches.forEach(m => { const o = document.createElement("option");
+    o.value = m.book.id;
+    o.textContent = m.book.boardName + " | " + m.book.syllabus + " | " +
+      m.book.book; sel.appendChild(o); });
+  if (msg) msg.textContent = matches.length
+    ? matches.length + " government chapter match(es) found. Parent, choose and confirm the right one."
+    : "No matching government chapter in the official library yet. Nothing invented; teacher will not teach this scan until a match is confirmed.";
+});
+on("teacherPrepareBtn", "click", () => {
+  const msg = $("teacherPrepareMsg");
+  if (!window.AT96_PARENT_SCAN) return;
+  const meta = scanMeta($("scanPage").value);
+  const gate = parentScanGate(meta);
+  if (gate) { if (msg) msg.textContent = gate; return; }
+  const gov = govBookById(meta.govBookId);
+  const child = selectedChild();
+  meta.studentName = child ? child.name : "";
+  const prepared = AT96_PARENT_SCAN.prepare(meta, gov);
+  prepared.pendingSync = true; // offline first, parent Google when online
+  if (!prepared.ready) {
+    if (msg) msg.textContent = prepared.needsText
+      ? "Teacher needs the page text first: scan with on-device OCR, read aloud, or type the page wording unchanged."
+      : "Teacher must learn the matching government chapter too: find and confirm the match first.";
+    return;
+  }
+  try { localStorage.setItem(PREPARED_KEY, JSON.stringify(prepared)); }
+  catch (e) { if (msg) msg.textContent = t().storageBlocked; return; }
+  if (msg) msg.textContent = "Teacher has learned the scanned book (" +
+    prepared.paragraphs.length + " paragraph(s), wording unchanged) and the matching government chapter. Open the Teacher page to teach from the added syllabus. Parent-provided, not verified.";
+});
+
+on("gmailConnectBtn", "click", async () => {
+  const msg = $("driveSyncMsg");
+  if (!window.AT96_PARENT_DRIVE) return;
+  const r = await AT96_PARENT_DRIVE.connect();
+  if (msg) msg.textContent = r.ok
+    ? "Parent Gmail/Google connected. Now save to parent Google Drive."
+    : r.message;
+});
+async function syncPreparedToDrive() {
+  const msg = $("driveSyncMsg"), prepared = loadPreparedScan();
+  if (!prepared) { if (msg) msg.textContent = "Teacher learns the scanned book first, then it saves student/class wise."; return; }
+  if (!window.AT96_PARENT_DRIVE) return;
+  const r = await AT96_PARENT_DRIVE.sync(prepared);
+  if (r.ok) { prepared.pendingSync = false; prepared.driveFileId = r.fileId;
+    try { localStorage.setItem(PREPARED_KEY, JSON.stringify(prepared)); } catch (e) {} }
+  if (msg) msg.textContent = r.message;
+}
+on("driveSyncBtn", "click", syncPreparedToDrive);
+window.addEventListener("online", () => {
+  const prepared = loadPreparedScan();
+  if (prepared && prepared.pendingSync && window.AT96_PARENT_DRIVE &&
+      AT96_PARENT_DRIVE.isConnected()) syncPreparedToDrive();
+});
+on("scanExportBtn", "click", () => {
+  const msg = $("driveSyncMsg"), prepared = loadPreparedScan();
+  if (!prepared || !window.AT96_PARENT_DRIVE) {
+    if (msg) msg.textContent = "No prepared scanned book to export yet."; return; }
+  const blob = new Blob([AT96_PARENT_DRIVE.exportJson(prepared)],
+    { type: "application/json" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = AT96_PARENT_DRIVE.fileName(prepared);
+  a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
+  if (msg) msg.textContent = "Exported. Parent keeps this file; delete from Google Drive is in parent Drive.";
+});
+on("scanDeleteBtn", "click", () => {
+  const msg = $("driveSyncMsg");
+  if (!window.confirm("Delete scanned book from this phone? Parent Google Drive copy stays until parent deletes it there.")) return;
+  try { localStorage.removeItem(PREPARED_KEY); } catch (e) {}
+  if (msg) msg.textContent = "Deleted from this phone. Parent can delete the Google Drive copy in their own Drive.";
+  renderParentScanView();
+});
+// Teacher page: parent scanned book view beside official PDF view.
+let teachParaIndex = 0;
+function loadPreparedScan() {
+  try { return JSON.parse(localStorage.getItem(PREPARED_KEY) || "null"); }
+  catch (e) { return null; }
+}
+function renderParentScanView() {
+  const box = $("parentScanPage"); if (!box) return;
+  const prepared = loadPreparedScan();
+  const can = window.AT96_PARENT_SCAN && AT96_PARENT_SCAN.canTeach(prepared);
+  if ($("teachScannedBtn")) $("teachScannedBtn").disabled = !can;
+  if ($("nextParaBtn")) $("nextParaBtn").disabled = !can;
+  if (!can) return;
+  $("parentScanLine").textContent =
+    AT96_PARENT_SCAN.sourceLine(prepared.source);
+  $("parentGovLine").textContent = "Government chapter: " +
+    (prepared.govSourceLine || prepared.govBookId);
+  box.textContent = "";
+  prepared.paragraphs.forEach((para, idx) => {
+    const p = document.createElement("p");
+    p.textContent = para; // wording unchanged from parent's book
+    if (idx === teachParaIndex) p.className = "teachCurrentPara";
+    box.appendChild(p);
+  });
+}
+function teachScannedParagraph() {
+  const prepared = loadPreparedScan(), msg = $("teachScannedMsg");
+  if (!window.AT96_PARENT_SCAN || !AT96_PARENT_SCAN.canTeach(prepared)) {
+    if (msg) msg.textContent = "Teacher learns the scanned book and government chapter first. Parent, scan and prepare the book.";
+    return;
+  }
+  teachParaIndex = Math.min(teachParaIndex, prepared.paragraphs.length - 1);
+  const para = prepared.paragraphs[teachParaIndex];
+  renderParentScanView();
+  drawBoard(prepared.source.lesson || prepared.source.chapter || "Book");
+  speak(para); // caption below teacher shows the exact words
+  if (msg) msg.textContent = "Paragraph " + (teachParaIndex + 1) + "/" +
+    prepared.paragraphs.length + " — wording unchanged from parent's book. Parent-provided, not verified.";
+}
+on("teachScannedBtn", "click", teachScannedParagraph);
+on("nextParaBtn", "click", () => {
+  const prepared = loadPreparedScan();
+  if (prepared && teachParaIndex < prepared.paragraphs.length - 1) teachParaIndex++;
+  teachScannedParagraph();
+});
+renderParentScanView();
 loadBooks();
 on("studentSelect","change", () => { try{localStorage.setItem(STUDENT_KEY,$("studentSelect").value);}catch(e){} showTeacher(); renderAuthBar(); renderLessons(); });
 // Child gender never sets the teacher: no default (Sultan, 2026-12-20).
