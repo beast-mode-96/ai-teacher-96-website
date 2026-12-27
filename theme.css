@@ -468,3 +468,52 @@ footer{color:var(--muted)}
 .bottomLogoutBtn,.bottomNav .bottomNavLogout{background:var(--danger);
   box-shadow:0 10px 24px rgba(185,28,28,.32)}
 .bottomLogoutCard{border-top-color:var(--danger)}
+
+/* Brighter, not dull (Sultan verdict 2026-12-27 15:04 Dubai): same
+   meaning, more life. Bright calm blue/green base, sunny yellow and
+   warm orange accents, no loud/neon. Contrast pairs >= 4.5:1:
+   white/panel 5.51, soft/panel 4.83, dark/yellow 10.54,
+   dark/orange 8.15, dark/bright-green 8.33, white/green 5.02. */
+:root{--bg:#0a5c94;--panel:#0d6ea8;--panel2:#0e7ab5;--line:#5fb6dd;
+  --muted:#e6f6ff;--soft:#eaf8ff;--gold:#ffd93b;--orange:#ffb347;
+  --green:#15803d;--green-bright:#4ade80;--teal:#0f766e;--sky:#0369a1;
+  --shadow:0 16px 36px rgba(3,47,84,.38)}
+body{background:linear-gradient(180deg,#1593d6 0,#0d74b8 300px,var(--bg) 720px)}
+.topbar{background:rgba(7,84,140,.97);border-bottom:4px solid var(--gold)}
+.brandMark{background:linear-gradient(145deg,#ffd93b,#ffb347);color:#062a4d}
+.freeBadge{background:#07548c;color:#ffd93b}
+.hero,.gateHero{background:linear-gradient(150deg,#1593d6,#0d7ab8 45%,#0f766e 115%);
+  border-top:8px solid var(--gold)}
+.hero::before{background:rgba(255,217,59,.28)}
+.eyebrow{color:#ffd93b!important}
+.heroBadge{background:linear-gradient(90deg,#ffd93b,#ffb347);color:#062a4d}
+.card h3,legend{color:#ffd93b}
+.trustList li{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.35)}
+.trustList li:nth-child(1){border-inline-start-color:#4ade80}
+.trustList li:nth-child(2){border-inline-start-color:#ffd93b}
+.trustList li:nth-child(3){border-inline-start-color:#ffb347}
+button{background:var(--sky)}
+.btnSecondary,.authBigSecondary{background:#07548c;color:#eaf8ff}
+.btnAccent,.bigListenBtn,.authBigPrimary{
+  background:linear-gradient(90deg,#ffd93b,#ffb347);color:#062a4d;
+  box-shadow:0 14px 30px rgba(255,179,71,.45)}
+.quickNav a,.subjectPill{background:#07548c;color:#eaf8ff}
+.quickNav a.active,.subjectPill.active,.bottomNav a.active{background:var(--green)}
+.bottomNav{background:#07548c}
+.bottomNav a{color:#e6f6ff}
+input,select,textarea{background:#07548c;border-color:#7cc7e8}
+input::placeholder{color:#cdeffd}
+.pageCard{background:var(--panel2)}
+.pcParent{background:#15803d}.pcLessons{background:#0f766e}
+.pcScan{background:#0369a1}.pcTests{background:#b45309}.pcLibrary{background:#0e7490}
+.lessonCard{background:var(--panel2)}
+.lessonCard.done{background:#166534}
+.lessonIcon{background:#fff3b0}
+.subjects label:has(input:checked){background:#166534}
+#answer:not(:empty){background:#166534}
+p[role="status"]:not(:empty){background:#07548c;border-inline-start-color:var(--orange)}
+.progressPath{background:rgba(255,255,255,.16)}
+.progressPath .step{background:#07548c}
+.progressPath .step.done{background:#4ade80;color:#062a4d}
+.progressPath .step.now{background:linear-gradient(145deg,#ffd93b,#ffb347);color:#062a4d}
+footer{color:#e6f6ff}
