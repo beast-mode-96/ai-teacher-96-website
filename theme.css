@@ -698,3 +698,35 @@ footer{color:#e6f6ff}
 @media(min-width:700px) and (max-width:899px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:500px;max-height:500px}}
 @media(min-width:900px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:540px;max-height:540px}}
 @media(min-width:1280px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:560px;max-height:560px}}
+
+/* Sultan 2026-12-27: Verified message inside the box below the
+   button, not above/outside it; button alignment equal, bar fill.
+   Select and Verified are two equal columns, same 48px height,
+   bottoms aligned on phone, tablet, laptop and PC. */
+.verifiedBox{width:100%;min-width:0;background:#f0fdf4;border:2px solid #15803d;border-radius:14px;padding:.5rem}
+.bookSelectRow{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;align-items:end;width:100%}
+.bookSelectRow label{margin:0;min-width:0}
+.bookSelectRow label>span{margin:0 0 .3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bookSelectRow select{width:100%;min-width:0;height:48px;min-height:48px;padding:0 .55rem;font-size:.85rem;border-radius:12px}
+.verifiedBtn{width:100%;min-width:0;height:48px;min-height:48px;align-self:end;display:flex;align-items:center;justify-content:center;text-align:center;padding:.5rem .3rem}
+.verifiedDetails{position:static;width:100%;min-width:0;margin:.45rem 0 0;padding:.5rem;background:#fff;border:2px solid #34d399;border-radius:12px;overflow-wrap:anywhere}
+.verifiedDetails .sourceLine{margin:0 0 .4rem}
+.verifiedDetails .verifiedMsg{margin:0;border:0;background:transparent;padding:0}
+
+/* Sultan screenshot 2026-12-27 phone fix: faded label, uneven
+   dropdown/Verified, empty parent boxes, uneven teach buttons,
+   tall empty panels. */
+.bookSelectRow label,.bookSelectRow label>span{color:#073b6e;opacity:1;font-weight:900}
+#parentGovLine:empty,.parentScanPage:empty,#teachScannedMsg:empty{display:none}
+.bookSideBySide .row button{height:52px;min-height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.8rem;line-height:1.2;padding:.35rem .3rem;overflow-wrap:anywhere}
+.bookSideBySide .bookPageHead{display:grid;gap:.25rem;justify-content:stretch}
+.bookSideBySide .bookPageHead a{font-size:.78rem;font-weight:800}
+.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:420px;max-height:420px}
+@media(max-width:700px){
+  .librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:392px;max-height:392px}
+  .bookSideBySide #bookPageFrame{height:196px;min-height:176px}
+  .parentScanPage{max-height:196px}
+}
+@media(min-width:700px) and (max-width:899px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:440px;max-height:440px}}
+@media(min-width:900px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:470px;max-height:470px}}
+@media(min-width:1280px){.librarySideBySide>.bookPage,.librarySideBySide>.libraryColumn{height:490px;max-height:490px}}
