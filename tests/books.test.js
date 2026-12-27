@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=83/, page);
+    assert.match(html, /books\.js\?v=84/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=83/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=84/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -245,4 +245,17 @@ test("books list class wise: ECCE, Class 1-12, not stated, dropdown groups, filt
   assert.match(lib, /All classes \(ECCE, Class 1-12, class not stated\)/);
   assert.match(lib, /Books list class wise: ECCE, then Class 1 to Class 12, then class not stated/);
   assert.match(theme, /\.classGroupHead\{[^}]*background:#fde68a;color:#172554/);
+});
+
+test("teacher selection wording: Female teacher and Male teacher only, no Zara style", () => {
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /femaleTeacher: "Female teacher"/);
+  assert.match(app, /maleTeacher: "Male teacher"/);
+  assert.doesNotMatch(app, /Zara style/);
+  for (const page of ["index.html", "parent.html"]) {
+    const html = fs.readFileSync(path.join(root, page), "utf8");
+    assert.match(html, /data-i18n="femaleTeacher">Female teacher</, page);
+    assert.match(html, /data-i18n="maleTeacher">Male teacher</, page);
+    assert.doesNotMatch(html, /Zara/, page);
+  }
 });
