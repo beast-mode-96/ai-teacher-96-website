@@ -52,9 +52,9 @@ test("website wires prepared pack + cache, app uses activity", () => {
   assert.match(app, /AT96_PREPARED\.packs\[lesson\.id\]/);
   assert.equal((app.match(/activityWord: "/g) || []).length, 3);
   for (const page of ["index.html", "lessons.html", "tests.html"]) {
-    assert.match(fs.readFileSync(path.join(root, page), "utf8"), /prepared\.js\?v=60/);
+    assert.match(fs.readFileSync(path.join(root, page), "utf8"), /prepared\.js\?v=61/);
   }
-  assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"), /prepared\.js\?v=60/);
+  assert.match(fs.readFileSync(path.join(root, "sw.js"), "utf8"), /prepared\.js\?v=61/);
 });
 
 test("Qwen prepare mode: chunk only, safety, English notes, capped", async () => {
@@ -145,7 +145,7 @@ test("private curricula Class 1-12 original English, verify labels", () => {
   assert.equal(meta.curricula.length, 5);
   const lessons = fs.readFileSync(path.join(root, "lessons.html"), "utf8");
   assert.match(lessons, /id="curriculumSelect"/);
-  assert.match(lessons, /curricula\.js\?v=60/);
+  assert.match(lessons, /curricula\.js\?v=61/);
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.match(app, /function renderCurricula/);
   assert.match(app, /AT96_CURRICULA/);

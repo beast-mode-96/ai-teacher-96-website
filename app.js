@@ -9620,7 +9620,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=60"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=61"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -9747,7 +9747,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=60";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=61";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;
@@ -9894,14 +9894,18 @@ async function answerQuestion() {
   if (!lesson) { setReaction("question"); $("answer").textContent = q ? t().notInSyllabus : t().whatLearn;
     drawBoard("AI Teacher 96"); return; }
   setReaction("thinking"); $("answer").textContent = t().thinking;
-  const explained = await brainExplain(q, lesson, code);
+  // Sultan 2026-12-27: wording must not be changed. Qwen rewording is
+  // paused; the saved lesson wording is shown as-is, with its source
+  // line. Book wording will replace it unchanged only after a real
+  // book source and licence are verified (source-line.js).
+  const explained = "";
   const pack = window.AT96_PREPARED && window.AT96_PREPARED.packs[lesson.id];
   const activity = pack && pack.activity[code]
     ? " " + (t().activityWord || "Try this activity") + ": " + pack.activity[code] : "";
   const msg = (explained || lesson[code]) + " " + lesson.example[code] + visual + activity + " " +
     t().checkQ + " " + lesson.check[code] + " " + t().nextStep + ": " + lesson.weakNext[code];
-  $("answer").textContent = (lesson
-    ? "[" + lesson.label + " / Chapter " + lesson.chapter + " / Page " + lesson.page + "] " : "") + msg;
+  $("answer").textContent = msg + "\n" +
+    (window.AT96_SOURCE ? AT96_SOURCE.sourceLine(lesson) : lesson.label);
   const sc = selectedChild();
   if (lesson && sc) { if (!Array.isArray(sc.history)) sc.history = [];
     const today=new Date().toISOString().slice(0,10);
@@ -10486,7 +10490,8 @@ function renderLessons() {
       const h = document.createElement("h3");
       h.textContent = l.topic;
       const meta = document.createElement("p");
-      meta.textContent = l.label + " / " + l.chapter + " / Page " + l.page +
+      meta.textContent = l.label + " — " +
+        (window.AT96_SOURCE ? AT96_SOURCE.sourceLine(l) : l.label) +
         (done.has(l.topic) ? " · ✓ " + dict.doneTopic : "") +
         (childClass && l.className === childClass ? " · " + dict.myClass : "");
       const btn = document.createElement("button"); btn.type = "button";
@@ -10517,7 +10522,8 @@ function renderCurricula() {
       const card = document.createElement("article"); card.className = "lessonCard";
       const h = document.createElement("h3"); h.textContent = l.topic;
       const meta = document.createElement("p");
-      meta.textContent = l.label + " · " + c.verify;
+      meta.textContent = l.label + " — " +
+        (window.AT96_SOURCE ? AT96_SOURCE.sourceLine(l) : c.verify);
       const body = document.createElement("p"); body.textContent = l.en + " " + l.example.en;
       const act = document.createElement("p"); act.textContent = "Activity: " + l.activity.en;
       const btn = document.createElement("button"); btn.type = "button";
