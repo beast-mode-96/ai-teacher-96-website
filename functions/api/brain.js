@@ -27,12 +27,13 @@ async function ask(env, model, system, user) {
       { role: "system", content: system },
       { role: "user", content: user },
     ],
-    max_tokens: 120,
+    max_tokens: 800,
     temperature: 0,
   });
   const raw = out && (out.response !== undefined ? out.response : out.result);
   if (raw && typeof raw === "object") return JSON.stringify(raw);
-  return String(raw || "").trim();
+  const text = String(raw || "").trim();
+  return text || ("EMPTY:" + JSON.stringify(out).slice(0, 180));
 }
 export async function onRequestPost(context) {
   const { request, env } = context;
