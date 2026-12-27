@@ -97,7 +97,7 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.match(idx,/id="bigListenBtn"/); assert.match(idx,/bigListen/);
   const app=fs.readFileSync(path.join(root,"app.js"),"utf8");
   assert.match(app,/on\("bigListenBtn"/); assert.match(app,/playRecordedUrdu/);
-  assert.match(app,/audio-ur\.js\?v=50/);
+  assert.match(app,/audio-ur\.js\?v=51/);
   assert.equal((app.match(/bigListen:/g)||[]).length,3);
   const pack=fs.readFileSync(path.join(root,"audio-ur.js"),"utf8");
   const data=JSON.parse(pack.slice(pack.indexOf("=")+1).replace(/;\s*$/,""));
@@ -110,20 +110,20 @@ test("Urdu recorded pack + one big easy button (Sultan: Urdu voice, tough method
   assert.equal(Object.keys(data).filter(k=>k.startsWith("phrase-")).length,9);
   assert.equal(Object.keys(data).length,53); });
 
-test("SEO + cache v50 + PWA shell complete on all 9 pages",()=>{
+test("SEO + cache v51 + PWA shell complete on all 9 pages",()=>{
   for(const pg of pages){ const html=fs.readFileSync(path.join(root,pg),"utf8");
     assert.match(html,/rel="canonical"/,pg+" canonical");
     assert.match(html,/property="og:title"/,pg+" og");
     assert.match(html,/name="twitter:card"/,pg+" twitter");
-    assert.match(html,/theme\.css\?v=50/,pg+" theme v50");
-    assert.doesNotMatch(html,/\?v=(?!50\b)\d+/,pg+" stale cache version");
+    assert.match(html,/theme\.css\?v=51/,pg+" theme v51");
+    assert.doesNotMatch(html,/\?v=(?!51\b)\d+/,pg+" stale cache version");
     assert.doesNotMatch(html,/<style|\sstyle=/,pg+" one theme.css only");
     if(pg==="welcome.html") assert.match(html,/name="robots" content="index,follow"/,pg+" only public page indexed");
     else assert.match(html,/name="robots" content="noindex/,pg+" noindex inside login");
   }
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/ai-teacher96-v50/);
-  for(const f of ["rag.js?v=50","subjects.js?v=50","msr96.js?v=50","app.js?v=50","theme.css?v=50"])
+  assert.match(sw,/ai-teacher96-v51/);
+  for(const f of ["rag.js?v=51","subjects.js?v=51","msr96.js?v=51","app.js?v=51","theme.css?v=51"])
     assert.ok(sw.includes('"'+f+'"'),"sw caches "+f);
   assert.ok(fs.existsSync(path.join(root,"robots.txt")),"robots.txt");
   assert.ok(fs.existsSync(path.join(root,"sitemap.xml")),"sitemap.xml");
@@ -182,6 +182,16 @@ test("adult login mandatory: only welcome public, everything inside after login"
   assert.equal(auth.pageAccess("signup.html",false,"https://example.com").redirect,"welcome.html");
   assert.equal(auth.pageAccess("login.html",true).redirect,"index.html");
   assert.equal(auth.pageAccess("unknown.html",false).redirect,"welcome.html");
+  // Cloudflare clean addresses (/welcome, /lessons, /) must not loop.
+  assert.equal(auth.pageAccess("welcome",false).ok,true,"clean welcome public");
+  assert.equal(auth.pageAccess("welcome",true).redirect,"index.html");
+  assert.equal(auth.pageAccess("lessons",false).redirect,"welcome.html?next=lessons.html");
+  assert.equal(auth.pageAccess("lessons",true).ok,true);
+  assert.equal(auth.pageAccess("",false).redirect,"welcome.html?next=index.html");
+  assert.equal(auth.pageAccess("login",false,"lessons").redirect,"welcome.html?next=lessons.html");
+  assert.equal(auth.normalizePage("/welcome"),"welcome.html");
+  assert.equal(auth.normalizePage("/"),"index.html");
+  assert.equal(auth.safeNext("lessons"),"lessons.html");
   assert.equal(auth.safeNext("lessons.html"),"lessons.html");
   assert.equal(auth.safeNext("https://example.com"),"index.html");
   assert.equal(auth.safeNext("//example.com"),"index.html");
@@ -226,5 +236,5 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(app,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(app,/Fingerprint did not confirm/,"clean sign-in failure wording");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=50/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=51/,"sign-in script in offline shell");
 });

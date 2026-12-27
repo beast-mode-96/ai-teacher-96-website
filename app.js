@@ -4396,7 +4396,7 @@ let urduAudioPromise=null, currentAudio=null;
 function loadUrduAudio(){
   if(window.AT96_AUDIO_UR) return Promise.resolve(window.AT96_AUDIO_UR);
   if(!urduAudioPromise) urduAudioPromise=new Promise(res=>{
-    const sc=document.createElement("script"); sc.src="audio-ur.js?v=50";
+    const sc=document.createElement("script"); sc.src="audio-ur.js?v=51";
     sc.onload=()=>res(window.AT96_AUDIO_UR||null);
     sc.onerror=()=>res(null); document.head.appendChild(sc); });
   return urduAudioPromise;

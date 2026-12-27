@@ -43,11 +43,24 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
     return s;
   }
   function isLoggedIn() { return !!getSession(); }
+  /* Cloudflare Pages serves clean addresses: /welcome.html redirects
+     to /welcome, /lessons.html to /lessons, /index.html to /. The
+     guard must recognise those names too, or the welcome page sends
+     itself to welcome.html forever and the page never opens
+     (Sultan report 2026-12-27, page not working). */
+  function normalizePage(page) {
+    var p = String(page || "").split("/").pop().split("?")[0].split("#")[0];
+    if (!p) return "index.html";
+    if (p.indexOf(".") === -1) p += ".html";
+    return p;
+  }
   function currentPage() {
     var p = String((root.location && root.location.pathname) || "");
-    return p.split("/").pop() || "index.html";
+    return normalizePage(p);
   }
   function pageAccess(page, loggedIn, next) {
+    page = normalizePage(page);
+    next = next ? normalizePage(next) : next;
     if (loggedIn && (PUBLIC_PAGES.indexOf(page) !== -1 ||
         LEGACY_PAGES.indexOf(page) !== -1))
       return { ok: false, redirect: "index.html" };
@@ -66,6 +79,7 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
   }
   function safeNext(next) {
     // Only our own learning pages; never an outside address.
+    next = normalizePage(next);
     return PROTECTED_PAGES.indexOf(next) !== -1 ? next : "index.html";
   }
   /* 96 sign-in (device + fingerprint) only works on our own address:
@@ -77,7 +91,7 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
     if (String(hostname || "") !== "beast-mode-96.github.io") return null;
     var path = String(pathname || "");
     if (path.indexOf("/ai-teacher-96-website") !== 0) return null;
-    var page = path.split("/").pop() || "welcome.html";
+    var page = normalizePage(path);
     if (PUBLIC_PAGES.concat(LEGACY_PAGES, PROTECTED_PAGES).indexOf(page) === -1)
       page = "welcome.html";
     var next = null;
@@ -246,7 +260,8 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
   var api = { accountKey: ACCOUNT_KEY, sessionKey: SESSION_KEY,
     publicPages: PUBLIC_PAGES, legacyPages: LEGACY_PAGES, protectedPages: PROTECTED_PAGES,
     getAccount: getAccount, getSession: getSession, isLoggedIn: isLoggedIn,
-    currentPage: currentPage, pageAccess: pageAccess, safeNext: safeNext,
+    currentPage: currentPage, normalizePage: normalizePage,
+    pageAccess: pageAccess, safeNext: safeNext,
     canonicalRedirect: canonicalRedirect,
     validateSignup: validateSignup, signup: signup, login: login, signIn96: signIn96,
     logout: logout, deleteAccount: deleteAccount, currentAccount: currentAccount,
