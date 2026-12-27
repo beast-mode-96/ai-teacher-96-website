@@ -2896,6 +2896,44 @@
     if (/\bAP\b/.test(text)) return "Class not stated (AP)";
     return "Class not stated";
   }
+  // Sultan 2026-12-27: books list class wise. Order: ECCE first,
+  // then Class 1 to Class 12, then class not stated last. Inside a
+  // class: Board, then Publisher, then Book A-Z. Source line order
+  // stays Board | Syllabus | Publisher | Book | Chapter | Lesson |
+  // Page | Paragraph. No class is invented.
+  function classKey(s) {
+    var n = Number(s && s.className);
+    if (n >= 1 && n <= 12) return String(n);
+    return classLabel(s).indexOf("ECCE") === 0 ? "ecce" : "not-stated";
+  }
+  function classRank(s) {
+    var k = classKey(s);
+    return k === "ecce" ? 0 : k === "not-stated" ? 13 : Number(k);
+  }
+  var CLASS_GROUPS = [{ key: "ecce", label: "ECCE (early years)" }];
+  for (var ci = 1; ci <= 12; ci++)
+    CLASS_GROUPS.push({ key: String(ci), label: "Class " + ci });
+  CLASS_GROUPS.push({ key: "not-stated", label: "Class not stated" });
+  function classGroupLabel(key) {
+    for (var i = 0; i < CLASS_GROUPS.length; i++)
+      if (CLASS_GROUPS[i].key === key) return CLASS_GROUPS[i].label;
+    return "Class not stated";
+  }
+  function compareClassWise(a, b) {
+    return classRank(a) - classRank(b) ||
+      String(a.boardName || "").localeCompare(String(b.boardName || "")) ||
+      String(a.publisher || "").localeCompare(String(b.publisher || "")) ||
+      String(a.book || "").localeCompare(String(b.book || ""));
+  }
+  function sortedClassWise(list) {
+    return (list || BOOKS).slice().sort(compareClassWise);
+  }
+  function classCounts(list) {
+    var counts = {};
+    (list || BOOKS).forEach(function (s) {
+      var k = classKey(s); counts[k] = (counts[k] || 0) + 1; });
+    return counts;
+  }
   function isVerified(s) {
     if (!s) return false;
     var fields = ["boardName", "syllabus", "publisher", "book",
@@ -2907,6 +2945,9 @@
   var api = { SOURCES: SOURCES.filter(isVerified), BOOKS: BOOKS,
     MISSING_SOURCES: MISSING_SOURCES, COUNTS: COUNTS,
     sourceLine: sourceLine, isVerified: isVerified, classLabel: classLabel,
+    classKey: classKey, classRank: classRank, CLASS_GROUPS: CLASS_GROUPS,
+    classGroupLabel: classGroupLabel, compareClassWise: compareClassWise,
+    sortedClassWise: sortedClassWise, classCounts: classCounts,
     verifiedLessons: 0 };
   root.AT96_BOOKS = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

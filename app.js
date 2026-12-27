@@ -454,7 +454,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=82"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=83"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1306,6 +1306,7 @@ on("govMatchBtn", "click", () => {
     ? "Parent: choose the matching government chapter"
     : "No government chapter match found in library yet";
   sel.appendChild(first);
+  matches.sort((a, b) => AT96_BOOKS.compareClassWise(a.book, b.book));
   matches.forEach(m => { const o = document.createElement("option");
     o.value = m.book.id;
     o.textContent = m.book.boardName + " | " + AT96_BOOKS.classLabel(m.book) +
@@ -1632,7 +1633,7 @@ function renderCurricula() {
   const sel = $("curriculumSelect");
   const chosen = sel ? sel.value : "";
   grid.textContent = "";
-  window.AT96_BOOKS.BOOKS.filter(s => !chosen || s.board === chosen)
+  window.AT96_BOOKS.sortedClassWise().filter(s => !chosen || s.board === chosen)
   .forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
     const h = document.createElement("h3"); h.textContent = s.book + " — " + AT96_BOOKS.classLabel(s);
@@ -1809,15 +1810,24 @@ function moreLine(text){ const p=document.createElement("p"); p.textContent=text
 // shows the one-line source and the wording unchanged. No invented
 // publisher/book/page: unverified fields say "not verified yet".
 function libraryEntries() {
-  return (window.AT96_BOOKS ? window.AT96_BOOKS.BOOKS : []).slice();
+  // Class wise (Sultan 2026-12-27): ECCE, Class 1-12, not stated.
+  return window.AT96_BOOKS ? window.AT96_BOOKS.sortedClassWise() : [];
 }
 function initBookPage() {
   const sel = $("bookSourceSelect");
   if (!sel || !window.AT96_BOOKS) return;
-  const sources = window.AT96_BOOKS.BOOKS;
+  const sources = window.AT96_BOOKS.sortedClassWise();
   sel.innerHTML = "";
-  sources.forEach(s => { const o = document.createElement("option");
-    o.value = s.id; o.textContent = s.boardName + " - " + AT96_BOOKS.classLabel(s) + " - " + s.book; sel.appendChild(o); });
+  // Selection dropdown class wise: one group per class, with count.
+  const counts = AT96_BOOKS.classCounts(sources);
+  AT96_BOOKS.CLASS_GROUPS.forEach(g => {
+    const inClass = sources.filter(s => AT96_BOOKS.classKey(s) === g.key);
+    if (!inClass.length) return;
+    const grp = document.createElement("optgroup");
+    grp.label = g.label + " (" + counts[g.key] + " books)";
+    inClass.forEach(s => { const o = document.createElement("option");
+      o.value = s.id; o.textContent = s.boardName + " - " + AT96_BOOKS.classLabel(s) + " - " + s.book; grp.appendChild(o); });
+    sel.appendChild(grp); });
   const vBtn = $("verifiedBtn"), vBox = $("verifiedDetails");
   if (vBtn && vBox) vBtn.addEventListener("click", () => {
     const open = vBox.hidden; vBox.hidden = !open;
@@ -1840,19 +1850,29 @@ function initBookPage() {
 function renderLibrary() {
   const box = $("libraryBox"); if (!box) return;
   const clsSel = $("libraryClass"), boardSel = $("libraryBoard");
-  if (clsSel && clsSel.options.length === 1)
-    for (let i = 1; i <= 12; i++) {
+  if (clsSel && clsSel.options.length === 1 && window.AT96_BOOKS) {
+    const counts = AT96_BOOKS.classCounts();
+    AT96_BOOKS.CLASS_GROUPS.forEach(g => {
       const o = document.createElement("option");
-      o.value = String(i); o.textContent = "Class " + i; clsSel.appendChild(o); }
-  const cls = clsSel ? Number(clsSel.value) : 0, board = boardSel ? boardSel.value : "";
+      o.value = g.key;
+      o.textContent = g.label + " (" + (counts[g.key] || 0) + ")";
+      clsSel.appendChild(o); }); }
+  const cls = clsSel ? clsSel.value : "", board = boardSel ? boardSel.value : "";
   const entries = libraryEntries().filter(s =>
-    (!cls || Number(s.className) === cls) && (!board || s.board === board));
+    (!cls || AT96_BOOKS.classKey(s) === cls) && (!board || s.board === board));
   box.textContent = "";
   const head = document.createElement("h3");
   head.textContent = "Board → Syllabus → Publisher → Book → Chapter → Lesson → Page → Paragraph (" +
     entries.length + " books with separate official book link, 0 verified lessons yet)";
   box.appendChild(head);
+  let lastClassKey = "";
   entries.forEach(s => {
+    const key = AT96_BOOKS.classKey(s);
+    if (key !== lastClassKey) { lastClassKey = key;
+      const gh = document.createElement("h3"); gh.className = "classGroupHead";
+      gh.textContent = AT96_BOOKS.classGroupLabel(key) + " (" +
+        entries.filter(x => AT96_BOOKS.classKey(x) === key).length + " books)";
+      box.appendChild(gh); }
     const card = document.createElement("article"); card.className = "lessonCard";
     const title = document.createElement("h3");
     title.textContent = s.book + " — " + AT96_BOOKS.classLabel(s);

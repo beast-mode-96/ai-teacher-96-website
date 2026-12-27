@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=82/, page);
+    assert.match(html, /books\.js\?v=83/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -79,7 +79,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=82/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=83/, "parent scan source line on library");
   assert.match(lib, /Parent-provided, not verified/);
   assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -210,4 +210,39 @@ test("side by side equal fixed size responsive phone tablet laptop PC", () => {
   assert.match(theme, /@media\(min-width:1280px\)\{\.librarySideBySide>\.bookPage[^}]*height:490px/, "PC equal");
   assert.match(app, /Equal size panels/, "divider says equal");
   assert.doesNotMatch(app, /Math\.max\(20, Math\.min\(80/, "no uneven drag size");
+});
+
+test("books list class wise: ECCE, Class 1-12, not stated, dropdown groups, filter", () => {
+  const sorted = books.sortedClassWise();
+  assert.equal(sorted.length, 258);
+  assert.deepEqual(books.CLASS_GROUPS.map(g => g.key),
+    ["ecce","1","2","3","4","5","6","7","8","9","10","11","12","not-stated"]);
+  assert.deepEqual(books.classCounts(),
+    {"1":9,"2":17,"3":23,"4":25,"5":26,"6":13,"7":12,"8":8,"9":78,
+     "10":10,"11":8,"12":9,ecce:2,"not-stated":18});
+  for (let i = 1; i < sorted.length; i++)
+    assert.ok(books.classRank(sorted[i]) >= books.classRank(sorted[i-1]),
+      sorted[i].book);
+  assert.equal(books.classKey(sorted[0]), "ecce");
+  assert.equal(books.classKey(sorted[sorted.length-1]), "not-stated");
+  // Inside a class: Board, then Publisher, then Book A-Z.
+  const c9 = sorted.filter(s => books.classKey(s) === "9");
+  assert.equal(c9.length, 78);
+  assert.deepEqual(c9, c9.slice().sort(books.compareClassWise));
+  // Source order unchanged on every entry.
+  for (const s of sorted)
+    assert.match(books.sourceLine(s),
+      /^Board: .* \| Syllabus: .* \| Publisher: .* \| Book: .* \| Chapter: .* \| Lesson: .* \| Page: .* \| Paragraph: /);
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  const lib = fs.readFileSync(path.join(root, "library.html"), "utf8");
+  const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
+  assert.match(app, /sortedClassWise\(\)/, "library and dropdown sorted class wise");
+  assert.match(app, /createElement\("optgroup"\)/, "dropdown grouped by class");
+  assert.match(app, /grp\.label = g\.label \+ " \(" \+ counts\[g\.key\] \+ " books\)"/,
+    "dropdown group shows class and count");
+  assert.match(app, /AT96_BOOKS\.classKey\(s\) === cls/, "class filter incl ECCE and not stated");
+  assert.match(app, /classGroupHead/, "library list group heading per class");
+  assert.match(lib, /All classes \(ECCE, Class 1-12, class not stated\)/);
+  assert.match(lib, /Books list class wise: ECCE, then Class 1 to Class 12, then class not stated/);
+  assert.match(theme, /\.classGroupHead\{[^}]*background:#fde68a;color:#172554/);
 });

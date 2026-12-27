@@ -744,3 +744,5 @@ footer{color:#e6f6ff}
 .teacherFace.videoReady[data-gender="male"] .teacherVideo{display:block;width:100%;height:auto}
 .teacherFace.videoReady[data-gender="female"] svg,
 .teacherFace.videoReady[data-gender="male"] svg{display:none}
+/* Class wise books list group heading (Sultan 2026-12-27) */
+.classGroupHead{margin:.8rem 0 .4rem;padding:.45rem .6rem;border-radius:10px;background:#fde68a;color:#172554;font-size:1rem;text-align:left}
