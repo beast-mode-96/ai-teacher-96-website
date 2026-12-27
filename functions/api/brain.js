@@ -10,7 +10,7 @@
 // No child name/history/account/audio. Question + lesson text only.
 const MODELS = {
   qwen: "@cf/qwen/qwen3.8-27b",
-  deepseek: "@cf/deepseek-ai/deepseek-r1-distill-qwen-32b",
+  deepseek: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   gemma: "@cf/google/gemma-4-26b-a4b-it",
   mistral: "@cf/mistralai/mistral-small-3.1-24b-instruct",
 };
