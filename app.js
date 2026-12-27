@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=73"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=74"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1896,6 +1896,14 @@ function initAdjustableSplit() {
       b.textContent = label; b.dataset.mode = mode;
       b.addEventListener("click", () => setMode(mode)); bar.appendChild(b);
       return b; });
+    const fullBtn = document.createElement("button"); fullBtn.type = "button";
+    fullBtn.textContent = "Full view";
+    fullBtn.setAttribute("aria-pressed", "false");
+    fullBtn.addEventListener("click", () => {
+      const on = document.body.classList.toggle("verifyFull");
+      fullBtn.textContent = on ? "Small view" : "Full view";
+      fullBtn.setAttribute("aria-pressed", String(on)); });
+    bar.appendChild(fullBtn);
     grid.parentNode.insertBefore(bar, grid);
     let split = 50, mode = "both";
     try { const saved = JSON.parse(localStorage.getItem("aiTeacher96.split.v1") || "{}");

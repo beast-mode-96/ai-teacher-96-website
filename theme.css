@@ -628,3 +628,49 @@ footer{color:#e6f6ff}
 .librarySideBySide.splitFirstOnly>*:nth-child(2),.librarySideBySide.splitFirstOnly>*:nth-child(3){display:none}
 .librarySideBySide.splitSecondOnly{grid-template-columns:minmax(0,1fr)}
 .librarySideBySide.splitSecondOnly>*:nth-child(1),.librarySideBySide.splitSecondOnly>*:nth-child(2){display:none}
+
+/* Sultan 2026-12-27 chota view: compact verification only — show
+   the teacher is not teaching wrong, without two huge screens.
+   Official beside parent scanned, small preview, Open full button,
+   adjustable collapse stays. Full view toggle restores large. */
+.verifyNote{margin:.55rem 0 .2rem;background:#ecfdf5;color:#065f46;border:2px solid #34d399;border-radius:12px;padding:.45rem .6rem;font-weight:900;font-size:.92rem;text-align:center}
+.spokenCaption{margin-top:.55rem;padding:.45rem .6rem;border-width:2px;border-radius:12px}
+.spokenCaption strong{font-size:.82rem}
+.spokenCaption p{font-size:clamp(1rem,3vw,1.35rem);line-height:1.35}
+.splitBar{margin:.4rem 0;gap:.3rem}
+.splitBar button{flex:1;min-height:42px;font-size:.88rem;padding:.35rem .15rem}
+.splitDivider{min-height:60px}
+.bookSideBySide .bookPage{padding:.5rem;border-radius:12px}
+.bookSideBySide .bookPageHead{gap:.4rem}
+.bookSideBySide .bookPageHead h2{font-size:.98rem}
+.bookSideBySide .bookPageHead label{font-size:.82rem;flex-basis:170px}
+.bookPage .sourceLine,.libraryColumn .sourceLine{font-size:.78rem;line-height:1.4;padding:.4rem .5rem;border-width:1px}
+.bookOpenBtn{font-size:.92rem;padding:.55rem .4rem;min-height:44px;margin:.4rem 0;border-radius:10px}
+.bookSideBySide #bookPageFrame{height:240px;min-height:200px;border-radius:10px}
+.bookPageNote{font-size:.8rem;margin:.35rem 0 0}
+.parentScanPage{max-height:240px;overflow:auto;padding:.55rem;font-size:.95rem;line-height:1.55;border-radius:10px}
+.libraryColumn{padding:.6rem;border-radius:12px}
+.libraryColumn h3{font-size:.98rem;margin-bottom:.35rem}
+.libraryColumn>p{font-size:.82rem;margin:.3rem 0}
+#libraryBox,#parentScannedBox{max-height:430px;overflow:auto;padding-right:.2rem}
+.libraryColumn .lessonCard{padding:.5rem;margin:.45rem 0;border-radius:10px}
+.libraryColumn .lessonCard h3{font-size:.92rem;margin:.1rem 0}
+.libraryColumn .lessonCard p{font-size:.78rem;line-height:1.4;margin:.3rem 0}
+@media(max-width:700px){
+  .bookSideBySide #bookPageFrame{height:220px;min-height:190px}
+  .parentScanPage{max-height:220px}
+  #libraryBox,#parentScannedBox{max-height:380px}
+  .verifyNote{font-size:.85rem}
+}
+body.verifyFull .bookSideBySide #bookPageFrame{height:62vh;min-height:380px}
+body.verifyFull .parentScanPage{max-height:none}
+body.verifyFull #libraryBox,body.verifyFull #parentScannedBox{max-height:none;overflow:visible}
+body.verifyFull .spokenCaption p{font-size:clamp(1.25rem,4vw,2rem)}
+
+/* Sultan 2026-12-27: buttons even out — equal size side by side,
+   bar fill, names clear. */
+.splitBar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));width:100%}
+.splitBar button{width:100%;height:100%;min-height:48px;display:flex;align-items:center;justify-content:center;text-align:center;font-size:.86rem;line-height:1.15;overflow-wrap:anywhere}
+.bookSideBySide .row{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+.bookSideBySide .row>*{width:100%;min-height:48px}
+@media(max-width:700px){.splitBar button{font-size:.78rem;min-height:46px;padding:.3rem .1rem}}
