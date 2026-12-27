@@ -262,6 +262,18 @@ footer{text-align:center;padding:1.2rem 1rem 2rem;color:var(--muted);font-weight
   body{padding-bottom:0}
 }
 
+/* 3D talking teacher (Zara style female / male): layered depth,
+   soft shadow, idle float, pointer tilt via --tiltX/--tiltY.
+   Lightweight CSS only, no library or external asset. */
+.teacherFace{perspective:700px}
+.teacherFace svg{transform:rotateX(var(--tiltX,0deg)) rotateY(var(--tiltY,0deg));
+  transition:transform .25s ease;transform-style:preserve-3d;
+  filter:drop-shadow(0 18px 22px rgba(8,47,87,.35))}
+.teacherFace .teacherHead{filter:drop-shadow(0 6px 6px rgba(8,47,87,.28))}
+.teacherFace[data-gender="female"] svg{animation:teacherFloat 4s ease-in-out infinite}
+.teacherFace[data-gender="male"] svg{animation:teacherFloat 4.6s ease-in-out infinite}
+.teacherFace.talking svg{animation-duration:1.2s}
+@keyframes teacherFloat{0%,100%{translate:0 0}50%{translate:0 -5px}}
 /* talking teacher face */
 .teacherFace .femaleHair,.teacherFace .femaleDress,
 .teacherFace .maleHair,.teacherFace .maleDress{display:none}
@@ -288,6 +300,7 @@ footer{text-align:center;padding:1.2rem 1rem 2rem;color:var(--muted);font-weight
   .teacherFace.talking .mouth,.teacherFace.talking .teacherHead,.teacherFace .eyes,
   #answer:not(:empty),p[role="status"]:not(:empty){animation:none}
   .teacherFace.talking .mouth{transform:scaleY(1)}
+  .teacherFace svg{animation:none;transform:none;transition:none}
 }
 
 /* Pakistani subjects (2026-12-23): class/group picker + subject tiles,

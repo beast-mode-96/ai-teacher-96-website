@@ -14,7 +14,7 @@ const LANGS = {
   pa: "simple Punjabi in Shahmukhi script",
 };
 const BLOCKED =
-  /\b(sex|porn|sexual|nude|naked|erotic|xxx|drugs?|alcohol|wine|beer|gambling|betting|cigarettes?|suicide|kill myself|hurt myself|bomb|gun|weapon)\b|فحش|عریاں|شراب|جوا|نشہ|خودکشی|بم بنانا|بندوق/i;
+  /\b(sex|porn|sexual|nude|naked|erotic|xxx|drugs?|alcohol|wine|beer|gambling|betting|cigarettes?|suicide|kill myself|hurt myself|bomb|gun|weapon)\b|(?<![\u0600-\u06FF])(?:فحش|عریاں|شراب|جوا|نشہ|خودکشی|بندوق)(?![\u0600-\u06FF])|بم بنانا/i;
 const PERSONAL =
   /\b(my|your) (phone|mobile|number|address|password|school)\b|\b03\d{9}\b|میرا (فون|نمبر|پتا|اسکول) ہے/i;
 
@@ -63,6 +63,27 @@ export function buildMessages(body) {
     },
   ];
 }
+// Preparation mode (Sultan 2026-12-27): Qwen reads a chunk of the
+// syllabus index in English and returns short preparation notes, which
+// are cached in the prepared pack. English first; the Urdu/Punjabi own
+// model later adopts the same material. Same safety + daily cap.
+export function validatePrepareRequest(body) {
+  if (!body || typeof body !== "object") return "body";
+  const chunk = clean(body.chunk, 1600);
+  if (!chunk) return "chunk";
+  if (BLOCKED.test(chunk) || PERSONAL.test(chunk)) return "safety";
+  return null;
+}
+export function buildPrepareMessages(body) {
+  return [
+    { role: "system", content:
+      "You are AI Teacher 96 preparing lessons in English. Read this " +
+      "syllabus chunk and give 2 or 3 short preparation notes: what to " +
+      "teach first, one activity idea, one check idea. Only use topics " +
+      "in the chunk. No scores, ranking, labels or diagnosis. No links." },
+    { role: "user", content: "Syllabus chunk: " + clean(body.chunk, 1600) },
+  ];
+}
 export function cleanAnswer(text) {
   const out = clean(text, 900)
     .replace(/https?:\/\/\S+/gi, "")
@@ -108,14 +129,15 @@ export async function onRequestPost(context) {
   } catch (e) {
     return json({ error: "json" }, 400);
   }
-  const bad = validateBrainRequest(body);
+  const prepare = body && body.mode === "prepare";
+  const bad = prepare ? validatePrepareRequest(body) : validateBrainRequest(body);
   if (bad) return json({ error: bad }, bad === "safety" ? 422 : 400);
   if (!env || !env.AI) return json({ error: "brain_not_configured" }, 503);
   if (await overDailyCap(request)) return json({ error: "daily_limit" }, 429);
   try {
     const result = await env.AI.run(MODEL, {
-      messages: buildMessages(body),
-      max_tokens: 220,
+      messages: prepare ? buildPrepareMessages(body) : buildMessages(body),
+      max_tokens: prepare ? 160 : 220,
       temperature: 0.2,
       reasoning_effort: "low",
     });
@@ -124,7 +146,9 @@ export async function onRequestPost(context) {
       (result && (result.response || result.result)) ||
       (choice && choice.message && choice.message.content) || "");
     if (!answer) return json({ error: "empty_answer" }, 502);
-    return json({ answer: answer, model: MODEL, source: "syllabus" });
+    return prepare
+      ? json({ note: answer, model: MODEL, source: "syllabus-prepare" })
+      : json({ answer: answer, model: MODEL, source: "syllabus" });
   } catch (e) {
     return json({ error: "brain_unavailable" }, 502);
   }
