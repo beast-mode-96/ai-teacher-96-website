@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=69"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=70"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -1600,7 +1600,7 @@ function renderCurricula() {
     if (s.url) {
       const a = document.createElement("a");
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = "Parent: open this book PDF for verification";
+      a.textContent = "Parent: open this book official link for verification";
       card.appendChild(a);
     }
     grid.appendChild(card);
@@ -1795,7 +1795,7 @@ function renderLibrary() {
   box.textContent = "";
   const head = document.createElement("h3");
   head.textContent = "Board → Syllabus → Publisher → Book → Chapter → Lesson → Page → Paragraph (" +
-    entries.length + " books with separate official PDF link, 0 verified lessons yet)";
+    entries.length + " books with separate official book link, 0 verified lessons yet)";
   box.appendChild(head);
   entries.forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
@@ -1809,12 +1809,12 @@ function renderLibrary() {
     if (s.url) {
       const a = document.createElement("a");
       a.href = s.url; a.target = "_blank"; a.rel = "noopener noreferrer";
-      a.textContent = "Parent: open this book PDF for verification";
+      a.textContent = "Parent: open this book official link for verification";
       card.appendChild(a);
     }
     box.appendChild(card);
   });
-  if (!entries.length) moreLine("No book-wise official PDF link verified for this board/class yet. A lesson appears only after a person checks Board, Syllabus, Publisher, Book, Chapter, Lesson, Page and Paragraph in the real book.");
+  if (!entries.length) moreLine("No book-wise official book link verified for this board/class yet. A lesson appears only after a person checks Board, Syllabus, Publisher, Book, Chapter, Lesson, Page and Paragraph in the real book.");
 }
 on("libraryBtn","click", renderLibrary);
 on("libraryClass","change", renderLibrary);

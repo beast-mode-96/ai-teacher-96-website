@@ -1,14 +1,19 @@
 // AI Teacher 96 book verification library (Sultan 2026-12-27).
-// Books-wise links: every book has its OWN separate official PDF
+// Books-wise links: every book has its OWN separate official book/PDF
 // link, not a whole-website link. Links are FOR VERIFICATION only:
-// a person opens the official book PDF and checks Board, Syllabus,
+// a person opens the official book link/PDF and checks Board, Syllabus,
 // Publisher, Book, Chapter, Lesson, Page, Paragraph exact, offline
 // or in the PDF. No book wording is copied here. A lesson goes live
 // only after that check plus licence/permission for unchanged
 // wording. Verified lessons: 0. No unverified lesson is live.
 // Update 2026-12-27 baqi boards check: Punjab 72 Class 9, Sindh 74,
-// private official syllabus/sample links 18 (not full textbooks),
-// total 164. Federal/AJK-Gilgit/KP/Balochistan strictly verified 0.
+// private official syllabus/sample links 18 (not full textbooks).
+// Sultan approved 2026-12-27: +94 government/official verified
+// publisher entries with a separate per-book official link
+// (Paramount 7, Cantab 87 incl. 26 FBISE Class 10-12), total 258.
+// Skipped from the 149+280 lists: 335 (shared category/catalogue
+// links, non-HTTPS link, or summary-only rows with no per-book
+// official link in the list). No wording copied.
 // Sindh check stopped on STBB 429; at least 122 not listed yet.
 // Punjab Class 1-8 and 10-12: 0 per-book official links found yet.
 (function (root) {
@@ -1818,26 +1823,1061 @@
   "url": "https://assets.publishing.service.gov.uk/media/6b09c2fedd1c746a6c9dc0ae/National_curriculum_in_England_-_framework_for_key_stages_1_to_4.pdf",
   "licence": "Official publisher syllabus/specification/sample for verification link only; copyright applies, no wording copied or rehosted, full textbook not included"
 }
+,
+{
+  "id": "paramount-books-ltd-1-life-with-values-class-1-a-course-in-value-education",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 Social Studies",
+  "className": 1,
+  "publisher": "Paramount Books (Pvt) Ltd.",
+  "book": "LIFE WITH VALUES CLASS 1: A COURSE IN VALUE EDUCATION",
+  "url": "https://paramountbooks.com.pk/products/life-with-class-1-a-course-in-value-education",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "paramount-books-ltd-2-paramount-akhlaqi-silsila-class-2",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 Ethics",
+  "className": 2,
+  "publisher": "Paramount Books (Pvt) Ltd.",
+  "book": "PARAMOUNT AKHLAQI SILSILA CLASS 2",
+  "url": "https://paramountbooks.com.pk/products/akhlaqi-silsila-class-2-9789692108782",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "paramount-books-ltd-3-paramount-akhlaqi-silsila-class-3",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 Ethics",
+  "className": 3,
+  "publisher": "Paramount Books (Pvt) Ltd.",
+  "book": "PARAMOUNT AKHLAQI SILSILA CLASS 3",
+  "url": "https://paramountbooks.com.pk/products/akhlaqi-silsila-class-3-9789692108799",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "paramount-books-ltd-5-paramount-akhlaqi-silsila-class-5",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Ethics",
+  "className": 5,
+  "publisher": "Paramount Books (Pvt) Ltd.",
+  "book": "PARAMOUNT AKHLAQI SILSILA CLASS 5",
+  "url": "https://paramountbooks.com.pk/products/akhlaqi-silsila-class-5-9789692108812",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "paramount-books-ltd-6-paramount-akhlaqi-silsila-class-6",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 Ethics",
+  "className": 6,
+  "publisher": "Paramount Books (Pvt) Ltd.",
+  "book": "PARAMOUNT AKHLAQI SILSILA CLASS 6",
+  "url": "https://paramountbooks.com.pk/products/akhlaqi-silsila-class-6-9789692108829",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "paramount-books-ltd-7-paramount-akhlaqi-silsila-class-7",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 Ethics",
+  "className": 7,
+  "publisher": "Paramount Books (Pvt) Ltd.",
+  "book": "PARAMOUNT AKHLAQI SILSILA CLASS 7",
+  "url": "https://paramountbooks.com.pk/collections/onlinepay15-eligible/products/akhlaqi-silsila-class-7-9789692108836",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "paramount-books-ltd-8-apsacs-urdu-adab-silsila-class-8",
+  "board": "apsacs",
+  "boardName": "APSACS",
+  "syllabus": "Class 8 Urdu (APSACS)",
+  "className": 8,
+  "publisher": "Paramount Books (Pvt) Ltd.",
+  "book": "APSACS URDU ADAB SILSILA CLASS 8",
+  "url": "https://paramountbooks.com.pk/collections/class-8/products/apsacs-urdu-adab-silsila-book-8",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-computer-1",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 Computer",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 1",
+  "url": "https://cantabpublisher.com/product/computer-1/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-english-1",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 English",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "English 1",
+  "url": "https://cantabpublisher.com/product/english-1/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-g-k-sience-1-b-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 G.K Sience",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "G.K Sience 1-B (E )",
+  "url": "https://cantabpublisher.com/product/g-k-sience-1-b-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-g-k-sience-1-b-u",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 G.K Sience",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "G.K Sience 1-B (U)",
+  "url": "https://cantabpublisher.com/product/g-k-sience-1-b-u/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-g-k-social-studies-1-a-u",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 G.K Social Studies",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "G.K Social Studies 1-A (U)",
+  "url": "https://cantabpublisher.com/product/g-k-social-studies-1-a-u/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-islamiat-1",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 Islamiat",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 1",
+  "url": "https://cantabpublisher.com/product/islamiat-1/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-mathematics-1",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 Mathematics",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 1",
+  "url": "https://cantabpublisher.com/product/mathematics-1/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-1-urdu-1",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 1 Urdu",
+  "className": 1,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 1",
+  "url": "https://cantabpublisher.com/product/urdu-1/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-2-computer-2",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 Computer",
+  "className": 2,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 2",
+  "url": "https://cantabpublisher.com/product/computer-2/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-2-english-2",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 English",
+  "className": 2,
+  "publisher": "Cantab Publishers",
+  "book": "English 2",
+  "url": "https://cantabpublisher.com/product/english-2/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-2-g-k-sience-2-b-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 G.K Sience",
+  "className": 2,
+  "publisher": "Cantab Publishers",
+  "book": "G.K Sience 2-B (E )",
+  "url": "https://cantabpublisher.com/product/g-k-sience-2-b-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-2-g-k-sience-2-b-u",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 G.K Sience",
+  "className": 2,
+  "publisher": "Cantab Publishers",
+  "book": "G.K Sience 2-B (U)",
+  "url": "https://cantabpublisher.com/product/g-k-sience-2-b-u/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-2-islamiat-2",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 Islamiat",
+  "className": 2,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 2",
+  "url": "https://cantabpublisher.com/product/islamiat-2/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-2-mathematics-2",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 Mathematics",
+  "className": 2,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 2",
+  "url": "https://cantabpublisher.com/product/mathematics-2/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-2-urdu-2",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 2 Urdu",
+  "className": 2,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 2",
+  "url": "https://cantabpublisher.com/product/urdu-2/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-3-computer-3",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 Computer",
+  "className": 3,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 3",
+  "url": "https://cantabpublisher.com/product/computer-3/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-3-english-3",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 English",
+  "className": 3,
+  "publisher": "Cantab Publishers",
+  "book": "English 3",
+  "url": "https://cantabpublisher.com/product/english-3/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-3-g-k-sience-3-b-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 G.K Sience",
+  "className": 3,
+  "publisher": "Cantab Publishers",
+  "book": "G.K Sience 3-B (E )",
+  "url": "https://cantabpublisher.com/product/g-k-sience-3-b-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-3-g-k-sience-3-b-u",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 G.K Sience",
+  "className": 3,
+  "publisher": "Cantab Publishers",
+  "book": "G.K Sience 3-B (U)",
+  "url": "https://cantabpublisher.com/product/g-k-sience-3-b-u/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-3-islamiat-3",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 Islamiat",
+  "className": 3,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 3",
+  "url": "https://cantabpublisher.com/product/islamiat-3/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-3-mathematics-3",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 Mathematics",
+  "className": 3,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 3",
+  "url": "https://cantabpublisher.com/product/mathematics-3/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-3-urdu-3",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 3 Urdu",
+  "className": 3,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 3",
+  "url": "https://cantabpublisher.com/product/urdu-3/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-computer-4",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 Computer",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 4",
+  "url": "https://cantabpublisher.com/product/computer-4/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-english-4",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 English",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "English 4",
+  "url": "https://cantabpublisher.com/product/english-4/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-islamiat-4",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 Islamiat",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 4",
+  "url": "https://cantabpublisher.com/product/islamiat-4/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-mathematics-4",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 Mathematics",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 4",
+  "url": "https://cantabpublisher.com/product/mathematics-4/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-science-4",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 Science",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "Science 4",
+  "url": "https://cantabpublisher.com/product/science-4/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-social-studies-4-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 Social Studies",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "Social Studies 4 (E )",
+  "url": "https://cantabpublisher.com/product/social-studies-4-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-social-studies-4-u",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 Social Studies",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "Social Studies 4 (U)",
+  "url": "https://cantabpublisher.com/product/social-studies-4-u/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-4-urdu-4",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 4 Urdu",
+  "className": 4,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 4",
+  "url": "https://cantabpublisher.com/product/urdu-4/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-computer-5",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Computer",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 5",
+  "url": "https://cantabpublisher.com/product/computer-5/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-english-5",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 English",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "English 5",
+  "url": "https://cantabpublisher.com/product/english-5/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-islamiat-5",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Islamiat",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 5",
+  "url": "https://cantabpublisher.com/product/islamiat-5/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-mathematics-5",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Mathematics",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 5",
+  "url": "https://cantabpublisher.com/product/mathematics-5/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-science-5",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Science",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "Science 5",
+  "url": "https://cantabpublisher.com/product/science-5/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-social-studies-5-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Social Studies",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "Social Studies 5 (E )",
+  "url": "https://cantabpublisher.com/product/social-studies-5-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-social-studies-5-u",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Social Studies",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "Social Studies 5 (U)",
+  "url": "https://cantabpublisher.com/product/social-studies-5-u/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-5-urdu-5",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 5 Urdu",
+  "className": 5,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 5",
+  "url": "https://cantabpublisher.com/product/urdu-5/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-computer-6",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 Computer",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 6",
+  "url": "https://cantabpublisher.com/product/computer-6/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-english-6",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 English",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "English 6",
+  "url": "https://cantabpublisher.com/product/english-6/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-geography-6-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 Geography",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "Geography 6 (E )",
+  "url": "https://cantabpublisher.com/product/geography-6-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-history-6-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 History",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "History 6 (E )",
+  "url": "https://cantabpublisher.com/product/history-6-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-islamiat-6",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 Islamiat",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 6",
+  "url": "https://cantabpublisher.com/product/islamiat-6/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-mathematics-6",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 Mathematics",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 6",
+  "url": "https://cantabpublisher.com/product/mathematics-6/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-science-6",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 Science",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "Science 6",
+  "url": "https://cantabpublisher.com/product/science-6/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-6-urdu-6",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 6 Urdu",
+  "className": 6,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 6",
+  "url": "https://cantabpublisher.com/product/urdu-6/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-computer-7",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 Computer",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 7",
+  "url": "https://cantabpublisher.com/product/computer-7/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-english-7",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 English",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "English 7",
+  "url": "https://cantabpublisher.com/product/english-7/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-geography-7-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 Geography",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "Geography 7 (E )",
+  "url": "https://cantabpublisher.com/product/geography-7-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-history-7-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 History",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "History 7 (E )",
+  "url": "https://cantabpublisher.com/product/history-7-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-islamiat-7",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 Islamiat",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 7",
+  "url": "https://cantabpublisher.com/product/islamiat-7/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-mathematics-7",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 Mathematics",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 7",
+  "url": "https://cantabpublisher.com/product/mathematics-7/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-science-7",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 Science",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "Science 7",
+  "url": "https://cantabpublisher.com/product/science-7/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-7-urdu-7",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 7 Urdu",
+  "className": 7,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 7",
+  "url": "https://cantabpublisher.com/product/urdu-7/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-8-computer-8",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 8 Computer",
+  "className": 8,
+  "publisher": "Cantab Publishers",
+  "book": "Computer 8",
+  "url": "https://cantabpublisher.com/product/computer-8/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-8-english-8",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 8 English",
+  "className": 8,
+  "publisher": "Cantab Publishers",
+  "book": "English 8",
+  "url": "https://cantabpublisher.com/product/english-8/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-8-history-8-e",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 8 History",
+  "className": 8,
+  "publisher": "Cantab Publishers",
+  "book": "History 8 (E )",
+  "url": "https://cantabpublisher.com/product/history-8-e/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-8-islamiat-8",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 8 Islamiat",
+  "className": 8,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 8",
+  "url": "https://cantabpublisher.com/product/islamiat-8/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-8-mathematics-8",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 8 Mathematics",
+  "className": 8,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 8",
+  "url": "https://cantabpublisher.com/product/mathematics-8/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-8-science-8",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 8 Science",
+  "className": 8,
+  "publisher": "Cantab Publishers",
+  "book": "Science 8",
+  "url": "https://cantabpublisher.com/product/science-8/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-8-urdu-8",
+  "board": "not-stated",
+  "boardName": "Board not stated on official publisher page",
+  "syllabus": "Class 8 Urdu",
+  "className": 8,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 8",
+  "url": "https://cantabpublisher.com/product/urdu-8/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-biology-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Biology (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Biology 10",
+  "url": "https://cantabpublisher.com/product/biology-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-chemistry-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Chemistry (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Chemistry 10",
+  "url": "https://cantabpublisher.com/product/chemistry-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-computer-science-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Computer Science (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Computer Science 10",
+  "url": "https://cantabpublisher.com/product/computer-science-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-english-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 English (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "English 10",
+  "url": "https://cantabpublisher.com/product/english-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-islamiat-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Islamiat (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 10",
+  "url": "https://cantabpublisher.com/product/islamiat-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-mathematics-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Mathematics (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 10",
+  "url": "https://cantabpublisher.com/product/mathematics-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-pakistan-studies-em-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Pakistan Studies (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Pakistan Studies (EM) 10",
+  "url": "https://cantabpublisher.com/product/pakistan-studies-em-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-pakistan-studies-um-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Pakistan Studies (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Pakistan Studies (UM) 10",
+  "url": "https://cantabpublisher.com/product/pakistan-studies-um-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-physics-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Physics (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Physics 10",
+  "url": "https://cantabpublisher.com/product/physics-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-10-urdu-10",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 10 Urdu (FBISE)",
+  "className": 10,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 10",
+  "url": "https://cantabpublisher.com/product/urdu-10/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-11-biology-11",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 11 Biology (FBISE)",
+  "className": 11,
+  "publisher": "Cantab Publishers",
+  "book": "Biology 11",
+  "url": "https://cantabpublisher.com/product/biology-11/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-11-chemistry-11",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 11 Chemistry (FBISE)",
+  "className": 11,
+  "publisher": "Cantab Publishers",
+  "book": "Chemistry 11",
+  "url": "https://cantabpublisher.com/product/chemistry-11/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-11-english-11",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 11 English (FBISE)",
+  "className": 11,
+  "publisher": "Cantab Publishers",
+  "book": "English 11",
+  "url": "https://cantabpublisher.com/product/english-11/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-11-islamiat-11",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 11 Islamiat (FBISE)",
+  "className": 11,
+  "publisher": "Cantab Publishers",
+  "book": "Islamiat 11",
+  "url": "https://cantabpublisher.com/product/islamiat-11/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-11-mathematics-11",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 11 Mathematics (FBISE)",
+  "className": 11,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 11",
+  "url": "https://cantabpublisher.com/product/mathematics-11/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-11-physics-11",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 11 Physics (FBISE)",
+  "className": 11,
+  "publisher": "Cantab Publishers",
+  "book": "Physics 11",
+  "url": "https://cantabpublisher.com/product/physics-11/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-11-urdu-11",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 11 Urdu (FBISE)",
+  "className": 11,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 11",
+  "url": "https://cantabpublisher.com/product/urdu-11/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-biology-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Biology (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Biology 12",
+  "url": "https://cantabpublisher.com/product/biology-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-chemistry-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Chemistry (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Chemistry 12",
+  "url": "https://cantabpublisher.com/product/chemistry-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-computer-science-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Computer Science (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Computer Science 12",
+  "url": "https://cantabpublisher.com/product/computer-science-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-english-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 English (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "English 12",
+  "url": "https://cantabpublisher.com/product/english-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-mathematics-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Mathematics (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Mathematics 12",
+  "url": "https://cantabpublisher.com/product/mathematics-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-pakistan-studies-em-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Pakistan Studies (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Pakistan Studies (EM) 12",
+  "url": "https://cantabpublisher.com/product/pakistan-studies-em-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-pakistan-studies-um-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Pakistan Studies (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Pakistan Studies (UM) 12",
+  "url": "https://cantabpublisher.com/product/pakistan-studies-um-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-physics-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Physics (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Physics 12",
+  "url": "https://cantabpublisher.com/product/physics-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+},
+{
+  "id": "cantab-12-urdu-12",
+  "board": "federal",
+  "boardName": "Federal (FBISE)",
+  "syllabus": "Class 12 Urdu (FBISE)",
+  "className": 12,
+  "publisher": "Cantab Publishers",
+  "book": "Urdu 12",
+  "url": "https://cantabpublisher.com/product/urdu-12/",
+  "licence": "Official publisher book page for verification only; no wording copied; republication permission not stated"
+}
 ];
-  var MISSING_SOURCES = ["Federal (FBISE / National Book Foundation) - 0 per-book official links verified yet",
+  var MISSING_SOURCES = ["Federal (FBISE / National Book Foundation) - 26 Cantab FBISE per-book official publisher links added; NBF per-book links 0 yet",
     "AJK / Gilgit-Baltistan (National Book Foundation) - 0 per-book official links verified yet",
-    "Khyber Pakhtunkhwa (KPTBB) - 0 official textbook PDF links verified",
+    "Khyber Pakhtunkhwa - Babar Book Depot 27 government DCTE KP approved entries found; 0 per-book official links yet, so not added",
     "Balochistan (BTBB) - official catalogue needs live-browser check, 0 strictly verified yet",
     "Oxford / American / IB / Cambridge / British - official syllabus/sample links only, 0 full textbooks",
     "Punjab Class 1-8 and 10-12 - 0 per-book official links found yet",
     "Sindh - at least 122 books not listed yet (STBB rate limit stopped check)"];
-  var COUNTS = {"punjabBooks": 72, "sindhBooks": 74, "privateOfficialSyllabusSampleLinks": 18, "totalBooks": 164, "federalBooks": 0, "ajkGilgitBooks": 0, "kpBooks": 0, "balochistanBooks": 0, "punjabMissingTitlesOnOfficialPage": 1, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 122"};
+  var COUNTS = {"punjabBooks": 72, "sindhBooks": 74, "privateOfficialSyllabusSampleLinks": 18, "publisherOfficialPerBookLinksAdded": 94, "paramountBooks": 7, "cantabBooks": 87, "totalBooks": 258, "federalBooks": 26, "ajkGilgitBooks": 0, "kpBooks": 0, "balochistanBooks": 0, "punjabMissingTitlesOnOfficialPage": 1, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 122"};
   var SOURCES = []; // verified lessons only; none yet
   function sourceLine(s) {
     return "Board: " + s.boardName +
       " | Syllabus: " + s.syllabus +
       " | Publisher: " + s.publisher +
       " | Book: " + s.book +
-      " | Chapter: verify in official PDF" +
-      " | Lesson: verify in official PDF" +
-      " | Page: verify in official PDF" +
-      " | Paragraph: verify in official PDF" +
-      " | Wording: not copied here - read unchanged in official PDF";
+      " | Chapter: verify in official book" +
+      " | Lesson: verify in official book" +
+      " | Page: verify in official book" +
+      " | Paragraph: verify in official book" +
+      " | Wording: not copied here - read unchanged in official book";
   }
   function isVerified(s) {
     if (!s) return false;

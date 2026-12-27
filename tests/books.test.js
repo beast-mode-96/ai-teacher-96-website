@@ -8,17 +8,27 @@ test("verified only: no unverified entry live, verified lessons 0", () => {
   assert.equal(books.SOURCES.length, 0);
   // Books-wise: every book its own separate official PDF link,
   // never a whole-website link (Sultan 2026-12-27).
-  assert.equal(books.BOOKS.length, 164);
+  assert.equal(books.BOOKS.length, 258);
   assert.equal(books.COUNTS.punjabBooks, 72);
   assert.equal(books.COUNTS.sindhBooks, 74);
   assert.equal(books.COUNTS.privateOfficialSyllabusSampleLinks, 18);
-  assert.equal(books.COUNTS.federalBooks, 0);
+  assert.equal(books.COUNTS.federalBooks, 26);
+  assert.equal(books.COUNTS.publisherOfficialPerBookLinksAdded, 94);
+  assert.equal(books.COUNTS.paramountBooks, 7);
+  assert.equal(books.COUNTS.cantabBooks, 87);
+  assert.equal(books.COUNTS.totalBooks, 258);
   assert.equal(books.COUNTS.ajkGilgitBooks, 0);
   assert.ok(books.BOOKS.every(s => /^https:\/\//.test(s.url)));
-  assert.equal(new Set(books.BOOKS.map(s => s.url)).size, 164);
+  assert.equal(new Set(books.BOOKS.map(s => s.url)).size, 258);
   for (const whole of ["https://pectaa.edu.pk/books-and-publications/",
     "https://www.nbf.org.pk/online-books", "https://ebooks.stbb.edu.pk/"])
     assert.ok(!books.BOOKS.some(s => s.url === whole), whole);
+  for (const shared of ["https://afaq.edu.pk/category/textbooks/page/17/",
+    "https://oup.com.pk/media/pdf/school-textbook-catalogue-2026-27.pdf",
+    "https://www.nbf.org.pk/chapters-of-text-books",
+    "https://www.caravanbookhouse.com/all-books",
+    "https://cantabpublisher.com/product-category/fbise/grade-9/"])
+    assert.ok(!books.BOOKS.some(s => s.url === shared), shared);
   assert.ok(books.BOOKS.filter(s => s.board === "punjab")
     .every(s => s.className === 9));
   assert.ok(books.BOOKS.every(s => s.boardName && s.syllabus &&
@@ -33,7 +43,7 @@ test("verified only: no unverified entry live, verified lessons 0", () => {
   const line = books.sourceLine({ boardName: "B", syllabus: "S",
     publisher: "P", book: "Bk", chapter: "C", lesson: "L", page: "9",
     paragraph: "2" });
-  assert.match(line, /Board: B \| Syllabus: S \| Publisher: P \| Book: Bk \| Chapter: verify in official PDF/);
+  assert.match(line, /Board: B \| Syllabus: S \| Publisher: P \| Book: Bk \| Chapter: verify in official book/);
 });
 
 test("invented data deleted from live website", () => {
@@ -48,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=69/, page);
+    assert.match(html, /books\.js\?v=70/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
