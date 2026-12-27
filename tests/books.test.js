@@ -58,7 +58,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=70/, page);
+    assert.match(html, /books\.js\?v=71/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -71,4 +71,20 @@ test("teacher design: spoken words below stage, full book page below", () => {
   assert.match(html, /Teacher is reading \/ explaining/);
   assert.match(app, /setSpokenWords\(text\)/);
   assert.match(app, /initBookPage/);
+});
+test("library side by side: official beside parent scanned, phone stacked", () => {
+  const lib = fs.readFileSync(path.join(root, "library.html"), "utf8");
+  const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(lib, /class="librarySideBySide"/);
+  assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
+  assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
+  assert.match(lib, /parent-scan\.js\?v=71/, "parent scan source line on library");
+  assert.match(lib, /Parent-provided, not verified/);
+  assert.match(lib, /Board, Syllabus, Publisher, Book, Chapter, Lesson, Page, Paragraph/);
+  assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:1fr;/, "phone stacked");
+  assert.match(theme, /@media\(min-width:700px\)\{\.librarySideBySide\{grid-template-columns:1fr 1fr/, "tablet/laptop/PC side by side");
+  assert.match(app, /function renderParentScannedLibrary/);
+  assert.match(app, /parent-provided, not verified/);
+  assert.match(app, /renderParentScannedLibrary\(\); \} initBookPage/);
 });

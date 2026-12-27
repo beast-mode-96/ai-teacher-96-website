@@ -438,7 +438,7 @@ function loadTeacherVideo(gender) {
   if (teacherVideoLoading === gender) return;
   teacherVideoLoading = gender;
   const sc = document.createElement("script");
-  sc.src = "teacher-video.js?v=70"; sc.onload = apply;
+  sc.src = "teacher-video.js?v=71"; sc.onload = apply;
   document.head.appendChild(sc);
 }
 const REACTION_LABEL = { listening:"reactListening", thinking:"reactThinking",
@@ -953,7 +953,7 @@ on("batchPages","input", showEstimate);
 ["planClasses","planBooks","planPages","scanMode"].forEach(id => on(id, "input", showEstimate));
 async function loadBooks() {
   try { bookPages = await idbAll("meta"); } catch (e) { bookPages = []; }
-  renderStorage(); showEstimate();
+  renderStorage(); showEstimate(); renderParentScannedLibrary();
 }
 
 // Mild sharpen for blurry/poor cameras. Skipped on very large canvases
@@ -1816,10 +1816,69 @@ function renderLibrary() {
   });
   if (!entries.length) moreLine("No book-wise official book link verified for this board/class yet. A lesson appears only after a person checks Board, Syllabus, Publisher, Book, Chapter, Lesson, Page and Paragraph in the real book.");
 }
+// Scanned books from parents, side by side with official library
+// (Sultan 2026-12-27). Parent-provided, NOT verified; same source
+// order Board, Syllabus, Publisher, Book, Chapter, Lesson, Page,
+// Paragraph. Reads only this device: prepared scan + scanned pages.
+function renderParentScannedLibrary() {
+  const box = $("parentScannedBox"); if (!box) return;
+  box.textContent = "";
+  const prepared = loadPreparedScan();
+  const scanned = Object.values(storageUsage(bookPages).books)
+    .sort((a, b) => b.bytes - a.bytes);
+  const head = document.createElement("h3");
+  head.textContent = "Board \u2192 Syllabus \u2192 Publisher \u2192 Book \u2192 Chapter \u2192 Lesson \u2192 Page \u2192 Paragraph (" +
+    ((prepared ? 1 : 0) + scanned.length) +
+    " parent scanned book(s) on this device, parent-provided, not verified)";
+  box.appendChild(head);
+  if (prepared && prepared.source) {
+    const card = document.createElement("article"); card.className = "lessonCard";
+    const title = document.createElement("h3");
+    title.textContent = prepared.source.book || "Parent scanned book";
+    const line = document.createElement("p");
+    line.textContent = window.AT96_PARENT_SCAN
+      ? AT96_PARENT_SCAN.sourceLine(prepared.source)
+      : "Parent-provided, not verified";
+    const meta = document.createElement("p");
+    meta.textContent = (prepared.paragraphs ? prepared.paragraphs.length : 0) +
+      " paragraph(s), wording unchanged from parent's own book." +
+      (prepared.govSourceLine ? " Government chapter: " + prepared.govSourceLine : "") +
+      (prepared.pendingSync ? " Saved on this device, Google Drive sync pending." : " Saved on this device and parent Google Drive.");
+    const a = document.createElement("a");
+    a.href = "index.html"; a.textContent = "Open Teacher page to teach this scanned book";
+    card.append(title, line, meta, a); box.appendChild(card);
+  }
+  scanned.forEach(book => {
+    const card = document.createElement("article"); card.className = "lessonCard";
+    const title = document.createElement("h3");
+    title.textContent = book.bookTitle || book.subject || "Parent scanned book";
+    const line = document.createElement("p");
+    line.textContent = "Board: parent to confirm | Syllabus: " +
+      (book.subject || "parent to confirm") +
+      " | Publisher: parent to confirm | Book: " +
+      (book.bookTitle || book.subject || "parent to confirm") +
+      " | Chapter: parent to confirm | Lesson: parent to confirm" +
+      " | Page: " + book.pages + " scanned page(s) on this device" +
+      " | Paragraph: parent to confirm" +
+      " | Status: parent-provided, not verified";
+    const meta = document.createElement("p");
+    meta.textContent = "Class " + (book.className || "parent to confirm") +
+      ", " + book.pages + " page(s), " + formatBytes(book.bytes) +
+      ", saved on this device.";
+    const a = document.createElement("a");
+    a.href = "scan.html"; a.textContent = "Parent: open Scan page for this book";
+    card.append(title, line, meta, a); box.appendChild(card);
+  });
+  if (!prepared && !scanned.length) {
+    const p = document.createElement("p");
+    p.textContent = "No scanned books from parents on this device yet. A parent scans the child's own book on the Scan page; it will show here beside the official library, parent-provided, not verified.";
+    box.appendChild(p);
+  }
+}
 on("libraryBtn","click", renderLibrary);
 on("libraryClass","change", renderLibrary);
 on("libraryBoard","change", renderLibrary);
-if ($("libraryBox")) renderLibrary(); initBookPage();
+if ($("libraryBox")) { renderLibrary(); renderParentScannedLibrary(); } initBookPage();
 on("reportBtn","click", () => {
   const c=selectedChild(); if(!c){$("moreMsg").textContent=t().pickStudentFirst;return;}
   const r=recapFor(c); const evals=Array.isArray(c.evaluations)?c.evaluations:[];

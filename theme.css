@@ -595,3 +595,12 @@ footer{color:#e6f6ff}
 @media(max-width:700px){#bookPageFrame{height:82vh;min-height:480px}.spokenCaption{padding:.8rem}}
 .parentScanPage{border:2px solid #0a5c94;border-radius:14px;background:#fffdf5;padding:1rem;line-height:1.8;font-size:1.1rem;overflow-wrap:anywhere}
 .parentScanPage .teachCurrentPara{background:#fde68a;border-radius:10px;padding:.5rem}
+
+/* Sultan 2026-12-27: library side by side — official books beside
+   scanned books from parents. Phone stacked, tablet/laptop/PC two
+   equal columns filling the bar width, no empty space. */
+.librarySideBySide{display:grid;grid-template-columns:1fr;gap:1rem;width:100%}
+.libraryColumn{min-width:0;background:rgba(255,255,255,.08);border:2px solid rgba(255,255,255,.25);border-radius:16px;padding:1rem;overflow-wrap:anywhere}
+.libraryColumn h3{margin-top:0}
+.parentScannedColumn{border-color:#ffd93b}
+@media(min-width:700px){.librarySideBySide{grid-template-columns:1fr 1fr;align-items:start}}
