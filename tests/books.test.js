@@ -60,7 +60,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=101/, page);
+    assert.match(html, /books\.js\?v=102/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -81,7 +81,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.doesNotMatch(lib, /librarySideBySide|libraryBox/, 'books screen removed'); assert.match(lib, /greenBookMsg/);
   assert.doesNotMatch(lib, /Official books/);
   assert.doesNotMatch(lib, /parentScannedBox/);
-  assert.match(lib, /parent-scan\.js\?v=101/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=102/, "parent scan source line on library");
   assert.match(lib, /Verified/);
   assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");

@@ -4,20 +4,29 @@ const fs = require("fs"), path = require("path"), vm = require("vm");
 const root = path.join(__dirname, "..");
 const pilot = require(path.join(root, "pilot.js"));
 
-test("pilot: exactly 20 core subjects, all in class 1-8 offerings", () => {
-  assert.equal(pilot.CORE20.length, 20);
-  const sandbox = { window: {} };
-  vm.runInNewContext(fs.readFileSync(path.join(root, "subjects.js"), "utf8"),
-    sandbox);
-  const offerings = sandbox.window.AT96_SUBJECT_OFFERINGS;
-  const primaryMiddle = new Set();
-  for (let c = 1; c <= 8; c++)
-    for (const id of offerings[String(c)].none) primaryMiddle.add(id);
-  const registry = new Map(sandbox.window.AT96_SUBJECTS.map(s => [s.id, s.en]));
-  for (const [id, name] of pilot.CORE20) {
-    assert.ok(primaryMiddle.has(id), id + " in Primary+Middle");
-    assert.equal(registry.get(id), name, id + " name matches registry");
+test("pilot: all 254 subjects, none excluded from scan flow", () => {
+  assert.equal(pilot.SUBJECTS254.length, 254);
+  assert.equal(new Set(pilot.SUBJECTS254.map(x => x.toLowerCase())).size, 254);
+  const data = JSON.parse(fs.readFileSync(path.join(root, "..",
+    "own-model-96", "subjects-254.json"), "utf8"));
+  const expected = data.subjects.filter(x => x.in_254).map(x => x.name);
+  assert.deepEqual(pilot.SUBJECTS254, expected);
+  // Every subject can enter the scan flow: a page naming the subject
+  // makes a question with the answer taken from that page.
+  for (const name of pilot.SUBJECTS254) {
+    const page = name + " is an important subject for students. " +
+      "Students learn " + name + " with practice and care every day.";
+    const item = pilot.scanQuestion(page, 3);
+    assert.equal(item.ok, true, name);
+    assert.ok(item.question.includes("_____"), name);
+    assert.ok(item.steps.includes("From your book page:"), name);
+    assert.equal(item.queue, "verified-queue", name);
   }
+  assert.equal(pilot.verifiedQueue.length >= 254, true);
+  // Unknown subject page is still accepted, never excluded.
+  const any = pilot.scanQuestion(
+    "Rivers carry water from mountains to the sea. Farmers use river water for crops.", 5);
+  assert.equal(any.ok, true);
 });
 
 test("pilot scan gate: clear ready, partly-clear needs parent, garbled blocked", () => {
@@ -87,7 +96,7 @@ test("pilot wiring: public no-login page, safety on, nothing stored", () => {
     "pilotScanAnswerBtn", "pilotConcept", "pilotPracticeBtn",
     "pilotShowAnswerBtn"])
     assert.match(page, new RegExp('id="' + id + '"'), id);
-  assert.match(page, /20 core subjects/);
+  assert.match(page, /All 254 subjects/);
   assert.doesNotMatch(page, /pilotAsk|Ask a question/, "scan + generator only");
   const auth = require(path.join(root, "auth.js"));
   assert.equal(auth.pageAccess("pilot.html", false).ok, true, "pilot open logged out");
