@@ -60,7 +60,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=98/, page);
+    assert.match(html, /books\.js\?v=99/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -81,7 +81,7 @@ test("library side by side: official beside parent scanned, phone too", () => {
   assert.match(lib, /class="librarySideBySide"/);
   assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
   assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=98/, "parent scan source line on library");
+  assert.match(lib, /parent-scan\.js\?v=99/, "parent scan source line on library");
   assert.match(lib, /Not verified/);
   assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
@@ -337,7 +337,7 @@ test("PDF view not blank: viewer for direct PDF, Drive preview, blocked sites Op
   assert.match(theme2, /#bookPageFrame\{flex:1 1 auto;height:auto/, "PDF fills space");
   assert.match(theme2, /--bg:#08294d/, "calm navy base, not dull/confusing");
   assert.match(theme2, /\.quickNav a\.active[^}]*background:var\(--gold\)/, "gold active only");
-  assert.match(app, /sel\.value = sources\[0\]\.id/, "first book shows first");
+  assert.match(app, /"sindh-213"/, "Sindhi Primer default stays");
   assert.doesNotMatch(app, /firstShow/, "no jump past first book");
   assert.equal(books.sortedClassWise()[0].id, "sindh-213", "Sindhi Primer first");
   assert.equal(books.sortedClassWise()[0].book, "Sindhi Primer");
@@ -367,4 +367,29 @@ test("baqi 174 Unverified button, changes only on link press; welcome background
   assert.match(theme, /footer\{flex:none;width:100%;max-width:none;margin-top:auto/, "footer fits foot full width");
   assert.match(theme, /body:has\(\.bottomNav\) footer\{\s*padding-bottom:calc\(150px/, "footer reaches foot under bottom nav");
   assert.doesNotMatch(theme.slice(theme.lastIndexOf("empty-space fix")), /footer\{padding-bottom:270px\}/);
+});
+
+test("verified sab se upar: chapter 52, verified-link, unverified neeche", () => {
+  const sorted = books.sortedVerifiedFirst();
+  assert.equal(sorted.length, 429);
+  const ranks = sorted.map(s => books.verifiedRank(s));
+  assert.equal(ranks.filter(r => r === 0).length, 52);
+  assert.equal(ranks.filter(r => r === 1).length, 203);
+  assert.equal(ranks.filter(r => r === 2).length, 174);
+  for (let i = 1; i < ranks.length; i++)
+    assert.ok(ranks[i] >= ranks[i - 1], "rank order at " + i);
+  assert.equal(books.COUNTS.structureVerifiedBooks, 52);
+  assert.equal(books.STRUCTURE_VERIFIED_IDS.length, 52);
+  assert.ok(sorted.slice(0, 52).every(s => books.isStructureVerified(s)));
+  assert.ok(sorted.slice(52, 255).every(s => s.status !== "unverified"));
+  assert.ok(sorted.slice(255).every(s => s.status === "unverified"));
+  // Group ke andar existing class-wise tartib.
+  for (const r of [0, 1, 2]) {
+    const group = sorted.filter(s => books.verifiedRank(s) === r);
+    assert.deepEqual(group, group.slice().sort(books.compareClassWise));
+  }
+  assert.equal(books.verifiedLessons, 0, "chapter verified is not a verified lesson");
+  const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
+  assert.match(app, /sortedVerifiedFirst\(\)/, "library verified first");
+  assert.match(app, /verifiedGroupLabel\(s\)/, "group heading shown");
 });

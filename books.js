@@ -5012,7 +5012,7 @@
     "Oxford / American / IB / Cambridge / British - official syllabus/sample links only, 0 full textbooks",
     "Punjab Class 1-8 and 10-12 - 0 per-book official links found yet",
     "Sindh - at least 122 books not listed yet (STBB rate limit stopped check)"];
-  var COUNTS = {"punjabBooks": 69, "sindhBooks": 74, "privateOfficialSyllabusSampleLinks": 18, "publisherOfficialPerBookLinksAdded": 94, "paramountBooks": 7, "cantabBooks": 87, "totalBooks": 429, "unverifiedBooksAdded": 174, "verifiedLinkBooks": 255, "federalBooks": 26, "ajkGilgitBooks": 0, "kpBooks": 0, "balochistanBooks": 0, "punjabMissingTitlesOnOfficialPage": 1, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 122"};
+  var COUNTS = {"punjabBooks": 69, "sindhBooks": 74, "privateOfficialSyllabusSampleLinks": 18, "publisherOfficialPerBookLinksAdded": 94, "paramountBooks": 7, "cantabBooks": 87, "totalBooks": 429, "unverifiedBooksAdded": 174, "verifiedLinkBooks": 255, "structureVerifiedBooks": 52, "federalBooks": 26, "ajkGilgitBooks": 0, "kpBooks": 0, "balochistanBooks": 0, "punjabMissingTitlesOnOfficialPage": 1, "sindhPortalStated": "196+", "sindhNotListedYet": "at least 122"};
   var SOURCES = []; // verified lessons only; none yet
   function sourceLine(s) {
     return "Board: " + s.boardName +
@@ -5075,6 +5075,33 @@
   function sortedClassWise(list) {
     return (list || BOOKS).slice().sort(compareClassWise);
   }
+  // Sultan 2026-12-28: verified books sab se upar. Order: 1) chapter/
+  // structure verified in GPU check 2026-12-27 (52 books, ids below
+  // from ai-teacher-gpu-check-rows.json), 2) baqi verified-link books,
+  // 3) unverified sab se neeche. Inside each group the existing
+  // class-wise tartib stays. Chapter structure is NOT a verified
+  // lesson: Lesson/Page/Paragraph still unverified, lessons 0.
+  var STRUCTURE_VERIFIED_IDS = ["punjab-9-4", "punjab-9-6", "punjab-9-7", "punjab-9-15", "punjab-9-16", "punjab-9-17", "punjab-9-20", "punjab-9-22", "punjab-9-23", "punjab-9-25", "punjab-9-27", "punjab-9-28", "punjab-9-29", "punjab-9-31", "punjab-9-33", "punjab-9-34", "punjab-9-37", "punjab-9-38", "punjab-9-39", "punjab-9-40", "punjab-9-41", "punjab-9-43", "punjab-9-44", "punjab-9-45", "punjab-9-46", "punjab-9-47", "punjab-9-48", "punjab-9-49", "punjab-9-50", "punjab-9-51", "punjab-9-52", "punjab-9-53", "punjab-9-54", "punjab-9-55", "punjab-9-56", "punjab-9-57", "punjab-9-60", "punjab-9-64", "punjab-9-65", "punjab-9-70", "punjab-9-71", "punjab-9-72", "oxford-official-4", "american-official-6", "cambridge-official-11", "cambridge-official-12", "cambridge-official-13", "cambridge-official-14", "cambridge-official-15", "british-official-16", "british-official-17", "british-official-18"];
+  var STRUCTURE_VERIFIED = {};
+  STRUCTURE_VERIFIED_IDS.forEach(function (id) {
+    STRUCTURE_VERIFIED[id] = true; });
+  function isStructureVerified(s) {
+    return !!(s && STRUCTURE_VERIFIED[s.id]); }
+  function verifiedRank(s) {
+    if (isStructureVerified(s)) return 0;
+    return s && s.status === "unverified" ? 2 : 1;
+  }
+  function verifiedGroupLabel(s) {
+    var r = verifiedRank(s);
+    return r === 0 ? "Chapter verified" :
+      r === 2 ? "Unverified" : "Verified link";
+  }
+  function compareVerifiedFirst(a, b) {
+    return verifiedRank(a) - verifiedRank(b) || compareClassWise(a, b);
+  }
+  function sortedVerifiedFirst(list) {
+    return (list || BOOKS).slice().sort(compareVerifiedFirst);
+  }
   function classCounts(list) {
     var counts = {};
     (list || BOOKS).forEach(function (s) {
@@ -5095,6 +5122,11 @@
     classKey: classKey, classRank: classRank, CLASS_GROUPS: CLASS_GROUPS,
     classGroupLabel: classGroupLabel, compareClassWise: compareClassWise,
     sortedClassWise: sortedClassWise, classCounts: classCounts,
+    STRUCTURE_VERIFIED_IDS: STRUCTURE_VERIFIED_IDS,
+    isStructureVerified: isStructureVerified,
+    verifiedRank: verifiedRank, verifiedGroupLabel: verifiedGroupLabel,
+    compareVerifiedFirst: compareVerifiedFirst,
+    sortedVerifiedFirst: sortedVerifiedFirst,
     verifiedLessons: 0 };
   root.AT96_BOOKS = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;

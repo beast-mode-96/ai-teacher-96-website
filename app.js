@@ -1657,7 +1657,7 @@ function renderCurricula() {
   const sel = $("curriculumSelect");
   const chosen = sel ? sel.value : "";
   grid.textContent = "";
-  window.AT96_BOOKS.sortedClassWise().filter(s => !chosen || s.board === chosen)
+  window.AT96_BOOKS.sortedVerifiedFirst().filter(s => !chosen || s.board === chosen)
   .forEach(s => {
     const card = document.createElement("article"); card.className = "lessonCard";
     const h = document.createElement("h3"); h.textContent = s.book + " — " + AT96_BOOKS.classLabel(s);
@@ -1836,8 +1836,10 @@ function moreLine(text){ const p=document.createElement("p"); p.textContent=text
 // shows the one-line source and the wording unchanged. No invented
 // publisher/book/page: unverified fields say "not verified yet".
 function libraryEntries() {
-  // Class wise (Sultan 2026-12-27): ECCE, Class 1-12, not stated.
-  return window.AT96_BOOKS ? window.AT96_BOOKS.sortedClassWise() : [];
+  // Verified sab se upar (Sultan 2026-12-28): chapter verified 52,
+  // phir verified-link, unverified sab se neeche; group ke andar
+  // class-wise tartib. Verified lessons still 0.
+  return window.AT96_BOOKS ? window.AT96_BOOKS.sortedVerifiedFirst() : [];
 }
 
 // One-time offline book setup (Sultan 2026-12-27): login, add
@@ -1948,7 +1950,7 @@ async function connectDriveBooks() {
 function initBookPage() {
   const sel = $("bookSourceSelect");
   if (!sel || !window.AT96_BOOKS) return;
-  const sources = window.AT96_BOOKS.sortedClassWise();
+  const sources = window.AT96_BOOKS.sortedVerifiedFirst();
   sel.innerHTML = "";
   // Selection dropdown class wise: one group per class, with count.
   const counts = AT96_BOOKS.classCounts(sources);
@@ -2017,11 +2019,11 @@ function initBookPage() {
         const un = s.status === "unverified";
         vBtn.textContent = un ? "Unverified" : "\u2713 Verified";
         vBtn.classList.toggle("unverifiedBtn", un); } }; } };
-  // Sultan 2026-12-27: first book must show first. Class-wise
-  // first is Sindhi Primer (Sindh ECCE); default selection is
-  // sources[0], never a jump to a later Class 9 book. Sindh
-  // blocks framing, so its area shows Tap Open book, not blank.
-  if (sources[0]) sel.value = sources[0].id;
+  // Sultan 2026-12-27: Sindhi Primer (Sindh ECCE) default first;
+  // 2026-12-28 verified books upar in library and inside each class
+  // group here. Sindh blocks framing: Tap Open book, not blank.
+  sel.value = sources.some(x => x.id === "sindh-213") ?
+    "sindh-213" : (sources[0] && sources[0].id);
   sel.addEventListener("change", show); show();
 }
 function renderLibrary() {
@@ -2054,13 +2056,15 @@ function renderLibrary() {
   const head = document.createElement("h3");
   head.textContent = entries.length + " books · Verified lessons: 0";
   box.appendChild(head);
-  let lastClassKey = "";
+  let lastGroupKey = "";
   entries.forEach(s => {
-    const key = AT96_BOOKS.classKey(s);
-    if (key !== lastClassKey) { lastClassKey = key;
+    const key = AT96_BOOKS.verifiedRank(s) + ":" + AT96_BOOKS.classKey(s);
+    if (key !== lastGroupKey) { lastGroupKey = key;
       const gh = document.createElement("h3"); gh.className = "classGroupHead";
-      gh.textContent = AT96_BOOKS.classGroupLabel(key) + " (" +
-        entries.filter(x => AT96_BOOKS.classKey(x) === key).length + " books)";
+      gh.textContent = AT96_BOOKS.verifiedGroupLabel(s) + " · " +
+        AT96_BOOKS.classGroupLabel(AT96_BOOKS.classKey(s)) + " (" +
+        entries.filter(x => AT96_BOOKS.verifiedRank(x) + ":" +
+          AT96_BOOKS.classKey(x) === key).length + " books)";
       box.appendChild(gh); }
     const card = document.createElement("article"); card.className = "lessonCard";
     const title = document.createElement("h3");
