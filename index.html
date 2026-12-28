@@ -22,13 +22,13 @@
 <meta name="apple-mobile-web-app-title" content="Teacher 96">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" href="icon-192.png">
-<link rel="stylesheet" href="theme.css?v=99">
+<link rel="stylesheet" href="theme.css?v=100">
 <link rel="manifest" href="manifest.webmanifest">
-<script src="auth.js?v=99"></script></head>
+<script src="auth.js?v=100"></script></head>
 <body><header class="topbar"><a class="brand brandLink" href="index.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small data-i18n="free">Free for children</small></span></a><span class="freeBadge" data-i18n="free">Free for children</span></header>
 <main>
 <section class="card authBar authFirst" id="authBar" aria-label="Account"><div class="authFirstText"><strong data-i18n="authFirstTitle">Parents, start here</strong><span data-i18n="loginFirstNote">Adult login first</span></div><div class="authBigRow"><a id="homeSignupBtn" class="authBigBtn authBigPrimary" href="welcome.html#createAccount" data-i18n="signup">Sign up</a><a id="homeSigninBtn" class="authBigBtn authBigSecondary" href="welcome.html#loginCard" data-i18n="login">Sign in</a></div></section>
-<nav class="quickNav" aria-label="Pages"><a href="index.html" aria-current="page" class="active" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent</a><a href="lessons.html" data-i18n="lessons">Lessons</a><a href="scan.html" data-i18n="scan">Scan</a><a href="tests.html" data-i18n="testsPage">Tests</a><a href="library.html" data-i18n="libraryPage">Library</a></nav>
+<nav class="quickNav" aria-label="Pages"><a href="index.html" aria-current="page" class="active" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent</a><a href="lessons.html" data-i18n="lessons">Lessons</a><a href="scan.html" data-i18n="scan">Scan</a><a href="tests.html" data-i18n="testsPage">Tests</a></nav>
 
 <section class="card hero" id="learn">
 <div class="heroHead"><div><p class="eyebrow" data-i18n="free">Free for children</p><h1 data-i18n="teacherPage">Teacher</h1></div><span class="heroBadge" data-i18n="whiteboard">Whiteboard</span></div>
@@ -106,20 +106,11 @@
 </div>
 <div class="spokenCaption" aria-label="Words the teacher is reading or explaining">
 <p id="spokenWords" role="status" aria-live="polite">Words appear here</p></div>
-<div class="librarySideBySide bookSideBySide">
-<section class="bookPage" aria-label="Official book">
 <div class="verifiedBox">
 <div class="bookSelectRow">
-<label><span class="srOnly">Book</span><select id="bookSourceSelect" aria-label="Book"></select></label>
-<button id="verifiedBtn" class="verifiedBtn" type="button" aria-expanded="false" aria-controls="verifiedDetails">✓ Verified</button></div>
-<div id="verifiedDetails" class="verifiedDetails" hidden>
-<p id="bookSourceLine" class="sourceLine"></p>
-<p id="verifiedMsg" class="verifiedMsg">Verified lessons: 0</p>
+<label><span class="srOnly">Book</span><select id="bookSourceSelect" aria-label="Book"></select></label></div>
+<p id="verifiedMsg" class="greenBookMsg" role="status">✓ Verified</p>
 </div>
-</div>
-<a id="bookPageLink" class="bookOpenBtn" href="https://pectaa.edu.pk/books-and-publications/" target="_blank" rel="noopener">Open this book</a>
-<iframe id="bookPageFrame" title="Official book PDF for verification" loading="eager" allowfullscreen referrerpolicy="no-referrer-when-downgrade"></iframe>
-</section>
 <section class="bookPage" aria-label="Parent scanned book">
 
 <p id="parentScanLine" class="sourceLine"></p>
@@ -128,7 +119,7 @@
 <div class="row"><button id="teachScannedBtn" type="button" disabled>Teach</button>
 <button id="nextParaBtn" class="btnSecondary" type="button" disabled>Next</button></div>
 <p id="teachScannedMsg" role="status"></p>
-</section></div></section>
+</section></section>
 <section class="toolbarCard teacherSelects" aria-label="Student and language"><label><span data-i18n="selectStudent">Select student</span><select id="studentSelect"></select></label><label><span data-i18n="language">Language</span><select id="language"><option value="en-US">English</option><option value="ur-PK">اردو</option><option value="pa-PK">پنجابی شاہ مکھی</option></select></label><label><span>Auto scroll</span><select id="autoScrollSetting"><option value="on" selected>On</option><option value="off">Off</option></select></label></section>
 <div class="askPanel">
 <label><span data-i18n="parentTeacherSetting">Teacher</span><select id="teacherGenderChange"><option value="male" selected data-i18n="maleTeacher">Male teacher</option><option value="female" data-i18n="femaleTeacher">Female teacher</option></select></label>
@@ -159,11 +150,11 @@
 <a class="pageCard pcLessons" href="lessons.html"><strong data-i18n="lessons">Lessons</strong><span data-i18n="ask">Ask the teacher</span></a>
 <a class="pageCard pcScan" href="scan.html"><strong data-i18n="scan">Scan</strong><span data-i18n="scanNote">Saved as WebP</span></a>
 <a class="pageCard pcTests" href="tests.html"><strong data-i18n="testsPage">Tests</strong><span data-i18n="weeklyRecap">Weekly tests</span></a>
-<a class="pageCard pcLibrary" href="library.html"><strong data-i18n="libraryPage">Library</strong><span data-i18n="moreTools">Library</span></a>
+
 
 </div></section>
 <section class="installCard installSmall" id="install"><button id="installApp" class="installSmallBtn" type="button" data-i18n="installApp">Install app</button><p id="installMsg" role="status"></p></section>
 <section class="card bottomLogoutCard" id="bottomLogoutSection" aria-label="Account" hidden><button class="logoutBtn bottomLogoutBtn" type="button" data-i18n="logout" hidden>Logout</button></section>
 </main><footer data-i18n="footer">AI Teacher 96 — Education only.</footer>
-<nav class="bottomNav" aria-label="Pages"><a href="index.html" aria-current="page" class="active" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent</a><a href="lessons.html" data-i18n="lessons">Lessons</a><a href="scan.html" data-i18n="scan">Scan</a><a href="tests.html" data-i18n="testsPage">Tests</a><a href="library.html" data-i18n="libraryPage">Library</a><button class="logoutBtn bottomNavLogout" type="button" data-i18n="logout" hidden>Logout</button></nav>
-<script defer src="subjects.js?v=99"></script><script defer src="rag.js?v=99"></script><script defer src="source-line.js?v=99"></script><script defer src="books.js?v=99"></script><script defer src="parent-scan.js?v=99"></script><script defer src="parent-key.js?v=99"></script><script defer src="parent-drive.js?v=99"></script><script defer src="offline-books.js?v=99"></script><script defer src="app.js?v=99"></script></body></html>
+<nav class="bottomNav" aria-label="Pages"><a href="index.html" aria-current="page" class="active" data-i18n="teacherPage">Teacher</a><a href="parent.html" data-i18n="parentSetup">Parent</a><a href="lessons.html" data-i18n="lessons">Lessons</a><a href="scan.html" data-i18n="scan">Scan</a><a href="tests.html" data-i18n="testsPage">Tests</a><button class="logoutBtn bottomNavLogout" type="button" data-i18n="logout" hidden>Logout</button></nav>
+<script defer src="subjects.js?v=100"></script><script defer src="rag.js?v=100"></script><script defer src="source-line.js?v=100"></script><script defer src="books.js?v=100"></script><script defer src="parent-scan.js?v=100"></script><script defer src="parent-key.js?v=100"></script><script defer src="parent-drive.js?v=100"></script><script defer src="offline-books.js?v=100"></script><script defer src="app.js?v=100"></script></body></html>

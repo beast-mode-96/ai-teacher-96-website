@@ -1013,3 +1013,5 @@ input,select,textarea{background:#06213f;border-color:var(--line);color:#fff}
   text-decoration:none;border:2px solid var(--gold)}
 .offlineStatus{flex:1 1 100%;color:var(--muted);font-weight:700}
 .offlineSetup{border-top-color:var(--gold)}
+
+.greenBookMsg{margin:.5rem 0 0;background:#15803d;color:#fff;border:2px solid #15803d;border-radius:12px;padding:.7rem;font-weight:900;text-align:center}

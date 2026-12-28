@@ -43,13 +43,13 @@ test("offline setup wired: parent, library, teacher, shell, no hosting", () => {
   assert.match(parent, /id="offlineSetupBox"/);
   assert.match(parent, /Offline books/);
   for (const html of [parent, library, index])
-    assert.match(html, /offline-books\.js\?v=99/);
-  assert.match(sw, /ai-teacher96-v99/);
-  assert.match(sw, /offline-books\.js\?v=99/);
+    assert.match(html, /offline-books\.js\?v=100/);
+  assert.match(sw, /ai-teacher96-v100/);
+  assert.match(sw, /offline-books\.js\?v=100/);
   assert.match(app, /function renderOfflineSetup/);
   assert.match(app, /Offline books setup below/);
   assert.match(app, /Save offline/);
-  assert.match(app, /Open offline book/);
+  assert.match(app, /Save offline/);
   assert.match(app, /canSaveOffline\(s\)/);
   assert.match(mod, /indexedDB/);
   assert.match(mod, /never host, copy or/);
@@ -71,7 +71,7 @@ test("429 books subject setup + Drive show", () => {
   assert.match(parent, /id="offlineSubject"/);
   assert.match(parent, /Connect Google Drive/);
   assert.match(parent, /id="driveBooksBox"/);
-  assert.match(library, /id="librarySubject"/);
+  assert.match(library, /greenBookMsg/); assert.match(parent, /id="offlineSubject"/);
   assert.match(app, /Save to Drive/);
   assert.match(app, /connectDriveBooks/);
   assert.match(drive, /uploadBookFile/);

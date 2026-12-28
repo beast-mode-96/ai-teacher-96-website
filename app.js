@@ -1965,63 +1965,15 @@ function initBookPage() {
       o.textContent = s.boardName + " - " + cls + " - " + s.book;
       o.title = o.textContent; grp.appendChild(o); });
     sel.appendChild(grp); });
-  const vBtn = $("verifiedBtn"), vBox = $("verifiedDetails");
-  if (vBtn && vBox) vBtn.addEventListener("click", () => {
-    const open = vBox.hidden; vBox.hidden = !open;
-    vBtn.setAttribute("aria-expanded", String(open)); });
+  // Sultan 2026-12-28: books screen removed. Only one green
+  // message: Verified or Not verified. Parent screen unchanged.
   const show = () => { const s = sources.find(x => x.id === sel.value) || sources[0];
     if (!s) return;
-    if ($("bookSourceLine")) $("bookSourceLine").textContent = window.AT96_BOOKS.sourceLine(s);
-    // Sultan 2026-12-27: button changes Verified/Unverified only
-    // when the book link/selection is pressed (show runs on press).
-    const unverified = s.status === "unverified";
-    if (vBtn) { vBtn.textContent = unverified ? "Unverified" : "\u2713 Verified";
-      vBtn.classList.toggle("unverifiedBtn", unverified);
-      vBtn.setAttribute("aria-label", unverified ? "Unverified book" : "Verified link"); }
-    if ($("verifiedMsg")) $("verifiedMsg").textContent = unverified
-      ? "Unverified. Verified lessons: 0." : "Verified lessons: 0.";
-    const frame = $("bookPageFrame");
-    if (frame) {
-      // Android Chrome shows a blank/grey icon for a direct PDF in an
-      // iframe, so direct PDFs go through the Google viewer (renders
-      // pages on phones); Drive files use Drive /preview. Sites that
-      // block framing (Sindh/Cantab/Paramount: SAMEORIGIN/DENY) get a
-      // clear Open book note, never a blank frame.
-      const drive = s.url.match(/^https:\/\/drive\.google\.com\/file\/d\/[\w-]+/);
-      const embed = drive ? drive[0] + "/preview"
-        : /\.pdf($|\?)/i.test(s.url)
-          ? "https://docs.google.com/viewer?url=" +
-            encodeURIComponent(s.url) + "&embedded=true" : "";
-      // Sultan 2026-12-27: no message below the PDF view; that
-      // space belongs to the PDF. The note only replaces the
-      // frame when a site blocks framing (never below it).
-      let note = $("bookFrameNote");
-      if (!note) { note = document.createElement("p"); note.id = "bookFrameNote";
-        note.className = "bookFrameNote"; frame.after(note); }
-      if (embed) { frame.hidden = false; note.hidden = true;
-        if (frame.src !== embed) frame.src = embed; }
-      else { frame.hidden = true; frame.removeAttribute("src");
-        note.hidden = false; note.textContent = "Tap Open book."; }
-    }
-    const a = $("bookPageLink"); if (a) { a.href = s.url;
-      a.textContent = "Open this book";
-      if (window.AT96_OFFLINE_BOOKS) AT96_OFFLINE_BOOKS.getSaved(s.id)
-        .then(saved => {
-          if (!saved || !saved.blob || sel.value !== s.id) return;
-          if (offlineBlobUrl) URL.revokeObjectURL(offlineBlobUrl);
-          offlineBlobUrl = URL.createObjectURL(saved.blob);
-          a.href = offlineBlobUrl; a.textContent = "Open offline book";
-          const f = $("bookPageFrame"), n = $("bookFrameNote");
-          if (f) { f.hidden = false; f.src = offlineBlobUrl; }
-          if (n) n.hidden = true;
-        }).catch(() => {});
-      a.onclick = () => { if (vBtn) {
-        const un = s.status === "unverified";
-        vBtn.textContent = un ? "Unverified" : "\u2713 Verified";
-        vBtn.classList.toggle("unverifiedBtn", un); } }; } };
+    if ($("verifiedMsg")) $("verifiedMsg").textContent =
+      s.status === "unverified" ? "Not verified" : "\u2713 Verified"; };
   // Sultan 2026-12-27: Sindhi Primer (Sindh ECCE) default first;
   // 2026-12-28 verified books upar in library and inside each class
-  // group here. Sindh blocks framing: Tap Open book, not blank.
+  // group here. Books screen removed, green message only.
   sel.value = sources.some(x => x.id === "sindh-213") ?
     "sindh-213" : (sources[0] && sources[0].id);
   sel.addEventListener("change", show); show();

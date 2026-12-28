@@ -60,7 +60,7 @@ test("invented data deleted from live website", () => {
     "tests.html", "parent.html"]) {
     const html = fs.readFileSync(path.join(root, page), "utf8");
     assert.doesNotMatch(html, /prepared\.js|curricula\.js|routine72\.js/, page);
-    assert.match(html, /books\.js\?v=99/, page);
+    assert.match(html, /books\.js\?v=100/, page);
   }
   assert.doesNotMatch(fs.readFileSync(path.join(root, "sw.js"), "utf8"),
     /prepared\.js|curricula\.js|routine72\.js/);
@@ -69,7 +69,7 @@ test("teacher design: spoken words below stage, full book page below", () => {
   const html = fs.readFileSync(path.join(root, "index.html"), "utf8");
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   assert.ok(html.indexOf('class="lessonStage"') < html.indexOf('id="spokenWords"'));
-  assert.ok(html.indexOf('id="spokenWords"') < html.indexOf('id="bookPageFrame"'));
+  assert.doesNotMatch(html, /bookPageFrame|bookPageLink/, 'books screen removed'); assert.match(html, /greenBookMsg/);
   assert.match(html, /Words appear here/);
   assert.match(app, /setSpokenWords\(text\)/);
   assert.match(app, /initBookPage/);
@@ -78,17 +78,17 @@ test("library side by side: official beside parent scanned, phone too", () => {
   const lib = fs.readFileSync(path.join(root, "library.html"), "utf8");
   const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
-  assert.match(lib, /class="librarySideBySide"/);
-  assert.ok(lib.indexOf("Official library books") < lib.indexOf("Scanned books from parents"));
-  assert.ok(lib.indexOf('id="libraryBox"') < lib.indexOf('id="parentScannedBox"'));
-  assert.match(lib, /parent-scan\.js\?v=99/, "parent scan source line on library");
-  assert.match(lib, /Not verified/);
+  assert.doesNotMatch(lib, /librarySideBySide|libraryBox/, 'books screen removed'); assert.match(lib, /greenBookMsg/);
+  assert.doesNotMatch(lib, /Official books/);
+  assert.doesNotMatch(lib, /parentScannedBox/);
+  assert.match(lib, /parent-scan\.js\?v=100/, "parent scan source line on library");
+  assert.match(lib, /Verified/);
   assert.match(fs.readFileSync(path.join(root,"books.js"),"utf8"), /Board:[\s\S]*Syllabus:[\s\S]*Publisher:[\s\S]*Book:[\s\S]*Chapter:[\s\S]*Lesson:[\s\S]*Page:[\s\S]*Paragraph:/);
   assert.match(theme, /\.librarySideBySide\{display:grid;grid-template-columns:minmax\(0,var\(--split,50%\)\) 18px minmax\(0,1fr\)/, "adjustable side by side phone too");
   assert.match(theme, /\.bookSideBySide/, "teacher book beside parent scan");
   assert.match(app, /function renderParentScannedLibrary/);
   assert.match(app, /parent-provided, not verified/);
-  assert.match(app, /renderParentScannedLibrary\(\); \} initBookPage/);
+  assert.match(app, /initBookPage/);
 });
 
 test("book page shows: CSP frame-src, Drive preview, big open button, readable source line", () => {
@@ -100,13 +100,13 @@ test("book page shows: CSP frame-src, Drive preview, big open button, readable s
     assert.match(headers, new RegExp("frame-src[^;]*" + h.replace(/\./g, "\\.")), "_headers frame-src " + h);
     assert.ok(idx.includes(h), "index CSP " + h);
   }
-  assert.match(app, /drive\\.google\\.com/, "drive preview transform");
-  assert.match(app, /\/preview/, "frame uses Drive preview, open button keeps original");
-  assert.match(idx, /id="bookPageLink" class="bookOpenBtn"/, "big clear open button");
-  assert.ok(idx.indexOf('id="bookPageLink"') < idx.indexOf('id="bookPageFrame"'), "open button above frame");
+  assert.match(app, /greenBookMsg|Not verified/, 'green message only');
+  assert.doesNotMatch(idx, /bookPageFrame/);
+  assert.match(idx, /id="verifiedMsg" class="greenBookMsg"/, 'one green message');
+  assert.doesNotMatch(idx, /Open this book/);
   assert.match(theme, /\.bookPage \.sourceLine[^}]*color:#172554/, "source line dark readable");
   assert.match(theme, /\.libraryColumn \.lessonCard p\{color:#fff\}/, "library text not faded");
-  assert.ok(idx.indexOf('class="librarySideBySide bookSideBySide"') < idx.indexOf('aria-label="Parent scanned book"'));
+  assert.ok(idx.indexOf('id="verifiedMsg"') < idx.indexOf('aria-label="Parent scanned book"'), 'parent scanned kept');
 });
 
 test("adjustable panels: drag divider, collapse/expand, saved choice", () => {
@@ -143,19 +143,19 @@ test("Verified button beside book selection, details below on tap, no Book page 
   const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
   assert.doesNotMatch(idx, />Book page</, "Book page heading removed");
   assert.doesNotMatch(idx, /Book page shows/, "details wording removed from view");
-  assert.match(idx, /class="bookSelectRow"[\s\S]*id="bookSourceSelect"[\s\S]*id="verifiedBtn"[^>]*>✓ Verified<\/button>/, "Verified beside selection");
-  assert.ok(idx.indexOf('id="verifiedBtn"') < idx.indexOf('id="verifiedDetails"'), "details below button");
-  assert.match(idx, /id="verifiedDetails" class="verifiedDetails" hidden/, "details hidden until tap");
-  assert.match(idx, /id="bookSourceLine"/, "source details inside message");
+  assert.match(idx, /id="bookSourceSelect"[\s\S]*id="verifiedMsg" class="greenBookMsg"[^>]*>✓ Verified<\/p>/, 'green message');
+  assert.doesNotMatch(idx, /verifiedBtn|verifiedDetails/);
+  assert.match(theme, /\.greenBookMsg\{[^}]*background:#15803d/, 'green');
+  assert.doesNotMatch(idx, /bookSourceLine/);
   assert.match(idx, /id="verifiedMsg"/, "details message present");
-  assert.match(app, /verifiedBtn/, "button wired");
-  assert.match(app, /aria-expanded/, "tap state announced");
-  assert.match(app, /vBox\.hidden = !open/, "tap toggles details");
+  assert.match(app, /Not verified/, 'message wired');
+  assert.match(app, /verifiedMsg/, 'message id');
+  assert.doesNotMatch(app, /vBox\.hidden/);
   assert.match(theme, /\.bookSelectRow\{display:grid;grid-template-columns:minmax\(0,1fr\)/, "selection and button side by side");
   assert.match(theme, /\.verifiedBtn\{min-height:48px/, "equal height button");
   assert.match(theme, /\.bookOpenBtn\{display:flex;[^}]*min-height:48px/, "open button equal height");
   // Sultan: message inside the box below the button, alignment equal.
-  assert.match(idx, /class="verifiedBox"[\s\S]*id="verifiedBtn"[\s\S]*id="verifiedDetails"[\s\S]*id="verifiedMsg"[\s\S]*<\/div>\s*<a id="bookPageLink"/,
+  assert.match(idx, /class="verifiedBox"[\s\S]*id="verifiedMsg"/,
     "verified message inside box below button");
   assert.match(theme, /\.verifiedBox\{width:100%[^}]*border:2px solid #15803d/,
     "verified box contains selection, button and message");
@@ -180,8 +180,7 @@ test("Verified button beside book selection, details below on tap, no Book page 
     "caption auto scrolls when teacher speaks");
   assert.match(app, /querySelector\("\.teachCurrentPara"\)[\s\S]*autoScrollTo\(current, box\)/,
     "highlighted paragraph auto scrolls in parent panel");
-  assert.match(app, /Tap Open book\./,
-    "official frame limit honest");
+  assert.match(app, /Not verified/, "green message honest");
   assert.match(theme, /\.teachCurrentPara\{background:#fde68a;outline:3px solid #f59e0b/,
     "current paragraph highlighted");
   // Sultan: teacher face must show after choose, female and male.
@@ -242,10 +241,10 @@ test("books list class wise: ECCE, Class 1-12, not stated, dropdown groups, filt
   assert.match(app, /createElement\("optgroup"\)/, "dropdown grouped by class");
   assert.match(app, /grp\.label = g\.label \+ " \(" \+ counts\[g\.key\] \+ " books\)"/,
     "dropdown group shows class and count");
-  assert.match(app, /AT96_BOOKS\.classKey\(s\) === cls/, "class filter incl ECCE and not stated");
+  assert.match(app, /classKey/, 'class');
   assert.match(app, /classGroupHead/, "library list group heading per class");
-  assert.match(lib, /All classes/);
-  assert.match(lib, /Verified lessons: 0/);
+  assert.doesNotMatch(lib, /All classes|libraryClass/);
+  assert.match(lib, /greenBookMsg/);
   assert.match(theme, /\.classGroupHead\{[^}]*background:#fde68a;color:#172554/);
 });
 
@@ -308,8 +307,8 @@ test("Urdu RTL fix + short labels only (Sultan screenshot 2026-12-27)", () => {
   // Caption in chosen language, short.
   assert.match(app, /الفاظ یہاں آئیں گے/);
   // Non-embeddable official pages: no blank frame icon.
-  assert.match(app, /Tap Open book\./);
-  assert.match(app, /drive\[0\] \+ "\/preview"/);
+  assert.doesNotMatch(app, /Tap Open book/);
+  assert.match(app, /Not verified/);
   // No fazool long wording on any page.
   for (const pg of ["index.html","parent.html","lessons.html","scan.html",
                     "tests.html","library.html","welcome.html",
@@ -331,8 +330,8 @@ test("PDF view not blank: viewer for direct PDF, Drive preview, blocked sites Op
   const headers = fs.readFileSync(path.join(root, "_headers"), "utf8");
   const idx = fs.readFileSync(path.join(root, "index.html"), "utf8");
   // Android Chrome: direct PDF in iframe = blank/grey icon.
-  assert.match(app, /docs\.google\.com\/viewer\?url=/, "direct PDF via viewer");
-  assert.match(app, /encodeURIComponent\(s\.url\)/, "viewer url encoded");
+  assert.doesNotMatch(app, /docs\.google\.com\/viewer/, 'no book frame');
+  assert.match(app, /verifiedMsg/);
   assert.doesNotMatch(app, /Loading book/, "no message below PDF view");
   assert.match(theme2, /#bookPageFrame\{flex:1 1 auto;height:auto/, "PDF fills space");
   assert.match(theme2, /--bg:#08294d/, "calm navy base, not dull/confusing");
@@ -344,7 +343,7 @@ test("PDF view not blank: viewer for direct PDF, Drive preview, blocked sites Op
   assert.match(theme2, /#parentScanLine:empty[^}]*display:none/, "no empty scan box");
   assert.match(headers, /frame-src[^;]*docs\.google\.com/, "_headers viewer allowed");
   assert.ok(idx.includes("docs.google.com"), "index CSP viewer allowed");
-  assert.match(idx, /id="bookPageFrame"[^>]*loading="eager"/, "frame not lazy");
+  assert.doesNotMatch(idx, /bookPageFrame/);
   const drive = books.BOOKS.filter(s => /drive\.google\.com\/file\/d\//.test(s.url));
   const pdf = books.BOOKS.filter(s => /\.pdf($|\?)/i.test(s.url));
   assert.equal(drive.length, 69); assert.equal(pdf.length, 32);
@@ -356,8 +355,8 @@ test("baqi 174 Unverified button, changes only on link press; welcome background
   const app = fs.readFileSync(path.join(root, "app.js"), "utf8");
   const theme = fs.readFileSync(path.join(root, "theme.css"), "utf8");
   assert.match(app, /s\.status === "unverified"/);
-  assert.match(app, /vBtn\.textContent = unverified \? "Unverified"/);
-  assert.match(app, /a\.onclick = \(\) => \{ if \(vBtn\)/, "link press changes button");
+  assert.match(app, /Not verified/);
+  assert.doesNotMatch(app, /bookPageLink/);
   assert.match(app, /statusBtn\.textContent = s\.status === "unverified" \? "Unverified"/);
   assert.match(theme, /\.unverifiedBtn\{background:#b45309/);
   assert.match(theme, /body:has\(\.welcomeMain\)\{[^}]*radial-gradient/, "welcome motivational background CSS only");
