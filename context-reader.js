@@ -16,7 +16,7 @@
     "from this that it be will can chapter unit lesson page").split(" ");
   var HEADING_KW = /^(chapter|unit|lesson|topic)\s+(\d+|[ivx]+)\b[:.\-]?\s*(.*)$/i;
   var UR_HEADING = /^(باب|سبق|یونٹ|درس|ڀاڱو)\s*[:\-]?\s*([0-9۰-۹]+|پهريون|ٻيو|ٽيون|چوٿون|پنجون|ڇهون|ستون|اٺون|نائون|ڏهون|پہلا|دوسرا|تیسرا|چوتھا|پانچواں)?\s*[:\-]\s*(.*)$/;
-  var EXERCISE = /\b(exercise|activity|questions?|mcqs?|fill in|choose the|true or false)\b|مشق|سوالات|سرگرمی/i;
+  var EXERCISE = /\b(exercise|activity|questions?|mcqs?|fill in|choose the|true or false)\b|مشق|سوالات|سرگرمی|سرگرمي|سرگرميون/i;
   var MARKERS = {
     what: [" is ", " are ", " means ", "called", "ہے", "ہیں", "مطلب", "یعنی", "کہلاتا", "آهي"],
     why: ["because", "important", "helps", "therefore", "کیونکہ", "اہم", "فائدہ", "اس لیے", "ڇو", "اهم", "فائدو"],
@@ -76,11 +76,13 @@
       .map(function (l) { return l.replace(/\s+/g, " ").trim(); })
       .filter(Boolean);
   }
+  function alphaRatio(t){t=t.replace(/\s/g,"");var a=(t.match(/\p{L}/gu)||[]).length;return a/Math.max(t.length,1);}
+  function qualityTitle(t){var w=t.split(/\s+/);return t.length>=3&&t.length<=70&&w.length<=8&&alphaRatio(t)>=0.7&&!/\d{3,}/.test(t)&&!/[.!?۔؟]$/.test(t)&&!EXERCISE.test(t);}
   function isHeading(line) {
-    if (HEADING_KW.test(line) || UR_HEADING.test(line)) return true;
+    if ((HEADING_KW.test(line) || UR_HEADING.test(line)) && qualityTitle(line.replace(/^(chapter|unit|lesson|topic|باب|سبق|یونٹ|درس|ڀاڱو)\s*[:\-]?\s*(\d+|[۰-۹]+)?\s*[:\-]?\s*/i,"")||line)) return true;
     var words = line.split(/\s+/);
     // Short line, no sentence ending, not an exercise line.
-    return words.length >= 1 && words.length <= 8 && line.length <= 70 &&
+    return qualityTitle(line) && words.length >= 1 && words.length <= 8 && line.length <= 70 &&
       !/[.!?۔]$/.test(line) && !EXERCISE.test(line) &&
       /[\p{L}]/u.test(line);
   }
@@ -91,7 +93,7 @@
     var m = HEADING_KW.exec(heading || "") || UR_HEADING.exec(heading || "");
     var title = (m && m[3] ? m[3].replace(/^[\s:.\-]+|[\s:.\-]+$/g, "")
       : String(heading || "")).trim();
-    if (title.length >= 3 && !/^\d+$/.test(title)) return title.slice(0, 80);
+    if (qualityTitle(title)) return title.slice(0, 80); return null;
     var words = (String(paraText || "").toLowerCase()
       .match(/[a-z]{4,}/g) || [])
       .filter(function (w) { return STOP_EN.indexOf(w) === -1; });
@@ -155,6 +157,7 @@
       var evidence = null;
       for (var i = 0; i < sents.length; i++) {
         var s = sents[i], low = s.toLowerCase();
+        if (/[?؟]$/.test(s.trim()) || EXERCISE.test(s) || /شاگرد|learning objective/i.test(s)) continue;
         var namesConcept = cwords.some(function (w) {
           return low.indexOf(w) !== -1 || s.indexOf(w) !== -1; });
         var hasMarker = MARKERS[type].some(function (mk) {
@@ -171,6 +174,7 @@
           : "No evidence in this page segment — not verified, no answer invented.",
         sourceLine: line };
     });
+    questions = questions.filter(function(q){return q.verified;});
     return { ok: true, concept: concept, headings: headings,
       questions: questions,
       verifiedCount: questions.filter(function (q) {
@@ -180,7 +184,7 @@
 
   var api = { photoAnalysis: photoAnalysis, headingsOf: headingsOf,
     isHeading: isHeading, conceptOf: conceptOf,
-    sentencesOf: sentencesOf, sourceLine: sourceLine,
+    sentencesOf: sentencesOf, qualityTitle: qualityTitle, sourceLine: sourceLine,
     generate: generate, TYPES: TYPES };
   root.AT96_CONTEXT_READER = api;
   if (typeof module !== "undefined" && module.exports) module.exports = api;
