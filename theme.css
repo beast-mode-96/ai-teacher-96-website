@@ -1017,3 +1017,18 @@ input,select,textarea{background:#06213f;border-color:var(--line);color:#fff}
 .greenBookMsg{margin:.5rem 0 0;background:#15803d;color:#fff;border:2px solid #15803d;border-radius:12px;padding:.7rem;font-weight:900;text-align:center}
 
 .pilotAnswer{white-space:pre-line}
+
+/* Context Reader 96 page (Sultan 2026-12-28): photo preview,
+   question cards, verified / not verified badges. One theme. */
+.crPreview img{width:min(100%,420px);height:auto;border-radius:16px;
+  border:2px solid var(--line);display:block;margin:.5rem auto}
+.crCanvas{display:none}
+.crQuestion{background:var(--panel2);border:1px solid var(--line);
+  border-radius:18px;padding:.9rem 1rem;margin:.6rem 0}
+.crQuestion p{margin:.35rem 0;color:#fff;font-weight:700}
+.crQuestion .crVerified{color:#14532d;background:#dcfce7;
+  border:2px solid #15803d;border-radius:12px;padding:.5rem .7rem}
+.crQuestion .crNotVerified{color:#7c2d12;background:#ffedd5;
+  border:2px solid #b45309;border-radius:12px;padding:.5rem .7rem}
+.crQuestion .crAnswer{white-space:pre-line;font-weight:600}
+.crSourceLine{overflow-wrap:anywhere}

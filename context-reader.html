@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Teacher 96 — Context Reader 96</title>
+<meta name="description" content="Context Reader 96 pilot: book page photo, context and questions from the same page. Free, no login, nothing uploaded.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://teacher.msr4096.com/context-reader.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Teacher 96">
+<meta property="og:title" content="AI Teacher 96 — Context Reader 96">
+<meta property="og:description" content="Book page photo + context + questions verified from the same page. Free pilot, no login.">
+<meta property="og:url" content="https://teacher.msr4096.com/context-reader.html">
+<meta property="og:image" content="https://teacher.msr4096.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Teacher 96 — Context Reader 96">
+<meta name="twitter:description" content="Book page photo + context + questions verified from the same page. Free pilot, no login.">
+<meta name="theme-color" content="#0a5c94">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Teacher 96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="theme.css?v=102">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body><header class="topbar"><a class="brand brandLink" href="welcome.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small>Free for children</small></span></a><span class="freeBadge">Free for children</span></header>
+<main>
+<section class="card scan" aria-label="Context Reader 96"><h1>Context Reader 96 — Photo, context, questions</h1>
+<p>Free pilot, no login. Your photo and text stay on this device — nothing is uploaded or saved.</p>
+<p>Honest status: our own Context Reader model is still training and is not live yet, so this page is not production ready. On this device it checks the photo, reads text where your browser can, and makes questions only from the page you show. In our book test (10 books, 400 pages) the reader found 558 headings and 272 concepts, made 1,360 questions and verified 30 from the same book — verification is still being improved.</p>
+<h2>1. Book page photo</h2>
+<div class="row"><button id="crCameraBtn" type="button">Take photo</button>
+<button id="crGalleryBtn" class="btnSecondary" type="button">Choose photo</button></div>
+<input id="crCameraInput" type="file" accept="image/*" capture="environment" hidden>
+<input id="crPhotoInput" type="file" accept="image/*" hidden>
+<div id="crPreview" class="crPreview" hidden><img id="crPreviewImg" alt="Book page photo preview"></div>
+<canvas id="crCanvas" class="crCanvas" aria-hidden="true"></canvas>
+<p id="crPhotoMsg" role="status"></p>
+<p id="crAnalysis" role="status"></p>
+<div class="row"><button id="crReadBtn" class="btnAccent" type="button">Read page</button></div>
+<h2>2. Page context</h2>
+<label><span>Subject</span><input id="cr_subject" placeholder="e.g. General Science"></label>
+<label><span>Class</span><input id="cr_className" placeholder="e.g. 6"></label>
+<label><span>Board</span><input id="cr_board" placeholder="Parent to confirm"></label>
+<label><span>Syllabus</span><input id="cr_syllabus" placeholder="Parent to confirm"></label>
+<label><span>Publisher</span><input id="cr_publisher" placeholder="Parent to confirm"></label>
+<label><span>Book</span><input id="cr_book" placeholder="Book name"></label>
+<label><span>Chapter</span><input id="cr_chapter" placeholder="Chapter name"></label>
+<label><span>Lesson</span><input id="cr_lesson" placeholder="Lesson name"></label>
+<label><span>Page</span><input id="cr_page" placeholder="Page number"></label>
+<label><span>Paragraph</span><input id="cr_paragraph" placeholder="Paragraph"></label>
+<label><span>Concept (optional — found from the heading if empty)</span><input id="cr_concept" placeholder="Concept"></label>
+<h2>3. Page text</h2>
+<label><span>Book page text — read from the photo, or type it here</span><textarea id="crText" rows="6" placeholder="Scan or type the book page text. Urdu and Sindhi pages: type or paste for now, our own model is still training."></textarea></label>
+<p id="crGate" role="status"></p>
+<label id="crParentConfirmRow" hidden><input id="crParentConfirm" type="checkbox"> <span>Parent: I checked this text matches the book page.</span></label>
+<div class="row"><button id="crMakeBtn" type="button">Make questions</button>
+<button id="crAnswersBtn" class="btnSecondary" type="button" disabled>Show answers</button>
+<button id="crClearBtn" class="btnSecondary" type="button">Clear</button></div>
+<p id="crResultMsg" role="status"></p>
+<p id="crSourceLine" class="crSourceLine" role="status"></p>
+<div id="crQuestions" aria-live="polite"></div>
+<p><a href="pilot.html">Back to Pilot — Book scan + practice</a></p>
+</section>
+</main><footer>AI Teacher 96 — Education only.</footer>
+<script defer src="parent-scan.js?v=102"></script>
+<script defer src="pilot.js?v=102"></script>
+<script defer src="context-reader.js?v=102"></script></body></html>

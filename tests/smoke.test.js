@@ -138,7 +138,9 @@ test("welcome: create 96 account + sign in on the one public page",()=>{
 
 test("adult login mandatory: welcome + pilot public, everything else inside after login",()=>{
   const auth=require(path.join(root,"auth.js"));
-  assert.deepEqual(auth.publicPages,["welcome.html","pilot.html"]);
+  assert.deepEqual(auth.publicPages,["welcome.html","pilot.html","context-reader.html"]);
+  assert.equal(auth.pageAccess("context-reader.html",false).ok,true,"context reader pilot public");
+  assert.equal(auth.pageAccess("context-reader",true).ok,true,"context reader open logged in too");
   assert.deepEqual(auth.legacyPages,["login.html","signup.html"]);
   for(const pg of ["index.html","parent.html","lessons.html","scan.html","tests.html","library.html"]){
     assert.ok(auth.protectedPages.includes(pg),pg+" protected");

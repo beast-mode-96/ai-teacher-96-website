@@ -44,7 +44,8 @@ test("offline setup wired: parent, library, teacher, shell, no hosting", () => {
   assert.match(parent, /Offline books/);
   for (const html of [parent, library, index])
     assert.match(html, /offline-books\.js\?v=102/);
-  assert.match(sw, /ai-teacher96-v102/);
+  assert.match(sw, /ai-teacher96-v103/);
+  assert.match(sw, /context-reader\.html/);
   assert.match(sw, /offline-books\.js\?v=102/);
   assert.match(app, /function renderOfflineSetup/);
   assert.match(app, /Offline books setup below/);

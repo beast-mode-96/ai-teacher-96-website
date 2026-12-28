@@ -13,7 +13,7 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
 (function (root) {
   var ACCOUNT_KEY = "aiTeacher96.account.v1";
   var SESSION_KEY = "aiTeacher96.session.v1";
-  var PUBLIC_PAGES = ["welcome.html", "pilot.html"]; // pilot no-login (Sultan 2026-12-28, until 10M verified questions)
+  var PUBLIC_PAGES = ["welcome.html", "pilot.html", "context-reader.html"]; // pilot no-login (Sultan 2026-12-28, until 10M verified questions); Context Reader web page same pilot scope (Sultan 2026-12-28)
   var LEGACY_PAGES = ["login.html", "signup.html"];
   var PROTECTED_PAGES = ["index.html", "parent.html", "lessons.html", "scan.html",
     "tests.html", "library.html"];
@@ -61,7 +61,7 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
   function pageAccess(page, loggedIn, next) {
     page = normalizePage(page);
     next = next ? normalizePage(next) : next;
-    if (page === "pilot.html") return { ok: true, redirect: null };
+    if (page === "pilot.html" || page === "context-reader.html") return { ok: true, redirect: null };
     if (loggedIn && (PUBLIC_PAGES.indexOf(page) !== -1 ||
         LEGACY_PAGES.indexOf(page) !== -1))
       return { ok: false, redirect: "index.html" };
