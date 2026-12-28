@@ -136,9 +136,9 @@ test("welcome: create 96 account + sign in on the one public page",()=>{
     assert.match(stub,/href="welcome\.html"/,pg+" old link lands on welcome");
     assert.doesNotMatch(stub,/loginForm|signupForm|gateHero[\s\S]*trustList/,pg+" no separate public content"); } });
 
-test("adult login mandatory: only welcome public, everything inside after login",()=>{
+test("adult login mandatory: welcome + pilot public, everything else inside after login",()=>{
   const auth=require(path.join(root,"auth.js"));
-  assert.deepEqual(auth.publicPages,["welcome.html"]);
+  assert.deepEqual(auth.publicPages,["welcome.html","pilot.html"]);
   assert.deepEqual(auth.legacyPages,["login.html","signup.html"]);
   for(const pg of ["index.html","parent.html","lessons.html","scan.html","tests.html","library.html"]){
     assert.ok(auth.protectedPages.includes(pg),pg+" protected");
@@ -208,11 +208,11 @@ test("96 sign-in address: old github.io link lands on teacher.msr4096.com",()=>{
   assert.match(signin,/teacher\.msr4096\.com\/welcome\.html/,"wrong address sends parent to right address");
   assert.match(signin,/Fingerprint did not confirm/,"clean sign-in failure wording");
   assert.match(signin,/Connecting/,"button answers immediately, stage messages");
-  assert.match(welcome,/welcome-signin\.js\?v=100/,"own sign-in script on welcome");
+  assert.match(welcome,/welcome-signin\.js\?v=101/,"own sign-in script on welcome");
   const auth96=fs.readFileSync(path.join(root,"auth96.js"),"utf8");
   assert.match(auth96,/client-device/,"fingerprint hints passed to phone");
   const sw=fs.readFileSync(path.join(root,"sw.js"),"utf8");
-  assert.match(sw,/auth96\.js\?v=100/,"sign-in script in offline shell");
+  assert.match(sw,/auth96\.js\?v=101/,"sign-in script in offline shell");
 });
 
 test("child safety: nickname+age band+consent, no real-name/school fields, secure headers",()=>{

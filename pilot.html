@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en" dir="ltr"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; media-src 'self' blob:; font-src 'self' data:; connect-src 'self'; worker-src 'self'; manifest-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AI Teacher 96 — Pilot</title>
+<meta name="description" content="AI Teacher 96 pilot. Primary and Middle, 20 core subjects. Free, no login, no ads.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://teacher.msr4096.com/pilot.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="AI Teacher 96">
+<meta property="og:title" content="AI Teacher 96 — Pilot">
+<meta property="og:description" content="AI Teacher 96 pilot. Primary and Middle, 20 core subjects. Free, no login, no ads.">
+<meta property="og:url" content="https://teacher.msr4096.com/pilot.html">
+<meta property="og:image" content="https://teacher.msr4096.com/icon-512.png">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="AI Teacher 96 — Pilot">
+<meta name="twitter:description" content="AI Teacher 96 pilot. Primary and Middle, 20 core subjects. Free, no login, no ads.">
+<meta name="theme-color" content="#0a5c94">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Teacher 96">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="theme.css?v=101">
+<link rel="manifest" href="manifest.webmanifest">
+</head>
+<body><header class="topbar"><a class="brand brandLink" href="welcome.html"><span class="brandMark" aria-hidden="true">96</span><span class="brandText"><strong>AI Teacher 96</strong><small>Free for children</small></span></a><span class="freeBadge">Free for children</span></header>
+<main>
+<section class="card" aria-label="Pilot"><h1>Pilot — Primary and Middle</h1>
+<p>Pilot is free without login for now. Nothing is saved.</p>
+<p>Book scan + practice, Class 1 to 8, 20 core subjects:</p>
+<p id="pilotSubjects" role="status"></p>
+<h2>Answer from your book page</h2>
+<label><span>Book page text</span><textarea id="pilotScanText" rows="3" placeholder="Scan or type the book page text"></textarea></label>
+<p id="pilotScanGate" role="status"></p>
+<label id="pilotParentConfirmRow" hidden><input id="pilotParentConfirm" type="checkbox"> <span>Parent: I checked this text matches the book page.</span></label>
+<div class="row"><button id="pilotScanAnswerBtn" type="button">Answer from this page</button></div>
+<p id="pilotScanOut" role="status"></p>
+<p id="pilotConcept" role="status"></p>
+<h2>Practice — Maths and Science</h2>
+<div class="row"><button id="pilotPracticeBtn" type="button">Practice question</button>
+<button id="pilotShowAnswerBtn" class="btnSecondary" type="button" disabled>Show answer</button></div>
+<p id="pilotPracticeQ" role="status"></p>
+<p id="pilotPracticeA" class="pilotAnswer" role="status"></p></section>
+</main><footer>AI Teacher 96 — Education only.</footer>
+<script defer src="pilot.js?v=101"></script></body></html>
