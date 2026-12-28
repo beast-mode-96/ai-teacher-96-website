@@ -1,18 +1,17 @@
-// AI Teacher 96 brain: Qwen + DeepSeek + Gemma + Mistral (Sultan
-// approved 2026-12-27, chaaron apne model par lagao).
+// AI Teacher 96 brain: Gemma + Qwen + DeepSeek only.
+// Mistral removed 2026-12-28 by Sultan: lowest trilingual test
+// result (39/72). Llama was already removed earlier.
 // Workers AI free allocation only. Roles:
-//   Qwen     - alfaz pehchan / classification (Board..Paragraph)
-//   DeepSeek - reasoning check: question lesson se milta hai ya nahi
+//   Qwen     - word recognition / classification (Board..Paragraph)
+//   DeepSeek - reasoning check: question matches the lesson or not
 //   Gemma    - safety verify: child-safe, education only
-//   Mistral  - fallback classification jab koi model fail ho
-// HARD RULE (Sultan): book wording change nahi hogi. Models sirf
-// pehchan/check karte hain; answer hamesha lesson text unchanged.
+// HARD RULE (Sultan): book wording never changes. Models only
+// recognise/check; the answer is always the lesson text unchanged.
 // No child name/history/account/audio. Question + lesson text only.
 const MODELS = {
   qwen: "@cf/qwen/qwen3.8-27b",
   deepseek: "@cf/deepseek-ai/deepseek-v4.1-flash-1017",
   gemma: "@cf/google/gemma-4-26b-a4b-it",
-  mistral: "@cf/mistralai/mistral-small-3.1-24b-instruct",
 };
 const hits = new Map();
 function json(obj, status) {
@@ -77,21 +76,10 @@ export async function onRequestPost(context) {
       ? { ok: true, reply: r.value.slice(0, 200) }
       : { ok: false, error: String(r.reason && r.reason.message || r.reason).slice(0, 200) };
   });
-  // Mistral fallback classification if Qwen or DeepSeek failed.
-  if (!models.qwen.ok || !models.deepseek.ok) {
-    try {
-      const reply = await ask(env, MODELS.mistral,
-        "Reply ONLY JSON {\"match\":true/false}. match=true only if the question is answered by the lesson text.",
-        ctx);
-      models.mistral = { ok: true, reply: reply.slice(0, 200) };
-    } catch (e) { models.mistral = { ok: false }; }
-  } else {
-    models.mistral = { ok: true, standby: true };
-  }
   const matchOf = (m) => m && m.ok && /"match"\s*:\s*true/.test(m.reply || "");
   const safeOf = (m) => m && m.ok && /"safe"\s*:\s*true/.test(m.reply || "");
-  const votes = [models.qwen, models.deepseek, models.mistral]
-    .filter((m) => m && m.ok && !m.standby);
+  const votes = [models.qwen, models.deepseek]
+    .filter((m) => m && m.ok);
   const matchVotes = votes.filter(matchOf).length;
   const matched = votes.length > 0 && matchVotes * 2 > votes.length;
   const safe = safeOf(models.gemma);
