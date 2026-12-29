@@ -1,4 +1,4 @@
-// GENERATED from auth96/src/auth96.mjs sha256:b3ab153a9089d8ee — do not edit.
+// GENERATED from auth96/src/auth96.mjs sha256:23e91345117897c0 — do not edit.
 (function (root) {
 "use strict";
 // Auth96 — shared 96 auth client. One login for every 96 app.
@@ -59,7 +59,7 @@ const ECOSYSTEMS = Object.freeze({
     "meeting-notes-96"]),
   education: Object.freeze(["noor-agent-96", "firststep96",
     "ai-teacher-96", "urdu-voice-96", "clone-voice-96"]),
-  expansion: Object.freeze(["floating-meter96", "dropoo", "ott-96",
+  expansion: Object.freeze(["floating-meter96", "ott-96",
     "crosspost96", "aman-majlis", "radio96"]),
 });
 
@@ -95,8 +95,6 @@ const APPS = Object.freeze({
     actions: Object.freeze(["enrol-voice", "revoke-voice", "delete-voice", "export"]) }),
   "clone-voice-96": Object.freeze({ label: "Clone Voice 96", ecosystem: "education",
     actions: Object.freeze(["enrol-voice", "revoke-voice", "delete-voice", "export"]) }),
-  "dropoo": Object.freeze({ label: "Dropoo", ecosystem: "expansion",
-    actions: Object.freeze(["payment", "payout", "rates", "tax", "vendor-status", "manager-grant", "refund", "cash-drop", "staff-scope", "migration"]) }),
   "floating-meter96": Object.freeze({ label: "Floating Meter96", ecosystem: "expansion",
     actions: Object.freeze(["sync-on", "export", "delete-account"]) }),
   "ott-96": Object.freeze({ label: "OTT 96", ecosystem: "expansion",
