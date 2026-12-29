@@ -36,6 +36,12 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
   function getSession() {
     var s = read(SESSION_KEY), a = getAccount();
     if (!s || !a || s.username !== a.username) return null;
+    /* A 96 account session is trusted only when it was created by the
+       verified Auth96 flow below (verifiedVia + verifiedAt recorded
+       at creation). Sessions minted by the old username-only path
+       carry neither and are dropped, never honoured. */
+    if (a.kdf === "96" && (s.verifiedVia !== "auth96" ||
+        !new Date(s.verifiedAt).getTime())) { remove(SESSION_KEY); return null; }
     var started = new Date(s.loginAt).getTime();
     var active = new Date(s.lastActiveAt || s.loginAt).getTime();
     if (!started || !active || Date.now() - started > 7 * 86400000 ||
@@ -165,9 +171,12 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
       return { ok: false, status: "password-mismatch" };
     return { ok: true, name: name, username: username };
   }
-  function startSession(account) {
+  function startSession(account, proof) {
     var now = new Date().toISOString();
-    write(SESSION_KEY, { username: account.username, loginAt: now, lastActiveAt: now });
+    var session = { username: account.username, loginAt: now, lastActiveAt: now };
+    if (proof) { session.verifiedVia = proof.verifiedVia;
+      session.verifiedAt = proof.verifiedAt; }
+    write(SESSION_KEY, session);
     return getSession();
   }
   function signup(input) {
@@ -230,20 +239,57 @@ internal only, no page (Sultan).  No extra login system (Sultan removed it: zyad
     }).catch(function(){ return { ok:false, status:"secure-crypto-unavailable" }; });
   }
   /* One parent login (Sultan 2026-12-23): the shared 96 login is the
-     only new account. Called only after Auth96 sign-in succeeds; the
-     local record holds no password/hash. Legacy password accounts
-     stay for migration only and cannot be created any more. */
-  function signIn96(username) {
+     only new account; the local record holds no password/hash.
+     Legacy password accounts stay for migration only.
+     SECURITY (audit P1 #2): this function must never mint a trusted
+     account/session from a username alone. It therefore drives the
+     verified Auth96 flow itself (registered device + fingerprint,
+     server-verified inside auth96.js) and only creates the local
+     account/session after that proof succeeds for this exact
+     username. A direct call with just a username, a forged result
+     object, or no Auth96 client creates nothing. Pilot learning
+     (pilot.html) stays open without login (Sultan, until 10M
+     verified questions); only parent/protected pages need this. */
+  function signIn96(username, onStage) {
     var u = String(username || "").trim().toLowerCase().replace(/\s+/g, "");
-    if (!u) return { ok: false, status: "fill-all" };
+    if (!u) return Promise.resolve({ ok: false, status: "fill-all" });
+    if (!/^[a-z0-9][a-z0-9._-]{2,63}$/.test(u))
+      return Promise.resolve({ ok: false, status: "username-invalid" });
     var existing = getAccount();
     if (existing && existing.username !== u)
-      return { ok: false, status: "account-exists-login" };
-    var account = existing || { name: u, username: u, kdf: "96",
-      phrase: makePhrase(u) };
-    if (!existing) write(ACCOUNT_KEY, account);
-    startSession(account);
-    return { ok: true, status: "logged-in", account: publicAccount(account) };
+      return Promise.resolve({ ok: false, status: "account-exists-login" });
+    if (!root.Auth96 || typeof root.Auth96.createClient !== "function")
+      return Promise.resolve({ ok: false, status: "auth96-unavailable" });
+    var client;
+    try {
+      client = root.Auth96.createClient({ app: "ai-teacher-96",
+        username: u, storage: store() });
+    } catch (e) { return Promise.reject(e); }
+    return Promise.resolve()
+      .then(function () { return client.signIn(null, onStage); })
+      .then(function (res) {
+        var live = client.session && client.session();
+        var now = Date.now();
+        var verified = res && res.ok === true && res.username === u &&
+          client.isSignedIn && client.isSignedIn() && live &&
+          live.username === u && live.expiresAt > now &&
+          live.signedInAt <= now && now - live.signedInAt < 5 * 60000;
+        if (!verified) return { ok: false, status: "proof-refused" };
+        var account = existing;
+        if (!account) {
+          var phrase;
+          try { phrase = makePhrase(); }
+          catch (e) { return { ok: false, status: "secure-crypto-unavailable" }; }
+          account = { name: u, username: u, kdf: "96", phrase: phrase };
+          if (!write(ACCOUNT_KEY, account))
+            return { ok: false, status: "storage-failed" };
+        }
+        startSession(account, { verifiedVia: "auth96",
+          verifiedAt: new Date(live.signedInAt).toISOString() });
+        if (!isLoggedIn()) return { ok: false, status: "proof-refused" };
+        return { ok: true, status: "logged-in",
+          account: publicAccount(account) };
+      });
   }
   function logout() { remove(SESSION_KEY); return { ok: true, status: "logged-out" }; }
   function deleteAccount() { remove(SESSION_KEY); remove(ACCOUNT_KEY); remove(ATTEMPT_KEY); return { ok:true, status:"account-deleted" }; }

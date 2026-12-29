@@ -38,16 +38,17 @@
       if (btn) btn.disabled = false;
     }, 25000);
     try {
-      var client = window.Auth96.createClient({ app: "ai-teacher-96",
-        username: $("login96Username").value, storage: localStorage });
-      var res = await client.signIn(null, function (stage) {
-        say(stage === "connecting" ? "Connecting…" :
-          stage === "fingerprint"
-            ? "Confirm it is you with your fingerprint…" :
-            "Confirming…");
-      });
+      // AT96Auth.signIn96 drives the verified Auth96 proof itself and
+      // only then creates the local parent session (audit P1 #2): a
+      // username alone can never create a trusted session.
+      var r = await window.AT96Auth.signIn96($("login96Username").value,
+        function (stage) {
+          say(stage === "connecting" ? "Connecting…" :
+            stage === "fingerprint"
+              ? "Confirm it is you with your fingerprint…" :
+              "Confirming…");
+        });
       clearTimeout(watchdog);
-      var r = window.AT96Auth.signIn96(res.username);
       if (r.ok) { say("Signed in. Opening your Teacher…");
         location.href = nextAfterAuth(); }
       else {
