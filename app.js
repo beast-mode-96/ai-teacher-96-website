@@ -706,27 +706,7 @@ on("question","keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("answerBtn"
 on("speakBtn","click", () =>
   speak($("question").value.trim() || t().whatLearn));
 const askTimes=[];
-// Qwen brain (Workers AI free allocation, syllabus RAG only): the saved
-// lesson is retrieved on this phone first; only the question text and
-// that lesson text are sent. No child name/history/account/audio, no
-// parent-entered secret. Any failure falls back to the saved lesson text.
-async function brainExplain(q, lesson, code) {
-  try {
-    if (!/^https?:$/.test(location.protocol)) return "";
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 15000);
-    const r = await fetch("api/brain", { method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ question: q, lang: code,
-        lesson: { label: lesson.label, text: lesson[code] } }),
-      signal: ctl.signal });
-    clearTimeout(timer);
-    if (!r.ok) return "";
-    const data = await r.json();
-    const answer = String((data && data.answer) || "").trim();
-    return answer && safe(answer) ? answer : "";
-  } catch (e) { return ""; }
-}
+// Teaching uses the locally retrieved lesson only; never upload customer questions or lesson text.
 async function answerQuestion() {
   const now=Date.now(); while(askTimes.length&&now-askTimes[0]>60000)askTimes.shift();
   if(askTimes.length>=10){$("answer").textContent=t().blockedMsg;return;} askTimes.push(now);
@@ -741,8 +721,7 @@ async function answerQuestion() {
   if (!lesson) { setReaction("question"); $("answer").textContent = q ? t().notInSyllabus : t().whatLearn;
     drawBoard("AI Teacher 96"); return; }
   setReaction("thinking"); $("answer").textContent = t().thinking;
-  // Sultan 2026-12-27: wording must not be changed. Qwen rewording is
-  // paused; the saved lesson wording is shown as-is, with its source
+  // Preserve the saved lesson wording as-is, with its source
   // line. Book wording will replace it unchanged only after a real
   // book source and licence are verified (source-line.js).
   const explained = "";

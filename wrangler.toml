@@ -1,8 +1,4 @@
 name = "ai-teacher-96"
 pages_build_output_dir = "."
 compatibility_date = "2026-12-27"
-# Three-model brain (Gemma+Qwen+DeepSeek). Mistral removed 2026-12-28 (lowest test result, 39/72).
-# Models only classify/check; book wording unchanged.
-
-[ai]
-binding = "AI"
+# Teaching is local-only; no Workers AI binding for customer content.
