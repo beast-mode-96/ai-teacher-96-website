@@ -15,15 +15,15 @@
   //   wording: "book-unchanged" }
   var REGISTRY = {};
   var MISSING = "not verified yet";
-  function clean(v) { return String(v || "").replace(/\s+/g, " ").trim(); }
+  function clean(v) { return String(v || "").replace(/\s+/g, " ").replace(/\|/g, "/").trim(); }
   function sourceFor(lesson) {
     if (!lesson) return null;
     var s = REGISTRY[lesson.id] || lesson.source || null;
     if (!s) return null;
     var fields = ["publisher", "book", "chapter", "lesson", "page", "paragraph"];
     for (var i = 0; i < fields.length; i++)
-      if (!clean(s[fields[i]])) return null;
-    if (s.wording !== "book-unchanged" || !clean(s.licence)) return null;
+      if (String(s[fields[i]]).includes("|") || !clean(s[fields[i]])) return null;
+    if (String(s.wording).includes("|") || String(s.licence).includes("|") || s.wording !== "book-unchanged" || !clean(s.licence)) return null;
     return s;
   }
   function boardOf(lesson) {
