@@ -1403,10 +1403,15 @@ on("scanImportInput", "change", async e => {
   e.target.value = "";
 });
 
-function takeRecoveryPhrase(){
-  const el=$("recoveryPhrase");const phrase=el?el.value:"";if(el)el.value="";
-  if(phrase.length<16||phrase.length>256)throw Error("Use your separate recovery phrase (at least 16 characters).");
+function takeRecoveryPhrase(requireConfirmation=false){
+  const el=$("recoveryPhrase"),confirmEl=$("recoveryPhraseConfirm");const phrase=el?el.value:"",confirmation=confirmEl?confirmEl.value:"";if(el)el.value="";if(confirmEl)confirmEl.value="";
+  if(phrase.length<16||phrase.length>256||(requireConfirmation&&phrase!==confirmation))throw Error("Use and confirm your separate recovery phrase (at least 16 characters).");
   return phrase;
+}
+async function fingerprintProof(){
+  const auth=window.AT96Auth,account=auth?.currentAccount();
+  if(!account?.username||typeof auth.signIn96!=="function")return false;
+  try{const res=await auth.signIn96(account.username);return res?.ok===true&&res.account?.username===account.username&&auth.isLoggedIn();}catch{return false;}
 }
 function confirmReplaceKey(){
   return !AT96_SEALED.exportKeyBackup()||window.confirm("Importing a different recovery key may make existing local backups unreadable. Continue only if you have retained your current key backup.");
@@ -1415,7 +1420,8 @@ on("keyBackupBtn","click",async()=>{
   const msg=$("driveSyncMsg");
   try{
     if(!window.AT96Auth?.isLoggedIn()||!window.AT96_SEALED)throw Error("Parent sign-in required.");
-    const encrypted=await AT96_SEALED.createProtectedBackup(takeRecoveryPhrase());
+    const phrase=takeRecoveryPhrase(true);if(!await fingerprintProof())throw Error("Verification failed");
+    const encrypted=await AT96_SEALED.createProtectedBackup(phrase);
     const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([encrypted],{type:"application/json"}));
     a.download="ai-teacher-96-key-backup-v2.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
     if(msg)msg.textContent="Encrypted key backup exported. Keep the separate recovery phrase safe.";
@@ -1425,7 +1431,15 @@ on("keyImportInput","change",async e=>{
   const msg=$("driveSyncMsg"),f=e.target.files[0];if(!f)return;
   try{
     if(!window.AT96Auth?.isLoggedIn()||!window.AT96_SEALED||f.size>2048||!confirmReplaceKey())throw Error();
-    const ok=await AT96_SEALED.restoreProtectedBackup(await f.text(),takeRecoveryPhrase());
+    const phrase=takeRecoveryPhrase();if(!await fingerprintProof())throw Error("Verification failed");
+    const value=(await f.text()).trim();
+    // Local, explicitly selected legacy export only; never allow raw Drive copies.
+    let ok;
+    if(AT96_SEALED.isProtectedBackup(value)){ok=await AT96_SEALED.restoreProtectedBackup(value,phrase);}
+    else {
+      if(!window.confirm("Legacy unencrypted backup: import from your local file only, then export an encrypted replacement and securely remove the old file."))throw Error();
+      ok=AT96_SEALED.importKeyBackup(value);
+    }
     if(!ok)throw Error();if(msg)msg.textContent="Encrypted key backup imported on this device.";
   }catch{if(msg)msg.textContent="Recovery stopped. Use a valid encrypted backup and the correct phrase.";}
   finally{e.target.value="";}
@@ -1444,12 +1458,13 @@ on("recoveryBtn","click",async()=>{
   try{
     if(!window.AT96Auth?.isLoggedIn()||!window.AT96_PARENT_DRIVE||!window.AT96_SEALED||!confirmReplaceKey())throw Error();
     const phrase=takeRecoveryPhrase(),email=$("recoveryEmail")?.value.trim();
+    if(!await fingerprintProof())throw Error("Verification failed");
     if(!email)throw Error();
     if(!AT96_PARENT_DRIVE.isConnected()){const c=await AT96_PARENT_DRIVE.connect();if(!c.ok){if(msg)msg.textContent=c.message;return;}}
     const r=await AT96_PARENT_DRIVE.recoverKeySameEmail(email);
     if(!r.ok){if(msg)msg.textContent=r.message;return;}
     if(!await AT96_SEALED.restoreProtectedBackup(r.keyBackup,phrase))throw Error();
-    if(msg)msg.textContent="Encrypted key recovered on this device. Keep the separate phrase safe.";
+    if(msg)msg.textContent="Recovery done. Encrypted key recovered on this device. Keep the separate phrase safe.";
   }catch{if(msg)msg.textContent="Recovery stopped. Verified parent sign-in, same Drive and correct recovery phrase required.";}
 });
 // Teacher page: parent scanned book view beside official PDF view.
