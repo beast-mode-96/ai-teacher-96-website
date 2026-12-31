@@ -43,7 +43,7 @@
           if (r && r.access_token) { token = r.access_token;
             try { localStorage.setItem("aiTeacher96.driveLinked.v1", "1"); } catch (e) {}
             fetch("https://www.googleapis.com/oauth2/v3/userinfo",
-              { headers: { Authorization: "Bearer " + token } })
+              { redirect:"error", headers: { Authorization: "Bearer " + token } })
               .then(function (r) { return r.json(); })
               .then(function (u) { if (u && u.email) try {
                 localStorage.setItem("aiTeacher96.driveEmail.v1", u.email); } catch (e) {}
@@ -56,7 +56,7 @@
     });
   }
   function api(path, opts) {
-    opts = opts || {}; opts.headers = Object.assign(
+    opts = opts || {}; opts.redirect="error"; opts.headers = Object.assign(
       { Authorization: "Bearer " + token }, opts.headers || {});
     return fetch("https://www.googleapis.com/" + path, opts)
       .then(function (r) { if (!r.ok) throw new Error("drive-" + r.status);
@@ -84,19 +84,18 @@
   function sync(prepared) {
     if (!token) return Promise.resolve({ ok: false, status: "not-connected",
       message: "Connect parent Gmail/Google first. Saved offline on this phone." });
-    var path = folderPath(prepared), chain = Promise.resolve("");
+    if(!root.AT96_SEALED||typeof root.AT96_SEALED.encryptJson!=="function")return Promise.resolve({ok:false,status:"encryption-unavailable",message:"Encryption unavailable. No scan uploaded."});
+    var path = ["AI Teacher 96","Sealed scans"], chain = Promise.resolve("");
     path.forEach(function (name) {
       chain = chain.then(function (parentId) {
         return findOrCreateFolder(name, parentId); });
     });
     return chain.then(function (folderId) {
-      var seal = root.AT96_SEALED
-        ? root.AT96_SEALED.encryptJson(payload(prepared))
-        : Promise.resolve(payload(prepared));
+      var seal = root.AT96_SEALED.encryptJson(payload(prepared));
       return seal.then(function (sealed) {
       var boundary = "at96" + Date.now();
       var body = "--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
-        JSON.stringify({ name: fileName(prepared), parents: [folderId] }) +
+        JSON.stringify({ name: "Sealed Page "+root.crypto.randomUUID()+".json", parents: [folderId] }) +
         "\r\n--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
         JSON.stringify(sealed) + "\r\n--" + boundary + "--";
       return api("upload/drive/v3/files?uploadType=multipart", {
@@ -105,8 +104,7 @@
         body: body });
       });
     }).then(function (f) { return { ok: true, status: "synced", fileId: f.id,
-      message: "Saved in parent Google Drive: " + path.join(" / ") +
-        " / " + fileName(prepared) }; })
+      message: "Encrypted scan saved in parent Google Drive." }; })
       .catch(function (e) { return { ok: false, status: "sync-failed",
         message: "Google Drive sync failed (" + e.message +
           "). Saved offline on this phone; sync again when online." }; });
@@ -124,19 +122,19 @@
       "&orderBy=modifiedTime desc&pageSize=20&fields=files(id,name,modifiedTime)")
       .then(function (r) {
         var files = (r.files || []).filter(function (f) {
-          return /Page .*\.json$/.test(f.name); });
+          return /^Sealed Page [a-f0-9-]+\.json$/.test(f.name); });
         if (!files.length) return { ok: false, status: "empty",
           message: "No scanned book found in parent Google Drive yet." };
         return fetch("https://www.googleapis.com/drive/v3/files/" +
           files[0].id + "?alt=media",
-          { headers: { Authorization: "Bearer " + token } })
+          { redirect:"error", headers: { Authorization: "Bearer " + token } })
           .then(function (res) { if (!res.ok) throw new Error("drive-" + res.status);
             return res.json(); })
           .then(function (data) {
             if (data && data.kind === "ai-teacher-96-sealed-backup" &&
                 root.AT96_SEALED)
               return root.AT96_SEALED.decryptJson(data);
-            return data;
+            throw new Error("unsealed-file-refused");
           }).then(function (data) {
             if (!data || data.kind !== "ai-teacher-96-parent-scan" || !data.prepared)
               return { ok: false, status: "bad-file",
@@ -160,12 +158,13 @@
   function uploadCustodianKey(keyBackup) {
     if (!token) return Promise.resolve({ ok: false,
       message: "Connect parent Gmail/Google first." });
+    if(!root.AT96_SEALED||!root.AT96_SEALED.isProtectedBackup(keyBackup))return Promise.resolve({ok:false,message:"Raw or invalid recovery key refused. Encrypt the backup first."});
     return findOrCreateFolder("AI Teacher 96", "").then(function (rootId) {
       return findOrCreateFolder("Custodian", rootId);
     }).then(function (folderId) {
       var boundary = "at96k" + Date.now();
       var body = "--" + boundary + "\r\nContent-Type: application/json\r\n\r\n" +
-        JSON.stringify({ name: "custodian-key-backup.txt", parents: [folderId] }) +
+        JSON.stringify({ name: "custodian-key-backup-v2.json", parents: [folderId] }) +
         "\r\n--" + boundary + "\r\nContent-Type: text/plain\r\n\r\n" +
         keyBackup + "\r\n--" + boundary + "--";
       return api("upload/drive/v3/files?uploadType=multipart", { method: "POST",
@@ -180,10 +179,10 @@
     if (!token) return Promise.resolve({ ok: false,
       message: "Connect the same Gmail first for recovery." });
     var linked = linkedEmail();
-    if (linked && clean(email).toLowerCase() !== linked.toLowerCase())
+    if (!linked || clean(email).toLowerCase() !== linked.toLowerCase())
       return Promise.resolve({ ok: false, status: "email-mismatch",
         message: "Recovery only from the same email linked at setup." });
-    var q = "name='custodian-key-backup.txt' and trashed=false";
+    var q = "name='custodian-key-backup-v2.json' and trashed=false";
     return api("drive/v3/files?q=" + encodeURIComponent(q) +
       "&orderBy=modifiedTime desc&pageSize=1&fields=files(id,name)")
       .then(function (r) {
@@ -191,10 +190,10 @@
           message: "No custodian key copy in this Google Drive yet." };
         return fetch("https://www.googleapis.com/drive/v3/files/" +
           r.files[0].id + "?alt=media",
-          { headers: { Authorization: "Bearer " + token } })
-          .then(function (res) { return res.text(); })
-          .then(function (key) { return { ok: true, keyBackup: key.trim(),
-            message: "Key recovered from same email Google Drive." }; });
+          { redirect:"error", headers: { Authorization: "Bearer " + token } })
+          .then(function (res) { if(!res.ok)throw Error("drive-"+res.status); return res.text(); })
+          .then(function (key) { if(!root.AT96_SEALED||!root.AT96_SEALED.isProtectedBackup(key.trim()))return {ok:false,message:"Invalid or unencrypted recovery backup refused."}; return { ok: true, keyBackup: key.trim(),
+            message: "Encrypted recovery backup downloaded; parent recovery phrase required." }; });
       }).catch(function (e) { return { ok: false,
         message: "Recovery failed (" + e.message + ")." }; });
   }

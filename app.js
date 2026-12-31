@@ -706,27 +706,7 @@ on("question","keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("answerBtn"
 on("speakBtn","click", () =>
   speak($("question").value.trim() || t().whatLearn));
 const askTimes=[];
-// Qwen brain (Workers AI free allocation, syllabus RAG only): the saved
-// lesson is retrieved on this phone first; only the question text and
-// that lesson text are sent. No child name/history/account/audio, no
-// parent-entered secret. Any failure falls back to the saved lesson text.
-async function brainExplain(q, lesson, code) {
-  try {
-    if (!/^https?:$/.test(location.protocol)) return "";
-    const ctl = new AbortController();
-    const timer = setTimeout(() => ctl.abort(), 15000);
-    const r = await fetch("api/brain", { method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ question: q, lang: code,
-        lesson: { label: lesson.label, text: lesson[code] } }),
-      signal: ctl.signal });
-    clearTimeout(timer);
-    if (!r.ok) return "";
-    const data = await r.json();
-    const answer = String((data && data.answer) || "").trim();
-    return answer && safe(answer) ? answer : "";
-  } catch (e) { return ""; }
-}
+// Teaching uses the locally retrieved lesson only; never upload customer questions or lesson text.
 async function answerQuestion() {
   const now=Date.now(); while(askTimes.length&&now-askTimes[0]>60000)askTimes.shift();
   if(askTimes.length>=10){$("answer").textContent=t().blockedMsg;return;} askTimes.push(now);
@@ -741,8 +721,7 @@ async function answerQuestion() {
   if (!lesson) { setReaction("question"); $("answer").textContent = q ? t().notInSyllabus : t().whatLearn;
     drawBoard("AI Teacher 96"); return; }
   setReaction("thinking"); $("answer").textContent = t().thinking;
-  // Sultan 2026-12-27: wording must not be changed. Qwen rewording is
-  // paused; the saved lesson wording is shown as-is, with its source
+  // Preserve the saved lesson wording as-is, with its source
   // line. Book wording will replace it unchanged only after a real
   // book source and licence are verified (source-line.js).
   const explained = "";
@@ -1424,68 +1403,69 @@ on("scanImportInput", "change", async e => {
   e.target.value = "";
 });
 
-on("keyBackupBtn", "click", async () => {
-  const msg = $("driveSyncMsg");
-  if (!window.AT96_SEALED) return;
-  await AT96_SEALED.getOrCreateKey();
-  const key = AT96_SEALED.exportKeyBackup();
-  const blob = new Blob([key], { type: "text/plain" });
-  const a = document.createElement("a");
-  a.href = URL.createObjectURL(blob);
-  a.download = "ai-teacher-96-key-backup.txt"; a.click();
-  setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-  if (msg) msg.textContent = "Key backup exported. Parent keeps it safe; custodian sealed copy is in parent Google Drive. We never receive the key.";
-});
-on("keyImportInput", "change", async e => {
-  const msg = $("driveSyncMsg"), f = e.target.files[0]; if (!f) return;
-  const ok = window.AT96_SEALED &&
-    AT96_SEALED.importKeyBackup(await f.text());
-  if (msg) msg.textContent = ok
-    ? "Key backup imported on this device. Now add this device from parent Google Drive."
-    : "Key backup could not be imported.";
-  e.target.value = "";
-});
-
-async function fingerprintProof() {
-  // Device fingerprint proof for recovery (Simple pattern). Local
-  // platform authenticator only; no biometric data leaves device.
-  if (!window.PublicKeyCredential || !navigator.credentials) return false;
-  try {
-    const challenge = crypto.getRandomValues(new Uint8Array(32));
-    const cred = await navigator.credentials.create({ publicKey: {
-      challenge, rp: { name: "AI Teacher 96" },
-      user: { id: crypto.getRandomValues(new Uint8Array(16)),
-        name: "parent", displayName: "Parent" },
-      pubKeyCredParams: [{ type: "public-key", alg: -7 },
-        { type: "public-key", alg: -257 }],
-      authenticatorSelection: { authenticatorAttachment: "platform",
-        userVerification: "required" }, timeout: 60000 } });
-    return !!cred;
-  } catch (e) { return false; }
+function takeRecoveryPhrase(requireConfirmation=false){
+  const el=$("recoveryPhrase"),confirmEl=$("recoveryPhraseConfirm");const phrase=el?el.value:"",confirmation=confirmEl?confirmEl.value:"";if(el)el.value="";if(confirmEl)confirmEl.value="";
+  if(phrase.length<16||phrase.length>256||(requireConfirmation&&phrase!==confirmation))throw Error("Use and confirm your separate recovery phrase (at least 16 characters).");
+  return phrase;
 }
-on("custodianSaveBtn", "click", async () => {
-  const msg = $("driveSyncMsg");
-  if (!window.AT96_SEALED || !window.AT96_PARENT_DRIVE) return;
-  await AT96_SEALED.getOrCreateKey();
-  const r = await AT96_PARENT_DRIVE.uploadCustodianKey(
-    AT96_SEALED.exportKeyBackup());
-  if (msg) msg.textContent = r.message;
+async function fingerprintProof(){
+  const auth=window.AT96Auth,account=auth?.currentAccount();
+  if(!account?.username||typeof auth.signIn96!=="function")return false;
+  try{const res=await auth.signIn96(account.username);return res?.ok===true&&res.account?.username===account.username&&auth.isLoggedIn();}catch{return false;}
+}
+function confirmReplaceKey(){
+  return !AT96_SEALED.exportKeyBackup()||window.confirm("Importing a different recovery key may make existing local backups unreadable. Continue only if you have retained your current key backup.");
+}
+on("keyBackupBtn","click",async()=>{
+  const msg=$("driveSyncMsg");
+  try{
+    if(!window.AT96Auth?.isLoggedIn()||!window.AT96_SEALED)throw Error("Parent sign-in required.");
+    const phrase=takeRecoveryPhrase(true);if(!await fingerprintProof())throw Error("Verification failed");
+    const encrypted=await AT96_SEALED.createProtectedBackup(phrase);
+    const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([encrypted],{type:"application/json"}));
+    a.download="ai-teacher-96-key-backup-v2.json";a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000);
+    if(msg)msg.textContent="Encrypted key backup exported. Keep the separate recovery phrase safe.";
+  }catch(e){if(msg)msg.textContent="Key export stopped. Check parent sign-in and recovery phrase.";}
 });
-on("recoveryBtn", "click", async () => {
-  const msg = $("driveSyncMsg");
-  if (!window.AT96_PARENT_DRIVE || !window.AT96_SEALED) return;
-  const email = $("recoveryEmail") ? $("recoveryEmail").value.trim() : "";
-  if (!email) { if (msg) msg.textContent = "Write the same Gmail email used at setup."; return; }
-  if (!AT96_PARENT_DRIVE.isConnected()) {
-    const c = await AT96_PARENT_DRIVE.connect();
-    if (!c.ok) { if (msg) msg.textContent = c.message; return; }
-  }
-  const fp = await fingerprintProof();
-  if (!fp) { if (msg) msg.textContent = "Fingerprint not confirmed on this device. Recovery stopped."; return; }
-  const r = await AT96_PARENT_DRIVE.recoverKeySameEmail(email);
-  if (r.ok && AT96_SEALED.importKeyBackup(r.keyBackup)) {
-    if (msg) msg.textContent = "Recovery done. Add this device.";
-  } else if (msg) msg.textContent = r.message;
+on("keyImportInput","change",async e=>{
+  const msg=$("driveSyncMsg"),f=e.target.files[0];if(!f)return;
+  try{
+    if(!window.AT96Auth?.isLoggedIn()||!window.AT96_SEALED||f.size>2048||!confirmReplaceKey())throw Error();
+    const phrase=takeRecoveryPhrase();if(!await fingerprintProof())throw Error("Verification failed");
+    const value=(await f.text()).trim();
+    // Local, explicitly selected legacy export only; never allow raw Drive copies.
+    let ok;
+    if(AT96_SEALED.isProtectedBackup(value)){ok=await AT96_SEALED.restoreProtectedBackup(value,phrase);}
+    else {
+      if(!window.confirm("Legacy unencrypted backup: import from your local file only, then export an encrypted replacement and securely remove the old file."))throw Error();
+      ok=AT96_SEALED.importKeyBackup(value);
+    }
+    if(!ok)throw Error();if(msg)msg.textContent="Encrypted key backup imported on this device.";
+  }catch{if(msg)msg.textContent="Recovery stopped. Use a valid encrypted backup and the correct phrase.";}
+  finally{e.target.value="";}
+});
+on("custodianSaveBtn","click",async()=>{
+  const msg=$("driveSyncMsg");
+  try{
+    if(!window.AT96Auth?.isLoggedIn()||!window.AT96_SEALED||!window.AT96_PARENT_DRIVE)throw Error();
+    const encrypted=await AT96_SEALED.createProtectedBackup(takeRecoveryPhrase());
+    const r=await AT96_PARENT_DRIVE.uploadCustodianKey(encrypted);
+    if(msg)msg.textContent=r.message;
+  }catch{if(msg)msg.textContent="Custodian backup stopped. Parent sign-in and separate recovery phrase required.";}
+});
+on("recoveryBtn","click",async()=>{
+  const msg=$("driveSyncMsg");
+  try{
+    if(!window.AT96Auth?.isLoggedIn()||!window.AT96_PARENT_DRIVE||!window.AT96_SEALED||!confirmReplaceKey())throw Error();
+    const phrase=takeRecoveryPhrase(),email=$("recoveryEmail")?.value.trim();
+    if(!await fingerprintProof())throw Error("Verification failed");
+    if(!email)throw Error();
+    if(!AT96_PARENT_DRIVE.isConnected()){const c=await AT96_PARENT_DRIVE.connect();if(!c.ok){if(msg)msg.textContent=c.message;return;}}
+    const r=await AT96_PARENT_DRIVE.recoverKeySameEmail(email);
+    if(!r.ok){if(msg)msg.textContent=r.message;return;}
+    if(!await AT96_SEALED.restoreProtectedBackup(r.keyBackup,phrase))throw Error();
+    if(msg)msg.textContent="Recovery done. Encrypted key recovered on this device. Keep the separate phrase safe.";
+  }catch{if(msg)msg.textContent="Recovery stopped. Verified parent sign-in, same Drive and correct recovery phrase required.";}
 });
 // Teacher page: parent scanned book view beside official PDF view.
 let teachParaIndex = 0;
