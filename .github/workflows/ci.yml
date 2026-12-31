@@ -18,3 +18,4 @@ jobs:
       - run: node --check app.js
       - run: node --check sw.js
       - run: node --test tests/brain.test.js
+      - run: node --test tests/key-privacy.test.js

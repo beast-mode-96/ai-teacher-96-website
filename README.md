@@ -35,3 +35,6 @@ and parent-phone pairing are not built yet.
 - Responsive on every machine: phone stacked with bottom nav,
   tablet two columns, laptop wide with top nav, PC wider capped
   layout. One theme.css, no inline styles.
+
+
+Privacy hardening: scanned Drive backups require encryption, with opaque filenames rather than student/class labels. New recovery exports and Drive custodian copies use authenticated encryption under a separate parent-held recovery phrase. Legacy raw key files in Drive are not automatically deleted or imported; users must review and remove old exposed copies after secure backup verification. Existing local key/profile storage and unencrypted offline PDF Drive sync still require separate hardening. No live OAuth or real-device test.

@@ -79,12 +79,12 @@
 <label><span>Import book</span><input id="scanImportInput" type="file" accept="application/json,.json"></label></div>
 <p>Unlimited devices.</p>
 <p>One login only</p>
-<div class="row"><button id="keyBackupBtn" class="btnSecondary" type="button">Export key</button>
-<label><span>Import key</span><input id="keyImportInput" type="file" accept="text/plain,.txt"></label></div>
+<div class="row"><button id="keyBackupBtn" class="btnSecondary" type="button">Export encrypted key</button>
+<label><span>Import key</span><input id="keyImportInput" type="file" accept="application/json,.json"></label></div>
 <h3>Recovery</h3>
-<p>Same Gmail recovery</p>
+<p>Same Gmail recovery requires your separate recovery phrase. It is never uploaded; keep it safe offline.</p><label><span>Recovery phrase (at least 16 characters)</span><input id="recoveryPhrase" type="password" autocomplete="off" minlength="16" maxlength="256"></label>
 <label><span>Same Gmail email</span><input id="recoveryEmail" type="email" autocomplete="email"></label>
-<div class="row"><button id="custodianSaveBtn" class="btnSecondary" type="button">Save custodian key</button>
+<div class="row"><button id="custodianSaveBtn" class="btnSecondary" type="button">Save encrypted custodian key</button>
 <button id="recoveryBtn" type="button">Recover account</button></div>
 <p id="driveSyncMsg" role="status"></p>
 <label><span data-i18n="scanText">Extracted text</span><textarea id="scanText" rows="3"></textarea></label>
